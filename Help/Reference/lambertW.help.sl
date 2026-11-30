@@ -11,7 +11,7 @@ Answer the Lambert W function, also called the ω function or product logarithm.
 >>> (1.0 / 3.0).lambertW
 0.257628
 
->>> (7 / 3).lambertW
+>>> 7/3.lambertW
 0.925125
 
 >>> 0.824361.lambertW
@@ -21,17 +21,19 @@ Answer the Lambert W function, also called the ω function or product logarithm.
 At `e` and `zero`:
 
 ```
->>> 1.e.lambertW
-1
+>>> 1.0.e.lambertW
+1.0
 
->>> 0.lambertW
-0
+>>> 0.0.lambertW
+0.0
 ```
 
 Plot over a subset of the reals:
 
 ~~~spl svg=A
-(-1 / 1.e -- 10).functionPlot(lambertW/1)
+(0.0 -- 10.0).functionPlot(
+	lambertW/1
+)
 ~~~
 
 ![](Help/Image/lambertW-A.svg)
@@ -39,7 +41,9 @@ Plot over a subset of the reals:
 Polar plot:
 
 ~~~spl svg=B
-(0.0 -- 6.pi).polarPlot(lambertW/1)
+(0.0 -- 6.pi).polarPlot(
+	lambertW/1
+)
 ~~~
 
 ![](Help/Image/lambertW-B.svg)

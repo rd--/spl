@@ -662,11 +662,11 @@
 
 +[Integer, @SmallInteger] {
 
-	factorial { :self |
+	[factorial, !] { :self |
 		(self >= 0L).if {
 			self.integerFactorial
 		} {
-			self.error('factorial: see factorialOrGamma')
+			Infinity
 		}
 	}
 

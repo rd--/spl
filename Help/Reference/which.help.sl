@@ -2,7 +2,7 @@
 
 - _which([p₁ → f₁, p₂ → f₂, …])_
 
-Iterate over an association list and answer the value of the block _f_ associated with the first key _p_ whose value is `true`.
+Iterate over an association list and answer the value of the function _f_ associated with the first key _p_ whose value is `true`.
 If no clause answers `true`, answer `nil`.
 
 ```

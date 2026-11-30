@@ -2,7 +2,7 @@
 
 - _ensure(f/0, g/0)_
 
-Evaluate the no-argument block _g_ after evaluating the no-argument block _f_,
+Evaluate the no-argument function _g_ after evaluating the no-argument function _f_,
 regardless of whether the initial evaluation completes.
 
 Assign to _x_ in the case of an error:

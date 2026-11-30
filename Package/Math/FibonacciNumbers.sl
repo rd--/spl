@@ -69,25 +69,9 @@
 
 }
 
-+[Float, Fraction, Integer, Symbol] {
++[Float, Fraction, Symbol] {
 
-	fibonacci { :n :x |
-		(x = 1L).if {
-			n.fibonacci
-		} {
-			n.fibonacciClosedForm(x)
-		}
-	}
-
-	fibonacci { :n |
-		n.isNonNegativeInteger.if {
-			n.fibonacciNumber
-		} {
-			n.fibonacciClosedForm
-		}
-	}
-
-	fibonacciClosedForm { :n :x |
+	[fibonacci, fibonacciClosedForm] { :n :x |
 		let a = (4.0 + x.square).sqrt;
 		let b = x + a;
 		let c = 2.0 ^ (0.0 - n);
@@ -96,18 +80,10 @@
 		let f = b ^ (0.0 - n);
 		let g = n.pi.cos;
 		let r = ((c * e) - (d * f * g)) / a;
-		(
-			n.isIntegerValuedNumber & {
-				x.isIntegerValuedNumber
-			}
-		).if {
-			r.round
-		} {
-			r
-		}
+		r
 	}
 
-	fibonacciClosedForm { :n |
+	[fibonacci, fibonacciClosedForm] { :n |
 		let phi = 1.0.goldenRatio;
 		let r = ((phi ^ n) - (n.pi.cos * (phi ^ n.-))) / 5.0.sqrt;
 		r
@@ -133,10 +109,11 @@
 		(phi ^ self) + (self.pi.cos * (phi ^ self.negate))
 	}
 
-	pellNumber { :self |
-		let n = Float(self);
+	pellNumber { :self Float |
 		let x = 2.0.sqrt;
-		((((1.0 + x) ^ n) - ((1.0 - x) ^ n)) / (2.0 * x)).real
+		let a = (1.0 + x) ^ self;
+		let b = (1.0 - x) ^ self;
+		((a - b) / (2.0 * x)).real
 	}
 
 }
@@ -146,6 +123,14 @@
 	binetsFormula { :n |
 		let z = 5.0.sqrt;
 		((1.0 + z) ^ n) - ((1.0 - z) ^ n) / ((2.0 ^ n) * z)
+	}
+
+	fibonacci { :n |
+		(n >= 0).if {
+			n.fibonacciNumber
+		} {
+			Float(n).fibonacciClosedForm
+		}
 	}
 
 	fibonacciEntryPoint { :n |
@@ -265,7 +250,7 @@
 			}
 		} {
 			(k = 0).if {
-				n.pellNumber.round
+				Float(n).pellNumber.round
 			} {
 				pellianArray(n, k - 1) + pellianArray(n - 1,k - 1)
 			}

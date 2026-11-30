@@ -2,7 +2,7 @@
 
 - _timing(f/0)_
 
-Answers the number of seconds required to evaluate the block _f_.
+Answers the number of seconds required to evaluate the function _f_.
 
 Time summing a `Range`:
 

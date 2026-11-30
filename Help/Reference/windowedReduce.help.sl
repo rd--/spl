@@ -2,7 +2,7 @@
 
 - _windowedReduce([x₁ x₂ …], n, f/2)_
 
-Insert the binary block _f_ between overlapping windows of size _n_ drawn from th sequence _x_,
+Insert the binary function _f_ between overlapping windows of size _n_ drawn from th sequence _x_,
 and evaluate into a `List` in left-to-right order.
 
 Sum adjacent triples:

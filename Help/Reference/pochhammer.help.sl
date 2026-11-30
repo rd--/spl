@@ -65,7 +65,7 @@ OEIS [A008279](https://oeis.org/A008279):
 Plot over a subset of the reals:
 
 ~~~spl svg=A
-(-0.5 -- 4).functionPlot { :x |
+(-0.5 -- 4.0).functionPlot { :x |
 	pochhammer(x, 0.5).clip(-1.5, 2)
 }
 ~~~
@@ -85,11 +85,11 @@ Plot over a subset of the complexes:
 Plot the Pochhammer function for various orders:
 
 ~~~spl svg=C
-(-4.0 -- 4.0).functionPlot(
-	[1 2 3 4].collect { :n |
+(-3.95 -- 4.0).functionPlot(
+	[1.0 .. 4.0].collect { :n |
 		{ :a |
 			pochhammer(a, n)
-			.clip(-30, 50)
+			.clip(-30.0, 50.0)
 		}
 	}
 )
@@ -100,11 +100,11 @@ Plot the Pochhammer function for various orders:
 Plot the Pochhammer function varying _a_:
 
 ~~~spl svg=D
-(-6.0 -- 2.0).functionPlot(
-	[0 1 2 3 4].collect { :a |
+(-5.95 -- 2.0).functionPlot(
+	[0.0 .. 4.0].collect { :a |
 		{ :n |
 			pochhammer(a, n)
-			.clip(-5, 6)
+			.clip(-5.0, 6.0)
 		}
 	}
 )

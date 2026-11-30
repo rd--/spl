@@ -32,11 +32,11 @@ Cuboid[
 ].PerspectiveDrawing(
 	(
 		projection: AxonometricProjection[
-			1 -1/6.pi;
-			1 1/4.pi;
-			1 1/2.pi
+			1.0 -1/6.pi;
+			1.0 1/4.pi;
+			1.0 1/2.pi
 		],
-		height: 100
+		height: 100.0
 	)
 )
 ~~~

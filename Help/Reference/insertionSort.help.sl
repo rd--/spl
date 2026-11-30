@@ -3,7 +3,7 @@
 - _insertionSort([x₁ x₂ …], f/2)_
 
 Sort the sequence _x_ in-place using the insertion sort algorithm,
-according to the comparison block _f_.
+according to the comparison function _f_.
 
 Sort list:
 

@@ -3,7 +3,7 @@
 - _argumentCount(f/n)_
 
 Answer _n_,
-the number of arguments that must be used to evaluate the _n_-ary block _f_.
+the number of arguments that must be used to evaluate the _n_-ary function _f_.
 
 ```
 >>> { }.argumentCount

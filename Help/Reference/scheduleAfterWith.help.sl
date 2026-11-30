@@ -2,7 +2,7 @@
 
 - _scheduleAfterWith(f/1, n, x)_
 
-Schedule the block _f_ to be evaluated after _n_ seconds has passed with the object _x_ as its parameter.
+Schedule the function _f_ to be evaluated after _n_ seconds has passed with the object _x_ as its parameter.
 Answers an identifier that can be used to `cancel` the scheduled activity.
 
 ~~~spl scheduler

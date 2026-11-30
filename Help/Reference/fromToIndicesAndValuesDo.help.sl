@@ -2,7 +2,7 @@
 
 - _fromToIndicesAndValuesDo(c, i, j, f/2)_
 
-Evaluate the block _f_ for all elements of the sequence _c_
+Evaluate the function _f_ for all elements of the sequence _c_
 between start index _i_ and stop index _j_ (inclusive).
 Answers `nil`.
 

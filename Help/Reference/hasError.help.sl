@@ -2,7 +2,7 @@
 
 - _ifError(f/0)_
 
-Evaluate the no-argument block _f_ and answer `true` if there is an error else `false`.
+Evaluate the no-argument function _f_ and answer `true` if there is an error else `false`.
 
 ```
 >>> { 1.anUnknownMessage }.hasError

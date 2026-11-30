@@ -2,7 +2,7 @@
 
 - _allSatisfy(c, f/1)_
 
-Evaluate the block _f_ with the elements of the collection _c_.
+Evaluate the function _f_ with the elements of the collection _c_.
 If _f_ answers `false` for any element,
 answers `false`,
 otherwise answers `true`.

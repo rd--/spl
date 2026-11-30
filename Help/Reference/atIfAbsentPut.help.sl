@@ -4,7 +4,7 @@
 
 Answer the element in the dictionary _d_ at key _k_.
 If the key is absent,
-add the result of evaluating the block _f_ to _d_ at _k_ and answer that value.
+add the result of evaluating the function _f_ to _d_ at _k_ and answer that value.
 
 ```
 >>> let r = (x: 1, y: 2);

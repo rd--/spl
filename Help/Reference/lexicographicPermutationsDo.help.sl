@@ -2,7 +2,7 @@
 
 - _lexicographicPermutationsDo(c, f/1)_
 
-Apply the block _f_ to each permutation of the sequence _c_ in turn,
+Apply the function _f_ to each permutation of the sequence _c_ in turn,
 which must answer either `true` to continue,
 or `false` to end,
 the iteration.

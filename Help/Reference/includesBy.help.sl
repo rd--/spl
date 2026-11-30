@@ -2,7 +2,7 @@
 
 - _includesBy(c, x, f/2)_
 
-Answer whether the collection _c_ contains the object _x_ as a member using the equality predicate block _f_.
+Answer whether the collection _c_ contains the object _x_ as a member using the equality predicate function _f_.
 
 Is a number close to five close to an element of a `List`:
 

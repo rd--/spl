@@ -6,7 +6,10 @@ The `product` of the integers from `one` up to _n_.
 
 ```
 >>> 5L.factorial
-[1L .. 5L].product
+120L
+
+>>> [1L .. 5L].product
+120L
 
 >>> 9L.factorial
 1L:9L.product
@@ -16,11 +19,24 @@ The `product` of the integers from `one` up to _n_.
 
 >>> 23L.factorial
 25852016738884976640000L
+
+>>> 25L.factorial
+15_511_210_043_330_985_984_000_000L
 ```
 
-C.f. `gamma` at `Float`:
+Evaluate at real values,
+c.f. `gamma` at `Float`:
 
 ```
+>>> 1.5.factorial
+1.32934
+
+>>> 5.0.factorial
+120.0
+
+>>> (5.0 + 1.0).gamma
+120.0
+
 >>> (23.0 + 1.0).gamma
 2.5852016739E+22
 ```
@@ -53,8 +69,8 @@ OEIS [A000142](https://oeis.org/A000142):
 >>> 1L:10L.factorial
 [
 	1 2 6 24 120
-	720 5040 40320
-	362880 3628800
+	720 5_040 40_320
+	362_880 3_628_800
 ]
 ```
 

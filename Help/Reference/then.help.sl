@@ -2,7 +2,7 @@
 
 - _then(p, f/1)_
 
-Schedules the block _f_ to be called when the promise _p_ resolves, with the value it has resolved to.
+Schedules the function _f_ to be called when the promise _p_ resolves, with the value it has resolved to.
 If the `Promise` rejects an `error` is raised.
 The answer is an equivalent `Promise` object to _p_.
 

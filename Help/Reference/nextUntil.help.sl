@@ -2,7 +2,7 @@
 
 - _nextUntil(, f/1)_
 
-Answer a `List` of the next items in the stream _s_ for as long as the block _f_,
+Answer a `List` of the next items in the stream _s_ for as long as the function _f_,
 applied to each item,
 answers `false`.
 

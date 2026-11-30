@@ -2,7 +2,7 @@
 
 - _count(c, f/1)_
 
-Evaluate the unary block _f_ with each of the elements of the collection _c_ as the argument.
+Evaluate the unary function _f_ with each of the elements of the collection _c_ as the argument.
 Answer the number of elements that answered `true`.
 
 At `Range`:

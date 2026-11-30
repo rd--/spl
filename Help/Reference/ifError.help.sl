@@ -2,8 +2,8 @@
 
 - _ifError(f/0, g/1)_
 
-Evaluate the no-argument block _f_ and if there is no error then that is the answer.
-If an error occurs evaluate the unary block _g_ with the `Error` signalled by _f_,
+Evaluate the no-argument function _f_ and if there is no error then that is the answer.
+If an error occurs evaluate the unary function _g_ with the `Error` signalled by _f_,
 and that is the answer.
 
 Evaluate a block that raises an error:

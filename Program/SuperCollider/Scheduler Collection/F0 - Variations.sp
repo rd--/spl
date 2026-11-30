@@ -7,5 +7,5 @@
 	) * 5;
 	release(eqPan(o, rand(-1, 1)), 0, 3, 9)
 }.spawnTextureProgram {
-	(2 -- 3).atRandom
+	(2.0 -- 3.0).atRandom
 }

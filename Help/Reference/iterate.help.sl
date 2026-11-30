@@ -4,7 +4,7 @@
 - _iterate(f/1, x, n)_
 
 In the binary case,
-answer an infinite `Stream` of repeated applications of the block _f_ to the object _x_.
+answer an infinite `Stream` of repeated applications of the function _f_ to the object _x_.
 
 ```
 >>> not/1.iterate(true).next(10)
@@ -26,7 +26,7 @@ answer an infinite `Stream` of repeated applications of the block _f_ to the obj
 ```
 
 In the ternary case,
-apply the block _f_ iteratively _n_ times, initially to _x_.
+apply the function _f_ iteratively _n_ times, initially to _x_.
 
 ```
 >>> { :x |

@@ -2,7 +2,7 @@
 
 - _deepReduce(c, f/2)_
 
-Apply the block _f_ cumulatively to the deep elements of the iterable collection _c_.
+Apply the function _f_ cumulatively to the deep elements of the iterable collection _c_.
 This is `reduceBy` of `deepDo`, see `reduce` for details.
 
 Sum the numeric elements of a matrix,
@@ -16,7 +16,7 @@ compare to `reduce` which sums the columns:
 [12 15 18]
 ```
 
-In cases where the block _f_ is not associative, reduce associates to the left:
+In cases where the function _f_ is not associative, reduce associates to the left:
 
 ```
 >>> [3 3].iota.deepReduce(-)

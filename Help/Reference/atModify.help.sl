@@ -5,7 +5,7 @@
 Replace the element of the collection _c_ at index _i_,
 with itself,
 or the value _x_ if there is no such index,
-transformed by the block _f_.
+transformed by the function _f_.
 
 ```
 >>> let a = [1 2 3];

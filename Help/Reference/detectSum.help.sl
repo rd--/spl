@@ -2,7 +2,7 @@
 
 - _detectSum(c, f/1)_
 
-Evaluate the block _f_ with each of element of the collection _c_ as the argument and answer their sum.
+Evaluate the function _f_ with each of element of the collection _c_ as the argument and answer their sum.
 
 ```
 >>> [1 3 5 7 9].detectSum(square/1)

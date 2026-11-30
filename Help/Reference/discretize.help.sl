@@ -67,7 +67,7 @@ Range(0, 4, 4 / 99, 100)
 Range(0, 4, 4 / 99, 99)
 ```
 
-In the ternary form apply the unary block _f_ to each element during construction.
+In the ternary form apply the unary function _f_ to each element during construction.
 
 ```
 >>> (0.0 -- 1.0).discretize(3, exp/1)

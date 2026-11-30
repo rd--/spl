@@ -29,8 +29,9 @@ and note numbers need not be integers:
 
 ~~~spl svg=B
 let r = Sfc32(953712);
-UniformDistribution(
-	[1 23; 1 3; 38 84]
+MultivariateUniformDistribution(
+	[1.0 1.0 38.0],
+	[23.0 3.0 84.0]
 ).randomVariate(r, [37])
 .pianoRollPlot
 ~~~

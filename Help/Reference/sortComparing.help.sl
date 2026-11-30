@@ -2,7 +2,7 @@
 
 - _sortComparing([x₁ x₂ …], f/2)_
 
-Sort the sequence _x_ using the ternary comparator block _f_.
+Sort the sequence _x_ using the ternary comparator function _f_.
 There are both copying and in-place forms.
 Answers _x_.
 

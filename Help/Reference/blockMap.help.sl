@@ -2,7 +2,7 @@
 
 - _blockMap(f/1, [x₁ x₂ …], n, d)_
 
-Applies the unary block _f_ to sublists of size _n_ in the list _x_ with offset _d_.
+Applies the unary function _f_ to sublists of size _n_ in the list _x_ with offset _d_.
 
 Apply a function to all non-overlapping, length two sublists:
 

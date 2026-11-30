@@ -2,7 +2,7 @@
 
 - _nestList(f/1, x, n)_
 
-Answer an _n+1_ element `List` of repeated applications of the unary block _f_ to the object _x_.
+Answer an _n+1_ element `List` of repeated applications of the unary function _f_ to the object _x_.
 The first item in the answer is _x_.
 
 ```

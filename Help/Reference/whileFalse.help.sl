@@ -3,7 +3,7 @@
 - _whileFalse(c/0, f/0)_
 
 Conditional evaluation.
-Evaluate the action block _f_ as long as the value of the condition block _c_ is `false`.
+Evaluate the action no-argument function _f_ as long as the value of the no-argument condition function _c_ is `false`.
 Answers `nil`.
 
 Ordinarily _c_ and _f_ are literal no-argument blocks written using `Trailing Function Syntax`.

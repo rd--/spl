@@ -2,7 +2,7 @@
 
 - _subsets(c, f/1)_
 
-Answer the elements of the power set of the collection _c_ that satisfy the predicate block _f_.
+Answer the elements of the power set of the collection _c_ that satisfy the predicate function _f_.
 
 All possible subsets containing up to 2 elements:
 

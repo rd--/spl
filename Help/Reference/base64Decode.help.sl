@@ -63,7 +63,7 @@ The inverse is `base64Encode`:
 )
 ```
 
-out of range values raise an error:
+Out of range values raise an error:
 
 ```
 >>> {

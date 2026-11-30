@@ -3,7 +3,7 @@
 - _fill(f/1, ⍴)_
 
 Allocate an array of the indicated shape _⍴_,
-and fill each cell by applying the unary block _f_ to the deep index of the cell.
+and fill each cell by applying the unary function _f_ to the deep index of the cell.
 
 List of squares of indices with literal block,
 compare to `array` and `table`:

@@ -2,7 +2,7 @@
 
 - _pairsCollect([x₁ x₂ …], f/2)_
 
-Apply the binary block _f_ to the items of the sequence _x_ taken two at a time,
+Apply the binary function _f_ to the items of the sequence _x_ taken two at a time,
 moving forward two places each time.
 Answer a `List` of the answers.
 

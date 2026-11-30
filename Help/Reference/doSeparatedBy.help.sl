@@ -2,8 +2,8 @@
 
 - _doSeparatedBy(c, f/1, g/0)_
 
-Evaluate the element block _f_ for all elements in the collection _c_,
-and evaluate the separator block _g_ between.
+Evaluate the unary function _f_ for each element in the collection _c_,
+and evaluate the no-argument separator function _g_ between each call to _f_.
 
 * * *
 

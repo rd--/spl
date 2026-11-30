@@ -2,7 +2,7 @@
 
 - _with(x, f/1)_
 
-Evaluate the unary block _f_ with the object _x_ as argument and answer the answer of _f_
+Evaluate the unary function _f_ with the object _x_ as argument and answer the answer of _f_
 This is `swap` of `unaryApply`.
 `with` is an alias for `in`
 

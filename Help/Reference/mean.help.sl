@@ -79,11 +79,11 @@ Mean of complex numbers:
 Mean of a probability distribution:
 
 ```
->>> UniformDistribution[-1 1].mean
-0
+>>> UniformDistribution(-1.0, 1.0).mean
+0.0
 
->>> NormalDistribution(0, 1).mean
-0
+>>> NormalDistribution(0.0, 1.0).mean
+0.0
 ```
 
 At `Range`:

@@ -2,7 +2,9 @@
 
 - _keysAndValuesRemove!(d, f/2)_
 
-Removes all entries from the dictionary _d_ for which key and value block _f_ answers `true`.
+Removes all entries from the dictionary _d_ for which the binary function _f_,
+when applied to the key and value,
+answers `true`.
 
 When removing many items, you must not do it while iterating over the dictionary, which may be changing.
 

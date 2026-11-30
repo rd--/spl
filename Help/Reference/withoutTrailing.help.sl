@@ -3,7 +3,7 @@
 - _withoutTrailing([x₁ x₂ …], f/1)_
 
 At `List`,
-answer a `List` that is like the list _x_ but without any trailing values that satisfy the predicate block _f_.
+answer a `List` that is like the list _x_ but without any trailing values that satisfy the predicate function _f_.
 
 Remove all trailing zeroes:
 

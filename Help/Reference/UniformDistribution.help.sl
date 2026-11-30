@@ -1,7 +1,7 @@
 # UniformDistribution
 
-- _UniformDistribution([x₁ x₂])_
-- _UniformDistribution([x₁ x₂; y₁ y₂ …])_
+- _UniformDistribution(x₁, x₂)_
+- _MultivariateUniformDistribution([x₁ y₁ …], [x₂ y₂ …])_
 
 A `Type` that represents a uni-variate uniform distribution with minima _x₁_ and maxima _x₂_,
 or a multi-variate uniform distribution with minima _(x₁,y₁…)_ and maxima _(x₂,y₂…)_
@@ -9,7 +9,7 @@ or a multi-variate uniform distribution with minima _(x₁,y₁…)_ and maxima 
 Calculate `entropy`, `mean`, `median`, `kurtosis`, `skewness`, `standardDeviation` and `variance`:
 
 ```
->>> let d = UniformDistribution[0 2.pi];
+>>> let d = UniformDistribution(0.0, 2.pi);
 >>> (
 >>> 	d.entropy,
 >>> 	d.mean,
@@ -33,17 +33,17 @@ Calculate `entropy`, `mean`, `median`, `kurtosis`, `skewness`, `standardDeviatio
 Probability density function at specific value:
 
 ```
->>> UniformDistribution[0 1].pdf(0.5)
-1
+>>> UniformDistribution(0.0, 1.0).pdf(0.5)
+1.0
 
->>> UniformDistribution[-1 1].pdf(0.5)
-1/2
+>>> UniformDistribution(-1.0, 1.0).pdf(0.5)
+0.5
 ```
 
 Cumulative distribution function at specific value:
 
 ```
->>> UniformDistribution[0 1].cdf(0.5)
+>>> UniformDistribution(0.0, 1.0).cdf(0.5)
 0.5
 ```
 
@@ -51,7 +51,7 @@ Plot `pdf` over a subset of the reals:
 
 ~~~spl svg=A
 (-1.0 -- 2.0).functionPlot(
-	UniformDistribution[0 1].pdf
+	UniformDistribution(0.0, 1.0).pdf
 )
 ~~~
 
@@ -61,7 +61,7 @@ Plot `cdf` over a subset of the reals:
 
 ~~~spl svg=B
 (-1.0 -- 2.0).functionPlot(
-	UniformDistribution[0 1].cdf
+	UniformDistribution(0.0, 1.0).cdf
 )
 ~~~
 
@@ -71,7 +71,7 @@ Plot `randomVariate` of a uni-variate uniform distribution:
 
 ~~~spl svg=C
 let r = Sfc32(378914);
-UniformDistribution[0 1]
+UniformDistribution(0.0, 1.0)
 .randomVariate(r, 99)
 .linePlot
 ~~~
@@ -82,7 +82,7 @@ Two dimensional uni-variate uniform noise:
 
 ~~~spl png=D
 let r = Sfc32(180513);
-UniformDistribution[0 1]
+UniformDistribution(0.0, 1.0)
 .randomVariate(r, [100 100])
 .Greymap
 ~~~
@@ -93,8 +93,8 @@ Generate a sample of pseudorandom numbers from a uniform distribution:
 
 ~~~spl svg=E
 let r = Sfc32(318420);
-UniformDistribution[1 3]
-.randomVariate(r, [10 ^ 4])
+UniformDistribution(1.0, 3.0)
+.randomVariate(r, [10L ^ 4L])
 .histogramPlot
 ~~~
 
@@ -105,9 +105,10 @@ plot as _(r,g,b)_ array:
 
 ~~~spl svg=F
 let r = Sfc32(367814);
-UniformDistribution[
-	0 0.75; 0.25 0.75; 0 1
-].randomVariate(r, [5 15])
+MultivariateUniformDistribution(
+	[0.0 0.25 0.0],
+	[0.75 0.75 1.0]
+).randomVariate(r, [5L 15L])
 .arrayPlot
 ~~~
 
@@ -117,9 +118,10 @@ Multi-variate uniform noise, plot as _(r, θ)_:
 
 ~~~spl svg=G
 let r = Sfc32(379312);
-UniformDistribution[
-	0 1; -0.25.pi 0.25.pi
-].randomVariate(r, [2 ^ 7])
+MultivariateUniformDistribution(
+	[0.0 -0.25.pi],
+	[1.0 0.25.pi]
+).randomVariate(r, [2L ^ 7L])
 .collect(fromPolarCoordinates/1)
 .scatterPlot
 ~~~
@@ -130,8 +132,8 @@ Quantile function:
 
 ~~~spl svg=H
 (0.0 -- 1.0).functionPlot(
-	[1 3 5].collect { :max |
-		UniformDistribution[0 max]
+	[1.0 3.0 5.0].collect { :max |
+		UniformDistribution(0.0, max)
 		.quantileFunction
 	}
 )

@@ -2,7 +2,7 @@
 
 - _associationsRemove!(d, f/1)_
 
-Remove entries from the dictionary _d_ where the block _f_ answers `true` for the `Association`.
+Remove entries from the dictionary _d_ where the function _f_ answers `true` for the `Association`.
 Answers a list of the keys removed.
 
 Consider only key:

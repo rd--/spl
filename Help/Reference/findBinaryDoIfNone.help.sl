@@ -10,10 +10,10 @@ The argument _f_ is a one-element block returning
 - >0: if the search should continue in the second half
 
 If found,
-evaluate the action block _g_ with the found element as argument.
+evaluate the unary action function _g_ with the found element as argument.
 If no matching element is found,
-evaluate the exception block _h_,
-with the 'bounding' elements (or nil) as optional arguments.
+evaluate the binary exception function _h_,
+with the 'bounding' elements (or nil) as arguments.
 
 ```
 >>> [1 .. 99].findBinaryDoIfNone { :x |

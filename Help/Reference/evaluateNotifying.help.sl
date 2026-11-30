@@ -3,7 +3,7 @@
 - _evaluateNotifying(system, s, f/1)_
 
 Compile and execute the string _s_ in the context of `system`.
-If there is an error evaluate the block _f_ with the error value.
+If there is an error evaluate the function _f_ with the error value.
 
 Non-existing method:
 

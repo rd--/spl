@@ -2,7 +2,7 @@
 
 - _injectInto(c, x, f/2)_
 
-Accumulate a running value associated with evaluating the block _f_ with the current value,
+Accumulate a running value associated with evaluating the function _f_ with the current value,
 initially _x_,
 and the successive elements of the iterable collection _c_ as arguments.
 

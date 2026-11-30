@@ -3,7 +3,7 @@
 - _countingSort([x₁ x₂ …], f/1, k)_
 
 Implement the counting sort algorithm.
-Answer a sorted list of the values at _x_ given the key block _f_,
+Answer a sorted list of the values at _x_ given the key function _f_,
 which must answer a positive integer for each _x_,
 and the key limit _k_.
 Sort is not in-place.

@@ -241,7 +241,7 @@ OEIS [A010816](https://oeis.org/A010816):
 0:200.collect { :n |
 	let m = 8 * n + 1;
 	m.divisors.size.isOdd.if {
-		let y = m.sqrt;
+		let y = m.isqrt;
 		y * -4.kroneckerSymbol(y)
 	} {
 		0
@@ -259,7 +259,7 @@ OEIS [A010815](https://oeis.org/A010815):
 0:200.collect { :n |
 	let m = (24 * n + 1).sqrt;
 	m.isIntegerValuedNumber.if {
-		12.kroneckerSymbol(m)
+		12.kroneckerSymbol(m.L)
 	} {
 		0
 	}

@@ -369,7 +369,7 @@
 		self.dataText
 		.splitOn(',')
 		.collect { :x |
-			x.parseInteger.normalInteger
+			x.parseInteger
 		}
 	}
 
@@ -689,7 +689,7 @@ OeisSequenceFile : [Object, Equal, OeisSequence] {
 			}
 		}.collect { :s |
 			s.splitOn(' ').collect { :n |
-				n.parseInteger.normalInteger
+				n.parseInteger
 			}
 		}
 	}

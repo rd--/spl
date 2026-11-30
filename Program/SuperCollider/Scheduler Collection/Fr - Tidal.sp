@@ -12,11 +12,11 @@ let seq = [
 	10 1 2 3 1 4 1 2 5 1 2 3 1 6 1 2 3 1 4 1 2 7 1 2 3 1 4 1 2 5 1 2 3 1 8 1 2 3 1 4 1 2 5 1 2 3 1 6 1 2 3 1 4 1 2
 ];
 let ctl = (
-	freq: 440,
+	freq: 440.0,
 	amp: 0.1,
-	release: 1,
+	release: 1.0,
 	detune: 1.01,
-	cutoff: 5000,
+	cutoff: 5000.0,
 	q: 0.5
 ).localControls;
 let env = linen(impulse(0, 0), 0, 1, ctl['release'], 2);
@@ -25,7 +25,7 @@ let saw = rlpf(osc, xLine(ctl['cutoff'], 100, ctl['release']), 1 / ctl['q']) * c
 UgenGraph('saw', saw).send;
 lsBind(
 	instrument: 'saw',
-	dur: 1 / 16,
+	dur: 1.0 / 16.0,
 	freq: lsSeq(
 		(60 + [0 2 5 7 9].degreeToKey(seq - 1, 12)).midiCps,
 		Infinity

@@ -61,7 +61,7 @@ WeavingInformationFile : [Object] {
 	}
 
 	shafts { :self |
-		self.weaving.at('Shafts')
+		self.weaving.at('Shafts').L
 	}
 
 	threadingMatrix { :self |
@@ -80,7 +80,7 @@ WeavingInformationFile : [Object] {
 		.weavingInformationFileRecordToMatrix(
 			self.treadles,
 			self.shafts
-		).matrixRotate(1)
+		).matrixRotate(1L)
 	}
 
 	tieupRecord { :self |
@@ -88,7 +88,7 @@ WeavingInformationFile : [Object] {
 	}
 
 	treadles { :self |
-		self.weaving.at('Treadles')
+		self.weaving.at('Treadles').L
 	}
 
 	treadlingMatrix { :self |
@@ -107,7 +107,7 @@ WeavingInformationFile : [Object] {
 	}
 
 	warpThreads { :self |
-		self.warp.at('Threads')
+		self.warp.at('Threads').L
 	}
 
 	weaving { :self |
@@ -119,7 +119,7 @@ WeavingInformationFile : [Object] {
 	}
 
 	weftThreads { :self |
-		self.weft.at('Threads')
+		self.weft.at('Threads').L
 	}
 
 }
@@ -135,7 +135,9 @@ WeavingInformationFile : [Object] {
 +String {
 
 	WeavingInformationFile { :self |
-		WeavingInformationFile(self.parseIni)
+		WeavingInformationFile(
+			self.parseIni
+		)
 	}
 
 }
@@ -151,13 +153,13 @@ WeavingInformationFile : [Object] {
 
 }
 
-+[Integer, @SmallInteger] {
++Float {
 
 	parseWeavingInformationFileIntegerList { :self |
 		self.isZero.if {
 			[]
 		} {
-			[self]
+			[self.L]
 		}
 	}
 
@@ -169,10 +171,10 @@ WeavingInformationFile : [Object] {
 		let p = self.keys.collect(parseDecimalInteger/1);
 		let q = self.values.collect(parseWeavingInformationFileIntegerList/1);
 		let matrix = [rowCount, columnCount].zeroMatrix;
-		1.toDo(p.size) { :i |
+		1L.toDo(p.size) { :i |
 			let r = p[i];
 			q[i].do { :j |
-				matrix[r][j] := 1
+				matrix[r][j] := 1L
 			}
 		};
 		matrix

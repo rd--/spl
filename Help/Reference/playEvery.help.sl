@@ -3,7 +3,7 @@
 - _playEvery(f/1, i/0, c=system.clock)_
 
 Schedule sound generating block at intervals.
-Evaluate the block _f_ now, and re-schedule recursively after interval _i_ seconds.
+Evaluate the function _f_ now, and re-schedule recursively after interval _i_ seconds.
 _f_ receives one argument, the delay time until it will next be invoked.
 
 In the two-argument form scheduling is on the `system` clock.

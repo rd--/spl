@@ -2,7 +2,7 @@
 
 - _withLevelDo(c, f/2)_
 
-Apply the block _f_ to each item in the iterable collection _c_ with its level as the second argument.
+Apply the function _f_ to each item in the iterable collection _c_ with its level as the second argument.
 Answers `nil`.
 
 * * *

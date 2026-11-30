@@ -47,8 +47,8 @@ system
 .at('NbP')
 .PerspectiveDrawing(
 	AxonometricProjection(
-		1/6.pi, 0, 1/6.pi,
-		1, 1, 1
+		1/6.pi, 0.0, 1/6.pi,
+		1.0, 1.0, 1.0
 	)
 )
 ~~~

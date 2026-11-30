@@ -4,9 +4,10 @@
 - _blend(y1, y2, mu)_
 
 In the quaternary case,
-apply the interpolation function block _f_ to interpolate between _y1_ and _y2_ at _mu_,
-which should be in _(0, 1)_.
-In the ternary case a linear interpolation function is used.
+apply the ternary interpolation function _f_ to interpolate between _y1_ and _y2_ at _mu_,
+which should be in _(0,1)_.
+In the ternary form of `blend`,
+a linear interpolation function is used.
 
 At `Float`:
 

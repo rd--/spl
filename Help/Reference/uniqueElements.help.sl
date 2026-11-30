@@ -3,7 +3,7 @@
 - _uniqueElements([x₁ x₂ …], f/2)_
 
 Answer the elements for each list _x_ that are not in any other list,
-according to the comparison block _f_,
+according to the comparison function _f_,
 which is `=` if elided.
 
 Remove from each list those elements that occur in the other lists:

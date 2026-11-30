@@ -2,7 +2,7 @@
 
 - _valuesDo(d, f/1)_
 
-Evaluate the block _f_ with each value of the dictionary _d_ as the argument.
+Evaluate the function _f_ with each value of the dictionary _d_ as the argument.
 Answers `nil`.
 
 At `Record`:

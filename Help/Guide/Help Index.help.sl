@@ -14,8 +14,8 @@ Guides (A-Z):
 - `Array Functions`
 - `Array Syntax`
 - `Assertion Functions`
-- `Assignment Syntax`
 - `Assignment and Equality`
+- `Assignment Syntax`
 - `Asynchronous Functions`
 - `At Syntax`
 - `AtAll Syntax`
@@ -25,11 +25,6 @@ Guides (A-Z):
 - `Binary Operator Syntax`
 - `Binary Operators`
 - `Bitwise Functions`
-- `Function Arity`
-- `Function Functions`
-- `Function Implementation`
-- `Function Semantics`
-- `Function Syntax`
 - `Bohlen-Pierce Scale`
 - `Boolean Functions`
 - `Categories and Categoriser`
@@ -46,7 +41,7 @@ Guides (A-Z):
 - `Complex Number Functions`
 - `Complex Number Syntax`
 - `Control Functions`
-- `Control Functions`
+- `Control Structures`
 - `Coordinate System Functions`
 - `Copying Functions`
 - `Csound Gen Routines`
@@ -93,8 +88,9 @@ Guides (A-Z):
 - `Experimental Trailing Record Syntax`
 - `Experimental Tree Syntax`
 - `Experimental Value Apply Syntax`
+- `Experimental Var Syntax`
 - `Feature Detection Functions`
-- `Fenced Code Functions`
+- `Fenced Code Blocks`
 - `File Extensions`
 - `File Functions`
 - `Filter Functions`
@@ -105,7 +101,13 @@ Guides (A-Z):
 - `Fraction Functions`
 - `Fraction Syntax`
 - `Fractions and Decimals`
+- `Function Argument Annotation Syntax`
+- `Function Arity`
+- `Function Functions`
 - `Function Guides`
+- `Function Implementation`
+- `Function Semantics`
+- `Function Syntax`
 - `Further Reading`
 - `Generic Functions`
 - `Geodetic Functions`
@@ -179,6 +181,8 @@ Guides (A-Z):
 - `Number Digit Functions`
 - `Number Functions`
 - `Number Syntax`
+- `Numeric Suffixes`
+- `Numeric Tower`
 - `Numeric Types`
 - `Numerical Methods`
 - `Numerical Precision`
@@ -229,7 +233,6 @@ Guides (A-Z):
 - `Reflection Functions`
 - `Regular Expression Functions`
 - `Rounding Functions`
-- `SI Units`
 - `Scalars and Lists`
 - `Scale Functions`
 - `Scheduling Functions`
@@ -239,6 +242,7 @@ Guides (A-Z):
 - `Sequence Alignment Functions`
 - `Sequence Functions`
 - `Set Functions`
+- `SI Units`
 - `Sigmoid Functions`
 - `Signal Processing Functions`
 - `Similarity Functions`
@@ -264,6 +268,7 @@ Guides (A-Z):
 - `SuperCollider Perspective`
 - `SuperCollider Synthesiser`
 - `Surface Functions`
+- `Symbolic Functions`
 - `Syntax Guides`
 - `Syntax Tokens`
 - `System Dictionary`
@@ -292,15 +297,14 @@ Guides (A-Z):
 - `Unit Prefixes`
 - `Upper Case Methods`
 - `Value Protocol`
-- `Var Syntax`
 - `Vector Functions`
 - `Vector Syntax`
 - `Volume Syntax`
-- `What is Spl`
 - `What is a Protocol`
 - `What is a Trait`
 - `What is a Trigger`
 - `What is a Type`
+- `What is Spl`
 - `Why Spl`
 - `Window Functions`
 - `Workspace Variables`
@@ -338,8 +342,6 @@ Reference (A-Z):
 - `Bitmap`
 - `BitSet`
 - `BivariatePolynomial`
-- `Function`
-- `FunctionStream`
 - `Boolean`
 - `Box`
 - `BrownianBridgeProcess`
@@ -423,6 +425,8 @@ Reference (A-Z):
 - `Frame`
 - `FRatioDistribution`
 - `Frequency`
+- `Function`
+- `FunctionStream`
 - `GammaDistribution`
 - `GaussianInteger`
 - `GeneralisedCircle`
@@ -996,9 +1000,9 @@ Reference (a-z):
 - `blend`
 - `blinnWyvillRaisedInvertedCosine`
 - `blip`
-- `functionDiagonalMatrix`
-- `functionMap`
-- `functionSize`
+- `blockDiagonalMatrix`
+- `blockMap`
+- `blockSize`
 - `blomqvistBeta`
 - `bLowPass`
 - `blue`
@@ -2262,7 +2266,6 @@ Reference (a-z):
 - `isBitVector`
 - `isBlank`
 - `isBlankLine`
-- `isFunction`
 - `isBlue`
 - `isBooleanString`
 - `isByte`
@@ -2329,6 +2332,7 @@ Reference (a-z):
 - `isFraction`
 - `isFractionString`
 - `isFullReptendPrime`
+- `isFunction`
 - `isFundamentalDiscriminant`
 - `isGaussianInteger`
 - `isGaussianPrime`
@@ -3947,12 +3951,12 @@ Reference (a-z):
 - `solidusSolidus`
 - `somosSequence`
 - `sort`
-- `sortFunction`
 - `sortBy`
 - `sortByOn`
 - `sortComparing`
 - `sortedCounts`
 - `sortedElements`
+- `sortFunction`
 - `sortingNumber`
 - `sortOn`
 - `sortTracingComparisons`
@@ -4290,8 +4294,8 @@ Reference (a-z):
 - `typeResponsibility`
 - `ulamSequence`
 - `umbilicTorus`
-- `unaryFunction`
 - `unaryExpansion`
+- `unaryFunction`
 - `uncheckedAt`
 - `uncheckedFraction`
 - `uncheckedPut`

@@ -5,7 +5,7 @@
 
 Non-evaluating disjunction.
 It answers `true` if the boolean _b_ is `true`,
-or if _b_ is `false` or the block _f_ evaluates to `true`,
+or if _b_ is `false` or the function _f_ evaluates to `true`,
 else `false`.
 If _b_ is `true` then _f_ is not evaluated.
 

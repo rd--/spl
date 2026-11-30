@@ -4,7 +4,7 @@
 
 Remove the element which is stored at _k_ in the dictionary _d_ in-place.
 Answer the removed element.
-If there is no such item evaluate the no-argument block _f_.
+If there is no such item evaluate the no-argument function _f_.
 
 ```
 >>> let r = (x: 1, z: 3);

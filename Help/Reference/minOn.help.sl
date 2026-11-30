@@ -2,7 +2,7 @@
 
 - _minOn(p, q, f/1)_
 
-Answers which of _p_ or _q_ answers as `min` according to the block _f_,
+Answers which of _p_ or _q_ answers as `min` according to the function _f_,
 that is the `min` accoring to the transformed _p_ and _q_,
 answering either _p_ or _q_.
 

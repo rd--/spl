@@ -2,7 +2,7 @@
 
 - _reduce(c, f/2)_
 
-Apply the block _f_ cumulatively to the elements of the iterable collection _c_.
+Apply the function _f_ cumulatively to the elements of the iterable collection _c_.
 
 Initially evaluates the block with the first two elements of the collecton,
 then with the result of the first evaluation and the next element,

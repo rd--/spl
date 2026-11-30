@@ -2,7 +2,7 @@
 
 - _sortTracingComparisons([x₁ x₂ …], f/2)_
 
-Sort the sequence _x_ using the two-argument sorting block _f_,
+Sort the sequence _x_ using the binary sorting function _f_,
 which should take a sequence as the first argument and a comparison block as the second.
 The left and right arguments at each comparison are stored.
 The answer is a list of three places telling

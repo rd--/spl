@@ -9,16 +9,16 @@ Detect the point at which the closed form calculation disagrees by more than one
 ```
 >>> 1:76.detect { :n |
 >>> 	let a = n.fibonacciNumber;
->>> 	let b = n.fibonacciClosedForm;
+>>> 	let b = Float(n).fibonacciClosedForm;
 >>> 	(a - b).abs >= 0.5
 >>> }
 65
 
->>> 65.fibonacciClosedForm
-17167680177564.422
+>>> 65.0.fibonacciClosedForm
+17_167_680_177_564.422
 
->>> 65.fibonacciNumber
-17167680177565L
+>>> 65L.fibonacciNumber
+17_167_680_177_565L
 ```
 
 Evaluate symbolically:

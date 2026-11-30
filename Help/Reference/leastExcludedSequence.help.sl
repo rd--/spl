@@ -4,7 +4,7 @@
 
 Answer _k_ terms of the the integer sequence,
 initially _i_,
-where each subsequent term if the least excluded value satisfying the block _f(a, n, m)_,
+where each subsequent term if the least excluded value satisfying the function _f(a, n, m)_,
 where _a_ is the sequence up to _n-1_,
 _n_ is the index of the term being decided,
 and _m_ is the candidate least excluded value.

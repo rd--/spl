@@ -2,7 +2,7 @@
 
 - _sortByOn([x₁ x₂ …], f/2, g/1)_
 
-Sort the sequence _x_ using the binary sort block _f_ to compare items according to the unary key block _g_.
+Sort the sequence _x_ using the binary sort function _f_ to compare items according to the unary key function _g_.
 There are both copying and in-place forms.
 Answers _x_.
 

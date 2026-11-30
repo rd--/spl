@@ -151,19 +151,21 @@ Plot : [Object] {
 	lineDrawingXyz { :self |
 		(self.format = 'line').if {
 			let p/1 = AxonometricProjection(
-				1/6.pi, 0, 0,
-				0.5, 1, 1
+				1/6.pi, 0.0, 0.0,
+				0.5, 1.0, 1.0
 			).unaryFunction;
+			/*
 			let r = [
 				-1 -1 0;
 				+1 -1 0;
 				+1 +1 0;
 				-1 +1 0
 			];
+			*/
 			let t = { :list |
 				list.collect { :each |
 					let [x, y, z] = each;
-					[x.negate, z, y.negate].p
+					p([x.negate, z, y.negate])
 				}
 			};
 			let l = self.pageList.collect { :each |

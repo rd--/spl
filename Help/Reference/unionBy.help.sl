@@ -4,7 +4,7 @@
 - _unionBy([c₁ c₂ …], f/2)_
 
 Answer the set theoretic union of the collections _c₁_ and _c₂_.
-Equality is decided by the block _f_.
+Equality is decided by the function _f_.
 
 The binary case at `List`:
 

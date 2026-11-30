@@ -109,7 +109,7 @@ Difference between a sum squared, and the sum of squares:
 25502500 - 338350
 ```
 
-The binary form applies the block _f_ to each element before summing:
+The binary form applies the function _f_ to each element before summing:
 
 ```
 >>> 1L:10L.sum(square/1)
@@ -508,8 +508,10 @@ Guides: Collection Functions
 
 References:
 _Mathematica_
-[1](https://mathworld.wolfram.com/Total.html),
-[2](https://mathworld.wolfram.com/Sum.html),
+[1](https://mathworld.wolfram.com/Total.html)
+[2](https://mathworld.wolfram.com/Sum.html)
+[3](https://reference.wolfram.com/language/ref/Sum.html)
+[4](https://reference.wolfram.com/language/ref/Total.html),
 _Mathworks_
 [1](https://mathworks.com/help/matlab/ref/sum.html),
 _Python_

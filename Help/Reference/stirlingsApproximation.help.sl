@@ -33,7 +33,7 @@ Compare `factorial` and `stirlingsApproximation` for small _n_:
 ~~~spl svg=A
 (0.0 -- 3.0).functionPlot(
 	[
-		factorialOrGamma/1,
+		factorial/1,
 		stirlingsApproximation/1
 	]
 )

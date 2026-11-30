@@ -2,7 +2,7 @@
 
 - _helpFilesDo(system, k, r, v=0, f/1)_
 
-Evaluate the block _f_ at each `HelpFile`,
+Evaluate the function _f_ at each `HelpFile`,
 of kind _k_,
 where the `pathBaseName` matches the regular expression _r_.
 _v_ is the level of verboseness.

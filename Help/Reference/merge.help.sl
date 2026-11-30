@@ -19,7 +19,7 @@ TimeSeries(
 ```
 
 At a `List` of dictionaries,
-merge the dictionaries _d_, using the block _f_ to combine values with the same key.
+merge the dictionaries _d_, using the function _f_ to combine values with the same key.
 
 Merge two records, using `sum` to combine elements with the same key:
 

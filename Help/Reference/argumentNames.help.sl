@@ -2,7 +2,7 @@
 
 - _argumentNames(f/n)_
 
-Answer an _n_ item list giving the argument names of the _n_-ary block _f_.
+Answer an _n_ item list giving the argument names of the _n_-ary function _f_.
 
 At an anonymous block:
 

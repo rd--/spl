@@ -184,7 +184,7 @@ Plot over a subset of the reals:
 
 ~~~spl svg=A
 (-4.0 -- 4.0).functionPlot { :z |
-	zeta(z).clip(-3, 4)
+	zeta(z).clip(-3.0, 4.0)
 }
 ~~~
 

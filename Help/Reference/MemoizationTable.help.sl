@@ -3,7 +3,7 @@
 - _MemoizationTable(f/1, d)_
 
 `MemoizationTable` is a `Type` implementing a memoization table.
-Entries are specified by the block _f_,
+Entries are specified by the function _f_,
 calculated values are stored at the dictionary _d_.
 
 The `Function` methods `Dictionary` and `Map` construct memoization tables.

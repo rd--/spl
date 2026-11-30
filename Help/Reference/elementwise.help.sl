@@ -4,7 +4,7 @@
 - _elementwise(f/2, x, y)_
 - _elementwise(f/3, x, y, z)_
 
-Apply the block _f_ elementwise recursively over the parameters.
+Apply the function _f_ elementwise recursively over the parameters.
 
 Replace negative numbers with 0:
 

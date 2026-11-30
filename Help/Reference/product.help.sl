@@ -99,7 +99,7 @@ Collecting answers the products of the rows:
 [6 120 504]
 ```
 
-The binary form applies the block _f_ to each element before multiplying:
+The binary form applies the function _f_ to each element before multiplying:
 
 ```
 >>> 1:6.product(square/1)

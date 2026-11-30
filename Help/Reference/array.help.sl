@@ -2,7 +2,7 @@
 
 - _array(f/n, ⍴)_
 
-Answer an array with the specified shape _⍴_ where each place is defined by the block _f_,
+Answer an array with the specified shape _⍴_ where each place is defined by the function _f_,
 which must take as many arguments as the `rank` of the array constructed,
 that is one for each index.
 

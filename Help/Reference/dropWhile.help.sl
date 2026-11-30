@@ -2,7 +2,7 @@
 
 - _dropWhile([x₁ x₂ …], f/1)_
 
-Answer the suffix of the sequence _x_ beginning where the block _f_ first answers `false`.
+Answer the suffix of the sequence _x_ beginning where the function _f_ first answers `false`.
 
 ```
 >>> 1:9.dropWhile { :each |

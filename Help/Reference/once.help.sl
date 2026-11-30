@@ -3,7 +3,7 @@
 - _once(f/0)_
 - _once(f/0, where, key)_
 
-Evaluate the block _f_,
+Evaluate the function _f_,
 on the first occasion store the result in a system wide cache keyed by _f_,
 and on subsequent evaluations answer that value.
 

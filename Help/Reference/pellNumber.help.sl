@@ -6,10 +6,11 @@ Answer the generalised Pell number _P𐞪(n)_.
 Where _n_ is an integer answers the Pell number _P(n)_.
 
 First few terms,
+threads over lists,
 OEIS [A000129](https://oeis.org/A000129):
 
 ```
->>> 0L:9L.collect(pellNumber/1)
+>>> (0.0 .. 9.0).pellNumber
 [0 1 2 5 12 29 70 169 408 985]
 ```
 
@@ -23,12 +24,11 @@ At non-integer values:
 Approximations of the square root of two:
 
 ```
->>> let f = { :n |
+>>> (1.0 .. 7.0).collect { :n |
 >>> 	let p = n.pellNumber;
->>> 	let q = (n - 1L).pellNumber;
+>>> 	let q = (n - 1.0).pellNumber;
 >>> 	(q + p) / p
->>> };
->>> 1L:7L.collect(f/1)
+>>> }
 [1 1.5 1.4 1.4167 1.4138 1.4143 1.4142]
 
 >>> 2.0.sqrt
@@ -41,10 +41,10 @@ Pell numbers can be used to form Pythagorean triples:
 >>> let p = { :x |
 >>> 	x.pellNumber.round
 >>> };
->>> let n = 7L;
->>> let a = 2L * p(n) * p(n + 1L);
->>> let b = (p(n + 1L) ^ 2L) - (p(n) ^ 2L);
->>> let c = p((2L * n) + 1L);
+>>> let n = 7.0;
+>>> let a = 2 * p(n) * p(n + 1.0);
+>>> let b = (p(n + 1.0) ^ 2) - (p(n) ^ 2);
+>>> let c = p((2.0 * n) + 1.0);
 >>> (a, b, c, isPythagoreanTriple(a, b, c))
 (137904, 137903, 195025, true)
 ```

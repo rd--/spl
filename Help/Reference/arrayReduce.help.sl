@@ -2,7 +2,7 @@
 
 - _arrayReduce(f/1, a, n)_
 
-Reduces dimension _n_ of the array _a_ by applying the block _f_.
+Reduces dimension _n_ of the array _a_ by applying the function _f_.
 
 Compute the mean of every row of a matrix:
 

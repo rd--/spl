@@ -1,6 +1,6 @@
 /* https://twitter.com/redFrik/status/1631979082622566400 ; F0 */
 { :currentTime :i |
-	let e = [0 3.084 5.028 6.972 10.056 0 3.084 5.028 6.972 10.056];
+	let e = [0.0 3.084 5.028 6.972 10.056 0.0 3.084 5.028 6.972 10.056];
 	let j = e.atWrap(i - (i // 11) + 1);
 	let m = (i // 60 % 2 * -2 + j + 70 - (i // 12 + 1 % 2 * 12));
 	let f = m.midiCps + [0, 2 / 3];
@@ -21,4 +21,4 @@
 		(d + [1, 1 / 30]).atWrap(i + 1),
 		i + 1
 	]
-}.scheduleInjecting(0)
+}.scheduleInjecting(0.0)

@@ -3,7 +3,7 @@
 - _whileTrue(c/0, f/0)_
 
 Conditional evaluation.
-Evaluate the action block _f_ as long as the value of the condition block _c_ is `true`.
+Evaluate the no-argument action function _f_ as long as the value of the no-argument condition function _c_ is `true`.
 In the unary case, simply evaluate _c_ repeatedly as long as it answers `true`.
 Answers `nil`.
 

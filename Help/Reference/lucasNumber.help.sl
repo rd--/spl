@@ -10,7 +10,7 @@ OEIS [A000032](https://oeis.org/A000032) _i=2,1_
 or [A000204](https://oeis.org/A000204) _i=1,3_:
 
 ```
->>> 0:20.collect(lucasNumber/1)
+>>> (0.0 .. 20.0).collect(lucasNumber/1)
 [
 	2 1 3 4 7
 	11 18 29 47 76
@@ -29,14 +29,14 @@ or [A000204](https://oeis.org/A000204) _i=1,3_:
 At `Float`:
 
 ```
->>> (11 / 3).lucasNumber
+>>> (11.0 / 3.0).lucasNumber
 5.92396
 ```
 
 At negative integer:
 
 ```
->>> -11.lucasNumber
+>>> -11.0.lucasNumber
 -199
 ```
 
@@ -44,10 +44,10 @@ Threads elementwise over lists,
 OEIS [A000204](http://oeis.org/A000204):
 
 ```
->>> [1 .. 10].lucasNumber
+>>> [1.0 .. 10.0].lucasNumber
 [1 3 4 7 11 18 29 47 76 123]
 
->>> [-5 .. 5].lucasNumber
+>>> [-5.0 .. 5.0].lucasNumber
 [-11 7 -4 3 -1 2 1 3 4 7 11]
 ```
 
@@ -66,7 +66,7 @@ First few terms of
 OEIS [A000285](https://oeis.org/A000285):
 
 ```
->>> 1:15.collect { :n |
+>>> (1.0 .. 15.0).collect { :n |
 >>> 	let l = n.lucasNumber;
 >>> 	let f = n.fibonacci;
 >>> 	(3 * l - f) / 2
@@ -80,8 +80,8 @@ OEIS [A000285](https://oeis.org/A000285):
 Find ratios of successive Lucas numbers:
 
 ```
->>> 1:14.collect { :n |
->>> 	(n + 1).lucasNumber
+>>> (1.0 .. 14.0).collect { :n |
+>>> 	(n + 1.0).lucasNumber
 >>> 	/
 >>> 	n.lucasNumber
 >>> }
@@ -111,7 +111,7 @@ OEIS [A117522](https://oeis.org/A117522):
 
 ```
 >>> 1:25.select { :k |
->>> 	let n = (2 * k + 1).lucasNumber;
+>>> 	let n = (2.0 * k + 1.0).lucasNumber;
 >>> 	n.round.isPrime
 >>> }
 [2 3 5 6 8 9 15 18 20 23]
@@ -128,8 +128,8 @@ Plot over a subset of the reals:
 Plot modulo _n-1_:
 
 ~~~spl svg=B
-1:200.functionPlot { :n |
-	(n + 1).lucasNumber % n
+(1.0 .. 200.0).functionPlot { :n |
+	(n + 1.0).lucasNumber % n
 }
 ~~~
 

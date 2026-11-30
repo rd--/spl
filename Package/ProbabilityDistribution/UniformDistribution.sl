@@ -1,11 +1,12 @@
 +@RandomNumberGenerator {
 
+	multivariateUniformDistribution { :self :a :b |
+		let u = { self.nextRandomFloat } ! a.size;
+		u * (b - a) + a
+	}
+
 	uniformDistribution { :self :a :b |
-		let u = a.isList.if {
-			{ self.nextRandomFloat } ! a.size
-		} {
-			self.nextRandomFloat
-		};
+		let u = self.nextRandomFloat;
 		u * (b - a) + a
 	}
 
@@ -13,7 +14,7 @@
 
 UniformDistribution : [Object, Equal, ProbabilityDistribution] {
 
-	| a b |
+	| a b | <Float>
 
 	cdf { :self |
 		let a = self.a;
@@ -105,15 +106,32 @@ UniformDistribution : [Object, Equal, ProbabilityDistribution] {
 
 }
 
+MultivariateUniformDistribution : [Object, Equal, ProbabilityDistribution] {
+
+	| a b | <List>
+
+	randomVariate { :self :r :shape |
+		let a = self.a;
+		let b = self.b;
+		{
+			r.multivariateUniformDistribution(a, b)
+		} ! shape
+	}
+
+}
+
++Float {
+
+	UniformDistribution { :a :b |
+		uncheckedUniformDistribution(a, b)
+	}
+
+}
+
 +List {
 
-	UniformDistribution { :self |
-		let [a, b] = self.isVector.if {
-			self
-		} {
-			self.transpose
-		};
-		newUniformDistribution().initializeSlots(a, b)
+	MultivariateUniformDistribution { :a :b |
+		uncheckedMultivariateUniformDistribution(a, b)
 	}
 
 }

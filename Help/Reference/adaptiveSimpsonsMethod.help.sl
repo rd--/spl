@@ -2,7 +2,7 @@
 
 - _adaptiveSimpsonsMethod(f/1, [a b], ε)_
 
-Implememt the adaptive Simpson’s method for calculating the integral of the unary block _f_ over the interval _(a,b)_ to tolerance ε.
+Implememt the adaptive Simpson’s method for calculating the integral of the unary function _f_ over the interval _(a,b)_ to tolerance ε.
 
 ```
 >>> sin/1

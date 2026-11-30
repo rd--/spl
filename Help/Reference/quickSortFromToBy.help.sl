@@ -6,7 +6,7 @@ Sort elements
 from start index _i_
 through to end index _j_
 of the sequence _x_
-to be non-descending according to the sort block _f_,
+to be non-descending according to the sort function _f_,
 using an in-place quicksort
 with simple median-of-three partitioning with guaranteed _O(log(n))_ space usage.
 

@@ -2,7 +2,7 @@
 
 - _comap([f₁ f₂ …], x)_
 
-Apply each unary block _f_ to the object _x_.
+Apply each unary function _f_ to the object _x_.
 
 ```
 >>> [sin/1, cos/1, tan/1]

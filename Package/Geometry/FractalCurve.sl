@@ -420,7 +420,7 @@
 	}
 
 	weierstrassFunction { :x :a :b :n |
-		0.0.toCollect(n) { :i |
+		0.toCollect(n) { :i |
 			(a ^ i) * ((b ^ i) * x.pi).cos
 		}.sum
 	}

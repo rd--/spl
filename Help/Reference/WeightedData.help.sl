@@ -45,9 +45,9 @@ Weight uniformly distributed values using the normal probability density functio
 
 ```
 >>> let r = Sfc32(367142);
->>> let u = UniformDistribution([-5 5]);
->>> let n = NormalDistribution(0, 1);
->>> let x = u.randomVariate(r, 10 ^ 3);
+>>> let u = UniformDistribution(-5.0, 5.0);
+>>> let n = NormalDistribution(0.0, 1.0);
+>>> let x = u.randomVariate(r, 10L ^ 3L);
 >>> let d = WeightedData(x, n.pdf);
 >>> (d.mean, d.standardDeviation)
 (0.02448, 1.01238)

@@ -2,7 +2,7 @@
 
 - _runLengthTransform(n, f/1)_
 
-Answer the run-length transform of the integer sequence given by the unary block _f_.
+Answer the run-length transform of the integer sequence given by the unary function _f_.
 
 Run length transform of _S(n)=Fibonacci(n+1)_,
 OEIS [A246028](https://oeis.org/A246028):

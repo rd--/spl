@@ -31,15 +31,13 @@ Read local Oeis sequence file and collect the `identifier`, `name`, `offset`, `d
 )
 ```
 
-The data field stores integers in normal form,
-that is as `Float` values if applicable,
-else as `Integer` values:
+The data field stores integers as `Integer` values:
 
 ```
 >>> OeisSequenceFile('A394642')
 >>> .data
->>> .elementTypes
-['Float' 'Integer']
+>>> .elementType
+'Integer'
 ```
 
 Write summary record,

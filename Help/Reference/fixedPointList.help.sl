@@ -1,10 +1,10 @@
 # fixedPointList
 
-- _fixedPointList(f/1, x, =)_
+- _fixedPointList(f/1, x, g/2)_
 
-Generates a `List` giving the results of applying the unary block _f_ repeatedly,
+Generates a `List` giving the results of applying the unary function _f_ repeatedly,
 starting with the object _x_,
-until the results no longer change according to equality block _=_.
+until the results no longer change according to binary equality function _g_.
 
 Find the sequence of values leading to a fixed point:
 

@@ -2,7 +2,7 @@
 
 - _collect(c, f/1)_
 
-Evaluate the block _f_ with each element of the collection _c_ as the argument.
+Evaluate the function _f_ with each element of the collection _c_ as the argument.
 There are both copying and in-place forms.
 The in-place form collect the resulting values into the collection _c_,
 and answers `c`.

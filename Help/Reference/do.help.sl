@@ -2,7 +2,7 @@
 
 - _do(c, f/1)_
 
-Evaluate the block _f_ with each element of the collection _c_ as the argument.
+Evaluate the function _f_ with each element of the collection _c_ as the argument.
 Answers `nil`.
 
 ```

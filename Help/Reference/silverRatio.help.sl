@@ -45,7 +45,7 @@ As a continued fraction:
 The silver ratio is the limiting ratio of consecutive Pell numbers:
 
 ```
->>> 19L.pellNumber / 18L.pellNumber
+>>> 19.0.pellNumber / 18.0.pellNumber
 1.0.silverRatio
 ```
 

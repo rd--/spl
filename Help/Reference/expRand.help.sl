@@ -33,13 +33,13 @@ A `TextureProgram` of pulsing sine tones (Jmcc):
 		sinOsc(
 			expRand(300, 3000),
 			0
-		) * 0.max(
+		) * (
 			sinOsc(
 				expRand(1, 15),
 				0
 			) * 0.05
-		),
-		rand(-1,1)
+		).max(0),
+		rand(-1, 1)
 	)
 }.overlapTextureProgram(4, 4, 4)
 ~~~

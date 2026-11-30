@@ -3,7 +3,7 @@
 - _fixedPoint(f/1, x, =)_
 
 Starting with the value _x_,
-apply the block _f_ repeatedly until the answer no longer changes,
+apply the function _f_ repeatedly until the answer no longer changes,
 according to _=_.
 
 Show convergence to `2.sqrt` in Newton’s method:

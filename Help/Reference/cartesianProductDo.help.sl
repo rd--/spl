@@ -2,7 +2,7 @@
 
 - _cartesianProductDo(c₁, c₂, f/2)_
 
-Apply the block _f_ to each two-tuple in the cartesian product of the collections c₁ and c₂.
+Apply the function _f_ to each two-tuple in the cartesian product of the collections c₁ and c₂.
 Answers `nil`.
 
 The Cartesian product of two sets A and B is the set of all (a, b) where a ∈ A and b ∈ B.

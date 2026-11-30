@@ -1567,10 +1567,11 @@
 	}
 
 	theodorusSpiral { :n |
-		let theta = 0;
-		1.0.toCollect(n) { :i |
-			let p = [i.sqrt, theta];
-			theta := theta + (1.0 / i.sqrt).arcTan;
+		let theta = 0.0;
+		1.toCollect(n) { :i |
+			let r = i.sqrt;
+			let p = [r, theta];
+			theta := theta + (1.0 / r).arcTan;
 			p.fromPolarCoordinates
 		}
 	}

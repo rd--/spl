@@ -2,7 +2,7 @@
 
 - _arrayFilter(f/1, [x₁ x₂ …], n)_
 
-Apply the block _f_ to all _b*2+1_ sublists of _x_.
+Apply the function _f_ to all _b*2+1_ sublists of _x_.
 The answer has the same shape as the input.
 At the boundaries, the edge elements are repeated.
 

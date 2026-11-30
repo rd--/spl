@@ -2,7 +2,7 @@
 
 - _repeatForever(f/0)_
 
-Evaluate the no-argument block _f_ repeatedly,
+Evaluate the no-argument function _f_ repeatedly,
 ending only if the block explicitly returns (non-locally):
 
 ```

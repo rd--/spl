@@ -2,7 +2,7 @@
 
 - _removeAllSuchThat!(c, f/1)_
 
-Evaluate the block _f_ for each element of the collection _c_ and remove all elements that evaluate to `true` in-place.
+Evaluate the function _f_ for each element of the collection _c_ and remove all elements that evaluate to `true` in-place.
 Use a copy to enumerate collections whose order changes when an element is removed (i.e. sets).
 
 At `List`, answer a copy:

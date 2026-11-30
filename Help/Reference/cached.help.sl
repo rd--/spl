@@ -3,7 +3,7 @@
 - _cached(x, k, f/0)_
 
 Read the value associated with the key _k_ at the `cache` associated with the value _x_,
-initializing the cache if required using the initializer block _f_.
+initializing the cache if required using the initializer function _f_.
 
 This is a simple idiom to make accessing cached values nicer,
 equivalent to `atIfAbsentPut` of `cache` of _x_.

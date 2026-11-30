@@ -13,6 +13,14 @@
 		answer
 	}
 
+	doyleSpiralParameters { :p Float :q Float |
+		uncheckedDoyleSpiralParameters(p, q)
+	}
+
+}
+
++Float {
+
 	doyleSpiralArm { :r :z :delta :limit |
 		let recipDelta = 1.0 / delta;
 		let modDelta = delta.abs;
@@ -42,10 +50,6 @@
 			modQ := modQ * modRecipDelta
 		};
 		answer
-	}
-
-	doyleSpiralParameters { :p Float :q Float |
-		uncheckedDoyleSpiralParameters(p, q)
 	}
 
 	uncheckedDoyleSpiralParameters { :p :q |

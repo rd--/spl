@@ -35,6 +35,7 @@ Types implementing `ProbabilityDistribution`:
 	'LogisticDistribution'
 	'LogNormalDistribution'
 	'MeixnerDistribution'
+	'MultivariateUniformDistribution'
 	'NoncentralBetaDistribution'
 	'NoncentralChiSquareDistribution'
 	'NormalDistribution'

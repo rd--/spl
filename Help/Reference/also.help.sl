@@ -2,7 +2,7 @@
 
 - _also(x, f/1)_
 
-Evaluate the block _f_ with the object _x_ as argument and answer _x_.
+Evaluate the function _f_ with the object _x_ as argument and answer _x_.
 
 See `in` (or `with`) for a slight variation that answers the answer of _f_ instead.
 

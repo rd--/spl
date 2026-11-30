@@ -2,7 +2,7 @@
 
 - _partitionDo(c, w, n, f/1)_
 
-Apply the block _f_ to each partition,
+Apply the function _f_ to each partition,
 having window size _w_ places,
 and moving fowards _n_ steps per iteration,
 of the sequence _c_.

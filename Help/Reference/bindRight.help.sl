@@ -2,7 +2,7 @@
 
 - _bindRight(f/2, x)_
 
-Answer a unary `Function` that evaluates the binary block _f_ with the object _x_ bound to the second, or right, argument.
+Answer a unary `Function` that evaluates the binary function _f_ with the object _x_ bound to the second, or right, argument.
 
 ```
 >>> [1 .. 5].collect(+.bindRight(4))

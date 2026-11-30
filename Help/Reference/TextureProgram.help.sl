@@ -1,11 +1,11 @@
 # TextureProgram
 
-- _TextureProgram(sound/{0,1}, envelope/1, delayTime/0)_
+- _TextureProgram(sound/0, envelope/1, delayTime/0)_
 
 Answer a value that, when played,
-schedules a periodic process on the system clock to evalute the no-argument block _sound_,
+schedules a periodic process on the system clock to evalute the no-argument function _sound_,
 which should construct a `Ugen` graph,
-and apply the block _envelope_ to the answer,
+and apply the unary function _envelope_ to the answer,
 and send the result to the synthesiser.
 The process runs at the interval _delayTime_.
 

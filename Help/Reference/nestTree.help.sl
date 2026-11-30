@@ -3,7 +3,7 @@
 - _nestTree(f/1, t, n)_
 
 Add children to each leaf of the tree _t_,
-the block _f_ answers the new leaves given the existing leaf _value_.
+the function _f_ answers the new leaves given the existing leaf _value_.
 
 Add one level to a tree:
 

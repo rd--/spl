@@ -2,7 +2,7 @@
 
 - _x $> f/1_
 
-Apply the unary block _f_ to the object _x_.
+Apply the unary function _f_ to the object _x_.
 This is the operator form of `in` and `with`.
 
 ```

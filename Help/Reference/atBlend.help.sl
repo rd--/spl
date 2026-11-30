@@ -1,6 +1,6 @@
 # atBlend
 
-- _atBlend([x₁ x₂ …], n)
+- _atBlend([x₁ x₂ …], n)_
 
 Answer a linearly interpolated value between the two closest indices.
 
@@ -12,7 +12,7 @@ Answer a linearly interpolated value between the two closest indices.
 3.2
 ```
 
-out of range indices answer end points:
+Out of range indices answer end points:
 
 ```
 >>> [2 3 5 6].atBlend(-1)

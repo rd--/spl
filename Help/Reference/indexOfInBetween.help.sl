@@ -34,7 +34,7 @@ Equal elements are allowed:
 5.2
 ```
 
-out of range items answer the first and last indices:
+Out of range items answer the first and last indices:
 
 ```
 >>> 2:8.collect { :each |

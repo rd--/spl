@@ -317,7 +317,7 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 		>
 	}
 
-	[factorialOrGamma, !] { :self |
+	[factorial, !] { :self |
 		(1.0 + self).gamma
 	}
 

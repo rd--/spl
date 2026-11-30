@@ -1,15 +1,17 @@
 # doWhileTrue
 
-- _doWhileTrue(f/0, condition/0)_
+- _doWhileTrue(f/0, g/0)_
 
 Conditional evaluation.
-Evaluate the block _f_ once,
-then again as long the value of the block _condition_ is `true`.
+Evaluate the no-argument function _f_ once,
+then again as long the value of the no-argument condition function _g_ is `true`.
 
 ```
 >>> let n = 1;
 >>> let l = [];
->>> { n := n + 1 }.doWhileTrue {
+>>> {
+>>> 	n := n + 1
+>>> }.doWhileTrue {
 >>> 	l.add!(n); n <= 3
 >>> };
 >>> l

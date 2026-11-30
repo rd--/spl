@@ -611,15 +611,15 @@
   11. ![](Help/Image/bitXor-K.svg)
   12. ![](Help/Image/bitXor-L.svg)
   13. ![](Help/Image/bitXor-M.svg)
-  14. ![](Help/Image/bitXor-O.svg)
-  15. ![](Help/Image/bitXor-P.svg)
-  16. ![](Help/Image/bitXor-Q.svg)
-  17. ![](Help/Image/bitXor-R.svg)
-  18. ![](Help/Image/bitXor-S.svg)
-  19. ![](Help/Image/bitXor-T.svg)
-  20. ![](Help/Image/bitXor-U.svg)
-  21. ![](Help/Image/bitXor-V.svg)
-  22. ![](Help/Image/bitXor-W.svg)
+  14. ![](Help/Image/bitXor-N.svg)
+  15. ![](Help/Image/bitXor-O.svg)
+  16. ![](Help/Image/bitXor-P.svg)
+  17. ![](Help/Image/bitXor-Q.svg)
+  18. ![](Help/Image/bitXor-R.svg)
+  19. ![](Help/Image/bitXor-S.svg)
+  20. ![](Help/Image/bitXor-T.svg)
+  21. ![](Help/Image/bitXor-U.svg)
+  22. ![](Help/Image/bitXor-V.svg)
 - `BivariatePolynomial`
   1. ![](Help/Image/BivariatePolynomial-A.svg)
 - `bjorklundsAlgorithm`
@@ -868,7 +868,8 @@
   1. ![](Help/Image/circleInversion-A.svg)
   2. ![](Help/Image/circleInversion-B.svg)
   3. ![](Help/Image/circleInversion-C.svg)
-  4. ![](Help/Image/circleInversion-E.svg)
+  4. ![](Help/Image/circleInversion-D.svg)
+  5. ![](Help/Image/circleInversion-E.svg)
 - `circleMap`
   1. ![](Help/Image/circleMap-A.svg)
   2. ![](Help/Image/circleMap-B.svg)
@@ -1922,6 +1923,7 @@
 - `fabiusFunction`
   1. ![](Help/Image/fabiusFunction-A.svg)
   2. ![](Help/Image/fabiusFunction-B.svg)
+  3. ![](Help/Image/fabiusFunction-C.svg)
 - `factorial`
   1. ![](Help/Image/factorial-A.svg)
   2. ![](Help/Image/factorial-B.svg)
@@ -3341,7 +3343,7 @@
   15. ![](Help/Image/kroneckerSymbol-O.svg)
   16. ![](Help/Image/kroneckerSymbol-P.svg)
   17. ![](Help/Image/kroneckerSymbol-Q.svg)
-  18. ![](Help/Image/kroneckerSymbol-Q.svg)
+  18. ![](Help/Image/kroneckerSymbol-R.svg)
 - `kuhnTriangulation`
   1. ![](Help/Image/kuhnTriangulation-A.svg)
   2. ![](Help/Image/kuhnTriangulation-B.svg)
@@ -6133,6 +6135,8 @@
   3. ![](Help/Image/TemporalData-C.svg)
   4. ![](Help/Image/TemporalData-D.svg)
   5. ![](Help/Image/TemporalData-E.svg)
+  6. ![](Help/Image/TemporalData-F.svg)
+  7. ![](Help/Image/TemporalData-G.png)
 - `tenneyHeight`
   1. ![](Help/Image/tenneyHeight-A.svg)
 - `tensorProduct`
@@ -6375,8 +6379,8 @@
   2. ![](Help/Image/ulamSequence-B.svg)
 - `umbilicTorus`
   1. ![](Help/Image/umbilicTorus-A.svg)
-- `unaryBlock`
-  1. ![](Help/Image/unaryBlock-A.svg)
+- `unaryFunction`
+  1. ![](Help/Image/unaryFunction-A.svg)
 - `UndirectedEdge`
   1. ![](Help/Image/UndirectedEdge-A.svg)
 - `UniformDistribution`

@@ -3,7 +3,7 @@
 - _over(f/2, f/1)_
 - _over(c₁, c₂)_
 
-Answer a `Function` that applies the unary block _f_ to pre-processes the arguments of the binary block _g_.
+Answer a `Function` that applies the unary function _f_ to pre-processes the arguments of the binary function _g_.
 
 The pointwise maxima of the negation of two lists:
 

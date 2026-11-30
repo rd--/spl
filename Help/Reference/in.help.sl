@@ -2,7 +2,7 @@
 
 - _in(x, f/1)_
 
-Evaluate the block _f_ with the object _x_ as argument and answer the answer of _f_.
+Evaluate the function _f_ with the object _x_ as argument and answer the answer of _f_.
 `in` is an alias for `with`, following the Squeak naming of this method.
 
 `in` is `swap` of `unaryApply`, ie. _in(α,β)_ is equal to _unaryApply(β,α)_.

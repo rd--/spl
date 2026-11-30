@@ -28,7 +28,7 @@ There is a closed form for calculating the _n_-th Pell number,
 zero-indexed:
 
 ```
->>> [0 .. 15].collect(pellNumber/1)
+>>> [0.0 .. 15.0].collect(pellNumber/1)
 [
 	     0    1     2     5    12
 	    29   70   169   408   985

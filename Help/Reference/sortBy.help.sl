@@ -2,7 +2,7 @@
 
 - _sortBy([x₁ x₂ …], f/2)_
 
-Sort the sequence _x_ using the boolean comparator block _f_.
+Sort the sequence _x_ using the boolean comparator function _f_.
 There are both copying and in-place forms.
 Answers _x_.
 The comparison block must be valid, not `nil`.

@@ -2,7 +2,7 @@
 
 - _allEqualBy(c, f/2)_
 
-Answer `true` is all items in the collection _c_ are equal according to the block _f_.
+Answer `true` is all items in the collection _c_ are equal according to the function _f_.
 
 ```
 >>> [1 1 1].allEqualBy(=)

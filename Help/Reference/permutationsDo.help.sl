@@ -2,7 +2,7 @@
 
 - _permutationsDo(c, f/1)_
 
-Repeatly evaluate the block _f_ with a single copy of the sequence _c_.
+Repeatly evaluate the function _f_ with a single copy of the sequence _c_.
 Reorder the copy so that _f_ is presented all _c.size.factorial_ possible permutations.
 Answers `nil`.
 

@@ -2,7 +2,7 @@
 
 - _nullaryApply(f/0)_
 
-Answers the answer of the no argument block _f_.
+Answers the answer of the no argument function _f_.
 
 ```
 >>> { 'x' }.nullaryApply

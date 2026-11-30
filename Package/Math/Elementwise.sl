@@ -276,12 +276,8 @@
 		self.collect(factorInteger/1)
 	}
 
-	factorial { :self |
+	[factorial, !] { :self |
 		self.collect(factorial/1)
-	}
-
-	[factorialOrGamma, !] { :self |
-		self.collect(factorialOrGamma/1)
 	}
 
 	fibonacci { :self |

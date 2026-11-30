@@ -9,12 +9,12 @@ a graphical technique for determining if two data sets come from populations wit
 Quantile plot of uniform random variate and normal distribution:
 
 ~~~spl svg=A
-UniformDistribution([-2 2])
+UniformDistribution(-2.0, 2.0)
 .randomVariate(
 	Sfc32(783914),
 	100
 ).quantilePlot(
-	NormalDistribution(0, 1)
+	NormalDistribution(0.0, 1.0)
 )
 ~~~
 

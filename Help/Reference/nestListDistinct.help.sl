@@ -2,7 +2,7 @@
 
 - _nestListDistinct(f/1, i)_
 
-Make a `List` of the results of applying the block _f_ repeatedly,
+Make a `List` of the results of applying the function _f_ repeatedly,
 starting with the value _i_,
 and continuing until the next step is already in the answer list.
 Answer the list and also the state that would be next.

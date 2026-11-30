@@ -26,7 +26,7 @@ If _m_ and _n_ are consecutive Pell numbers,
 _a_ and _b_ will differ by one:
 
 ```
->>> 2L:10L.collect { :i |
+>>> (2.0 .. 10.0).collect { :i |
 >>> 	let m = i.pellNumber.round;
 >>> 	let n = (i - 1L).pellNumber.round;
 >>> 	euclidsFormula(m, n)

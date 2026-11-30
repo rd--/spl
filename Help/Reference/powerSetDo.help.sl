@@ -2,7 +2,7 @@
 
 - _powerSetDo(c, f/1)_
 
-Apply the block _f_ to each element of the power set of the collection _c_.
+Apply the function _f_ to each element of the power set of the collection _c_.
 The power set includes the empty subset.
 Answers `nil`.
 

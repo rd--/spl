@@ -4,7 +4,7 @@
 
 Collect over the collection _c_,
 descending into elements that are of the same type as _c_,
-else applying the block _f_.
+else applying the function _f_.
 The answer has the same structure as _c_.
 
 At `List`:

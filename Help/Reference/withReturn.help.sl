@@ -3,7 +3,7 @@
 - _withReturn(f/1)_
 
 Non-local control flow.
-Provides a return block to the block _f_,
+Provides a return block to the function _f_,
 which can be used exit directly from _f_,
 returning a value.
 

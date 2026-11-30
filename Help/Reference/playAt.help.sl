@@ -8,13 +8,13 @@ Schedule an enveloped and self-deleting quiet sine oscillator to play in five se
 
 ~~~spl scheduler
 let x = release(
-	sinOsc(440, 0) * 0.1,
+	sinOsc(440.0, 0.0) * 0.1,
 	0.05,
-	1,
-	3
+	1.0,
+	3.0
 );
 let t0 = system.sessionTime;
-x.playAt(t0 + 5)
+x.playAt(t0 + 5.0)
 ~~~
 
 _Rationale_:

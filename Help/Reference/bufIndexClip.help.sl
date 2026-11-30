@@ -4,7 +4,7 @@
 
 Index into a table with a signal.
 The input signal value is truncated to an integer value and used as an index into the table.
-out of range index values are clipped to the valid range.
+Out of range index values are clipped to the valid range.
 
 - table: a buffer
 - in: the input signal

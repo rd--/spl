@@ -2,7 +2,7 @@
 
 - _remainderBy(m, n, f/1)_
 
-Integer remainder defined by division with rounding defered to the unary block _f_.
+Integer remainder defined by division with rounding defered to the unary function _f_.
 
 ```
 >>> -8.remainderBy(7, truncate/1)

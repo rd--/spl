@@ -2,7 +2,7 @@
 
 - _ignoreError(f/0)_
 
-Evaluate the no-argument block _f_ and ignore any error it raises.
+Evaluate the no-argument function _f_ and ignore any error it raises.
 
 If there is no error answer the answer of _f_:
 

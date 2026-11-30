@@ -2,7 +2,7 @@
 
 - _designMatrix(m, f/1)_
 
-Answer a design matrix for the matrix _m_ applying the unary block _f_ to the list of predictors.
+Answer a design matrix for the matrix _m_ applying the unary function _f_ to the list of predictors.
 
 Design matrix for a linear model:
 

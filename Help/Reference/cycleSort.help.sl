@@ -4,7 +4,7 @@
 
 Sort the sequence _x_ in-place using the cycle sort algorithm.
 The sequence _x_ must be a permutation list.
-The sort process can be monitored by the unary block _f_.
+The sort process can be monitored by the unary function _f_.
 
 Sort list:
 

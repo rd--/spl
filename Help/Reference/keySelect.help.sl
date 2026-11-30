@@ -2,7 +2,7 @@
 
 - _keySelect(d, f/1)_
 
-Evaluate the block _f_ with each of the keys of the dictionary _d_ as the argument.
+Evaluate the function _f_ with each of the keys of the dictionary _d_ as the argument.
 Collect into a new dictionary only those elements for which _f_ evaluates to `true`.
 
 At `Record`, select keys that are letters:

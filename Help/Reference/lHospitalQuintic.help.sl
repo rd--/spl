@@ -9,7 +9,7 @@ Line drawing:
 ~~~spl svg=A
 (-0.7.pi -- 0.7.pi).discretize(
 	500,
-	-1.lHospitalQuintic
+	-1.0.lHospitalQuintic
 ).Line
 ~~~
 

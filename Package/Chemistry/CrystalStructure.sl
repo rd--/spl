@@ -42,16 +42,12 @@ CrystalStructure : [Object] {
 
 +Record {
 
-	asCrystalStructure { :self |
+	[CrystalStructure, recordToCrystalStructure] { :self |
 		uncheckedCrystalStructure(
 			self['name'],
 			self['description'],
 			self['vertexLabels'].size,
-			self['edges'].collect { :edge |
-				edge.collect { :each |
-					each + 1
-				}
-			},
+			Integer(self['edges']) + 1L,
 			self['vertexLabels'],
 			self['vertexCoordinates']
 		)
@@ -75,6 +71,6 @@ LibraryItem(
 	url: 'https://rohandrape.net/sw/hsc3-data/data/chemistry/json/cls.json',
 	mimeType: 'application/json',
 	parser: { :libraryItem |
-		libraryItem.collect(asCrystalStructure/1)
+		libraryItem.collect(CrystalStructure/1)
 	}
 )

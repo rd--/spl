@@ -2,7 +2,7 @@
 
 - _repeatForeverWithBreak(f/1)_
 
-Evaluate the one-argument block _f_ repeatedly,
+Evaluate the one-argument function _f_ repeatedly,
 passing a no-argument break block to exit:
 
 ```

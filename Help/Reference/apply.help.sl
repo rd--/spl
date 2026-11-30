@@ -6,7 +6,7 @@
 
 The unary form,
 an alias for `nullaryApply`,
-answers the answer of the no-argument block _f_:
+answers the answer of the no-argument function _f_:
 
 ```
 >>> { 23 }.apply

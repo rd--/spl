@@ -190,7 +190,7 @@ Plot over a subset of the complexes:
 
 * * *
 
-See also: factorial, logGamma, lowerIncompleteGamma, upperIncompleteGamma
+See also: factorial, factorialPower, logGamma, lowerIncompleteGamma, upperIncompleteGamma
 
 Guides: Special Functions
 

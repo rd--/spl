@@ -32,10 +32,10 @@ PerspectiveDrawing : [Object] {
 			self,
 			(
 				projection: AxonometricProjection(
-					1/6.pi, 0, 0,
-					0.5, 1, -1
+					1/6.pi, 0.0, 0.0,
+					0.5, 1.0, -1.0
 				),
-				height: 100
+				height: 100.0
 			)
 		)
 	}

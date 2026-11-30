@@ -1,9 +1,9 @@
 # nubCumulatively
 
-- _nubCumulatively(c, =)_
+- _nubCumulatively(c, f/2)_
 
 Remove from each sublist at the list _c_ any items that appear in any earlier sublist,
-according to the comparison block _=_.
+according to the binary comparison function _f_.
 As with `nub`, retained items will remain in sequence.
 
 ```

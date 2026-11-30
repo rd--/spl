@@ -2,7 +2,7 @@
 
 - _levelBy(c, f/1)_
 
-Answer a `List` of all sub-trees of the collection _c_ at levels specified by the predicate block _f_.
+Answer a `List` of all sub-trees of the collection _c_ at levels specified by the predicate function _f_.
 
 Values in a `Dictionary` are at the first level:
 

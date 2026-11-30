@@ -2,7 +2,7 @@
 
 - _collectCatenate(c, f/1)_
 
-Apply the block _f_,
+Apply the function _f_,
 which should answer a collection,
 to each item in the collection _c_,
 and add each item in each answer to the answer.

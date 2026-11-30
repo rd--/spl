@@ -2,7 +2,7 @@
 
 - _plainChangesDo(c, f/1)_
 
-Apply the block _f_ at each of the permutations of the sequence _c_
+Apply the function _f_ at each of the permutations of the sequence _c_
 in the order given by the Steinhaus–Johnson–Trotter algorithm.
 Answers `nil`.
 

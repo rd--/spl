@@ -2,7 +2,7 @@
 
 - _detectMax(c, f/1)_
 
-Evaluate the block _f_ with each of the elements of the collection _c_ as the argument.
+Evaluate the function _f_ with each of the elements of the collection _c_ as the argument.
 Answer the first element for which _f_ evaluates to the highest magnitude.
 If the collection _c_ is empty, answer `nil`.
 

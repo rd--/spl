@@ -43,7 +43,7 @@ MersenneTwister : [Object, Equal, Iterator, RandomNumberGenerator, Stream] {
 
 	MersenneTwister {
 		MersenneTwister(
-			system.absoluteTimeInMilliseconds
+			system.absoluteTimeInMilliseconds.round
 		)
 	}
 

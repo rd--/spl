@@ -2,7 +2,7 @@
 
 - _memoize(f/n, requireImmediate)_
 
-Answer an _n_ argument `Function` that memoizes the _n_-ary block _f_,
+Answer an _n_ argument `Function` that memoizes the _n_-ary function _f_,
 using a `Map` if _requireImmediate_ is `true`,
 else a `Dictionary`.
 Implemented for _n=0,1,2_.

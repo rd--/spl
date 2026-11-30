@@ -112,10 +112,10 @@ NaN.isNaN /* literal for NaN */
 5.factorial = 120 /* factorial of Float */
 18.factorial = 6402373705728000 /* large small integer factorial */
 20.factorial = 2432902008176640000L /* large small float factorial */
-20.0.factorial.isInteger /* 20! is an integer */
+20.0.factorial.isFloat /* 20.0.! is a float */
 0:9.collect(factorial/1) = [1, 1, 2, 6, 24, 120, 720, 5040, 40320, 362880]
-{ -1L.factorial }.hasError /* factorial is not defined for negative integers */
--1.factorialOrGamma = Infinity
+-1L.factorial = Infinity
+-1.0.factorial = Infinity
 9.factorial = 1:9.product /* factorial is product of interval */
 12.factorial.log2.floor = 28 /* bit-depth of factorial */
 [12, 18, 20, 100, 170].collect { :each | each.factorial.log2.floor } = [28, 52, 61, 524, 1019]

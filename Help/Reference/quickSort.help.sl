@@ -2,7 +2,7 @@
 
 - _quickSort([x₁ x₂ …], f/2=≤)_
 
-Sort elements of the sequence _x_ to be non-descending according to the sort block _f_,
+Sort elements of the sequence _x_ to be non-descending according to the sort function _f_,
 using an in-place quicksort with simple median-of-three partitioning,
 with guaranteed _O(log(n))_ space usage.
 

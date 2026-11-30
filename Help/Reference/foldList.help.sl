@@ -3,7 +3,7 @@
 - _foldList(f/2, y, [x₁ x₂ …])_
 - _foldList([x₁ x₂ …], y, f/2)_
 
-Apply a the binary block _f_ to each element of the sequence _x_,
+Apply a the binary function _f_ to each element of the sequence _x_,
 passing an accumulating parameter,
 initially _y_,
 from left to right.

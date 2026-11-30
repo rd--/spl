@@ -6,7 +6,7 @@
 Sort _x_ according to _f_.
 There are both copying and in-place forms.
 The in-place form sorts the sequence _x_ in-place,
-using the boolean sort block _f/2_,
+using the boolean sort function _f_,
 and answers _x_.
 The copying form first shallow copies the input and then sorts it in-place,
 answering the new sorted sequence.
@@ -14,7 +14,7 @@ If the sort block is omitted,
 sort by `precedes`.
 The sort is _stable_.
 
-The sort block _f_ should take two arguments,
+The sort function _f_ should take two arguments,
 and answer `true` if the first element should preceed the second one.
 
 The unary and binary in-place forms of `sort`:

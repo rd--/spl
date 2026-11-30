@@ -3,7 +3,7 @@
 - _isArithmeticProgression([x₁ x₂ …], n, f/2)_
 
 Answer `true` if the sequence _x_ is an arithmetic series by step _n_,
-with distances considered equal according to the block _f_.
+with distances considered equal according to the function _f_.
 
 At `List`:
 

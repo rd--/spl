@@ -9,8 +9,9 @@ Draw the convex hull of 13 uniformly distributed randomly generated coordinates:
 ~~~spl svg=A
 Sfc32(789341)
 .randomConvexHullPolygon(
-	UniformDistribution(
-		[-1 1; -1 1]
+	MultivariateUniformDistribution(
+		[-1.0, -1.0],
+		[1.0, 1.0]
 	),
 	13
 )

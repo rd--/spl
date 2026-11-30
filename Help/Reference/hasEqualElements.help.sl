@@ -6,7 +6,7 @@ Answer `true` if the collections _c₁_ and _c₂_,
 which must be either dictionaries or sequences,
 have the same size,
 and if each of the elements of _c₁_ are equal the corresponding element of _c₂_,
-according to the equality block _f_.
+according to the equality function _f_.
 
 A `Map` and a `Record` are never equal but may have equal elements:
 

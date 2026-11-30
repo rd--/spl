@@ -2,7 +2,7 @@
 
 - _sortTracingState([x₁ x₂ …], f/1)_
 
-Sort the sequence _x_ using the two-argument sorting block _f_,
+Sort the sequence _x_ using the two-argument sorting function _f_,
 which should take a sequence as the first argument and a monitor block as the second.
 The monitored states are stored,
 the answer matrix gives each state in sequence.

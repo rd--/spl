@@ -2,7 +2,7 @@
 
 - _nextSatisfy(s, f/1)_
 
-Answer the next element of the stream _s_ that satisfies the predicate block _f_.
+Answer the next element of the stream _s_ that satisfies the predicate function _f_.
 
 Read stream until element satisfies predicate:
 

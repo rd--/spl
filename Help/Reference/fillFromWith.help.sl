@@ -2,7 +2,7 @@
 
 - _fillFromWith!(c₁, c₂, f/1)_
 
-Evaluate the unary block _f_ with each element of the collection _c₂_ as the argument.
+Evaluate the unary function _f_ with each element of the collection _c₂_ as the argument.
 Collect the resulting values into the collection _c₁_.
 Answers _c₁_.
 

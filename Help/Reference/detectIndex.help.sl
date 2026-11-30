@@ -2,7 +2,7 @@
 
 - _detectIndex(c, f/1)_
 
-Answer the index of the first item in the sequential collection _c_ that answers `true` to the block _f_.
+Answer the index of the first item in the sequential collection _c_ that answers `true` to the function _f_.
 Answer `nil` if there is no such item.
 
 Find index of first even number:

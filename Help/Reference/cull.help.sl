@@ -3,7 +3,7 @@
 - _cull(f/n, x)_
 - _cull(f/n, x₁, x₂…)_
 
-Apply the block _f_ with up to _n_ arguments.
+Apply the function _f_ with up to _n_ arguments.
 
 `cull` calls `argumentCount` to ask how many arguments are required by _f_,
 and passes only the required number of arguments.

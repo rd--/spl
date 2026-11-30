@@ -2,7 +2,7 @@
 
 - _reverseWithDo(p, q, f/2)_
 
-Evaluate the block _f_ with each element of the sequence _p_, in reverse order,
+Evaluate the function _f_ with each element of the sequence _p_, in reverse order,
 along with the corresponding element, also in reverse order, from another sequence _q_.
 Answers `nil`.
 

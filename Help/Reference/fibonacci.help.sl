@@ -9,11 +9,15 @@ Where _n_ is an integer answers _F(n)_.
 The eighth Fibonacci number:
 
 ```
->>> 8.fibonacci
-21
+>>> 8L.fibonacci
+21L
+```
 
->>> 8.fibonacci(2)
-408
+With _x=2_:
+
+```
+>>> 8.0.fibonacci(2.0)
+408.0
 ```
 
 At integer values:
@@ -22,8 +26,8 @@ At integer values:
 >>> 3.fibonacci
 2
 
->>> 3.fibonacci(2)
-5
+>>> 3.0.fibonacci(2.0)
+5.0
 ```
 
 At non-integer real values:
@@ -32,41 +36,44 @@ At non-integer real values:
 >>> 15/17.fibonacci
 0.95652
 
->>> (15 / 17).fibonacci(2)
+>>> (15.0 / 17.0).fibonacci(2.0)
 0.92096
 
 >>> 5.8.fibonacci
 7.26639
 
->>> 5.8.fibonacci(3)
+>>> 5.8.fibonacci(3.0)
 283.483
 ```
 
 Value at `zero`:
 
 ```
->>> 1.fibonacci(0)
-1
+>>> 1.0.fibonacci(0.0)
+1.0
 
->>> 0.fibonacci
-0
+>>> 0.0.fibonacci
+0.0
+
+>>> 0L.fibonacci
+0L
 ```
 
 At negative `one`:
 
 ```
->>> -1.fibonacci
-1
+>>> -1.0.fibonacci
+1.0
 
->>> -1.fibonacci(1)
-1
+>>> -1.0.fibonacci(1.0)
+1.0
 ```
 
 Values at fixed points:
 
 ```
->>> 0:9.collect { :x |
->>> 	fibonacci(3, x)
+>>> (0.0 .. 9.0).collect { :x |
+>>> 	fibonacci(3.0, x)
 >>> }
 [1 2 5 10 17 26 37 50 65 82]
 ```
@@ -75,18 +82,18 @@ The last Fibonacci that can be correctly represented as a `Float`,
 and the first that requires being represented as a `Integer`:
 
 ```
->>> 78.fibonacci
-8944394323791464
+>>> 78L.fibonacci
+8_944_394_323_791_464L
 
->>> 79.fibonacci
-14472334024676221L
+>>> 79L.fibonacci
+14_472_334_024_676_221L
 ```
 
 The one-hundredth Fibonacci number:
 
 ```
->>> 100.fibonacci
-354224848179261915075L
+>>> 100L.fibonacci
+354_224_848_179_261_915_075L
 ```
 
 Threads over lists,
@@ -110,8 +117,8 @@ and OEIS [A000071](https://oeis.org/A000071):
 Odd terms from _-1_:
 
 ```
->>> [-1, 1 .. 13].fibonacci
-[1 1 2 5 13 34 89 233]
+>>> [-1L, 1L .. 13L].fibonacci
+[1.0 1L 2L 5L 13L 34L 89L 233L]
 ```
 
 Non-Fibonacci numbers,
@@ -161,8 +168,8 @@ With _x=2_ answers the Pell numbers,
 OEIS [A000129](https://oeis.org/A000129):
 
 ```
->>> 0:15.collect { :n |
->>> 	fibonacci(n, 2)
+>>> (0.0 .. 15.0).collect { :n |
+>>> 	fibonacci(n, 2.0)
 >>> }
 [
 	     0    1     2     5    12
@@ -176,8 +183,8 @@ With _x=3_,
 OEIS [A006190](https://oeis.org/A006190):
 
 ```
->>> 0:13.collect { :n |
->>> 	fibonacci(n, 3)
+>>> (0.0 .. 13.0).collect { :n |
+>>> 	fibonacci(n, 3.0)
 >>> }
 [
 	    0      1      3      10      33
@@ -190,8 +197,8 @@ With _x=4_,
 OEIS [A001076](https://oeis.org/A001076):
 
 ```
->>> 0:13.collect { :n |
->>> 	fibonacci(n, 4)
+>>> (0.0 .. 13.0).collect { :n |
+>>> 	fibonacci(n, 4.0)
 >>> }
 [
 	     0       1       4       17    72
@@ -204,8 +211,8 @@ With _x=5_,
 OEIS [A052918](https://oeis.org/A052918)
 
 ```
->>> 1:13.collect { :n |
->>> 	fibonacci(n, 5)
+>>> (1.0 .. 13.0).collect { :n |
+>>> 	fibonacci(n, 5.0)
 >>> }
 [
 	1 5 26 135 701
@@ -293,7 +300,7 @@ to only the 65th term:
 >>> [64 65].collect { :n |
 >>> 	[
 >>> 		n.fibonacci,
->>> 		n.fibonacciClosedForm
+>>> 		Float(n).fibonacciClosedForm
 >>> 	]
 >>> }
 [
@@ -306,7 +313,7 @@ For positive integer values where _x=1_ `fibonacci` is equivalent to `fibonacciN
 which consults a cached table, is accurate, and may answer a `Integer`:
 
 ```
->>> 175.fibonacci
+>>> 175L.fibonacci
 1672445759041379840132227567949787325L
 ```
 
@@ -346,7 +353,7 @@ Convergents to _1+√3_,
 OEIS [A002605](https://oeis.org/A002605):
 
 ```
->>> 0:20.collect { :n |
+>>> (0.0 .. 20.0).collect { :n |
 >>> 	let a = n.fibonacci(2.sqrt);
 >>> 	a * (2 ^ ((n - 1) / 2))
 >>> }.round
@@ -556,7 +563,7 @@ Plot the Fibonacci polynomial for various orders:
 
 ~~~spl svg=H
 (-2.0 -- 2.0).functionPlot(
-	1:4.collect { :n |
+	(1.0 .. 4.0).collect { :n |
 		{ :x |
 			fibonacci(n, x)
 		}

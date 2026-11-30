@@ -3,7 +3,7 @@
 - _detectLast([x₁ x₂ …], f/1)_
 
 Starting at the end,
-evaluate the block _f_ with each of the elements of the sequence _x_ as the argument,
+evaluate the function _f_ with each of the elements of the sequence _x_ as the argument,
 answering the first element for which _f_ evaluates to `true`.
 If there is no such element, raise an error.
 

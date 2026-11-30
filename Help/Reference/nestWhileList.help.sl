@@ -2,9 +2,9 @@
 
 - _nestWhileList(f/1, i, g/1)_
 
-Answer a `List` of the results of applying the block _f_ repeatedly,
+Answer a `List` of the results of applying the function _f_ repeatedly,
 starting with the value _i_,
-and continuing until applying the predicate block _g_ to the result no longer yields `true`.
+and continuing until applying the predicate function _g_ to the result no longer yields `true`.
 
 Keep dividing by 2 until the result is no longer an even number:
 

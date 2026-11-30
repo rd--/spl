@@ -2,7 +2,7 @@
 
 - _movingMap(f/1, [x₁ x₂ …], n)_
 
-Answer a `List` of the answers of applying the block _f_ to successive windows of the sequence _x_,
+Answer a `List` of the answers of applying the function _f_ to successive windows of the sequence _x_,
 each of _n_ elements.
 The `size` of the answer is _x.size - n + 1_.
 

@@ -422,11 +422,11 @@ The naming convention is idiomatic but not enforced.
 `erf`, `erfc`, tgamma=`gamma`, lgamma=`logGamma`
 
 ```
->>> 5.gamma
-4.!
+>>> 5.0.gamma
+4L.!
 
->>> 0.erf
-0
+>>> 0.0.erf
+0.0
 ```
 
 ## Float Utilities
@@ -437,7 +437,7 @@ copysign=`copySign`, nextafter, isNan=`isNaN`, isInf, `isFinite`, isNormal
 >>> isNaN(0.0 / 0.0)
 true
 
->>> isFinite(1 / 0)
+>>> isFinite(1L / 0L)
 false
 
 >>> 42.isFinite

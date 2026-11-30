@@ -83,7 +83,7 @@ OEIS [A061084](https://oeis.org/A061084):
 >>> .inverseBinomialTransform
 [2 -1 3 -4 7 -11 18 -29 47 -76 123]
 
->>> (1 - 1:11).lucasL.round
+>>> (1.0 - [1.0 .. 11.0]).lucasL.round
 [2 -1 3 -4 7 -11 18 -29 47 -76 123]
 ```
 

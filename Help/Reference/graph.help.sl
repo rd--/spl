@@ -8,7 +8,7 @@ Draw the graph of a Delaunay triangulation of a random set of seventeen points:
 
 ~~~spl svg=A
 Sfc32(323193)
-.randomReal([-1 1], [17 2])
+.randomReal([-1.0 1.0], [17 2])
 .DelaunayTriangulation
 .graph
 .graphPlot
@@ -39,8 +39,8 @@ system
 .graph
 .PerspectiveDrawing(
 	AxonometricProjection(
-		1/6.pi, 0, 1/6.pi,
-		1, 1, 1
+		1/6.pi, 0.0, 1/6.pi,
+		1.0, 1.0, 1.0
 	)
 )
 ~~~

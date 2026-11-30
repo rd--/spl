@@ -313,7 +313,10 @@ LibraryItem(
 	mimeType: 'application/json',
 	parser: { :libraryItem |
 		libraryItem.collect { :each |
-			Polyhedron(each['vertex'], each['face'].catenate + 1)
+			Polyhedron(
+				each['vertex'],
+				Integer(each['face'].catenate) + 1L
+			)
 		}
 	}
 )
@@ -325,7 +328,10 @@ LibraryItem(
 	mimeType: 'application/json',
 	parser: { :libraryItem |
 		libraryItem.collect { :each |
-			Polyhedron(each['vertexCoordinates'], each['faceIndices'] + 1)
+			Polyhedron(
+				each['vertexCoordinates'],
+				Integer(each['faceIndices']) + 1L
+			)
 		}
 	}
 )
@@ -337,7 +343,10 @@ LibraryItem(
 	mimeType: 'application/json',
 	parser: { :libraryItem |
 		libraryItem.collect { :each |
-			Polyhedron(each['vertexCoordinates'], each['faceIndices'] + 1)
+			Polyhedron(
+				each['vertexCoordinates'],
+				Integer(each['faceIndices']) + 1L
+			)
 		}
 	}
 )
@@ -349,7 +358,10 @@ LibraryItem(
 	mimeType: 'application/json',
 	parser: { :libraryItem |
 		libraryItem.collect { :each |
-			Polyhedron(each['vertexCoordinates'], each['faceIndices'] + 1)
+			Polyhedron(
+				each['vertexCoordinates'],
+				Integer(each['faceIndices']) + 1L
+			)
 		}
 	}
 )

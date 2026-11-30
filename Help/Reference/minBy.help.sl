@@ -4,7 +4,7 @@
 - _minBy([x₁ x₂ …], f/2)_
 
 The binary form
-answers the minima of _x₁_ and _x₂_ according to the _less-than_ block _f_:
+answers the minima of _x₁_ and _x₂_ according to the _less-than_ function _f_:
 
 ```
 >>> (minBy(1, 3, <), min(1, 3))

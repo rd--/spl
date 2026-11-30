@@ -2,7 +2,7 @@
 
 - _indicesDo(c, f/1)_
 
-Evaluate the block _f_ at the valid indices of the collection _c_.
+Evaluate the function _f_ at the valid indices of the collection _c_.
 For sequenceable collections indices are enumerated in sequence.
 Answers `nil`.
 

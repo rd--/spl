@@ -445,7 +445,11 @@ OEIS [A008307](https://oeis.org/A008307):
 
 ~~~spl svg=J oeis=A008307
 let t = { :n :k |
-	(n >= 0 & { k >= 0 }).if {
+	(
+		n >= 0 & {
+			k >= 0
+		}
+	).if {
 		k.divisors.sum { :d |
 			(n.! / (n - d + 1).!)
 			*

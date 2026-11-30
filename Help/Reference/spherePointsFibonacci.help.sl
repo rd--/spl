@@ -34,8 +34,8 @@ An _isometric_ projection of the same point set:
 ~~~spl svg=C
 200.spherePointsFibonacci.collect(
 	AxonometricProjection(
-		1/6.pi, 0, 1/6.pi,
-		1, 1, 1
+		1/6.pi, 0.0, 1/6.pi,
+		1.0, 1.0, 1.0
 	).unaryFunction
 ).scatterPlot
 ~~~

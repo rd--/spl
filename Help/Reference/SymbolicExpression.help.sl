@@ -188,7 +188,7 @@ x
 x
 ```
 
-Apply the block _f_ to symbols with names specified in the list _x_.
+Apply the function _f_ to symbols with names specified in the list _x_.
 At one argument `Function`:
 
 ```

@@ -59,7 +59,7 @@ At `Record`:
 'Float'
 ```
 
-The binary case evaluates the block _f_ if there is no uniform type,
+The binary case evaluates the function _f_ if there is no uniform type,
 or if the collection is empty:
 
 ```

@@ -17,33 +17,33 @@ DelaunayTriangulation : [Object] {
 	}
 
 	convexHullIndices { :self |
-		self.uncheckedConvexHullIndices + 1
+		Integer(self.uncheckedConvexHullIndices) + 1L
 	}
 
 	edgeCount { :self |
-		let halfEdges = self.uncheckedHalfEdges;
-		let boundaryEdgeCount = halfEdges.occurrencesOf(-1);
-		let interiorEdgeCount = (halfEdges.size - boundaryEdgeCount) / 2;
+		let halfEdges = self.halfEdges;
+		let boundaryEdgeCount = halfEdges.occurrencesOf(0L);
+		let interiorEdgeCount = (halfEdges.size - boundaryEdgeCount) // 2L;
 		boundaryEdgeCount + interiorEdgeCount
 	}
 
 	edgeList { :self |
-		self.uncheckedEdgeList + 1
+		Integer(self.uncheckedEdgeList) + 1L
 	}
 
 	faceCount { :self |
 		<primitive:
-		return (_self.triangulation.triangles.length / 3);
+		return sl.toInteger(_self.triangulation.triangles.length / 3);
 		>
 	}
 
 	faceIndices { :self |
 		let indicesVector = self.uncheckedFaceIndices;
 		let answer = [];
-		let index = 0;
-		(indicesVector.size // 3).timesRepeat {
-			answer.add!(indicesVector.atAll(index + [1 2 3]) + 1);
-			index := index + 3
+		let index = 0L;
+		(indicesVector.size // 3L).timesRepeat {
+			answer.add!(indicesVector.atAll(index + [1L, 2L, 3L]) + 1L);
+			index := index + 3L
 		};
 		answer
 	}
@@ -52,6 +52,10 @@ DelaunayTriangulation : [Object] {
 		let answer = Graph(self.vertexList, self.edgeList);
 		answer.vertexCoordinates := self.vertexCoordinates;
 		answer
+	}
+
+	halfEdges { :self |
+		Integer(self.uncheckedHalfEdges) + 1L
 	}
 
 	polygonMesh { :self |
@@ -120,11 +124,11 @@ DelaunayTriangulation : [Object] {
 	}
 
 	vertexList { :self |
-		[1 .. self.vertexCount]
+		[1L .. self.vertexCount]
 	}
 
 	voronoiEdgeList { :self |
-		self.uncheckedVoronoiEdgeList + 1
+		Integer(self.uncheckedVoronoiEdgeList) + 1L
 	}
 
 	voronoiExteriorCellRays { :self |

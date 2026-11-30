@@ -2,7 +2,7 @@
 
 - _sortOn([x₁ x₂ …], f/1)_
 
-Sort the elements of the sequence _x_ in the order defined by applying the unary block _f_ to each of them.
+Sort the elements of the sequence _x_ in the order defined by applying the unary function _f_ to each of them.
 There are both copying and in-place forms.
 
 Sort according to `last` item in each sub-list:

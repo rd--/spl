@@ -16,7 +16,7 @@ Fractional _k_:
 At _k=0_:
 
 ```
->>> binomialGamma([-3 .. 3], 0)
+>>> binomialGamma([-3.0 .. 3.0], 0.0)
 [1 1 1 1 1 1 1]
 
 >>> integerBinomial([-3L .. 3L], 0L)
@@ -26,17 +26,17 @@ At _k=0_:
 At _n=0_:
 
 ```
->>> binomialGamma(0, [-3 .. 3])
+>>> binomialGamma(0.0, [-3.0 .. 3.0])
 [0 0 0 1 0 0 0]
 
 >>> integerBinomial(0L, [-3L .. 3L])
-[0, 0, 0, 1, 0, 0, 0]
+[0 0 0 1 0 0 0]
 ```
 
 Negative _k_:
 
 ```
->>> binomialGamma(1, -2)
+>>> binomialGamma(1.0, -2.0)
 0
 
 >>> integerBinomial(1L, -2L)
@@ -66,18 +66,18 @@ Written out:
 At integer arguments:
 
 ```
->>> binomialGamma(5, 2)
-10
+>>> binomialGamma(5.0, 2.0)
+10.0
 
->>> integerBinomial(5, 2)
-10
+>>> integerBinomial(5L, 2L)
+10L
 ```
 
 Plot the binomial as a function of its parameter _n_:
 
 ~~~spl svg=A
 (-1.75 -- 4.0).functionPlot(
-	[1 2 3 4].collect { :k |
+	[1.0 .. 4.0].collect { :k |
 		{ :n |
 			binomialGamma(n, k)
 		}
@@ -91,7 +91,7 @@ Plot the binomial as a function of its parameter _k_:
 
 ~~~spl svg=B
 (-1.0 -- 5.0).functionPlot(
-	[1L 2L 3L 4L].collect { :n |
+	[1.0 .. 4.0].collect { :n |
 		{ :k |
 			binomialGamma(n, k)
 		}
@@ -105,7 +105,7 @@ Binomial coefficients modulo two:
 
 ~~~spl svg=C
 1:17.triangularArray { :n :k |
-	binomialGamma(n, k) % 2
+	integerBinomial(n, k) % 2
 }.padRight.matrixPlot
 ~~~
 
@@ -114,7 +114,7 @@ Binomial coefficients modulo two:
 Binomial coefficients modulo π:
 
 ~~~spl svg=D
-1L:21L.triangularArray { :n :k |
+(1.0 .. 21.0).triangularArray { :n :k |
 	binomialGamma(n, k) % 1.pi
 }.padRight.matrixPlot
 ~~~
@@ -125,7 +125,8 @@ Plot binomial at Gaussian integers:
 
 ~~~spl svg=E
 { :x :y |
-	let a = binomialGamma(x.J(y), x);
+	let z = x.J(y);
+	let a = binomialGamma(z, x);
 	a.imaginary.round % 2
 }.table(0:14, -25:25)
 .matrixPlot

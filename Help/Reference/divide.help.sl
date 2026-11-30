@@ -84,7 +84,7 @@ At `Integer`, with collection operand:
 [1 1/2 1/3 1/4 1/5 1/6 1/7 1/8 1/9]
 ```
 
-At `Float` withinteger values:
+At `Float` with integer values:
 
 ```
 >>> [1.0 2.0 3.0] / 4.0

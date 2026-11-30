@@ -47,7 +47,8 @@ Plot `abs` of `gamma` at higher resolution:
 
 ~~~spl svg=D
 (-5.0 -- 2.0).logPlot(300) { :x |
-	x.gamma.abs.clip(0, 150)
+	x.gamma.abs
+	.clip(0.0, 150.0)
 }
 ~~~
 
@@ -57,7 +58,8 @@ Plot `abs` of `gamma` at higher resolution:
 
 ~~~spl svg=E
 (-5.0 -- 2.0).functionPlot(300) { :x |
-	x.gamma.abs.clip(0, 150)
+	x.gamma.abs
+	.clip(0.0, 150.0)
 }.log
 ~~~
 

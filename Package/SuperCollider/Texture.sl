@@ -2,16 +2,13 @@
 
 TextureProgram : [Object] {
 
-	| iterationCounter soundFunction envelopeFunction delayTimeFunction | <Integer>
+	| soundFunction envelopeFunction delayTimeFunction | <Function>
 
 	play { :self |
 		{ :currentTime |
 			self.envelopeFunction.unaryApply(
-				self.soundFunction.cull(
-					self.iterationCounter
-				)
+				self.soundFunction.nullaryApply
 			).playAt(currentTime);
-			self.iterationCounter := self.iterationCounter + 1L;
 			self.delayTimeFunction.nullaryApply
 		}.schedule
 	}
@@ -22,7 +19,6 @@ TextureProgram : [Object] {
 
 	TextureProgram { :soundFunction/0 :envelopeFunction/1 :delayTime/0 |
 		uncheckedTextureProgram(
-			0L,
 			soundFunction/0,
 			envelopeFunction/1,
 			delayTime/0
@@ -35,30 +31,30 @@ TextureProgram : [Object] {
 
 	withOverlapEnvelope { :aUgen :sustainTime :transitionTime |
 		let env = Env(
-			[0, 1, 1, 0],
+			[0.0, 1.0, 1.0, 0.0],
 			[transitionTime, sustainTime, transitionTime],
 			'sin',
 			nil,
 			nil,
-			0
+			0.0
 		);
-		let amp = envGen(1, 1, 0, 1, 2, env);
-		out(0, aUgen * amp)
+		let amp = envGen(1.0, 1.0, 0.0, 1.0, 2.0, env);
+		out(0.0, aUgen * amp)
 	}
 
 }
 
 +Function {
 
-	overlapTextureProgram { :self :sustainTime :transitionTime :overlap |
-		let delayTime = (sustainTime + (transitionTime * 2)) / overlap;
+	overlapTextureProgram { :soundFunction/0 :sustainTime :transitionTime :overlap |
+		let delayTime = (sustainTime + (transitionTime * 2.0)) / overlap;
 		let envelopeFunction = { :sound |
 			sound.withOverlapEnvelope(
 				sustainTime,
 				transitionTime
 			)
 		};
-		TextureProgram(self, envelopeFunction/1, { delayTime })
+		TextureProgram(soundFunction/0, envelopeFunction/1, { delayTime })
 	}
 
 	playEvery { :self/1 :delayTime/0 :aClock |
@@ -71,12 +67,12 @@ TextureProgram : [Object] {
 		playEvery(self/1, delayTime/0, system.clock)
 	}
 
-	spawnTextureProgram { :self :nextTime |
-		TextureProgram(self, identity/1, nextTime)
+	spawnTextureProgram { :soundFunction/0 :nextTime/0 |
+		TextureProgram(soundFunction/0, identity/1, nextTime/0)
 	}
 
-	xFadeTextureProgram { :self :sustainTime :transitionTime |
-		self.overlapTextureProgram(sustainTime, transitionTime, 2)
+	xFadeTextureProgram { :soundFunction/0 :sustainTime :transitionTime |
+		overlapTextureProgram(soundFunction/0, sustainTime, transitionTime, 2)
 	}
 
 }
@@ -84,7 +80,7 @@ TextureProgram : [Object] {
 +@At {
 
 	collectTextureProgram { :self :soundFunction/1 :delayTime/0 |
-		let index = 1;
+		let index = 1L;
 		let endIndex = self.size;
 		self.isEmpty.if {
 			self.error('collectTextureProgram: empty collection')
@@ -92,7 +88,7 @@ TextureProgram : [Object] {
 			TextureProgram(
 				{
 					let answer = soundFunction(self[index]);
-					index := index + 1;
+					index := index + 1L;
 					answer
 				},
 				identity/1,

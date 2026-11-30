@@ -5,7 +5,10 @@
 Answer `true` if the number _n_ is an integer and is greater than or equal to `zero`.
 
 ```
->>> 23.isNonNegativeInteger
+>>> 23L.isNonNegativeInteger
+true
+
+>>> 23.0.isNonNegativeInteger
 true
 
 >>> 0.isNonNegativeInteger

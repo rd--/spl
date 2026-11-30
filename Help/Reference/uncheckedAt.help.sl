@@ -22,7 +22,7 @@ Lookup and existing index:
 'z'
 ```
 
-out of bounds indices answer `nil`:
+Out of bounds indices answer `nil`:
 
 ```
 >>> [1 3 5 7 9]

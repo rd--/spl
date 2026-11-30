@@ -2,7 +2,7 @@
 
 - _fromToDo([x₁ x₂ …], i, j, f/1)_
 
-Evaluate the block _f_ for all elements of the sequence _x_ between indices _i_ and _j_ (inclusive).
+Evaluate the function _f_ for all elements of the sequence _x_ between indices _i_ and _j_ (inclusive).
 Answers `nil`.
 
 ```

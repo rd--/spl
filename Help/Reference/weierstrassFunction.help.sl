@@ -18,12 +18,12 @@ Plot with varying _a_ and _b_:
 
 ~~~spl svg=B
 let a = [0.816 0.380 0.248];
-let b = [7 15 23];
+let b = [7.0 15.0 23.0];
 (-1.0 -- 1.0).functionPlot(
-	[1 2 3].collect { :i |
+	[1L 2L 3L].collect { :i |
 		{ :x |
 			weierstrassFunction(
-				x, a[i], b[i], 100
+				x, a[i], b[i], 100L
 			)
 		}
 	}

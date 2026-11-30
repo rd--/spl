@@ -130,10 +130,6 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 		}
 	}
 
-	[factorialOrGamma, !] { :self |
-		self.factorial
-	}
-
 	floor { :self |
 		self
 	}
