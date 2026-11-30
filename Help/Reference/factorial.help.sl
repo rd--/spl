@@ -5,21 +5,24 @@
 The `product` of the integers from `one` up to _n_.
 
 ```
->>> 5.factorial
-[1 .. 5].product
+>>> 5L.factorial
+[1L .. 5L].product
 
->>> 9.factorial
-1:9.product
+>>> 9L.factorial
+1L:9L.product
 
->>> 18.factorial
-6402373705728000
-```
+>>> 18L.factorial
+6402373705728000L
 
-At `Float` will a `Integer` if the answer would overflow:
-
-```
 >>> 23L.factorial
 25852016738884976640000L
+```
+
+C.f. `gamma` at `Float`:
+
+```
+>>> (23.0 + 1.0).gamma
+2.5852016739E+22
 ```
 
 At `Integer`,
@@ -47,7 +50,7 @@ threads over lists,
 OEIS [A000142](https://oeis.org/A000142):
 
 ```
->>> 1:10.factorial
+>>> 1L:10L.factorial
 [
 	1 2 6 24 120
 	720 5040 40320
@@ -59,7 +62,7 @@ Twice the factorial numbers,
 OEIS [A052849](https://oeis.org/A052849):
 
 ```
->>> 1:9.! * 2
+>>> 1L:9L.! * 2L
 [2 4 12 48 240 1440 10080 80640 725760]
 ```
 
@@ -67,8 +70,8 @@ The factorial numbers with trailing zeroes omitted,
 OEIS [A004154](https://oeis.org/A004154):
 
 ```
->>> let n = 0:10.!;
->>> n / (10 ^ n.integerExponent(10))
+>>> let n = 0L:10L.!;
+>>> n // (10L ^ n.integerExponent(10L))
 [1 1 2 6 24 12 72 504 4032 36288 36288]
 ```
 
@@ -76,7 +79,7 @@ The number of digits in _n!_,
 OEIS [A034886](https://oeis.org/A034886):
 
 ```
->>> 0L:20.!.collect(integerLength/1)
+>>> 0L:20L.!.collect(integerLength/1)
 [
 	1 1 1 1 2 3 3 4 5 6
 	7 8 9 10 11 13 14 15 16 18
@@ -88,7 +91,7 @@ Leading digit of _n!_,
 OEIS [A008905](https://oeis.org/A008905):
 
 ```
->>> 0L:20.!.leadingDigit(10)
+>>> 0L:20L.!.leadingDigit(10L)
 [
 	1 1 2 6 2 1 7 5 4 3
 	3 3 4 6 8 1 2 3 6 1
@@ -99,10 +102,10 @@ OEIS [A008905](https://oeis.org/A008905):
 Number of permutations of 6 elements:
 
 ```
->>> [1 .. 6].permutations.size
+>>> [1L .. 6L].permutations.size
 720
 
->>> 6.factorial
+>>> 6L.factorial
 720
 ```
 
@@ -113,7 +116,10 @@ Exact `Integer` and inexact `Float` results for 30! and 47!:
 265252859812191058636308480000000L
 
 >>> Float(30L.factorial)
-2.6525285981219107E32
+2.65252859812191E32
+
+>>> (30.0 + 1.0).gamma
+2.65252859812E32
 
 >> 47L.factorial
 258623241511168
@@ -121,8 +127,11 @@ Exact `Integer` and inexact `Float` results for 30! and 47!:
 611979969197632
 389120000000000L
 
->> Float(47L.factorial)
+>>> Float(47L.factorial)
 2.5862324151116818E+59
+
+>>> (47.0 + 1.0).gamma
+2.586232415E+59
 ```
 
 Notable limits, the largest factorials that can fit into a specified type
@@ -133,14 +142,14 @@ Notable limits, the largest factorials that can fit into a specified type
 - 170!: 64-bit double.
 
 ```
->>> 12.factorial.log2.floor
-28
+>>> 12L.factorial.log2.floor
+28L
 
->>> 18.factorial.log2.floor
-52
+>>> 18L.factorial.log2.floor
+52L
 
 >>> 20L.factorial.log2.floor
-61
+61L
 ```
 
 At `Float` factorial is accurate to 15 digits:
@@ -156,7 +165,7 @@ At `Float` factorial is accurate to 15 digits:
 Factorial of matrix elements:
 
 ```
->>> [0 1 2; 3 4 5].factorial
+>>> [0L 1L 2L; 3L 4L 5L].factorial
 [
 	1   1   2;
 	6  24 120
@@ -166,17 +175,17 @@ Factorial of matrix elements:
 At `zero`:
 
 ```
->>> 0.factorial
+>>> 0L.factorial
 1
 ```
 
 Calculate the third to twelfth terms of OEIS [A000435](https://oeis.org/A000435):
 
 ```
->>> 3:12.collect { :n |
->>> 	(n - 1).factorial
+>>> 3L:12L.collect { :n |
+>>> 	(n - 1L).factorial
 >>> 	*
->>> 	[0 .. n - 2].collect { :k |
+>>> 	[0L .. n - 2L].collect { :k |
 >>> 		n ^ k / k.factorial
 >>> 	}.sum
 >>> }
@@ -190,31 +199,32 @@ Calculate the third to twelfth terms of OEIS [A000435](https://oeis.org/A000435)
 The reciprocals of factorials produce a convergent series for `e`:
 
 ```
->>> 0:17.!./.sum
+>>> 0L:17L.!./.sum
 1.e
 ```
 
 Relation to `gamma`:
 
 ```
->>> let x = 23L;
->>> x.factorial
-(x + 1L).gamma
+>>> let x = 13L;
+>>> let y = 13.0 + 1.0;
+>>> (x.factorial, y.gamma)
+(6227020800L, 6227020800.0)
 ```
 
 Robbins numbers,
 OEIS [A005130](https://oeis.org/A005130):
 
 ```
->>> 1:17.collect { :n |
->>> 	let m = n - 1;
+>>> 1L:17L.collect { :n |
+>>> 	let m = n - 1L;
 >>> 	let p = 0L:m.product { :k |
->>> 		let a = (3 * k + 1).factorial;
+>>> 		let a = (3L * k + 1L).factorial;
 >>> 		let b = (n + k).factorial;
 >>> 		a / b
 >>> 	};
->>> 	Integer(p)
->>> }
+>>> 	p
+>>> }.L
 [
 	1
 	2
@@ -240,14 +250,14 @@ Irregular triangular array of Motzkin polynomial coefficients,
 OEIS [A055151](https://oeis.org/A055151):
 
 ```
->>> 0:9.triangularArray { :n :k |
->>> 	(k < 0 | { 2 * k > n }).if {
+>>> 0L:9L.triangularArray { :n :k |
+>>> 	(k < 0L | { 2L * k > n }).if {
 >>> 		nil
 >>> 	} {
->>> 		let a = n - (2 * k);
->>> 		n.! / (a.! * k.! * (k + 1).!)
+>>> 		let a = n - (2L * k);
+>>> 		n.! // (a.! * k.! * (k + 1L).!)
 >>> 	}
->>> }.deleteMissing(2)
+>>> }.deleteMissing(2L)
 [
 	1;
 	1;
@@ -266,8 +276,8 @@ Count partitions into lists of lists,
 OEIS [A002866](https://oeis.org/A002866):
 
 ```
->>> 1:8.collect { :n |
->>> 	2 ^ (n - 1) * n.!
+>>> 1L:8L.collect { :n |
+>>> 	2L ^ (n - 1L) * n.!
 >>> }
 [1 4 24 192 1920 23040 322560 5160960]
 ```
@@ -296,10 +306,10 @@ _n*n!+1=(n+1)!-n!+1_,
 OEIS [A188914](https://oeis.org/A188914):
 
 ```
->>> 0:8.collect { :n | (n * n.!) + 1 }
+>>> 0L:8L.collect { :n | (n * n.!) + 1L }
 [1 2 5 19 97 601 4321 35281 322561]
 
->>> 0:8.collect { :n | (n + 1).! - n.! + 1 }
+>>> 0L:8L.collect { :n | (n + 1L).! - n.! + 1L }
 [1 2 5 19 97 601 4321 35281 322561]
 ```
 

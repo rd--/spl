@@ -519,7 +519,7 @@ Fraction : [Object, Store, Copy, Equal, Compare, Number, ImplicitFloat, Implicit
 		} {
 			let x = self.abs;
 			let l = x.log(base).floor;
-			let a = x.floor.truncate;
+			let a = x.floor;
 			let b = (a = 0L).if { [] } { a.integerDigits(base) };
 			let c = (x - a) * base;
 			let d = { :x |
@@ -528,7 +528,7 @@ Fraction : [Object, Store, Copy, Equal, Compare, Number, ImplicitFloat, Implicit
 			}.nestList(
 				c,
 				size - b.size - 1L
-			).floor.truncate;
+			).floor;
 			[b ++ d, l + 1L]
 		}
 	}

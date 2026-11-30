@@ -17,24 +17,24 @@ The error function near `one`:
 The generalised error function:
 
 ```
->>> 2.erf - 1.5.erf
+>>> 2.0.erf - 1.5.erf
 0.029217
 ```
 
 Threads elementwise over lists:
 
 ```
->>> [0.5 1 1.5].erf
+>>> [0.5 1.0 1.5].erf
 [0.5205 0.8427 0.9661]
 
 >>> [0.76 1.41 2.sqrt].erf
 [0.7175 0.9538 0.9545]
 
->>> [0 1 2 1.96].erf
+>>> [0.0 1.0 2.0 1.96].erf
 [0 0.8427 0.9953 0.9944]
 
->>> [-0.5 0 1 0.72].erf
-[-0.5205 0 0.8427 0.6914]
+>>> [-0.5 0.0 1.0 0.72].erf
+[-0.5205 0.0 0.8427 0.6914]
 
 >>> [0.29 -0.11; 3.1 -2.9].erf
 [
@@ -46,7 +46,7 @@ Threads elementwise over lists:
 At `zero` and `Infinity`:
 
 ```
->>> 0.erf
+>>> 0.0.erf
 0
 
 >>> Infinity.erf
@@ -66,10 +66,10 @@ At `Complex`:
 Maclaurin series for calculating the `erf`:
 
 ```
->>> 0.5.erfMaclaurinSeries(32, 1E-16)
+>>> 0.5.erfMaclaurinSeries(32, 1.0E-16)
 0.5205
 
->>> 1.5J-1.erfMaclaurinSeries(32, 1E-16)
+>>> 1.5J-1.erfMaclaurinSeries(32, 1.0E-16)
 1.07840J0.027964
 ```
 
@@ -95,7 +95,7 @@ Plot the cumulative distribution function of the normal distribution with μ=0 a
 
 ~~~spl svg=C
 (-3.0 -- 3.0).functionPlot { :x |
-	(1 + erf(x / 2.sqrt)) / 2
+	(1.0 + erf(x / 2.0.sqrt)) / 2.0
 }
 ~~~
 
@@ -105,11 +105,11 @@ Plot the solution of the heat equation at time _t_:
 
 ~~~spl svg=D
 let t = 0.1;
-let a = 5;
-let k = 2;
-let b = 1;
+let a = 5.0;
+let k = 2.0;
+let b = 1.0;
 (-4.0 -- 6.0).functionPlot { :x |
-	(a / 2) * (erf((x - b) / sqrt(4 * k * t)))
+	(a / 2.0) * (erf((x - b) / sqrt(4.0 * k * t)))
 }
 ~~~
 

@@ -51,7 +51,7 @@ i.e. _spl-insert-non-local-return (C-c C-r)_ in Emacs.
 
 See also: Function, apply, repeatForever
 
-Guides: Function Functions, Control Functions, Non-local Return
+Guides: Control Functions, Function Functions, Non-local Return
 
 References:
 _SuperCollider_

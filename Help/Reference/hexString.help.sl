@@ -30,7 +30,8 @@ ByteArray[
 At `AsciiString`:
 
 ```
->>> AsciiString'Ascii'.hexString
+>>> AsciiString'Ascii'
+>>> .hexString
 AsciiString'4173636969'
 ```
 

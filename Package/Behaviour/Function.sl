@@ -41,7 +41,7 @@ Function! : [Object, Equal] {
 
 	[argumentCount, arity] { :self |
 		<primitive:
-		return _self.length;
+		return sl.toInteger(_self.length);
 		>
 	}
 

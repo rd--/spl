@@ -33,7 +33,7 @@ true
 
 See also: Error, ifError, ignoreError, signal
 
-Guides: Function Functions, Control Functions, Error Functions
+Guides: Control Functions, Error Functions, Function Functions
 
 References:
 _Mathematica_

@@ -51,14 +51,27 @@ Binary digit sequence, padded with zeros:
 56
 ```
 
-Bases larger than 10 can be used:
+Bases larger than ten can be used:
 
 ```
->>> 58127.integerDigits(16)
+>>> 58127.integerDigits(16L)
 [14 3 0 15]
 
->>> 1234135634.integerDigits(16)
+>>> 1234135634L.integerDigits(16L)
 [4 9 8 15 6 10 5 2]
+
+>>> 1234135634L.integerDigits(36L)
+[20 14 27 29 5 14]
+```
+
+Bases larger than thirty-six can be used:
+
+```
+>>> 1234135634L.integerDigits(60L)
+[1 35 13 35 27 14]
+
+>>> 58127L.integerDigits(123L)
+[3 103 71]
 ```
 
 Threads over lists:

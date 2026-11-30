@@ -34,6 +34,13 @@ At `Fraction`:
 -2L
 ```
 
+At `Decimal`:
+
+```
+>>> 3.141D.floor
+3L
+```
+
 Floor of division:
 
 ```

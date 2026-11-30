@@ -6,7 +6,7 @@ Run terse guide:
 system.splFileName('Help/Terse/Terse Guide.help.sl').fileUrl.terseGuideSummary(['verboseLevel': 0])
 ~~~
 
-Total => 3,463
+Total => 3,461
 
 Run terse guide to sound:
 
@@ -22,4 +22,4 @@ Run terse guide to SuperCollider:
 system.splFileName('Help/Terse/Terse Guide to SuperCollider.help.sl').fileUrl.terseGuideSummary(['verboseLevel': 0])
 ~~~
 
-Total => 125
+Total => 126

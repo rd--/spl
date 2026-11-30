@@ -23,6 +23,10 @@
 		self.factorialExpansion.fromDigits
 	}
 
+}
+
++@Number {
+
 	mixedRadixEncode { :self :factors |
 		let answer = List(factors.size, nil);
 		factors.size.toByDo(1L, -1L) { :index |
@@ -34,10 +38,6 @@
 		};
 		answer
 	}
-
-}
-
-+@Number {
 
 	numberDecompose { :self :u |
 		(self < 0).if {

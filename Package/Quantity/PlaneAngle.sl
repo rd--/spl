@@ -9,11 +9,11 @@
 	}
 
 	inDegrees { :self |
-		self.inRadians / 1.pi * 180
+		self.inRadians / 1.0.pi * 180.0
 	}
 
 	inGradians { :self |
-		self.inRadians / 400
+		self.inRadians / 400.0
 	}
 
 	inRadians { :self |
@@ -25,12 +25,12 @@
 	}
 
 	isFull { :self |
-		self.inRadians.isVeryClose(2.pi)
+		self.inRadians.isVeryClose(2.0.pi)
 	}
 
 	isObtuse { :self |
 		self.inRadians > 1/2.pi & {
-			self.inRadians < 1.pi
+			self.inRadians < 1.0.pi
 		}
 	}
 
@@ -77,8 +77,8 @@
 	}
 
 	dmsList { :self |
-		let b = [60 60];
-		Float(self.abs * 60 * 60).mixedRadixEncode(b) * self.sign
+		let b = [60.0, 60.0];
+		(self.abs * 60.0 * 60.0).mixedRadixEncode(b) * self.sign
 	}
 
 	dmsString { :self |
@@ -86,7 +86,7 @@
 	}
 
 	gradians { :self |
-		(self * 400).radians
+		(self * 400.0).radians
 	}
 
 }
@@ -103,13 +103,13 @@
 			[
 				d.integerString,
 				m.integerString,
-				s.decimalStringToScale(3)
+				s.decimalStringToScale(3L)
 			]
 		)
 	}
 
 	fromDms { :self |
-		self.numberCompose([1, 1 / 60, 1 / 3600])
+		self.numberCompose([1.0, 1.0 / 60.0, 1.0 / 3600.0])
 	}
 
 }

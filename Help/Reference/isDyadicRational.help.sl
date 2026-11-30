@@ -14,22 +14,19 @@ true
 false
 ```
 
-At `Float`:
+At `Integer`:
 
 ```
->>> 3.isDyadicRational
+>>> 3L.isDyadicRational
 true
-
->>> 2.pi.isDyadicRational
-false
 ```
 
 Generate a sequence of dyadic rationals over _(0,x)_ with precision _2ⁿ_.
 
 ```
->>> let x = 1;
->>> let n = 3;
->>> let m = 2 ^ n;
+>>> let x = 1L;
+>>> let n = 3L;
+>>> let m = 2L ^ n;
 >>> [0/1 .. x * m].collect { :k |
 >>> 	k / m
 >>> }

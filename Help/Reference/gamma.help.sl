@@ -7,7 +7,7 @@ Answer the Euler gamma function.
 Positive integer values, threads over lists:
 
 ```
->>> 1L:10.gamma
+>>> 1L:10L.gamma
 [1 1 2 6 24 120 720 5040 40320 362880]
 ```
 
@@ -28,7 +28,7 @@ threads over lists:
 Evaluate numerically:
 
 ```
->>> (22 / 10).gamma
+>>> 22/10.gamma
 1.101802
 
 >>> -1.4.gamma
@@ -52,14 +52,14 @@ The gamma function interpolates the factorial function.
 For integers, _n.gamma = (n - 1).!_:
 
 ```
->>> 9:13.gamma
+>>> 9L:13L.gamma
 8:12.factorial
 ```
 
 Relation to the double factorial:
 
 ```
->>> 2L:16:2.collect { :n |
+>>> 2:16:2.collect { :n |
 >>> 	let m = n // 2;
 >>> 	(2 ^ m) * (m + 1).gamma
 >>> }

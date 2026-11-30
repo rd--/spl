@@ -92,7 +92,7 @@ let r = Sfc32(673821);
 
 See also: Function, cached, fibonacci
 
-Guides: Function Functions, Dictionary Functions
+Guides: Dictionary Functions, Function Functions
 
 References:
 _OEIS_

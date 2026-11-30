@@ -8,20 +8,20 @@ The solution sequence is a Gray code.
 Strings for _n=2_:
 
 ```
->>> 2.bellStrings
+>>> 2L.bellStrings
 [
 	0 0;
 	1 0
 ]
 
->>> 2.bellNumber
+>>> 2L.bellNumber
 2
 ```
 
 Strings for _n=3_:
 
 ```
->>> 3.bellStrings
+>>> 3L.bellStrings
 [
 	0 0 0;
 	1 0 0;
@@ -30,14 +30,14 @@ Strings for _n=3_:
 	0 1 0
 ]
 
->>> 3.bellNumber
+>>> 3L.bellNumber
 5
 ```
 
 Strings for _n=4_:
 
 ```
->>> 4.bellStrings
+>>> 4L.bellStrings
 [
 	0 0 0 0;
 	1 0 0 0;
@@ -56,7 +56,7 @@ Strings for _n=4_:
 	1 0 1 0
 ]
 
->>> 4.bellNumber
+>>> 4L.bellNumber
 15
 ```
 
@@ -64,7 +64,7 @@ Circular matrix plot of length five Bell strings,
 the last column is elided since it is always zero:
 
 ~~~spl svg=A
-5.bellStrings
+5L.bellStrings
 .collect(allButLast/1)
 .circularMatrixPlot
 ~~~

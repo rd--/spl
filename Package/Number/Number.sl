@@ -299,14 +299,6 @@
 		0.75 * (1.0 - (u * u))
 	}
 
-	[factorialOrGamma, !] { :self |
-		self.isNonNegativeInteger.if {
-			self.factorial
-		} {
-			(1.0 + self).gamma
-		}
-	}
-
 	floatEpsilon { :self |
 		self * system.floatEpsilon
 	}
@@ -831,12 +823,14 @@
 					let b = base % modulo;
 					let e = exponent;
 					let m = modulo;
-					{ e > 0L }.whileTrue {
+					{
+						e > 0L
+					}.whileTrue {
 						((e % 2L) = 1L).ifTrue {
 							r := (r * b) % m
 						};
 						b := (b * b) % m;
-						e := Integer((e / 2L).floor)
+						e := (e / 2L).floor
 					};
 					r
 				}

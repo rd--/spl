@@ -130,6 +130,10 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 		}
 	}
 
+	[factorialOrGamma, !] { :self |
+		self.factorial
+	}
+
 	floor { :self |
 		self
 	}
@@ -180,15 +184,64 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 		self
 	}
 
+	integerDigits { :self :base :numberOfDigits |
+		self.integerDigitsDirectForm(base, numberOfDigits)
+	}
+
 	integerDigits { :self :radix |
 		radix.isIntegerValuedNumber.if {
 			radix.isBetween(2L, 36L).if {
 				self.abs.integerString(radix).characters.digitValue
 			} {
-				SmallInteger(self).integerDigits(radix)
+				radix.caseOf(
+					[
+						-2L -> { self.negabinaryExpansion },
+						1L -> { self.unaryExpansion }
+					]
+				) {
+					integerDigitsDirectForm(self, radix)
+				}
 			}
 		} {
 			radix.adaptToIntegerAndApply(self, integerDigits/2)
+		}
+	}
+
+	integerDigits { :self |
+		self.integerDigits(10L)
+	}
+
+	integerDigitsDirectForm { :self :base |
+		let answer = [];
+		self.integerDigitsDirectFormReverseDo(base) { :each |
+			answer.addFirst!(each)
+		};
+		answer
+	}
+
+	integerDigitsDirectForm { :self :base :numDigits |
+		let answer = [];
+		self.integerDigitsDirectFormReverseDo(base, numDigits) { :each |
+			answer.addFirst!(each)
+		};
+		answer
+	}
+
+	integerDigitsDirectFormReverseDo { :self :base :aFunction/1 |
+		let x = self.abs;
+		{
+			x > 0L
+		}.whileTrue {
+			aFunction(x % base);
+			x := x // base
+		}
+	}
+
+	integerDigitsDirectFormReverseDo { :self :base :numberOfDigits :aFunction/1 |
+		let x = self.abs;
+		numberOfDigits.timesRepeat {
+			aFunction(x % base);
+			x := x // base
 		}
 	}
 
@@ -198,6 +251,10 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 		} {
 			self.abs.integerString(radix).size
 		}
+	}
+
+	integerLength { :self |
+		self.integerLength(10L)
 	}
 
 	integerLengthDirectForm { :self :radix |
@@ -249,6 +306,14 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 		} {
 			radix.adaptToIntegerAndApply(self, integerString/2)
 		}
+	}
+
+	integerString { :self |
+		self.integerString(10L)
+	}
+
+	isByte { :self |
+		self.isBetween(0L, 255L)
 	}
 
 	[isEqual, =] { :self :operand |
@@ -510,10 +575,6 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 		>
 	}
 
-	uncheckedInteger { :self |
-		self
-	}
-
 	uncheckedIntegerString { :self :radix |
 		<primitive:
 		return _self.toString(
@@ -560,7 +621,7 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 	[Integer, L, floatToInteger] { :self |
 		self.isFinite.if {
 			self.isSmallInteger.if {
-				self.uncheckedInteger
+				self.uncheckedFloatToInteger
 			} {
 				self.error('Integer: not SmallInteger')
 			}
@@ -569,7 +630,7 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 		}
 	}
 
-	uncheckedInteger { :self |
+	uncheckedFloatToInteger { :self |
 		<primitive:
 		return BigInt(_self);
 		>

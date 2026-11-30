@@ -264,7 +264,7 @@ Decimal : [Object, Store, Equal, Compare, Number] {
 
 	realDigits { :self |
 		self.isZero.if {
-			[List(self.scale + 1, 0L), 1L]
+			[List(self.scale + 1L, 0L), 1L]
 		} {
 			let u = self.unscaledInteger.abs;
 			[

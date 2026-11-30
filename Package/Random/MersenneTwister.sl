@@ -24,6 +24,10 @@ MersenneTwister : [Object, Equal, Iterator, RandomNumberGenerator, Stream] {
 		)
 	}
 
+}
+
++Float {
+
 	mt53RandomNumberGenerator { :self |
 		<primitive:
 		const mt = new sl.MersenneTwister(_self);

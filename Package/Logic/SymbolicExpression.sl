@@ -385,7 +385,7 @@ SymbolicExpression : [Object, Store, Number, SymbolicObject, SymbolicBoolean, Sy
 +String {
 
 	SymbolicExpression { :self :aList |
-		SymbolicExpression(self.Symbol, aList)
+		SymbolicExpression(Symbol(self), aList)
 	}
 
 	symbolicBinaryPrimitive { :self |

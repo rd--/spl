@@ -11,19 +11,19 @@ Convert an angle given in decimal degrees to _(degree, minute, second)_:
 
 ```
 >>> 20.5.dmsList
-[20 30 0]
+[20.0 30.0 0.0]
 
 >>> 51.00964.dmsList
-[51 0 34.704]
+[51.0 0.0 34.704]
 ```
 
 Canonicalize a Dms list:
 
 ```
->>> [11 -30 5].fromDms
+>>> [11L -30L 5L].fromDms
 7561/720
 
->>> [11 -30 5].dmsList
+>>> [11L -30L 5L].dmsList
 [10 30 5]
 ```
 

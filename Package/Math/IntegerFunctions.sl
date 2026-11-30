@@ -185,8 +185,8 @@
 				k > 1L
 			}
 		}.whileTrue {
-			1.toDo(k) { :i |
-				s[i].addAll!(s[s.size - i + 1])
+			1L.toDo(k) { :i |
+				s[i].addAll!(s[s.size - i + 1L])
 			};
 			s.removeLast!(k);
 			aFunction(s);
@@ -222,7 +222,7 @@
 		self.isByte.if {
 			self
 			.integerString(16L)
-			.padLeft([2], '0')
+			.padLeft([2L], '0')
 		} {
 			self.error(
 				'Float>>byteHexString: not a byte'
@@ -231,16 +231,16 @@
 	}
 
 	carryLessMultiplication { :m :n :b |
-		(b = 2).if {
+		(b = 2L).if {
 			let s = m.zero;
 			{
-				n > 0
+				n > 0L
 			}.whileTrue {
-				(1 = (n % 2)).ifTrue {
+				(1L = (n % 2L)).ifTrue {
 					s := bitXor(s, m)
 				};
-				n := floor(n / 2);
-				m := m * 2
+				n := floor(n / 2L);
+				m := m * 2L
 			};
 			s
 		} {
@@ -249,7 +249,7 @@
 	}
 
 	carryLessMultiplication { :m :n |
-		carryLessMultiplication(m, n, 2)
+		carryLessMultiplication(m, n, 2L)
 	}
 
 	carryLessPower { :n :m :b |
@@ -259,7 +259,7 @@
 	}
 
 	carryLessPower { :n :m |
-		carryLessPower(m, n, 2)
+		carryLessPower(m, n, 2L)
 	}
 
 	characterRange { :self :anInteger |
@@ -267,7 +267,7 @@
 	}
 
 	combinations { :n :m |
-		1.to(n).combinations(m)
+		1L.to(n).combinations(m)
 	}
 
 	commonResidue { :self :modulus |
@@ -308,7 +308,7 @@
 
 	digitCount { :n :b |
 		let digits = n.integerDigits(b);
-		(b - 1).toBy(0, -1).collect { :d |
+		(b - 1L).toBy(0L, -1L).collect { :d |
 			digits.count { :each |
 				each = d
 			}
@@ -316,7 +316,7 @@
 	}
 
 	digitCount { :n |
-		n.digitCount(10)
+		n.digitCount(10L)
 	}
 
 	digitProduct { :self :base |
@@ -324,7 +324,7 @@
 	}
 
 	digitProduct { :self |
-		self.digitProduct(10)
+		self.digitProduct(10L)
 	}
 
 	digitSum { :self :base |
@@ -332,7 +332,7 @@
 	}
 
 	digitSum { :self |
-		self.digitSum(10)
+		self.digitSum(10L)
 	}
 
 	digitalRoot { :x :b |
@@ -388,26 +388,28 @@
 
 	elementaryCellularAutomaton { :ruleNumber :initialState :stepLimit |
 		let stateSize = initialState.size;
-		let ruleTable = ruleNumber.integerDigits(2, 8);
-		let stepCount = 0;
+		let ruleTable = ruleNumber.integerDigits(2L, 8L);
+		let stepCount = 0L;
 		let answer = [initialState];
 		let previousState = initialState;
-		{ stepCount < stepLimit }.whileTrue {
-			let nextState = 1.toCollect(stateSize) { :i |
-				let j = [i - 1, i, i + 1];
-				let k = previousState.atAllWrap(j).fromDigits(2);
-				ruleTable[8 - k]
+		{
+			stepCount < stepLimit
+		}.whileTrue {
+			let nextState = 1L.toCollect(stateSize) { :i |
+				let j = [i - 1L, i, i + 1L];
+				let k = previousState.atAllWrap(j).fromDigits(2L);
+				ruleTable[8L - k]
 			};
 			answer.add!(nextState);
 			previousState := nextState;
-			stepCount := stepCount + 1
+			stepCount := stepCount + 1L
 		};
 		answer
 	}
 
 	euclideanAlgorithm { :a :b |
 		{
-			b != 0
+			b != 0L
 		}.whileTrue {
 			let t = b;
 			b := a % b;
@@ -418,13 +420,13 @@
 
 	euclidsFormula { :m :n :k |
 		let a = k * (m.square - n.square);
-		let b = k * 2 * m * n;
+		let b = k * 2L * m * n;
 		let c = k * (m.square + n.square);
 		[a, b, c]
 	}
 
 	euclidsFormula { :m :n |
-		euclidsFormula(m, n, 1)
+		euclidsFormula(m, n, 1L)
 	}
 
 	eulerPhi { :self |
@@ -465,19 +467,19 @@
 	}
 
 	evenPart { :n |
-		(n = 0).if {
-			1
+		(n = 0L).if {
+			1L
 		} {
-			2 ^ n.integerExponent(2)
+			2L ^ n.integerExponent(2L)
 		}
 	}
 
 	extendedEuclideanAlgorithm { :a :b |
 		let [r0, r] = [a, b];
-		let [s0, s] = [1, 0];
-		let [t0, t] = [0, 1];
+		let [s0, s] = [1L, 0L];
+		let [t0, t] = [0L, 1L];
 		{
-			r != 0
+			r != 0L
 		}.whileTrue {
 			let quotient = r0 // r;
 			[r0, r] := [r, r0 - (quotient * r)];
@@ -496,7 +498,7 @@
 	}
 
 	foldIndex { :self :size |
-		self.fold(1, size)
+		self.fold(1L, size)
 	}
 
 	gcd { :self :anInteger |
@@ -504,7 +506,7 @@
 			let a = self.abs;
 			let b = anInteger.abs;
 			{
-				b = 0
+				b = 0L
 			}.whileFalse {
 				let r = a % b;
 				a := b;
@@ -547,7 +549,7 @@
 	}
 
 	hexDigitCharacter { :self |
-		'0123456789ABCDEF'.at(self + 1)
+		'0123456789ABCDEF'.at(self + 1L)
 	}
 
 	inEnglishWords { :self |
@@ -565,29 +567,29 @@
 			' septendecillion', ' octodecillion',
 			' novemdecillion', ' vigintillion'
 		];
-		(self = 0).if {
+		(self = 0L).if {
 			'zero'
 		} {
 			let minus = '';
 			let num = self;
 			let answer = '';
-			let milCount = 1;
-			(self < 0).ifTrue {
+			let milCount = 1L;
+			(self < 0L).ifTrue {
 				minus := 'negative ';
 				num := self.negate
 			};
 			{
-				num > 0
+				num > 0L
 			}.whileTrue {
-				let three = (num % 1000).threeDigitName;
-				num := num // 1000;
+				let three = (num % 1000L).threeDigitName;
+				num := num // 1000L;
 				three.isEmpty.ifFalse {
 					answer.isEmpty.ifFalse {
 						answer := ', ' ++ answer
 					};
 					answer := three ++ mils[milCount] ++ answer
 				};
-				milCount := milCount + 1
+				milCount := milCount + 1L
 			};
 			minus ++ answer
 		}
@@ -633,7 +635,7 @@
 			a[k] := n - k + 1L;
 			aFunction(a);
 			{
-				a[1] = (n - k + 1L)
+				a[1L] = (n - k + 1L)
 			}.whileFalse {
 				let last = k;
 				{
@@ -642,7 +644,7 @@
 					last := last - 1L
 				};
 				let z = a[last];
-				a[last - 1] := a[last - 1] + 1L;
+				a[last - 1L] := a[last - 1L] + 1L;
 				a[last] := 1L;
 				a[k] := z - 1L;
 				aFunction(a)
@@ -677,7 +679,7 @@
 		a[k] := n;
 		aFunction(a);
 		{
-			a[1] = n
+			a[1L] = n
 		}.whileFalse {
 			let last = k;
 			{
@@ -686,7 +688,7 @@
 				last := last - 1L
 			};
 			let z = a[last];
-			a[last - 1] := a[last - 1] + 1L;
+			a[last - 1L] := a[last - 1L] + 1L;
 			a[last] := 0L;
 			a[k] := z - 1L;
 			aFunction(a)
@@ -701,26 +703,6 @@
 		integerConcatenation(m, n, 10L)
 	}
 
-	integerDigits { :self :base :numDigits |
-		let answer = [];
-		self.integerDigitsReverseDo(base, numDigits) { :each |
-			answer.addFirst!(each)
-		};
-		answer
-	}
-
-	integerDigits { :self |
-		self.integerDigits(10L)
-	}
-
-	integerDigitsReverseDo { :self :base :numberOfDigits :aFunction/1 |
-		let x = self.abs;
-		numberOfDigits.timesRepeat {
-			aFunction(x % base);
-			x := x // base
-		}
-	}
-
 	integerExponent { :n :b |
 		let answer = 0L;
 		{
@@ -729,10 +711,6 @@
 			answer := answer + 1L
 		};
 		answer
-	}
-
-	integerLength { :self |
-		self.integerLength(10L)
 	}
 
 	integerReverse { :self :base :length |
@@ -744,15 +722,11 @@
 	}
 
 	integerReverse { :self |
-		self.integerReverse(10)
-	}
-
-	integerString { :self |
-		self.integerString(10L)
+		self.integerReverse(10L)
 	}
 
 	isAbundantNumber { :n |
-		n.divisors.sum > (2 * n)
+		n.divisors.sum > (2L * n)
 	}
 
 	isAmicablePair { :m :n |
@@ -761,22 +735,16 @@
 		}
 	}
 
-	isByte { :self |
-		self.isIntegerValuedNumber & {
-			self.isBetween(0, 255)
-		}
-	}
-
 	isColossallyAbundantNumber { :n |
 		(n > 224403121196654400L).if {
 			n.error('isColossallyAbundantNumber: domain error')
 		} {
 			[
-				2, 6, 12, 60, 120,
-				360, 2520, 5040, 55440, 720720,
-				1441440, 4324320, 21621600, 367567200, 6983776800,
-				160626866400, 321253732800, 9316358251200, 288807105787200, 2021649740510400,
-				6064949221531200, 224403121196654400L
+				2L, 6L, 12L, 60L, 120L,
+				360L, 2520L, 5040L, 55440L, 720720L,
+				1441440L, 4324320L, 21621600L, 367567200L, 6983776800L,
+				160626866400L, 321253732800L, 9316358251200L, 288807105787200L, 2021649740510400L,
+				6064949221531200L, 224403121196654400L
 			].includes(n)
 		}
 	}
@@ -788,7 +756,7 @@
 
 	isCubeFree { :n |
 		let [_, d] = n.factorInteger.transpose;
-		d.max < 3
+		d.max < 3L
 	}
 
 	isCubicResidue { :q :p |
@@ -799,7 +767,7 @@
 	}
 
 	isDeficientNumber { :n |
-		n.divisors.sum < (2 * n)
+		n.divisors.sum < (2L * n)
 	}
 
 	isDyadicRational { :self |
@@ -820,28 +788,28 @@
 	}
 
 	isHappyNumber { :self |
-		self.perfectDigitalInvariantSequence(10, 2).last = 1
+		self.perfectDigitalInvariantSequence(10L, 2L).last = 1L
 	}
 
 	isHarmonicDivisorNumber { :n |
 		(
-			n * divisorSigma(0, n)
+			n * divisorSigma(0L, n)
 			/
-			divisorSigma(1, n)
+			divisorSigma(1L, n)
 		).isIntegerValuedNumber
 	}
 
 	isHighlyAbundantNumber { :n |
 		let k = n.divisors.sum;
-		1.to(n - 1).allSatisfy { :i |
+		1L.to(n - 1L).allSatisfy { :i |
 			k > i.divisors.sum
 		}
 	}
 
 	isHighlyCompositeNumber { :self |
-		let n = 0.divisorSigma(self);
-		1.to(self - 1).allSatisfy { :each |
-			n > 0.divisorSigma(each)
+		let n = 0L.divisorSigma(self);
+		1L.to(self - 1L).allSatisfy { :each |
+			n > 0L.divisorSigma(each)
 		}
 	}
 
@@ -860,7 +828,7 @@
 	}
 
 	isKaprekarNumber { :self |
-		self.isKaprekarNumber(10, 2)
+		self.isKaprekarNumber(10L, 2L)
 	}
 
 	isKeithNumber { :n :b |
@@ -877,7 +845,7 @@
 	}
 
 	isKeithNumber { :n |
-		n.isKeithNumber(10)
+		n.isKeithNumber(10L)
 	}
 
 	isNarcissisticNumber { :self :base |
@@ -886,7 +854,7 @@
 	}
 
 	isNarcissisticNumber { :self |
-		self.isNarcissisticNumber(10)
+		self.isNarcissisticNumber(10L)
 	}
 
 	isPalindrome { :self :base |
@@ -894,11 +862,11 @@
 	}
 
 	isPalindrome { :self |
-		self.isPalindrome(10)
+		self.isPalindrome(10L)
 	}
 
 	isPerfectCube { :n |
-		n.cubeRoot.isNearInteger(1E-14)
+		n.cubeRoot.isNearInteger(1.0E-14)
 	}
 
 	isPerfectDigitalInvariant { :self :base :power |
@@ -910,19 +878,19 @@
 	}
 
 	isPerfectPower { :self |
-		(self >= 4) & {
-			let alpha = self.factorInteger.column(2);
-			alpha.gcd > 1
+		(self >= 4L) & {
+			let alpha = self.factorInteger.column(2L);
+			alpha.gcd > 1L
 		}
 	}
 
 	isPerfectSquare { :self |
-		self.sqrt.isNearInteger(1E-14)
+		self.sqrt.isNearInteger(1.0E-14)
 	}
 
 	isPositiveOddInteger { :self |
 		self.isPositiveInteger & {
-			self % 2 = 1
+			self % 2L = 1L
 		}
 	}
 
@@ -935,7 +903,7 @@
 	isPrimitivePythagoreanTriple { :a :b :c |
 		[a, b, c].allSatisfy(isIntegerValuedNumber/1) & {
 			a.isCoprime(b) & {
-				[a, b].collect(isOdd/1).boole.sum = 1 & {
+				[a, b].collect(isOdd/1).boole.sum = 1L & {
 					(a.square + b.square) = c.square
 				}
 			}
@@ -948,7 +916,7 @@
 
 	isPronicNumber { :self |
 		let x = self.isqrt;
-		self = (x * (x + 1))
+		self = (x * (x + 1L))
 	}
 
 	isPseudoperfectNumber { :self |
@@ -985,11 +953,11 @@
 	}
 
 	isRegularNumber { :self |
-		self.primeLimit <= 5
+		self.primeLimit <= 5L
 	}
 
 	isRepeatingDecimal { :self |
-		self.decimalPeriod > 0
+		self.decimalPeriod > 0L
 	}
 
 	isRoughNumber { :self :k |
@@ -1000,7 +968,7 @@
 
 	isSinglyEven { :self |
 		self.isEven & {
-			self.divisible(4).not
+			self.divisible(4L).not
 		}
 	}
 
@@ -1010,7 +978,7 @@
 
 	isSphenicNumber { :self |
 		self.isSquareFree & {
-			self.isAlmostPrime(3)
+			self.isAlmostPrime(3L)
 		}
 	}
 
@@ -1024,9 +992,9 @@
 
 	isSumOfTwoSquares { :self |
 		self.factorInteger.select { :each |
-			(each[1] % 4) = 3
+			(each[1L] % 4L) = 3L
 		}.allSatisfy { :each |
-			each[2].isEven
+			each[2L].isEven
 		}
 	}
 
@@ -1036,41 +1004,41 @@
 	}
 
 	isSumProductNumber { :self |
-		self.isSumProductNumber(10)
+		self.isSumProductNumber(10L)
 	}
 
 	isSuperabundantNumber { :n |
 		let x = n.divisors.sum / n;
-		1.to(n - 1).allSatisfy { :k |
+		1L.to(n - 1L).allSatisfy { :k |
 			let y = k.divisors.sum / k;
 			x > y
 		}
 	}
 
 	isSuperiorHighlyCompositeNumber { :n |
-		(n > 6064949221531200).if {
+		(n > 6064949221531200L).if {
 			n.error('isSuperiorHighlyCompositeNumber: domain error')
 		} {
 			[
-				2, 6, 12, 60, 120,
-				360, 2520, 5040, 55440, 720720,
-				1441440, 4324320, 21621600, 367567200, 6983776800,
-				13967553600, 321253732800, 2248776129600, 65214507758400, 195643523275200,
-				6064949221531200
+				2L, 6L, 12L, 60L, 120L,
+				360L, 2520L, 5040L, 55440L, 720720L,
+				1441440L, 4324320L, 21621600L, 367567200L, 6983776800L,
+				13967553600L, 321253732800L, 2248776129600L, 65214507758400L, 195643523275200L,
+				6064949221531200L
 			].includes(n)
 		}
 	}
 
 	isSuperparticular { :self |
-		self = 2
+		self = 2L
 	}
 
 	isTerminatingDecimal { :self |
-		self.decimalPeriod = 0
+		self.decimalPeriod = 0L
 	}
 
 	isTriangularNumber { :self |
-		(self * 8 + 1).isSquare
+		(self * 8L + 1L).isSquare
 	}
 
 	isUnhappyNumber { :self |
@@ -1089,7 +1057,7 @@
 				1L
 			} {
 				m.factorInteger.collect { :each |
-					n.legendreSymbol(each[1]) ^ each[2]
+					n.legendreSymbol(each[1L]) ^ each[2L]
 				}.product
 			}
 		} {
@@ -1117,23 +1085,27 @@
 				a.isEven.if {
 					0L
 				} {
-					let r = a % 8;
-					(r = 1 | { r = 7 }).if {
-						a.kroneckerSymbol(b // 2)
+					let r = a % 8L;
+					(
+						r = 1L | {
+							r = 7L
+						}
+					).if {
+						a.kroneckerSymbol(b // 2L)
 					} {
-						0  - a.kroneckerSymbol(b // 2)
+						0L - a.kroneckerSymbol(b // 2L)
 					}
 				}
 			}
 		} {
 			b.isNegative.if {
 				a.isNegative.if {
-					0 - a.kroneckerSymbol(0 - b)
+					0L - a.kroneckerSymbol(0L - b)
 				} {
-					a.kroneckerSymbol(0 - b)
+					a.kroneckerSymbol(0L - b)
 				}
 			} {
-				Integer((a.abs = 1).boole)
+				(a.abs = 1L).boole
 			}
 		}
 	}
@@ -1199,14 +1171,13 @@
 		x.multiplicativeDigitalRoot(10L)
 	}
 
-	multiplicativeOrder { :k :n :r |
-		k := Integer(k);
+	multiplicativeOrder { :k Integer :n :r |
 		r := r % n;
-		(n = 1).if {
+		(n = 1L).if {
 			1L
 		} {
 			k.isCoprime(n).if {
-				let m = k.one;
+				let m = 1L;
 				{
 					r.includes(k ^ m % n)
 				}.whileFalse {
@@ -1248,7 +1219,7 @@
 		let b = a.log(4.0) + 2.0;
 		let c = (4.0 ^ b.floorFloat) - 1.0;
 		let d = c / 3.0 * 2.0;
-		(n + d).bitXor(d).integerDigits(2L)
+		(n + d).bitXor(d).L.integerDigits(2L)
 	}
 
 	numberDigit { :x :n :b |
@@ -1314,25 +1285,27 @@
 	}
 
 	oddPart { :n |
-		(n = 0).if {
-			0
+		(n = 0L).if {
+			0L
 		} {
-			n / (2 ^ n.integerExponent(2))
+			n / (2L ^ n.integerExponent(2L))
 		}
 	}
 
 	onesComplement { :self :wordSize |
 		let a = self.twosComplement(wordSize);
-		(a < 0).if {
-			a + 1
+		(a < 0L).if {
+			a + 1L
 		} {
 			a
 		}
 	}
 
 	perfectDigitalInvariantFunction { :self :base :power |
-		let sum = 0;
-		{ self > 0 }.whileTrue {
+		let sum = 0L;
+		{
+			self > 0L
+		}.whileTrue {
 			sum := sum + ((self % base) ^ power);
 			self := self // base
 		};
@@ -1350,13 +1323,13 @@
 
 	perfectNumber { :n |
 		[
-			6,
-			28,
-			496,
-			8128,
-			33550336,
-			8589869056,
-			137438691328,
+			6L,
+			28L,
+			496L,
+			8128L,
+			33550336L,
+			8589869056L,
+			137438691328L,
 			2305843008139952128L,
 			2658455991569831744654692615953842176L,
 			191561942608236107294793378084303638130997321548169216L
@@ -1389,25 +1362,29 @@
 	}
 
 	primitivePythagoreanTriples { :k |
-		let m = (2 * k) + 1;
-		let n = (2 * (k ^ 2)) + m;
-		let t = [[3, 4, 5]];
-		let i = 4;
-		let j = 5;
+		let m = (2L * k) + 1L;
+		let n = (2L * (k ^ 2L)) + m;
+		let t = [[3L, 4L, 5L]];
+		let i = 4L;
+		let j = 5L;
 		{
 			i < n
 		}.whileTrue {
-			(gcd(i, j) = 1).ifTrue {
-				let h = sqrt((i ^ 2) + (j ^ 2));
-				(h.isIntegerValuedNumber & { j < n }).ifTrue {
-					t.add!([i, j, h])
+			(gcd(i, j) = 1L).ifTrue {
+				let h = sqrt((i ^ 2L) + (j ^ 2L));
+				(
+					h.isIntegerValuedNumber & {
+						j < n
+					}
+				).ifTrue {
+					t.add!([i, j, h.L])
 				}
 			};
 			(j < n).if {
-				j := j + 2
+				j := j + 2L
 			} {
-				i := i + 1;
-				j := i + 1
+				i := i + 1L;
+				j := i + 1L
 			}
 		};
 		t.select { :p |
@@ -1416,17 +1393,17 @@
 	}
 
 	printStringHexadecimal { :self |
-		self.radixString(16)
+		self.radixString(16L)
 	}
 
 	quadraticNonresidues { :p |
-		2.to(p - 1).reject { :q |
+		2L.to(p - 1L).reject { :q |
 			isQuadraticResidue(q, p)
 		}
 	}
 
 	quadraticResidues { :p |
-		1.to(p - 1).select { :q |
+		1L.to(p - 1L).select { :q |
 			isQuadraticResidue(q, p)
 		}
 	}
@@ -1441,33 +1418,33 @@
 	}
 
 	ramanujansSum { :q :n |
-		1.to(q).sum { :a |
-			(a.gcd(q) = 1).if {
+		1L.to(q).sum { :a |
+			(a.gcd(q) = 1L).if {
 				(2I.pi * (a / q) * n).exp
 			} {
-				0
+				0J0
 			}
 		}.real.round
 	}
 
 	reducedResidueSystem { :self |
-		0.to(self - 1).select { :each |
+		0L.to(self - 1L).select { :each |
 			each.isCoprime(self)
 		}
 	}
 
 	romanDigitsForOn { :self :digits :base :aCollection |
-		let n = self % (base * 10) // base;
-		(n = 9).if {
+		let n = self % (base * 10L) // base;
+		(n = 9L).if {
 			aCollection.addAll!([digits.last, digits.first])
 		} {
-			(n = 4).if {
+			(n = 4L).if {
 				aCollection.addAll!([digits.last, digits.second])
 			} {
-				(n > 4).ifTrue {
+				(n > 4L).ifTrue {
 					aCollection.add!(digits.second)
 				};
-				(n % 5).timesRepeat {
+				(n % 5L).timesRepeat {
 					aCollection.add!(digits.last)
 				}
 			}
@@ -1481,12 +1458,12 @@
 		} {
 			self
 		};
-		(integer // 1000).timesRepeat {
+		(integer // 1000L).timesRepeat {
 			aCollection.add!('M'.asciiValue)
 		};
-		integer.romanDigitsForOn('MDC'.asciiByteArray, 100, aCollection);
-		integer.romanDigitsForOn('CLX'.asciiByteArray, 10, aCollection);
-		integer.romanDigitsForOn('XVI'.asciiByteArray, 1, aCollection)
+		integer.romanDigitsForOn('MDC'.asciiByteArray, 100L, aCollection);
+		integer.romanDigitsForOn('CLX'.asciiByteArray, 10L, aCollection);
+		integer.romanDigitsForOn('XVI'.asciiByteArray, 1L, aCollection)
 	}
 
 	romanNumeral { :self |
@@ -1508,7 +1485,7 @@
 	}
 
 	rulerFunction { :n |
-		(2 * n).integerExponent(2)
+		(2L * n).integerExponent(2L)
 	}
 
 	signedGcd { :self :aNumber |
@@ -1537,41 +1514,41 @@
 
 	squareFreePart { :n |
 		let [p, e] = n.factorInteger.transpose;
-		(p ^ (e % 2)).product
+		(p ^ (e % 2L)).product
 	}
 
 	squarePyramidalNumber { :n |
-		(n * (n + 1) * ((2 * n) + 1)) / 6
+		(n * (n + 1L) * ((2L * n) + 1L)) // 6L
 	}
 
 	squaresR { :d :n |
-		(n = 0).if {
-			1
+		(n = 0L).if {
+			1L
 		} {
 			d.caseOf(
 				[
-					1 -> {
-						n.sqrt.isIntegerValuedNumber.boole * 2
+					1L -> {
+						n.sqrt.isIntegerValuedNumber.boole * 2L
 					},
-					2 -> {
+					2L -> {
 						let f = { :c |
 							n.divisors.count { :x |
-								(x % 4) = c
+								(x % 4L) = c
 							}
 						};
-						4 * (f(1) - f(3))
+						4L * (f(1L) - f(3L))
 					},
-					3 -> {
-						let m = n.integerSquareRoot + 1;
-						2.squaresR(n) + (
-							1:m.sum { :k |
-								2.squaresR(n - (k ^ 2))
-							} << 1
+					3L -> {
+						let m = n.integerSquareRoot + 1L;
+						2L.squaresR(n) + (
+							1L:m.sum { :k |
+								2L.squaresR(n - (k ^ 2L))
+							} << 1L
 						)
 					},
-					4 -> {
-						8 * n.divisors.select { :x |
-							x.divisible(4).not
+					4L -> {
+						8L * n.divisors.select { :x |
+							x.divisible(4L).not
 						}.sum
 					}
 				]
@@ -1586,14 +1563,14 @@
 	}
 
 	ternaryExpansion { :n |
-		n.integerDigits(3)
+		n.integerDigits(3L)
 	}
 
 	theodorusSpiral { :n |
 		let theta = 0;
-		1.toCollect(n) { :i |
-			let p = [i.sqrt theta];
-			theta := theta + (1 / i.sqrt).arcTan;
+		1.0.toCollect(n) { :i |
+			let p = [i.sqrt, theta];
+			theta := theta + (1.0 / i.sqrt).arcTan;
 			p.fromPolarCoordinates
 		}
 	}
@@ -1611,22 +1588,22 @@
 		];
 		withReturn { :return/1 |
 			let answer = nil;
-			(self = 0).ifTrue {
+			(self = 0L).ifTrue {
 				''.return
 			};
-			(self > 99).ifTrue {
-				answer := (units[self // 100]) ++' hundred';
-				((self % 100) = 0).ifFalse {
-					answer := answer ++ ' ' ++ (self % 100).threeDigitName
+			(self > 99L).ifTrue {
+				answer := (units[self // 100L]) ++' hundred';
+				((self % 100L) = 0).ifFalse {
+					answer := answer ++ ' ' ++ (self % 100L).threeDigitName
 				};
 				answer.return
 			};
-			(self < 20).ifTrue {
+			(self < 20L).ifTrue {
 				units[self].return
 			};
-			answer := decades[self // 10 - 1];
-			((self % 10) = 0).ifFalse {
-				answer := answer ++ '-' ++ (units[self % 10])
+			answer := decades[self // 10L - 1L];
+			((self % 10L) = 0L).ifFalse {
+				answer := answer ++ '-' ++ (units[self % 10L])
 			};
 			answer.return
 		}
@@ -1635,10 +1612,10 @@
 	timesRepeat { :self :aFunction/0 |
 		let remaining = self;
 		{
-			remaining > 0
+			remaining > 0L
 		}.whileTrue {
 			aFunction();
-			remaining := remaining - 1
+			remaining := remaining - 1L
 		}
 	}
 
@@ -1725,11 +1702,11 @@
 	}
 
 	twosComplementBitwise { :self :wordSize |
-		let bitMask = (1 << wordSize) - 1;
-		let signBit = 1 << (wordSize - 1);
+		let bitMask = (1L << wordSize) - 1L;
+		let signBit = 1L << (wordSize - 1L);
 		let n = self.bitAnd(bitMask);
-		(n.bitAnd(signBit) != 0).if {
-			n - (1 << wordSize)
+		(n.bitAnd(signBit) != 0L).if {
+			n - (1L << wordSize)
 		} {
 			n
 		}
@@ -1737,7 +1714,7 @@
 
 	unaryExpansion { :self |
 		self.isPositiveInteger.if {
-			List(self, 1)
+			List(self, 1L)
 		} {
 			self.error('unaryExpansion')
 		}
@@ -1770,33 +1747,37 @@
 	}
 
 	unitaryPhi { :n |
-		(n = 1).if {
-			1
+		(n = 1L).if {
+			1L
 		} {
 			n.factorInteger.product { :x |
 				let [p, e] = x;
-				p ^ e - 1
+				p ^ e - 1L
 			}
 		}
 	}
 
 	unusedIntegerSquareRoot { :self |
-		(self < 0).if {
+		(self < 0L).if {
 			self.error('integerSquareRoot: negative')
 		} {
 			let x = self;
 			let z = self;
 			let r = self.zero;
 			let q = self.one;
-			{ q <= x }.whileTrue {
-				q := q.bitShiftLeft(2)
+			{
+				q <= x
+			}.whileTrue {
+				q := q.bitShiftLeft(2L)
 			};
-			{ q > 1 }.whileTrue {
+			{
+				q > 1L
+			}.whileTrue {
 				let t = x - r;
-				q := q.bitShiftRight(2);
+				q := q.bitShiftRight(2L);
 				t := t - q;
-				r := r.bitShiftRight(1);
-				(t >= 0).ifTrue {
+				r := r.bitShiftRight(1L);
+				(t >= 0L).ifTrue {
 					x := t;
 					r := r + q
 				}
@@ -1886,61 +1867,61 @@
 	figurateNumber { :self |
 		self.caseOf(
 			[
-				'Triangular' -> { 3.polygonalNumber },
-				'Square' -> { 4.polygonalNumber },
-				'Pentagonal' -> { 5.polygonalNumber },
-				'Hexagonal' -> { 6.polygonalNumber },
-				'Heptagonal' -> { 7.polygonalNumber },
-				'Octagonal' -> { 8.polygonalNumber },
-				'Enneagonal' -> { 9.polygonalNumber },
-				'Decagonal' ->  { 10.polygonalNumber },
-				'Hendecagonal' -> { 11.polygonalNumber },
-				'Dodecagonal' -> { 12.polygonalNumber },
-				'Tridecagonal' -> { 13.polygonalNumber },
-				'Tetradecagonal' -> { 14.polygonalNumber },
-				'Pentadecagonal' -> { 15.polygonalNumber },
-				'Hexadecagonal' -> { 16.polygonalNumber },
+				'Triangular' -> { 3L.polygonalNumber },
+				'Square' -> { 4L.polygonalNumber },
+				'Pentagonal' -> { 5L.polygonalNumber },
+				'Hexagonal' -> { 6L.polygonalNumber },
+				'Heptagonal' -> { 7L.polygonalNumber },
+				'Octagonal' -> { 8L.polygonalNumber },
+				'Enneagonal' -> { 9L.polygonalNumber },
+				'Decagonal' ->  { 10L.polygonalNumber },
+				'Hendecagonal' -> { 11L.polygonalNumber },
+				'Dodecagonal' -> { 12L.polygonalNumber },
+				'Tridecagonal' -> { 13L.polygonalNumber },
+				'Tetradecagonal' -> { 14L.polygonalNumber },
+				'Pentadecagonal' -> { 15L.polygonalNumber },
+				'Hexadecagonal' -> { 16L.polygonalNumber },
 				'CenteredDodecahedral' -> {
 					{ :n |
-						(2 * n + 1) * (5 * (n ^ 2) + (5 * n) + 1)
+						(2L * n + 1L) * (5L * (n ^ 2L) + (5L * n) + 1L)
 					}
 				},
 				'CenteredOctahedral' -> {
 					{ :n |
-						let a = 4 * (n ^ 3);
-						let b = -6 * (n ^ 2);
-						let c = 8 * n;
-						(a + b + c - 3) / 3
+						let a = 4L * (n ^ 3L);
+						let b = -6L * (n ^ 2L);
+						let c = 8L * n;
+						(a + b + c - 3L) // 3L
 					}
 				},
 				'Dodecahedral' -> {
 					{ :n |
-						n * (3 * n - 1) * (3 * n - 2) / 2
+						n * (3 * n - 1L) * (3 * n - 2L) // 2L
 					}
 				},
 				'Icosahedral' -> {
 					{ :n |
-						n * (5 * (n ^ 2) - (5 * n) + 2) / 2
+						n * (5L * (n ^ 2L) - (5L * n) + 2L) // 2L
 					}
 				},
 				'Octahedral' -> {
 					{ :n |
-						(2 * (n ^ 3) + n) / 3
+						(2L * (n ^ 3L) + n) // 3L
 					}
 				},
 				'RhombicDodecahedral' -> {
 					{ :n |
-						(n ^ 4) - ((n - 1) ^ 4)
+						(n ^ 4L) - ((n - 1L) ^ 4)
 					}
 				},
 				'Tetrahedral' -> {
 					{ :n |
-						n * (n + 1) * (n + 2) / 6
+						n * (n + 1L) * (n + 2L) // 6
 					}
 				},
 				'TruncatedOctahedral' -> {
 					{ :n |
-						(16 * (n ^ 3)) - (33 * (n ^ 2)) + (24 * n) - 6
+						(16L * (n ^ 3L)) - (33L * (n ^ 2L)) + (24L * n) - 6L
 					}
 				}
 			]

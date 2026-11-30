@@ -8,7 +8,7 @@ Answer the Lambert W function, also called the ω function or product logarithm.
 >>> 2.5.lambertW
 0.958586
 
->>> (1 / 3).lambertW
+>>> (1.0 / 3.0).lambertW
 0.257628
 
 >>> (7 / 3).lambertW

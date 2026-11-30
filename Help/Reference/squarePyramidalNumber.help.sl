@@ -10,7 +10,7 @@ threads over lists,
 OEIS [A000330](https://oeis.org/A000330):
 
 ```
->>> 0:27.squarePyramidalNumber
+>>> 0L:27L.squarePyramidalNumber
 [
 	   0    1    5   14   30
 	  55   91  140  204  285

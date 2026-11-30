@@ -467,7 +467,7 @@ const asSl: ohm.ActionDict<string> = {
 		const iValue = parseInt(sStr + iStr);
 		if (Number.isSafeInteger(iValue)) {
 			/* SmallInteger: Integer | Float */
-			return `${sStr + iStr}.0`;
+			return `${sStr + iStr}L`;
 		} else {
 			throw new Error('smallIntegerLiteral: not small integer: ' + iValue);
 		}

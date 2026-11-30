@@ -57,6 +57,6 @@ true
 
 * * *
 
-See also: AxonometricProjection, BivariatePolynomial, Function, ColourGradient, Piecewise, UnivariatePolynomial
+See also: AxonometricProjection, BivariatePolynomial, ColourGradient, Function, Piecewise, UnivariatePolynomial
 
 Guides: Function Functions

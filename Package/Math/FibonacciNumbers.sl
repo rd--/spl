@@ -133,6 +133,12 @@
 		(phi ^ self) + (self.pi.cos * (phi ^ self.negate))
 	}
 
+	pellNumber { :self |
+		let n = Float(self);
+		let x = 2.0.sqrt;
+		((((1.0 + x) ^ n) - ((1.0 - x) ^ n)) / (2.0 * x)).real
+	}
+
 }
 
 +[Integer, @SmallInteger] {
@@ -244,12 +250,6 @@
 
 	pellLucasSequence { :self |
 		[2L 1L].linearRecurrence([2L 2L], self)
-	}
-
-	pellNumber { :self |
-		let n = self;
-		let x = 2.sqrt;
-		((((1 + x) ^ n) - ((1 - x) ^ n)) / (2 * x)).real
 	}
 
 	pellSequence { :self |

@@ -68,19 +68,23 @@ AxonometricProjection : [Object, Equal] {
 +String {
 
 	namedAxonometricProjection { :self :alpha |
-		self.caseOf([
-			'CabinetOblique' -> { AxonometricProjection(alpha, 0, 0, 1 / 2, 1, 1) }
-		]) {
+		self.caseOf(
+			[
+				'CabinetOblique' -> { AxonometricProjection(alpha, 0.0, 0.0, 0.5, 1.0, 1.0) }
+			]
+		) {
 			self.error('namedAxonometricProjection: alpha')
 		}
 	}
 
 	namedAxonometricProjection { :self |
-		self.caseOf([
-			'CavalierOblique' -> { AxonometricProjection(1/4.pi, 0, 0, 1, 1, 1) },
-			'Isometric' -> { AxonometricProjection(1/6.pi, 0, 1/6.pi, 1, 1, 1) },
-			'Planometric' -> { AxonometricProjection(1/5.pi, 0, 1/4.pi, 1, 1, 1) }
-		]) {
+		self.caseOf(
+			[
+				'CavalierOblique' -> { AxonometricProjection(1/4.pi, 0.0, 0.0, 1.0, 1.0, 1.0) },
+				'Isometric' -> { AxonometricProjection(1/6.pi, 0.0, 1/6.pi, 1.0, 1.0, 1.0) },
+				'Planometric' -> { AxonometricProjection(1/5.pi, 0.0, 1/4.pi, 1.0, 1.0, 1.0) }
+			]
+		) {
 			self.error('namedAxonometricProjection')
 		}
 	}

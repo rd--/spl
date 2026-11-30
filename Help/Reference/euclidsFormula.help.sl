@@ -8,26 +8,27 @@ If _m_ and _n_ are coprime the answer is a primitive Pythagorean triple.
 The archetypal Pythagorean triple:
 
 ```
->>> euclidsFormula(2, 1)
+>>> euclidsFormula(2L, 1L)
 [3 4 5]
 ```
 
 A non-primitive triple:
 
 ```
->>> euclidsFormula(3, 1)
+>>> euclidsFormula(3L, 1L)
 [8 6 10]
 
->>> euclidsFormula(3, 1) / 2
+>>> euclidsFormula(3L, 1L) // 2
 [4 3 5]
 ```
 
-If _m_ and _n_ are consecutive Pell numbers, _a_ and _b_ will differ by one:
+If _m_ and _n_ are consecutive Pell numbers,
+_a_ and _b_ will differ by one:
 
 ```
->>> 2:10.collect { :i |
->>> 	let m = i.pellNumber;
->>> 	let n = (i - 1).pellNumber;
+>>> 2L:10L.collect { :i |
+>>> 	let m = i.pellNumber.round;
+>>> 	let n = (i - 1L).pellNumber.round;
 >>> 	euclidsFormula(m, n)
 >>> }
 [

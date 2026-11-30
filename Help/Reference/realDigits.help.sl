@@ -8,18 +8,18 @@ together with the number of digits that are to the left of the decimal point.
 Answer list of digits and exponent:
 
 ```
->>> 123.55555.realDigits(10, 10)
+>>> 123.55555.realDigits(10L, 10L)
 [[1 2 3 5 5 5 5 5 0 0], 3]
 
 >>> 123.4567890123456
->>> .realDigits(10, 16)
+>>> .realDigits(10L, 16L)
 [[1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6], 3]
 ```
 
 Sign is ignored:
 
 ```
->>> -3.141.realDigits(10, 4)
+>>> -3.141.realDigits(10L, 4L)
 [[3 1 4 1], 1]
 
 >>> -3.141D.realDigits(10L, 4)
@@ -44,7 +44,7 @@ Digits of π in base ten:
 At `Fraction`:
 
 ```
->>> 3/7.realDigits(10, 12)
+>>> 3/7.realDigits(10L, 12L)
 [[4 2 8 5 7 1 4 2 8 5 7 1], 0]
 
 >>> 3/7.decimalPeriod
@@ -54,7 +54,7 @@ At `Fraction`:
 Digits of 19/7 in base ten:
 
 ```
->>> 19/7.realDigits(10, 15)
+>>> 19/7.realDigits(10L, 15L)
 [[2 7 1 4 2 8 5 7 1 4 2 8 5 7 1], 1]
 
 >>> 19/7.decimalPeriod
@@ -67,13 +67,13 @@ At `Decimal`:
 >>> 3.14159D.realDigits
 [[3 1 4 1 5 9], 1]
 
->>> 3.14159.realDigits(10, 6)
+>>> 3.14159.realDigits(10L, 6L)
 [[3 1 4 1 5 9], 1]
 
 >>> 0.00100D.realDigits
 [[1 0 0], -2]
 
->>> 0.00100.realDigits(10, 3)
+>>> 0.00100.realDigits(10L, 3L)
 [[1 0 0], -2]
 ```
 

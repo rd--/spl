@@ -8,14 +8,14 @@ using the specified character _encoding_.
 Space character:
 
 ```
->>> [32].fromCharacterCode('Ascii')
+>>> [32L].fromCharacterCode('Ascii')
 ' '
 ```
 
 A `String` consisting of the sequence of characters with codes 97, 98, and 99:
 
 ```
->>> [97 98 99]
+>>> [97L 98L 99L]
 >>> .fromCharacterCode('Ascii')
 'abc'
 ```
@@ -23,7 +23,7 @@ A `String` consisting of the sequence of characters with codes 97, 98, and 99:
 A `List` of `Strings`:
 
 ```
->>> [97 98 99; 100 101 102]
+>>> [97L 98L 99L; 100L 101L 102L]
 >>> .fromCharacterCode('Ascii')
 ['abc' 'def']
 ```
@@ -31,7 +31,7 @@ A `List` of `Strings`:
 Non-Ascii characters:
 
 ```
->>> [225 226 227]
+>>> [225L 226L 227L]
 >>> .fromCharacterCode('Utf16')
 'áâã'
 

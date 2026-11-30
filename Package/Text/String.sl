@@ -1247,11 +1247,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 }
 
-+[Integer, @SmallInteger] {
-
-	emptyString { :self |
-		String(self, ' ')
-	}
++[Float, Integer] {
 
 	fromCharacterCode { :self :encoding |
 		[self].fromCharacterCode(encoding)
@@ -1271,7 +1267,15 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	isUtf16SurrogateCodePoint { :self |
 		/* 0xD800 = 55296, 0xDfFF = 57343 */
-		self.isBetween(55296, 57343)
+		self.isBetween(55296L, 57343L)
+	}
+
+}
+
++[Integer, @SmallInteger] {
+
+	emptyString { :self |
+		String(self, ' ')
 	}
 
 	repeatCharacter { :self :letter |

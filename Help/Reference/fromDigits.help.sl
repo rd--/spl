@@ -187,8 +187,8 @@ Nine written in base _10-n_,
 OEIS [A001731](https://oeis.org/A001731):
 
 ```
->>> 10:1:-1.collect { :n |
->>> 	9.integerDigits(n)
+>>> 10L:1L:-1L.collect { :n |
+>>> 	9L.integerDigits(n)
 >>> 	.fromDigits
 >>> }
 [9 10 11 12 13 14 21 100 1001 111111111]

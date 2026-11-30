@@ -10,8 +10,8 @@ it has a pseudo-type predicate `isSmallInteger`.
 At `Float`:
 
 ```
->>> SmallInteger(23)
-23
+>>> SmallInteger(23.0)
+23.0
 ```
 
 It is an error if the value is not an integer:
@@ -36,7 +36,7 @@ At `Integer`:
 
 ```
 >>> SmallInteger(8388608L)
-8388608
+8388608.0
 ```
 
 It is an error if the value is cannot be represented as a small integer:
@@ -146,7 +146,6 @@ Types implementing `SmallInteger`:
 >>> .traitTypes('@SmallInteger')
 >>> .sort!
 [
-	'Float'
 ]
 ```
 

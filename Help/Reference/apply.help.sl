@@ -76,7 +76,7 @@ This mode is off by default.
 
 See also: Association, Function, $, also, applyWithReturn, cull, identity, in, nullaryApply, with
 
-Guides: Function Functions, Dictionary Functions
+Guides: Dictionary Functions, Function Functions
 
 References:
 _Smalltalk_

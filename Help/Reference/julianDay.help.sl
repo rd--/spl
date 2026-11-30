@@ -12,9 +12,12 @@ in the proleptic Gregorian calendar:
 ```
 >>> Date(-4713, 11, 24)
 >>> .julianDay
-0
+0L
 
->>> 0.fromJulianDay
+>>> 0L.julianDayToGregorian
+[-4713L 11L 24L]
+
+>>> 0L.fromJulianDay
 Date(-4713, 11, 24)
 
 >>> Date(-4713, 11, 24)

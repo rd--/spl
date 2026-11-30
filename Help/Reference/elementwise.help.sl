@@ -80,7 +80,7 @@ If any of the lists contains sublists,
 
 See also: adaptToCollectionAndApply, withCollect, withWithCollect
 
-Guides: Function Functions, Elementwise Functions
+Guides: Elementwise Functions, Function Functions
 
 References:
 _Mathematica_

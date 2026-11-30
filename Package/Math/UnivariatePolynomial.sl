@@ -426,7 +426,7 @@ UnivariatePolynomial : [Object, Copy, Store, Equal] {
 	}
 
 	cardanosAlgorithm { :a Float :b Float :c Float :d Float |
-		uncheckedcardanosAlgorithm(a, b, c, d)
+		uncheckedCardanosAlgorithm(a, b, c, d)
 	}
 
 	chebyshevPolynomial { :self :kind |
@@ -471,7 +471,11 @@ UnivariatePolynomial : [Object, Copy, Store, Equal] {
 		}
 	}
 
-	uncheckedcardanosAlgorithm { :a :b :c :d |
+}
+
++Float {
+
+	uncheckedCardanosAlgorithm { :a :b :c :d |
 		<primitive:
 		/* https://www.mosismath.com/Cardano/Cardano.html */
 		function xroot(a, x) {

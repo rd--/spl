@@ -23,6 +23,10 @@ TemporalData : [Object, Equal] {
 		self.valueList.collect(size/1).sum
 	}
 
+	denseScatterPlot { :self |
+		self.pathList.catenate.denseScatterPlot
+	}
+
 	discretePlot { :self |
 		self.pathList.discretePlot
 	}
@@ -67,10 +71,6 @@ TemporalData : [Object, Equal] {
 		} {
 			self.error('resample: size mismatch')
 		}
-	}
-
-	denseScatterPlot { :self |
-		self.pathList.catenate.denseScatterPlot
 	}
 
 	scatterPlot { :self |

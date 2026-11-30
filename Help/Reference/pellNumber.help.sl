@@ -9,7 +9,7 @@ First few terms,
 OEIS [A000129](https://oeis.org/A000129):
 
 ```
->>> 0:9.collect(pellNumber/1)
+>>> 0L:9L.collect(pellNumber/1)
 [0 1 2 5 12 29 70 169 408 985]
 ```
 
@@ -25,13 +25,13 @@ Approximations of the square root of two:
 ```
 >>> let f = { :n |
 >>> 	let p = n.pellNumber;
->>> 	let q = (n - 1).pellNumber;
+>>> 	let q = (n - 1L).pellNumber;
 >>> 	(q + p) / p
 >>> };
->>> 1:7.collect(f/1)
+>>> 1L:7L.collect(f/1)
 [1 1.5 1.4 1.4167 1.4138 1.4143 1.4142]
 
->>> 2.sqrt
+>>> 2.0.sqrt
 1.4142
 ```
 
@@ -41,10 +41,10 @@ Pell numbers can be used to form Pythagorean triples:
 >>> let p = { :x |
 >>> 	x.pellNumber.round
 >>> };
->>> let n = 7;
->>> let a = 2 * p(n) * p(n + 1);
->>> let b = (p(n + 1) ^ 2) - (p(n) ^ 2);
->>> let c = p((2 * n) + 1);
+>>> let n = 7L;
+>>> let a = 2L * p(n) * p(n + 1L);
+>>> let b = (p(n + 1L) ^ 2L) - (p(n) ^ 2L);
+>>> let c = p((2L * n) + 1L);
 >>> (a, b, c, isPythagoreanTriple(a, b, c))
 (137904, 137903, 195025, true)
 ```
@@ -52,7 +52,9 @@ Pell numbers can be used to form Pythagorean triples:
 Plot over a subset of the reals:
 
 ~~~spl svg=A
-(-2.0 -- 2.0).functionPlot(pellNumber/1)
+(-2.0 -- 2.0).functionPlot(
+	pellNumber/1
+)
 ~~~
 
 ![](Help/Image/pellNumber-A.svg)

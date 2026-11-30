@@ -39,15 +39,15 @@ Answer the inverse "error function" obtained as the solution for _z_ in _s = erf
 Threads over lists:
 
 ```
->>> (1 / [2 3 4 5]).inverseErf
+>>> (1.0 / [2.0 3.0 4.0 5.0]).inverseErf
 [0.47694 0.30457 0.22531 0.17914]
 
 >>> [0.47694 0.30457 0.22531 0.17914].erf
 (1 / [2 3 4 5])
 
->>> [0 -0.5; 0.9 -0.2].inverseErf
+>>> [0.0 -0.5; 0.9 -0.2].inverseErf
 [
-	0       -0.47694;
+	0.0     -0.47694;
 	1.16309 -0.17914
 ]
 ```
@@ -55,11 +55,11 @@ Threads over lists:
 At `one` and `zero` and negative `one`:
 
 ```
->>> [-1 0 1].inverseErf
-[-Infinity 0 Infinity]
+>>> [-1.0 0.0 1.0].inverseErf
+[-Infinity 0.0 Infinity]
 
->>> [-Infinity 0 Infinity].erf
-[-1 0 1]
+>>> [-Infinity 0.0 Infinity].erf
+[-1.0 0.0 1.0]
 ```
 
 Plot over a subset of the reals:
@@ -74,8 +74,8 @@ Generate Gaussian distributed random numbers using uniformly distributed random 
 
 ~~~spl svg=B
 let r = Sfc32(367814);
-let x = r.randomReal([-1 1],[5000]);
-let y = 2.sqrt * x.inverseErf;
+let x = r.randomReal([-1.0 1.0], [5000L]);
+let y = 2.0.sqrt * x.inverseErf;
 y.histogramPlot
 ~~~
 

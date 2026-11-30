@@ -41,7 +41,7 @@ NaN
 
 See also: Error, cull, hasError, isError
 
-Guides: Function Functions, Control Functions
+Guides: Control Functions, Function Functions
 
 References:
 _Mathematica_

@@ -340,7 +340,7 @@ OEIS [A060707](https://oeis.org/A060707):
 
 ```
 >>> 1D.pi(104L)
->>> .realDigits(60L, 58).first
+>>> .realDigits(60L, 58L).first
 [
 	 3  8 29 44  0 47 25 53  7 24
 	57 36 17 43  4 29  7 10  3 41

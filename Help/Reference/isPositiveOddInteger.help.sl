@@ -10,9 +10,15 @@ true
 
 >>> 12.isPositiveOddInteger
 false
+```
 
->>> 2.pi.isPositiveOddInteger
-false
+It is an error if _n_ is not an integer:
+
+```
+>>> {
+>>> 	2.0.pi.isPositiveOddInteger
+>>> }.hasError
+true
 ```
 
 * * *

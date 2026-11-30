@@ -104,11 +104,12 @@ Threads over lists:
 [1 1 0 0 0]
 ```
 
-Non-integers are not prime:
+Non-integers are not prime,
+an error is reported:
 
 ```
->>> 2.5.isPrime
-false
+>>> { 2.5.isPrime }.hasError
+true
 ```
 
 Characteristic function of prime numbers,

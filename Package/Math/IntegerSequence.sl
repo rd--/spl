@@ -71,6 +71,34 @@
 
 }
 
++[Float, Integer] {
+
+	harmonicNumber { :n :r |
+		let one = n.one;
+		one.to(n).sum { :i |
+			one / (i ^ r)
+		}
+	}
+
+	harmonicNumber { :n |
+		n.harmonicNumber(1L)
+	}
+
+	kroneckerSequence { :alpha :n |
+		(0L.to(n - 1L) * alpha) % 1L
+	}
+
+	kroneckerSequence { :alpha :n :k0 |
+		let s = List(n, nil);
+		s[1L] := k0;
+		2L.toDo(n) { :i |
+			s[i] := (s[i - 1L] + alpha) % 1L
+		};
+		s
+	}
+
+}
+
 +[Float, Fraction, Integer] {
 
 	cantorStaircase { :x :n |
@@ -609,17 +637,6 @@
 		} {
 			d.unimplementedCase('hammersleyPointSet')
 		}
-	}
-
-	harmonicNumber { :n :r |
-		let one = n.one;
-		one.to(n).sum { :i |
-			one / (i ^ r)
-		}
-	}
-
-	harmonicNumber { :n |
-		n.harmonicNumber(1L)
 	}
 
 	harmoniousNumber { :d :n |
@@ -1585,18 +1602,28 @@
 		}
 	}
 
-	kroneckerSequence { :alpha :n |
-		(0L.to(n - 1L) * alpha) % 1L
+	tagSystem { :m :r :i :k |
+		let word = i;
+		let answer = [word];
+		let rules = r.Map;
+		let j = 2L;
+		{
+			word.size >= m & {
+				j <= k
+			}
+		}.whileTrue {
+			let initial = word.first;
+			let suffix = word.allButFirst(m);
+			word := suffix ++ rules.at(initial);
+			answer.add!(word);
+			j := j + 1L
+		};
+		answer
 	}
 
-	kroneckerSequence { :alpha :n :k0 |
-		let s = List(n, nil);
-		s[1L] := k0;
-		2L.toDo(n) { :i |
-			s[i] := (s[i - 1L] + alpha) % 1L
-		};
-		s
-	}
+}
+
++[Float, Integer] {
 
 	signatureSequence { :theta :n :p :q |
 		{ :i :j |
@@ -1626,25 +1653,6 @@
 			m := 2L * m
 		};
 		s
-	}
-
-	tagSystem { :m :r :i :k |
-		let word = i;
-		let answer = [word];
-		let rules = r.Map;
-		let j = 2L;
-		{
-			word.size >= m & {
-				j <= k
-			}
-		}.whileTrue {
-			let initial = word.first;
-			let suffix = word.allButFirst(m);
-			word := suffix ++ rules.at(initial);
-			answer.add!(word);
-			j := j + 1L
-		};
-		answer
 	}
 
 }

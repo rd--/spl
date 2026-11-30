@@ -10,10 +10,10 @@ Evaluate numerically:
 >>> 1.8.fresnelC
 0.333633
 
->>> 2.fresnelC
+>>> 2.0.fresnelC
 0.488253406075
 
->>> 0.fresnelC
+>>> 0.0.fresnelC
 0
 ```
 
@@ -29,8 +29,8 @@ Intensity of a wave diffracted by a half-plane:
 
 ~~~spl svg=B
 (-2.0 -- 4.0).functionPlot { :d |
-	let a = 0.5 * ((d.fresnelS + 0.5) ^ 2);
-	let b = 0.5 * ((d.fresnelC + 0.5) ^ 2);
+	let a = 0.5 * ((d.fresnelS + 0.5) ^ 2.0);
+	let b = 0.5 * ((d.fresnelC + 0.5) ^ 2.0);
 	a + b
 }
 ~~~
@@ -40,7 +40,7 @@ Intensity of a wave diffracted by a half-plane:
 Plot a Cornu, or Euler, spiral, also called a clothoid:
 
 ~~~spl svg=C
-(-4.0 -- 4.0).discretize(100) { :x |
+(-4.0 -- 4.0).discretize(100L) { :x |
 	[x.fresnelC, x.fresnelS]
 }.Line
 ~~~
@@ -50,7 +50,7 @@ Plot a Cornu, or Euler, spiral, also called a clothoid:
 Plot _C(t)/S(t)_:
 
 ~~~spl svg=D
-(0.5 -- 5).functionPlot { :x |
+(0.5 -- 5.0).functionPlot { :x |
 	x.fresnelC / x.fresnelS
 }
 ~~~

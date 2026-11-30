@@ -64,9 +64,9 @@ OEIS [A007531](https://oeis.org/A007531):
 >>> (3 * n * (n + 1)).prefixSum
 [0 6 24 60 120 210 336 504 720 990]
 
->>> let n = 0:11;
->>> n.! / (n - 3).!
-[0 0 0 6 24 60 120 210 336 504 720 990]
+>>> let n = 3:11;
+>>> n.! // (n - 3).!
+[6 24 60 120 210 336 504 720 990]
 ```
 
 Sums of increasing subsequences of the even numbers,

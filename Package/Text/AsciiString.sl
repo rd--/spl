@@ -19,7 +19,9 @@ AsciiString : [Object, New, Store, Copy, Equal, Do, At, Indices, Put, Collection
 	}
 
 	atIfAbsent { :self :anInteger :ifAbsent/0 |
-		self.byteArray.atIfAbsent(anInteger, ifAbsent/0).Character
+		self.byteArray.atIfAbsent(
+			anInteger, ifAbsent/0
+		).floatToInteger.Character
 	}
 
 	codePoints { :self |

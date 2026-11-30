@@ -11,7 +11,7 @@ Sobol’ sequences are a type of quasi-random low-discrepancy sequence.
 First few terms of first dimension:
 
 ```
->>> sobolSequence(16, 1)
+>>> sobolSequence(16L, 1L)
 [
 	0/1   1/2   3/4  1/4
 	3/8   7/8   5/8  1/8
@@ -24,7 +24,7 @@ Numerators of _k=1_ Sobol sequence,
 OEIS [A280995](https://oeis.org/A280995):
 
 ```
->>> sobolSequence(16, 1).numerator
+>>> sobolSequence(16L, 1L).numerator
 [0 1 3 1 3 7 5 1 3 11 15 7 5 13 9 1]
 ```
 

@@ -65,7 +65,9 @@ Sfc32 : [Object, Equal, Iterator, RandomNumberGenerator, Stream] {
 +String {
 
 	Sfc32 { :self |
-		Sfc32(self.sfc32State(2166136261))
+		Sfc32(
+			self.sfc32State(2166136261)
+		)
 	}
 
 	sfc32State { :self :seed |
@@ -100,7 +102,7 @@ Sfc32 : [Object, Equal, Iterator, RandomNumberGenerator, Stream] {
 
 	Sfc32 {
 		Sfc32(
-			system.absoluteTime.sfc32State
+			system.absoluteTime.round.sfc32State
 		)
 	}
 

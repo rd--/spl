@@ -80,6 +80,6 @@ _Rationale_:
 
 * * *
 
-See also: FunctionStream, CollectionStream, Iterator, reset
+See also: CollectionStream, FunctionStream, Iterator, reset
 
 Guides: Stream Functions

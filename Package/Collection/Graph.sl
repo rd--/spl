@@ -1662,8 +1662,8 @@ LibraryItem(
 	parser: { :libraryItem |
 		libraryItem.collect { :each |
 			Graph(
-				each['vertexList'] + 1,
-				each['edgeList'] + 1
+				each['vertexList'].L + 1L,
+				each['edgeList'].L + 1L
 			)
 		}
 	}

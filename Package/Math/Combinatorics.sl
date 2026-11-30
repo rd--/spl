@@ -30,47 +30,53 @@
 	}
 
 	bellStringsDo { :n :receive/1 |
-		let word = List(n, 0);
-		let focus = (n + 1).iota;
-		let start = List(n, 0);
+		let word = List(n, 0L);
+		let focus = (n + 1L).iota;
+		let start = List(n, 0L);
 		let maxima = [];
 		let first = List(n, true);
 		receive(word);
-		{ focus[1] < n }.whileTrue {
-			let index = focus[1];
-			focus[1] := 1;
+		{
+			focus[1L] < n
+		}.whileTrue {
+			let index = focus[1L];
+			focus[1L] := 1L;
 			(word[index] = start[index]).if {
-				let m = 0;
+				let m = 0L;
 				first[index].if {
 					first[index] := false
 				} {
 					maxima.isEmpty.if {
-						m := 1
+						m := 1L
 					} {
-						m := word[maxima[1]]
+						m := word[maxima[1L]]
 					}
 				};
-				word[index] := m + 1;
-				(m + 1 != 1).ifTrue {
+				word[index] := m + 1L;
+				(m + 1L != 1L).ifTrue {
 					maxima.addFirst!(index)
 				}
 			} {
-				(word[index] = 2 & { start[index] = 1 }).if {
-					word[index] := word[index] - 2;
-					(maxima[1] = index).ifTrue {
+				(
+					word[index] = 2L & {
+						start[index] = 1L
+					}
+				).if {
+					word[index] := word[index] - 2L;
+					(maxima[1L] = index).ifTrue {
 						maxima.removeFirst!
 					}
 				} {
-					word[index] := word[index] - 1;
-					(maxima[1] = index).ifTrue {
+					word[index] := word[index] - 1L;
+					(maxima[1L] = index).ifTrue {
 						maxima.removeFirst!
 					}
 				}
 			};
 			receive(word);
-			((word[index] + start[index]) = 1).ifTrue {
-				focus[index] := focus[index + 1];
-				focus[index + 1] := index + 1;
+			((word[index] + start[index]) = 1L).ifTrue {
+				focus[index] := focus[index + 1L];
+				focus[index + 1L] := index + 1L;
 				start[index] := word[index]
 			}
 		};
@@ -400,12 +406,12 @@
 		} {
 			n.divisors.sum { :d |
 				d.eulerPhi * (k ^ (n // d)) / n
-			}
+			}.L
 		}
 	}
 
 	necklaces { :n SmallInteger :k SmallInteger |
-		uncheckedNecklaces(n, k)
+		uncheckedNecklaces(n, k).L
 	}
 
 	polygonalNumber { :r |
@@ -542,6 +548,32 @@
 		).round
 	}
 
+	wedderburnEtheringtonNumbers { :self |
+		let a/1 = { :n |
+			let f = { :k |
+				a(k) * a(n - k)
+			};
+			[
+				{ n < 2L } -> {
+					n
+				},
+				{ n.isOdd } -> {
+					1L.to((n - 1L) // 2).sum(f/1)
+				},
+				{ n.isEven } -> {
+					1L.to((n // 2L) - 1L).sum(f/1)
+					+
+					(a(n // 2L) * (1L + a(n // 2L)) // 2L)
+				}
+			].which
+		}.memoize(true);
+		0L.to(self - 1L).collect(a/1)
+	}
+
+}
+
++Float {
+
 	uncheckedNecklaces { :n :k |
 		/* https://www.jasondavies.com/necklaces/necklaces.js */
 		<primitive:
@@ -576,28 +608,6 @@
 		};
 		return fkm(_n, _k)
 		>
-	}
-
-	wedderburnEtheringtonNumbers { :self |
-		let a/1 = { :n |
-			let f = { :k |
-				a(k) * a(n - k)
-			};
-			[
-				{ n < 2L } -> {
-					n
-				},
-				{ n.isOdd } -> {
-					1L.to((n - 1L) // 2).sum(f/1)
-				},
-				{ n.isEven } -> {
-					1L.to((n // 2L) - 1L).sum(f/1)
-					+
-					(a(n // 2L) * (1L + a(n // 2L)) // 2L)
-				}
-			].which
-		}.memoize(true);
-		0L.to(self - 1L).collect(a/1)
 	}
 
 }
@@ -650,22 +660,10 @@
 
 }
 
-+Float {
++[Integer, @SmallInteger] {
 
 	factorial { :self |
-		self.isNonNegativeInteger.if {
-			self.integerFactorial
-		} {
-			self.error('factorial: see factorialOrGamma')
-		}
-	}
-
-}
-
-+Integer {
-
-	factorial { :self |
-		self.isNonNegativeInteger.if {
+		(self >= 0L).if {
 			self.integerFactorial
 		} {
 			self.error('factorial: see factorialOrGamma')

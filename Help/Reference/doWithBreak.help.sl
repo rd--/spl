@@ -33,4 +33,4 @@ a.scatterPlot
 
 See also: do, repeatForeverWithBreak
 
-Guides: Function Functions, Control Functions, Non-local Return
+Guides: Control Functions, Function Functions, Non-local Return

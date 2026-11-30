@@ -12,7 +12,7 @@ Date(-4713, 10, 17)
 -38L
 
 >>> julianDayToGregorian(-38L)
-[-4713 10 16.5]
+[-4713 10 17]
 ```
 
 The inverse is `julianDate`:

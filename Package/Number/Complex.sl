@@ -692,7 +692,7 @@ Complex : [Object, Copy, Store, Equal, Compare, Number] {
 
 +[Integer, @SmallInteger] {
 
-	polyominoes { :n SmallInteger |
+	polyominoes { :n |
 		let rot = { :p |
 			1I * p
 		};
@@ -727,11 +727,11 @@ Complex : [Object, Copy, Store, Equal, Compare, Number] {
 		let allPieces = { :p |
 			p.dihedral.collect(canonical/1).unique(=)
 		};
-		n.isOne.if {
+		(n = 1L).if {
 			[[0J0]]
 		} {
 			let a = [];
-			let fig = (n - 1.0).polyominoes.collect { :f |
+			let fig = (n - 1L).polyominoes.collect { :f |
 				f.collect { :x |
 					[f, x + 1.0, f, x + 1I, f, x - 1.0, f, x - 1I]
 				}
@@ -742,7 +742,7 @@ Complex : [Object, Copy, Store, Equal, Compare, Number] {
 			{
 				f != []
 			}.whileTrue {
-				let g = f[1];
+				let g = f[1L];
 				a := [a, g];
 				f := complement(f, allPieces(g))
 			};

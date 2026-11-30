@@ -105,7 +105,7 @@ _5L2s_ and _2L5s_ scales:
 The interval pairs only of the _22/49_ sequence:
 
 ```
->>> 24/49.momentOfSymmetry
+>>> 22/49.momentOfSymmetry
 >>> .collect(nub/1)
 [
 	22 27;

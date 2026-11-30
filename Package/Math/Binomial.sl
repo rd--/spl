@@ -2,14 +2,6 @@
 
 +@Number {
 
-	bernoulliPolynomial { :n |
-		let b = (n + 1L).bernoulliSequence;
-		let c = 0L.to(n).collect { :k |
-			binomial(n, k) * b[k + 1L]
-		};
-		UnivariatePolynomial(c.reverse)
-	}
-
 	binomial { :n :k |
 		k.isCollection.if {
 			k.adaptToNumberAndApply(n, binomial/2)
@@ -95,6 +87,14 @@
 }
 
 +[Integer, @SmallInteger] {
+
+	bernoulliPolynomial { :n |
+		let b = (n + 1L).bernoulliSequence;
+		let c = 0L.to(n).collect { :k |
+			binomial(n, k) * b[k + 1L]
+		};
+		UnivariatePolynomial(c.reverse)
+	}
 
 	bernoulliTriangle { :self |
 		let m = self - 1L;
@@ -501,7 +501,7 @@
 
 	tetrahedralNumber { :n |
 		1L.toCollect(n) { :k |
-			(k * (k + 1L)) / 2L
+			(k * (k + 1L)) // 2L
 		}.sum
 	}
 
@@ -541,7 +541,12 @@
 +@Collection {
 
 	multinomial { :self |
-		self.sum.factorialOrGamma / self.factorialOrGamma.product
+		let a = self.sum;
+		a.isInteger.if {
+			a.factorial // self.factorial.product
+		} {
+			(a + 1).gamma / (self + 1).gamma.product
+		}
 	}
 
 }

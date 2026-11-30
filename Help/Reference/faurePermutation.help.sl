@@ -7,7 +7,7 @@ Implement an algorithm by Faure for generating a permuation of the integers _0:n
 The first few permutations:
 
 ```
->>> 1:16.collect(faurePermutation/1)
+>>> 1L:16L.collect(faurePermutation/1)
 [
 	0;
 	0 1;
@@ -31,7 +31,7 @@ The first few permutations:
 The seventeen place permutation:
 
 ```
->>> 17.faurePermutation
+>>> 17L.faurePermutation
 [
 	0  9  4 13  2 11  6 15
 	8
@@ -42,7 +42,7 @@ The seventeen place permutation:
 The twenty-three place permutation:
 
 ```
->>> 23.faurePermutation
+>>> 23L.faurePermutation
 [
 	 0 15  8  4 19 10  2 17 13  6 21
 	11
@@ -53,7 +53,8 @@ The twenty-three place permutation:
 Step plot of the thirty-two place permutation:
 
 ~~~spl svg=A
-32.faurePermutation.stepPlot
+32L.faurePermutation
+.stepPlot
 ~~~
 
 ![](Help/Image/faurePermutation-A.svg)
@@ -61,7 +62,8 @@ Step plot of the thirty-two place permutation:
 Scatter plot of the two-hundred and fifty-six place permutation:
 
 ~~~spl svg=B
-256.faurePermutation.scatterPlot
+256L.faurePermutation
+.scatterPlot
 ~~~
 
 ![](Help/Image/faurePermutation-B.svg)

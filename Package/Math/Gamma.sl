@@ -85,26 +85,18 @@
 	}
 
 	gamma { :self |
-		(
-			self.isIntegerValuedNumber & {
-				(self >= 1.0)
-			}
-		).if {
-			Float((self - 1.0).factorial)
+		(self < 0.0).if {
+			1.0.pi / (self.pi.sin * (1.0 - self).gamma)
 		} {
-			(self < 0.0).if {
-				1.pi / (self.pi.sin * (1.0 - self).gamma)
-			} {
-				/*self.gammaLanczosFormulaPrimitive*/
-				(self + 1.0).gammaLanczosFormula / self
-			}
+			/*self.gammaLanczosFormulaPrimitive*/
+			(self + 1.0).gammaLanczosFormula / self
 		}
 	}
 
 	gammaLanczosFormula { :self |
 		let leadingFactor = self.gammaLanczosFormulaLeadingFactor;
 		let series = self.gammaLanczosFormulaSeries;
-		(leadingFactor.exp * series) * 2.pi.sqrt / self
+		(leadingFactor.exp * series) * 2.0.pi.sqrt / self
 	}
 
 	gammaLanczosFormulaLeadingFactor { :self |
@@ -187,6 +179,18 @@
 		coefficients.injectInto(1.000000000190015) { :sum :each |
 			term := term + 1;
 			each / term + sum
+		}
+	}
+
+	gammaRegularized { :a :z |
+		1.0 - incompleteGamma(z, a).last
+	}
+
+	gammaRegularized { :a :b :z |
+		(b = 0.0).if {
+			incompleteGamma(z, a).last
+		} {
+			'gammaRegularized: b non-zero'.error
 		}
 	}
 
@@ -398,32 +402,16 @@
 	}
 }
 
-+[Float, Fraction] {
-
-	gammaRegularized { :a :z |
-		1 - incompleteGamma(z, a).last
-	}
-
-	gammaRegularized { :a :b :z |
-		(b = 0).if {
-			incompleteGamma(z, a).last
-		} {
-			'gammaRegularized: b non-zero'.error
-		}
-	}
-
-}
-
 +Complex {
 
 	gamma { :z |
-		(z.imaginary = 0).if {
+		(z.imaginary = 0.0).if {
 			z.real.gamma
 		} {
 			(z.real < 0.5).if {
-				1.pi / z.pi.sin / (1 - z).gamma
+				1.0.pi / z.pi.sin / (1.0 - z).gamma
 			} {
-				let n = z - 1;
+				let n = z - 1.0;
 				let gammaG = 4.7421875;
 				let gammaP = [
 					0.99999999999999709182,
@@ -443,36 +431,32 @@
 					0.36899182659531622704E-5
 				];
 				let t = n + gammaG + 0.5;
-				let x = Complex(gammaP[1], 0);
+				let x = Complex(gammaP[1L], 0.0);
 				2.toDo(gammaP.size) { :i |
-					x := x + (gammaP[i] / (n + (i - 1)))
+					x := x + (gammaP[i] / (n + (i - 1.0)))
 				};
-				2.pi.sqrt * (t ^ (n + 0.5)) * (0 - t).exp * x
+				2.0.pi.sqrt * (t ^ (n + 0.5)) * (0.0 - t).exp * x
 			}
 		}
 	}
 
 }
 
-+[Complex, Float, Fraction, Integer] {
++[Integer, @SmallInteger] {
 
 	pochhammer { :a :n |
-		(
-			a.isIntegerValuedNumber & {
-				n.isIntegerValuedNumber
-			}
-		).if {
-			(a + 0.to(n - 1)).product
-		} {
-			let p = gamma(a + n);
-			let q = gamma(a);
-			p / q
-		}
+		(a + 0L.to(n - 1L)).product
 	}
 
 }
 
 +@Number {
+
+	pochhammer { :a :n |
+		let p = gamma(a + n);
+		let q = gamma(a);
+		p / q
+	}
 
 	qPochhammer { :a :q :n |
 		0L.to(n - 1L).product { :k |

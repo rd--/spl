@@ -334,6 +334,10 @@ UnitCircle : [Object] {
 		].GeometryCollection
 	}
 
+}
+
++[Float, @ImplicitFloat] {
+
 	circleInversion { :self :circle |
 		(self = Infinity).if {
 			circle.center

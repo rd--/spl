@@ -18,7 +18,7 @@ Date! : [Object, Store, Equal, Compare] {
 
 	absoluteTime { :self |
 		<primitive:
-		return _self.getTime() / 1000;
+		return _self.getTime() / 1000.0;
 		>
 	}
 
@@ -40,13 +40,13 @@ Date! : [Object, Store, Equal, Compare] {
 
 	dayOfMonth { :self |
 		<primitive:
-		return _self.getUTCDate();
+		return sl.toInteger(_self.getUTCDate());
 		>
 	}
 
 	dayOfWeek { :self |
 		<primitive:
-		return _self.getUTCDay() + 1;
+		return sl.toInteger(_self.getUTCDay() + 1);
 		>
 	}
 
@@ -83,7 +83,7 @@ Date! : [Object, Store, Equal, Compare] {
 
 	month { :self |
 		<primitive:
-		return _self.getUTCMonth() + 1;
+		return sl.toInteger(_self.getUTCMonth() + 1);
 		>
 	}
 
@@ -106,7 +106,7 @@ Date! : [Object, Store, Equal, Compare] {
 
 	year { :self |
 		<primitive:
-		return _self.getUTCFullYear();
+		return sl.toInteger(_self.getUTCFullYear());
 		>
 	}
 
@@ -216,29 +216,29 @@ Date! : [Object, Store, Equal, Compare] {
 
 }
 
-+[Integer, @SmallInteger] {
++[Float, Integer] {
 
-	gregorianToJulianDay { :year :month :day |
+	gregorianToJulianDay { :year Float :month Float :day Float |
 		/* https://www.fourmilab.ch/documents/calendar/calendar.js */
 		let gregorianEpoch = 1_721_425.5;
 		(
-			(gregorianEpoch - 1)
+			(gregorianEpoch - 1.0)
 			+
-			(365 * (year - 1))
+			(365.0 * (year - 1.0))
 			+
-			floor((year - 1) / 4)
+			floor((year - 1.0) / 4.0)
 			+
-			(0 - floor((year - 1) / 100))
+			(0.0 - floor((year - 1.0) / 100.0))
 			+
-			floor((year - 1) / 400)
+			floor((year - 1.0) / 400.0)
 			+
 			floor(
-				(((367 * month) - 362) / 12)
+				(((367.0 * month) - 362.0) / 12.0)
 				+
-				(month <= 2).if {
-					0
+				(month <= 2.0).if {
+					0.0
 				} {
-					year.isGregorianLeapYear.if { -1 } { -2 }
+					year.isGregorianLeapYear.if { -1.0 } { -2.0 }
 				}
 				+
 				day
@@ -246,36 +246,40 @@ Date! : [Object, Store, Equal, Compare] {
 		).ceiling
 	}
 
-	isGregorianLeapYear { :year SmallInteger |
+	isGregorianLeapYear { :year Float |
 		/* https://www.fourmilab.ch/documents/calendar/calendar.js */
-		(year % 4 = 0) & {
+		(year % 4.0 = 0.0) & {
 			(
-				(year % 100 = 0) & {
-					year % 400 != 0
+				(year % 100.0 = 0.0) & {
+					year % 400.0 != 0.0
 				}
 			).not
 		}
 	}
 
-	julianDayToGregorian { :self SmallInteger |
-		uncheckedJulianDayToGregorian(self)
+}
+
++[Integer, @SmallInteger] {
+
+	julianDayToGregorian { :self Float |
+		uncheckedJulianDayToGregorian(self).round
 	}
 
-	julianDayToJulian { :self SmallInteger |
+	julianDayToJulian { :self Float |
 		uncheckedJulianDayToJulian(self)
 	}
 
-	julianToJulianDay { :year SmallInteger :month SmallInteger :day SmallInteger |
+	julianToJulianDay { :year Float :month Float :day Float |
 		/* https://www.fourmilab.ch/documents/calendar/calendar.js */
-		(month <= 2).ifTrue {
-			year := year - 1;
-			month := month + 12
+		(month <= 2.0).ifTrue {
+			year := year - 1.0;
+			month := month + 12.0
 		};
 		(
 			(
-				floor((365.25 * (year + 4716)))
+				floor((365.25 * (year + 4716.0)))
 				+
-				floor((30.6001 * (month + 1)))
+				floor((30.6001 * (month + 1.0)))
 				+
 				day
 			)
@@ -283,6 +287,10 @@ Date! : [Object, Store, Equal, Compare] {
 			1524.5
 		).ceiling
 	}
+
+}
+
++Float {
 
 	uncheckedJulianDayToGregorian { :self |
 		/* https://www.fourmilab.ch/documents/calendar/calendar.js */

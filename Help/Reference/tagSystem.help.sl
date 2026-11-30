@@ -10,10 +10,10 @@ for at most _k_ steps.
 First few steps in the evolution of a tag system:
 
 ```
->>> 1.tagSystem(
->>> 	[0 -> [1 0], 1 -> [0 1]],
->>> 	[1],
->>> 	6
+>>> 1L.tagSystem(
+>>> 	[0L -> [1L 0L], 1L -> [0L 1L]],
+>>> 	[1L],
+>>> 	6L
 >>> )
 [
 	1;

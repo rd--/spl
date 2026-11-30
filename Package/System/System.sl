@@ -226,7 +226,9 @@ System! : [Object, Cache, RandomNumberGenerator] {
 
 	randomNumberGenerator { :self |
 		self.cached('randomNumberGenerator') {
-			Sfc32(self.absoluteTime)
+			Sfc32(
+				self.absoluteTime.round
+			)
 		}
 	}
 

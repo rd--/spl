@@ -92,7 +92,9 @@ LibraryItem(
 	category: 'Music/AtonalTheory',
 	url: 'https://rohandrape.net/sw/hmt/data/json/forte-table.json',
 	mimeType: 'application/json',
-	parser: identity/1
+	parser: { :r |
+		r.collect(IntegerVector/1)
+	}
 )
 
 LibraryItem(
@@ -100,5 +102,7 @@ LibraryItem(
 	category: 'Music/AtonalTheory',
 	url: 'https://rohandrape.net/sw/hmt/data/json/rahn-table.json',
 	mimeType: 'application/json',
-	parser: identity/1
+	parser: { :r |
+		r.collect(IntegerVector/1)
+	}
 )

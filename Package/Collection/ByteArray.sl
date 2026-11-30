@@ -14,12 +14,12 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 
 	base16Encode { :self |
 		let map = '0123456789ABCDEF'.asciiByteArray;
-		let array = ByteArray(self.size * 2, 0);
-		let index = 1;
+		let array = ByteArray(self.size * 2L, 0.0);
+		let index = 1L;
 		self.do { :each |
-			array[index] := map[each.bitShiftRight(4) + 1];
-			array[index + 1] := map[each.bitAnd(15) + 1];
-			index := index + 2
+			array[index] := map[each.bitShiftRight(4L) + 1L];
+			array[index + 1L] := map[each.bitAnd(15L) + 1L];
+			index := index + 2L
 		};
 		array.asciiString
 	}

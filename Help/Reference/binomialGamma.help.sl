@@ -9,8 +9,8 @@ allowing for real _n_ and _k_.
 Fractional _k_:
 
 ```
->>> binomialGamma(2, 0.5)
-16 / 3.pi
+>>> binomialGamma(2.0, 0.5)
+16.0 / 3.pi
 ```
 
 At _k=0_:
@@ -136,10 +136,10 @@ Plot binomial at Gaussian integers:
 Evaluate symbolically:
 
 ```
->> uncheckedBinomialGamma(`x` + 1, 2)
+>> uncheckedBinomialGamma(`x` + 1, `k`)
 (/
  (gamma (+ (+ x 1) 1))
- (* 2 (gamma (+ (- (+ x 1) 2) 1)))
+ (* (gamma (+ k 1)) (gamma (+ (- (+ x 1) k) 1)))
 )
 ```
 

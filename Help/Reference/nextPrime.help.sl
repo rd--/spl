@@ -8,45 +8,45 @@ In the binary case answer the _k_-th next, or previous, prime.
 The next prime of a prime is not itself:
 
 ```
->>> 23.isPrime
+>>> 23L.isPrime
 true
 
->>> 23.nextPrime
+>>> 23L.nextPrime
 29
-```
-
-At `Float`:
-
-```
->>> 3.nextPrime
-5
-
->>> 10.nextPrime
-11
-
->>> (2 ^ 6).nextPrime
-67
-
->>> 31243.nextPrime
-31247
-
->>> 17393.nextPrime
-17401
-
->>> 2338714.nextPrime
-2338717
-
->>> 2971215073.nextPrime
-2971215083
-
->>> 2971215083.isPrime
-true
 ```
 
 At `Integer`:
 
 ```
->>> [2L 3L 4L 5L].collect(nextPrime/1)
+>>> 3L.nextPrime
+5L
+
+>>> 10L.nextPrime
+11L
+
+>>> (2L ^ 6L).nextPrime
+67L
+
+>>> 31243L.nextPrime
+31247L
+
+>>> 17393L.nextPrime
+17401L
+
+>>> 2338714L.nextPrime
+2338717L
+
+>>> 2971215073L.nextPrime
+2971215083L
+
+>>> 2971215083L.isPrime
+true
+```
+
+Threads over lists:
+
+```
+>>> [2L 3L 4L 5L].nextPrime
 [3 5 5 7]
 ```
 
@@ -54,7 +54,7 @@ At `Rational`:
 
 ```
 >>> 7/2.floor.nextPrime
-5
+5L
 ```
 
 At non-integral `Float`:
@@ -67,9 +67,9 @@ At non-integral `Float`:
 Find twin primes, i.e. pairs of primes of the form _(p, p + 2)_:
 
 ```
->>> 1:100.select { :n |
+>>> 1L:100L.select { :n |
 >>> 	n.isPrime & {
->>> 		n.nextPrime = (n + 2)
+>>> 		n.nextPrime = (n + 2L)
 >>> 	}
 >>> }
 [3 5 11 17 29 41 59 71]

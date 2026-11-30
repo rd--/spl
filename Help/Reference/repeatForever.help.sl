@@ -22,7 +22,7 @@ true
 
 See also: Function, repeatForeverWithBreak, whileFalse, whileTrue
 
-Guides: Function Functions, Control Functions, Non-local Return
+Guides: Control Functions, Function Functions, Non-local Return
 
 References:
 _SuperCollider_

@@ -10,17 +10,17 @@ Evaluate numerically:
 >>> 1.8.fresnelS
 0.450939
 
->>> 2.fresnelS
+>>> 2.0.fresnelS
 0.343416
 
->>> 0.fresnelS
+>>> 0.0.fresnelS
 0
 ```
 
 Plot over a subset of the reals:
 
 ~~~spl svg=A
-(-5.0 -- 5.0).functionPlot(200, fresnelS/1)
+(-5.0 -- 5.0).functionPlot(200L, fresnelS/1)
 ~~~
 
 ![](Help/Image/fresnelS-A.svg)

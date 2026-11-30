@@ -1,6 +1,6 @@
 /* Requires: RegularExpression String */
 
-Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInteger, SmallInteger] {
+Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInteger/*, SmallInteger*/] {
 
 	[Float, F] { :self |
 		self
@@ -317,6 +317,10 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 		>
 	}
 
+	[factorialOrGamma, !] { :self |
+		(1.0 + self).gamma
+	}
+
 	floatString { :self :radix |
 		radix.isIntegerValuedNumber.if {
 			let answer = self.uncheckedFloatString(radix);
@@ -455,30 +459,6 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 		self.integerChop(1E-10)
 	}
 
-	integerDigits { :self :base |
-		self.assertIsSmallInteger('Float>>integerDigits');
-		base.caseOf(
-			[
-				-2 -> { self.negabinaryExpansion },
-				1 -> { self.unaryExpansion }
-			]
-		) {
-			base.isIntegerValuedNumber.if {
-				let numberOfDigits = self.isZero.if {
-					1L
-				} {
-					(self.abs.log / base.log + 0.0000000001).truncate + 1L
-				};
-				self.integerDigits(
-					base,
-					numberOfDigits
-				)
-			} {
-				base.adaptToNumberAndApply(self, integerDigits/2)
-			}
-		}
-	}
-
 	[integerPart, truncate] { :self |
 		<primitive:
 		return Number.isFinite(_self) ? BigInt(Math.trunc(_self)) : _self;
@@ -493,6 +473,12 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 		<primitive:
 		return sl.isBitwise(_self);
 		>
+	}
+
+	isByte { :self |
+		self.isSmallInteger & {
+			self.isBetween(0.0, 255.0)
+		}
 	}
 
 	isCloseBy { :self :aNumber :epsilon |
@@ -1259,6 +1245,10 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 		(p * (60L ^ (m - 1L).toBy(0L, -1L))).sum + (q / (60L ^ 1L.to(n))).sum
 	}
 
+	parseRadixInteger { :self :radix :elseClause/0 |
+		self.parseSmallInteger(radix, elseClause/0).L
+	}
+
 	parseSmallInteger { :self :radix :elseClause/0 |
 		radix.isIntegerValuedNumber.if {
 			(
@@ -1282,7 +1272,13 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 
 	parseSmallInteger { :self :radix |
 		self.parseSmallInteger(radix) {
-			self.error('parseSmallInteger: invalid input')
+			self.error('parseSmallInteger: invalid input', [radix])
+		}
+	}
+
+	parseRadixInteger { :self :radix |
+		self.parseRadixInteger(radix) {
+			self.error('parseRadixInteger: invalid input', [radix])
 		}
 	}
 

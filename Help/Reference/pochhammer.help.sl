@@ -8,17 +8,17 @@ also called the rising factorial.
 Evaluate at integers:
 
 ```
->>> pochhammer(10, 6)
-3603600
+>>> pochhammer(10L, 6L)
+3603600L
 
->>> pochhammer(-4, 2)
-12
+>>> pochhammer(-4L, 2L)
+12L
 
->>> pochhammer(0, 1285)
-0
+>>> pochhammer(0L, 1285L)
+0L
 
->>> [1 .. 5].collect { :a |
->>> 	pochhammer(a, 2)
+>>> [1L .. 5L].collect { :a |
+>>> 	pochhammer(a, 2L)
 >>> }
 [2 6 12 20 30]
 ```

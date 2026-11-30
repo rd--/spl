@@ -4,11 +4,13 @@
 
 Answer `true` if the number _n_ is an integer in the closed interval _(0,255)_.
 
+At `Float`:
+
 ```
->>> 5.isByte
+>>> 5.0.isByte
 true
 
->>> -1.isByte
+>>> -1.0.isByte
 false
 ```
 

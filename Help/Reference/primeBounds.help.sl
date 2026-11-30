@@ -4,14 +4,16 @@
 
 Answer an `Interval` giving an upper and lower bound for the value of `prime` of _n_.
 
+At `Integer`:
+
 ```
->>> 148933.0.primeBounds
+>>> 148933.primeBounds
 (1919558.015 -- 2068491.015)
 
 >>> 148933L.prime
 1999993L
 
->>> let n = 148933;
+>>> let n = 148933L;
 >>> n.primeBounds
 >>> .includes(n.prime)
 true

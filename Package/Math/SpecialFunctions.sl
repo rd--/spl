@@ -168,7 +168,7 @@
 		(x < z).if {
 			x.error('lambertW: undefined')
 		} {
-			let k = max(4.0, ceilingFloat(log10(x) / 3.0));
+			let k = max(4L, ceiling(log10(x) / 3.0));
 			let w = 3.0 * log(x + 1.0) / 4.0;
 			k.timesRepeat {
 				let e = exp(w);
@@ -302,11 +302,11 @@
 			}
 		};
 		let a = 1.0 / (1.0 - (2.0 ^ (1.0 - s)));
-		let b = 1.to(n).sum { :k |
+		let b = 1.0.to(n).sum { :k |
 			(-1.0 ^ (k - 1.0)) / (k ^ s)
 		};
 		let c = 1.0 / (2.0 ^ n);
-		let d = (n + 1).to(2 * n).sum { :k |
+		let d = (n + 1.0).to(2.0 * n).sum { :k |
 			((-1.0 ^ (k - 1.0)) * e(k - n)) / (k ^ s)
 		};
 		a * (b + (c * d))

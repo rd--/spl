@@ -17,7 +17,7 @@ The error function near `one`:
 Threads elementwise over lists:
 
 ```
->>> [0.5 1 1.5].erfc
+>>> [0.5 1.0 1.5].erfc
 [0.479499 0.157299 0.033894]
 ```
 

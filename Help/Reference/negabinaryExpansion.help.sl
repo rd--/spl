@@ -8,7 +8,7 @@ Base negative two representation of _n_,
 OEIS [A039724](https://oeis.org/A039724):
 
 ```
->>> 0:20.negabinaryExpansion
+>>> 0L:20L.negabinaryExpansion
 >>> .collect { :n |
 >>> 	n.fromDigits
 >>> }
@@ -42,21 +42,21 @@ the Moser–de Bruijn sequence,
 OEIS [A000695](https://oeis.org/A000695):
 
 ```
->>> 0:1200.select { :n |
+>>> 0L:1200L.select { :n |
 >>> 	let a = n.negabinaryExpansion;
 >>> 	let b = n.binaryExpansion;
 >>> 	a = b
 >>> }
-48.moserDeBruijnSequence
+48L.moserDeBruijnSequence
 ```
 
 Number of ones when _n_ is written in base negative two,
 OEIS [A027615](https://oeis.org/A027615):
 
 ```
->>> 0:21.collect { :n |
+>>> 0L:21L.collect { :n |
 >>> 	n.negabinaryExpansion
->>> 	.occurrencesOf(1)
+>>> 	.occurrencesOf(1L)
 >>> }
 [0 1 2 3 1 2 3 4 2 3 4 5 3 4 2 3 1 2 3 4 2 3]
 ```
@@ -64,11 +64,11 @@ OEIS [A027615](https://oeis.org/A027615):
 Base negative two is supported by `integerDigits` and therefore `digitCount`:
 
 ```
->>> 19.integerDigits(-2)
+>>> 19L.integerDigits(-2L)
 [1 0 1 1 1]
 
->>> 0:21.collect { :n |
->>> 	n.digitCount(-2, 1)
+>>> 0L:21L.collect { :n |
+>>> 	n.digitCount(-2L, 1L)
 >>> }
 [0 1 2 3 1 2 3 4 2 3 4 5 3 4 2 3 1 2 3 4 2 3]
 ```
@@ -77,9 +77,9 @@ Regarded as base two and then evaluated,
 OEIS [A005351](https://oeis.org/A005351):
 
 ```
->>> 0:20.negabinaryExpansion
+>>> 0L:20L.negabinaryExpansion
 >>> .collect { :n |
->>> 	n.fromDigits(2)
+>>> 	n.fromDigits(2L)
 >>> }
 [
 	 0  1  6  7  4  5 26 27 24 25
@@ -92,7 +92,7 @@ Regarded as base two and then evaluated,
 OEIS [A005351](https://oeis.org/A005351):
 
 ~~~spl svg=A oeis=A005351
-0:341.negabinaryExpansion
+0L:341L.negabinaryExpansion
 .collect { :n |
 	n.fromDigits(2)
 }.stepPlot

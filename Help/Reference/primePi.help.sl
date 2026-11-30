@@ -36,7 +36,7 @@ Count primes strictly less than:
 [6 7 8 9 9]
 ```
 
-Rational numbers:
+At `Fraction` and `Float`:
 
 ```
 >>> 7/2.primePi
@@ -44,11 +44,7 @@ Rational numbers:
 
 >>> 7/2.floor.primePi
 2
-```
 
-Real numbers:
-
-```
 >>> 15.25.primePi
 6
 

@@ -8,8 +8,8 @@ where _n_ is the size of _x_,
 else `false`.
 
 ```
->>> [0 4 5 9 10 14 15]
->>> .isErdosDeep(16)
+>>> [0L 4L 5L 9L 10L 14L 15L]
+>>> .isErdosDeep(16L)
 true
 
 >>> [0 3 6 10 13]
@@ -80,8 +80,8 @@ Select items in the Rahn set-class table that are Erdös deep:
 ```
 >>> system.rahnSetClassTable
 >>> .select { :x |
->>> 	x.size > 2 & {
->>> 		x.isErdosDeep(12)
+>>> 	x.size > 2L & {
+>>> 		x.isErdosDeep(12L)
 >>> 	}
 >>> }
 (

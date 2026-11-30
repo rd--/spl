@@ -80,4 +80,4 @@ Exceptions:
 
 * * *
 
-Guides: Function Semantics, Function Syntax, Control Functions, Non-local Return, Reflection Functions, Value Apply Syntax, Value Protocol
+Guides: Control Functions, Function Semantics, Function Syntax, Non-local Return, Reflection Functions, Value Apply Syntax, Value Protocol

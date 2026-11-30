@@ -163,7 +163,28 @@
 	}
 
 	isGaussianPrime { :self |
-		Complex(self, 0).isGaussianPrime
+		isGaussianPrimePair(self, 0L)
+	}
+
+	isGaussianPrimePair { :a :b |
+		let f = { :n |
+			n.isPrime & {
+				(n % 4L) = 3L
+			}
+		};
+		(a = 0L).if {
+			b.abs.isPrime & {
+				f(b.abs)
+			}
+		} {
+			(b = 0L).if {
+				a.abs.isPrime & {
+					f(a.abs)
+				}
+			} {
+				(a.square + b.square).isPrime
+			}
+		}
 	}
 
 	isLesserCousinPrime { :self |
@@ -1099,6 +1120,10 @@
 		self.numerator.primeLimit.max(self.denominator.primeLimit)
 	}
 
+}
+
++@ImplicitInteger {
+
 	primePi { :self |
 		self.floor.primePi
 	}
@@ -1141,26 +1166,10 @@
 	}
 
 	isGaussianPrime { :self |
-		let a = self.real;
-		let b = self.imaginary;
-		let f = { :n |
-			n.isPrime & {
-				(n % 4) = 3
-			}
-		};
-		(a = 0).if {
-			b.abs.isPrime & {
-				f(b.abs)
-			}
-		} {
-			(b = 0).if {
-				a.abs.isPrime & {
-					f(a.abs)
-				}
-			} {
-				(a.square + b.square).isPrime
-			}
-		}
+		isGaussianPrimePair(
+			self.real.L,
+			self.imaginary.L
+		)
 	}
 
 }
@@ -1320,38 +1329,6 @@
 		}
 	}
 
-	isStrongProbablePrime { :n :b |
-		let d = n - 1L;
-		let s = 0L;
-		{
-			d.bitAnd(1L) = 0L
-		}.whileTrue {
-			s := s + 1L;
-			d := d.bitShiftRightUnsigned(1L) /* I32 */
-		};
-		withReturn { :return/1 |
-			let x = powerMod(b, d, n);
-			(x = 1 | { x = (n - 1) }).ifTrue {
-				true.return
-			};
-			1.toDo(s - 1) { :r |
-				x := (x * x) % n;
-				(x = 1).if {
-					false.return
-				} {
-					(x = (n - 1)).ifTrue {
-						true.return
-					}
-				}
-			};
-			false
-		}
-	}
-
-	isStrongProbablePrime { :n |
-		n.isStrongProbablePrime(2)
-	}
-
 	optimalGolombRulers { :m |
 		let table = [
 			[1 0] -> [0],
@@ -1449,7 +1426,7 @@
 
 }
 
-+Fraction {
++@ImplicitInteger {
 
 	nextPrime { :self |
 		self.floor.nextPrime
@@ -1705,6 +1682,46 @@
 				}
 			}
 		}
+	}
+
+}
+
++Float {
+
+	isStrongProbablePrime { :n :b |
+		let d = n - 1.0;
+		let s = 0.0;
+		{
+			d.bitAnd(1.0) = 0.0
+		}.whileTrue {
+			s := s + 1.0;
+			d := d.bitShiftRightUnsigned(1.0) /* I32 */
+		};
+		withReturn { :return/1 |
+			let x = powerMod(b, d, n);
+			(
+				x = 1.0 | {
+					x = (n - 1.0)
+				}
+			).ifTrue {
+				true.return
+			};
+			1.0.toDo(s - 1.0) { :r |
+				x := (x * x) % n;
+				(x = 1.0).if {
+					false.return
+				} {
+					(x = (n - 1.0)).ifTrue {
+						true.return
+					}
+				}
+			};
+			false
+		}
+	}
+
+	isStrongProbablePrime { :n |
+		n.isStrongProbablePrime(2.0)
 	}
 
 }

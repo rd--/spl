@@ -10,11 +10,11 @@ Also called the _percent point function_.
 Specific values:
 
 ```
->>> WeibullDistribution(2, 5, 0)
->>> .inverseCdf(1 / 4)
-5 * (4 / 3).log.sqrt
+>>> WeibullDistribution(2.0, 5.0, 0.0)
+>>> .inverseCdf(1.0 / 4.0)
+5.0 * 4/3.log.sqrt
 
->>> WeibullDistribution(2, 5, 0)
+>>> WeibullDistribution(2.0, 5.0, 0.0)
 >>> .inverseCdf(0.4)
 3.5736
 ```
@@ -23,7 +23,7 @@ Answer `Function` and collect over a list:
 
 ```
 >>> [0.1 0.25 0.5 0.75 0.9].collect(
->>> 	NormalDistribution(1, 5)
+>>> 	NormalDistribution(1.0, 5.0)
 >>> 	.inverseCdf
 >>> )
 [-5.4078 -2.3724 1.0000 4.3724 7.4078]
@@ -34,7 +34,7 @@ by computing the upper and lower 2.5% values:
 
 ```
 >>> [0.025 0.975].collect(
->>> 	NormalDistribution(0, 1)
+>>> 	NormalDistribution(0.0, 1.0)
 >>> 	.inverseCdf
 >>> )
 [-1.96 1.96]
@@ -44,9 +44,9 @@ Plot `inverseCdf` of `NormalDistribution`:
 
 ~~~spl svg=A
 (0.0 -- 1.0).functionPlot(
-	NormalDistribution(0, 1)
+	NormalDistribution(0.0, 1.0)
 	.inverseCdf
-	.clip(-3, 3)
+	.clip(-3.0, 3.0)
 )
 ~~~
 
@@ -56,10 +56,10 @@ Generate random data for a distribution:
 
 ~~~spl svg=B
 let r = Sfc32(789432);
-UniformDistribution[0 1]
-.randomVariate(r, [10 ^ 4])
+UniformDistribution(0.0, 1.0)
+.randomVariate(r, [10L ^ 4L])
 .collect(
-	NormalDistribution(3, 1)
+	NormalDistribution(3.0, 1.0)
 	.inverseCdf
 )
 .histogramPlot

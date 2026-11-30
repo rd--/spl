@@ -1172,8 +1172,9 @@
 
 	squareForm { :u |
 		let k = u.size;
-		let n = (1 + sqrt(1 + (8 * k))) / 2;
-		n.isIntegerValuedNumber.if {
+		let m = (1 + sqrt(1 + (8 * k))) / 2;
+		m.isIntegerValuedNumber.if {
+			let n = m.L;
 			let p = u.takeList((n - 1).toBy(0, -1));
 			let q = p.collect { :each |
 				each.padLeft([n], 0)

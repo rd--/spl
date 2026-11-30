@@ -6,15 +6,15 @@
 The unary case is the operator form of `factorialOrGamma`:
 
 ```
->>> 9.!
-factorialOrGamma(9)
+>>> 9L.!
+362880L
 ```
 
-Note that the answer is an `Integer`:
+Note that the answer at integer valued `Float` is not an `Integer`:
 
 ```
->>> 9.0.!.isInteger
-true
+>>> 9.0.!
+362880.0
 ```
 
 The binary case at `Function` is the operator form of `duplicate`:

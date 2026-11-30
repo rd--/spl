@@ -5,14 +5,16 @@
 Generic implementation at `Collection`:
 
 ```
->>> ByteArray(100, 0).abbreviatedPrintString
+>>> ByteArray(100, 0)
+>>> .abbreviatedPrintString
 'a ByteArray (size: 100)'
 ```
 
 At `List`:
 
 ```
->>> [1 .. 100].abbreviatedPrintString
+>>> [1 .. 100]
+>>> .abbreviatedPrintString
 'a List (size: 100)'
 ```
 

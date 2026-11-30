@@ -10,9 +10,9 @@ It is equal to _1 - cdf(d, x)_.
 Calculate at specific value:
 
 ```
->>> WeibullDistribution(2, 5, 0)
->>> .survivalFunction(4)
-(16 / 25).exp./
+>>> WeibullDistribution(2.0, 5.0, 0.0)
+>>> .survivalFunction(4.0)
+16/25.exp./
 ```
 
 A survival function for a continuous univariate distribution:

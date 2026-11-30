@@ -8,11 +8,11 @@ the infinite sum of the reciprocals of the positive integers,
 cubed.
 
 ```
->>> 1.aperysConstant
+>>> 1.0.aperysConstant
 1.20206
 
 >>> zeta(3.0)
-1.aperysConstant
+1.0.aperysConstant
 ```
 
 Apéry’s constant is also stored as a named constant with higher precision,

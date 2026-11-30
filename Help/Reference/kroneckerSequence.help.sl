@@ -10,7 +10,7 @@ _k₀_.
 Kronecker sequence with _α=φ_:
 
 ```
->>> 1.goldenRatio
+>>> 1.0.goldenRatio
 >>> .kroneckerSequence(5)
 [0 0.61803 0.23607 0.85410 0.47214]
 
