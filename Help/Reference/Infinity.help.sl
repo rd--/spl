@@ -1,11 +1,20 @@
 # Infinity
 
+- _Infinity_
+
 `Infinity` is a numeric constant.
 
 `Infinity` is a number:
 
 ```
 >>> Infinity.isNumber
+true
+```
+
+In particular, `Infinity` is a `Float`:
+
+```
+>>> Infinity.isFloat
 true
 ```
 
@@ -19,13 +28,6 @@ true
 true
 ```
 
-In particular, `Infinity` is a `Float`:
-
-```
->>> Infinity.isFloat
-true
-```
-
 `Infinity` is not finite:
 
 ```
@@ -36,7 +38,7 @@ false
 _∞×0_, `zero` times `Infinity`, is not a number:
 
 ```
->>> (Infinity * 0).isNaN
+>>> (Infinity * 0.0).isNaN
 true
 ```
 

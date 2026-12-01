@@ -1,5 +1,7 @@
 # false
 
+- _false_
+
 The constant value inidicating the _Boolean_ false value.
 
 Where supported `false` is displayed as ⊥.

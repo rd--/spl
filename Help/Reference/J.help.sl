@@ -1,6 +1,6 @@
 # J
 
-- J(r, i)_
+- _J(r, i)_
 
 Answer a `Complex` number with a real part of _r_ and an imaginary part of _i_.
 `J` is an alias for `Complex`.
@@ -55,5 +55,3 @@ _Apl_
 _J_
 [1](https://code.jsoftware.com/wiki/Vocabulary/jdot#dyadic)
 [2](https://www.jsoftware.com/help/dictionary/djdot.htm)
-
-Categories: Math, Number

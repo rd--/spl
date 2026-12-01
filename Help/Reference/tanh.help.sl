@@ -1,6 +1,6 @@
 # tanh
 
-- tanh(x)
+- _tanh(x)_
 
 Answer the hyperbolic tangent of the number _x_.
 
@@ -10,7 +10,7 @@ At `Float`:
 >>> 2.2.tanh
 0.975743
 
->>> 2.arcCosh.tanh
+>>> 2.0.arcCosh.tanh
 0.866025
 ```
 
@@ -33,10 +33,10 @@ Threads elementwise over lists and matrices:
 
 ```
 >>> [1.2 1.5 1.8].tanh
-[0.83365, 0.90515, 0.94681]
+[0.83365 0.90515 0.94681]
 ```
 
-Values at `Infinity`:
+Value at `Infinity`:
 
 ```
 >>> Infinity.tanh
@@ -46,8 +46,8 @@ Values at `Infinity`:
 `zero` of `tanh`:
 
 ```
->>> 0.tanh
-0
+>>> 0.0.tanh
+0.0
 ```
 
 At purely imaginary number:
@@ -57,10 +57,11 @@ At purely imaginary number:
 (5 - (2 * 5.sqrt)).sqrt.I
 ```
 
-Continued fraction expansion:
+Continued fraction expansion,
+OEIS [A004273](https://oeis.org/A004273):
 
 ```
->>> 1.tanh.continuedFraction(10)
+>>> 1.0.tanh.continuedFraction(10)
 [0 1 3 5 7 9 11 13 15 17]
 ```
 

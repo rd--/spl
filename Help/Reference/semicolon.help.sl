@@ -1,4 +1,6 @@
-# ; (semicolon)
+# semicolon
+
+- _… ; …_
 
 `;` is a syntax token, it is not an operator.
 
@@ -13,8 +15,14 @@ A semicolon separates statements in `Function Syntax`:
 A semicolon separates vectors in `Matrix Syntax`:
 
 ```
->>> [1 3; 5 7]
-[[1, 3], [5, 7]]
+>>> [
+>>> 	1 3;
+>>> 	5 7
+>>> ]
+[
+	[1, 3],
+	[5, 7]
+]
 ```
 
 A semicolon separates step size item in `Range Syntax`:
@@ -31,7 +39,7 @@ The name of this syntax token is `semicolon`.
 
 * * *
 
-See also: ,, ., :
+See also: comma, colon, fullStop
 
 Guides: Function Syntax, Matrix Syntax, Syntax Tokens
 

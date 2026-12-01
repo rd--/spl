@@ -1,8 +1,8 @@
 # adsr
 
-- adsr(gate, attackTime, decayTime, sustainLevel, releaseTime, curve)
+- _adsr(gate, attackTime, decayTime, sustainLevel, releaseTime, curve)_
 
-Attack-decay-sustain-release envelope.
+Attack, decay, sustain, release envelope.
 
 ~~~spl syn=A
 let gate = lfPulse(0.5, 0, 0.5) > 0;

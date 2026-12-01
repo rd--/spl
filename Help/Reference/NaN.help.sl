@@ -1,5 +1,7 @@
 # NaN
 
+- _NaN_
+
 `NaN`, standing for not a number, is a numeric constant.
 
 `NaN` is, perhaps confusingly, a number:

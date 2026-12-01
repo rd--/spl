@@ -25,14 +25,18 @@ Out of range indices answer end points:
 At matrix:
 
 ```
->>> [0 0 0; 0 0.5 1.5].atBlend(1.75)
-[0 0.375 1.125]
+>>> [
+>>> 	0.0 0.0 0.0;
+>>> 	0.0 0.5 1.5
+>>> ].atBlend(1.75)
+[0.0 0.375 1.125]
 ```
 
 Resample sequence:
 
 ~~~spl svg=A
-(1.0 -- 4.0).discretize(16).collect { :each |
+(1.0 -- 4.0).discretize(16)
+.collect { :each |
 	[1 2 4 7].atBlend(each)
 }.discretePlot
 ~~~

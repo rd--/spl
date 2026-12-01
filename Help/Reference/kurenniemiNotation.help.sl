@@ -1,6 +1,6 @@
 # kurenniemiNotation
 
-- _kurenniemiNotation([p₁ p₂ …])_
+- _kurenniemiNotation([p₁ p₂ …; …])_
 
 Answer a `LineDrawing` showing the pitch list _p_ using Kurenniemi’s notation.
 
@@ -13,41 +13,108 @@ relative to C1 (the pitch three octaves below middle C).
 > there is room for two pitch levels, in the large for
 > three. (Kurenniemi 2015, p. 5)
 
-Draw the twelve pitches of the `divisors` set of sixty:
+Draw the twelve pitches of the `divisors` set of sixty.
+The pitches in the drawing are _C1 C2 C3_, _G2 G3 G4_, _E3 E4 E5_ and _B4 B5 B6_.
+Note that _G3_ is midway between the _F3_ and _A3_ lines,
+there is space below for _F#3_ and space above for _G#3_:
 
 ~~~spl svg=A
-60.divisors.kurenniemiNotation
+[
+	60.divisors
+].kurenniemiNotation
 ~~~
 
 ![](Help/Image/kurenniemiNotation-A.svg)
 
-The pitches in the drawing are _C1 C2 C3_, _G2 G3 G4_, _E3 E4 E5_ and _B4 B5 B6_.
-Note that _G3_ is midway between the _F3_ and _A3_ lines,
-there is space below for _F#3_ and space above for _G#3_.
-
-The approximate pitches of a set of Gamelan instruments from Yogyakarta:
+The divisor lattice of thirty:
 
 ~~~spl svg=B
 [
-	1.4  2.1  2.3  2.7  3.2
-	3.3  3.5  3.6  4.0  4.4
-	4.6  4.9  5.2  5.3  6.1
-	6.6  7.0  7.1  8.0  8.1
-	9.0  9.2  9.7  9.8 10.5
-	10.6 10.7 10.8 12.3 12.4
-	12.5 13.3 14.1 14.2 14.4
-	15.9 16.0 16.4 18.2 18.8
-	18.9 19.6 19.7 21.4 21.6
-	21.7 25.1 25.3 27.1 28.7
-	28.8 32.0 32.4 33.1 33.3
-	37.0 37.4 37.8 38.1 39.9
-	40.3 43.2 43.5 43.7 49.6
-	50.5 50.8 53.8 56.4 57.0
-	59.7 64.7 65.1 65.9 76.1
+	30.divisors
 ].kurenniemiNotation
 ~~~
 
 ![](Help/Image/kurenniemiNotation-B.svg)
+
+The divisor lattices of 60, 120, 180 and 300:
+
+~~~spl svg=C
+[60 120 180 300]
+.divisors
+.kurenniemiNotation
+~~~
+
+![](Help/Image/kurenniemiNotation-C.svg)
+
+The divisor lattices of 30, 60, 90 and 150:
+
+~~~spl svg=D
+[30 60 90 150]
+.divisors
+.kurenniemiNotation
+~~~
+
+![](Help/Image/kurenniemiNotation-D.svg)
+
+The divisor lattices of all five-smooth numbers from 30 to 60:
+
+~~~spl svg=E
+30:60.select { :n |
+ 	n.isSmoothNumber(5)
+}.divisors
+.kurenniemiNotation
+~~~
+
+![](Help/Image/kurenniemiNotation-E.svg)
+
+The approximate pitches of a set of Gamelan instruments from Yogyakarta:
+
+~~~spl svg=F
+let a = [
+	77.7
+	;
+	117.5
+	136.0 156.0 178.5 206.0 236.0;
+	273.5 313.5 360.0 412.5	474.5;
+	548.2 631.0 724.0
+	;
+	321.0 362.5 413.4 475.0;
+	548.0 632.0 725.0 832.0 954.0
+	1098.0
+	;
+	285.5 333.0 354.2 413.4 444.0 476.6 526.0;
+	600.8 652.0 708.6 832.5 894.0 954.3 1059.5
+	;
+	236.0
+	273.0 313.4 359.5 413.0 473.0
+	;
+	546.4 630.0 723.0 829.0 950.4
+	;
+	1100.0 1270.0 1457.0 1670.0 1919.0
+	2210.0
+];
+let b = (60 - 36).midiCps;
+(a / b).kurenniemiNotation
+~~~
+
+![](Help/Image/kurenniemiNotation-F.svg)
+
+The approximate pitches of a set of Gamelan instruments from Yogyakarta:
+
+~~~spl svg=G
+Url(
+	'json/Suhirdjan.json',
+	'https://rohandrape.net/uc/sp-id/'
+).fetchJson.then { :a |
+	let b = a.deepCollect { :p |
+		p['Frequency']
+	};
+	let c = (60 - 36).midiCps;
+	(b / c).kurenniemiNotation
+}
+~~~
+
+![](Help/Image/kurenniemiNotation-G.svg)
 
 * * *
 

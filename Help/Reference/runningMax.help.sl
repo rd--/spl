@@ -1,6 +1,6 @@
 # runningMax
 
-- runningMax([x₁ x₂ …])_
+- _runningMax([x₁ x₂ …])_
 
 Find the running maximum of a list:
 

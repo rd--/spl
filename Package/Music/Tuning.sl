@@ -156,31 +156,44 @@
 	}
 
 	kurenniemiNotation { :self |
-		let chordDegrees = self.ratioToCents / 100;
-		let upper = chordDegrees.max + 1;
 		let lineDegrees = [2 5 9 12 16 19 23];
-		let allLines = 0.to(3).collectCatenate { :each |
-			each * 24 + lineDegrees
-		}.takeWhile { :each |
-			each <= upper
-		};
 		let staffLines = [
 			19 23 26 29 33
 			40 43 47 50 53
 		];
-		[
-			allLines.collect { :y |
-				let [x1, x2] = staffLines.includes(y).if {
-					[0 15]
-				} {
-					[5 10]
-				};
-				Line([x1 y; x2 y])
-			},
-			chordDegrees.collect { :y |
-				Ellipse([7.5, y], [4 / 5, 2 / 3])
-			}
-		].LineDrawing(
+		let allLines = 0.to(3).collectCatenate { :each |
+			each * 24 + lineDegrees
+		};
+		self.withIndexCollect { :chordRatios :index |
+			let chordDegrees = chordRatios.ratioToCents / 100.0;
+			let minDegree = chordDegrees.min - 1.0;
+			let maxDegree = chordDegrees.max + 1.0;
+			let lower = minDegree.min(53);
+			let upper = maxDegree.max(19);
+			let inRangeLines = allLines.select { :each |
+				each <= upper & {
+					each >= lower
+				}
+			};
+			let linesToDraw = (staffLines ++ inRangeLines).unique(==);
+			let xLeft = (index - 1) * 15;
+			[
+				linesToDraw.collect { :y |
+					let [x1, x2] = staffLines.includes(y).if {
+						[0 15]
+					} {
+						[5 10]
+					} + xLeft;
+					Line([x1 y; x2 y])
+				},
+				chordDegrees.collect { :y |
+					Ellipse(
+						[xLeft + 7.5, y],
+						[4.0 / 5.0, 2.0 / 3.0]
+					)
+				}
+			]
+		}.LineDrawing(
 			(
 				height: 300
 			)

@@ -1,4 +1,6 @@
-# , (comma)
+# comma
+
+- _… , …_
 
 `,` is a syntax token, it is not an operator.
 
@@ -44,7 +46,7 @@ The name of this syntax token is `comma`.
 
 * * *
 
-See also: ++, ., .., ;, comma
+See also: ++, fullStop, fullStopFullStop, semicolon, comma
 
 Guides: Syntax Tokens
 

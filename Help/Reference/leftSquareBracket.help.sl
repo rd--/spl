@@ -2,7 +2,7 @@
 
 `[` is a balanced syntax token, closed by `]`.
 It is not an operator.
-Brackets are a part of many syntactic forms.
+Square brackets are a part of many syntactic forms.
 
 `List Syntax`:
 
@@ -23,8 +23,10 @@ true
 `Matrix Syntax`:
 
 ```
->>> [1 2 3; 4 5 6]
->>> .isMatrix
+>>> [
+>>> 	1 2 3;
+>>> 	4 5 6
+>>> ].isMatrix
 true
 ```
 
@@ -32,8 +34,11 @@ true
 
 ```
 >>> [
->>> 	1 2 3; 4 5 6:;
->>> 	7 8 9; 1 2 3
+>>> 	1 2 3;
+>>> 	4 5 6
+>>> 	:;
+>>> 	7 8 9;
+>>> 	1 2 3
 >>> ].shape
 [2 2 3]
 ```

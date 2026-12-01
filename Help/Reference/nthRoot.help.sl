@@ -92,11 +92,24 @@ true
 0J2.8284
 ```
 
-On the negative real axis, `nthRoot` is undefined for even _n_:
+On the negative real axis,
+`nthRoot` is undefined for even _n_:
 
 ```
 >>> { -3.nthRoot(2) }.hasError
 true
+```
+
+The 18-th and 25-th roots of φ (O’Connell 1993):
+
+```
+>>> 1.0.goldenRatio.nthRoot(18)
+>>> .ratioToCents
+46.28279
+
+>>> 1.0.goldenRatio.nthRoot(25)
+>>> .ratioToCents
+33.32361
 ```
 
 Decimal expansion of fourth root of fourty-five,

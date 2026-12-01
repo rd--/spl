@@ -1,6 +1,6 @@
 # openIn
 
-- openIn(self, smallKansas, event)_
+- _openIn(self, smallKansas, event)_
 
 The required method of the trait `SmallKansan`.
 It is how the system requests that a small Kansan open itself,

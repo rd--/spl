@@ -1,6 +1,6 @@
 # runningMin
 
-- runningMin([x₁ x₂ …])_
+- _runningMin([x₁ x₂ …])_
 
 Find the running minimum of a list:
 

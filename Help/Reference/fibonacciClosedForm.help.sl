@@ -1,6 +1,6 @@
 # fibonacciClosedForm
 
-- fibonacciClosedForm(n, x=1)_
+- _fibonacciClosedForm(n, x=1)_
 
 Closed form calculation of the _n_-th Fibonacci number.
 

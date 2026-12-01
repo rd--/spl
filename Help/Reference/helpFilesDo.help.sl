@@ -87,6 +87,18 @@ system.helpFilesDo(
 }
 ~~~
 
+Print the names of reference help files with no _signatures_ block:
+
+~~~spl console
+system.helpFilesDo(
+	'Reference', '.*', 0
+) { :each |
+	each.signatures.isEmpty.ifTrue {
+		each.name.printLine
+	}
+}
+~~~
+
 * * *
 
 See also: HelpFile, splDirectory, splFileName

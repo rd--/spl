@@ -1,5 +1,7 @@
 # true
 
+- _true_
+
 The constant value inidicating the `Boolean` value `true`.
 
 ```
