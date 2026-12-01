@@ -10,7 +10,7 @@ Count help programs:
 ```
 >>> system.helpProgramTable
 >>> .size.round(25)
-5825
+5850
 ```
 
 A selection predicate may be specified,

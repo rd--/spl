@@ -10,9 +10,16 @@ where it is the quotation character for `Symbol` values.
 ```
 >>> `x`.isSymbol
 true
+```
 
->>> `x`
-Symbol('x')
+Symbols are cached,
+and hence identical by construction:
+
+```
+>>> let a = `x`;
+>>> let b = Symbol('x');
+>>> a == b
+true
 ```
 
 The name of this syntax token is `graveAccent`.

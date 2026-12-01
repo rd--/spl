@@ -1,6 +1,6 @@
 # asteriskSolidus
 
-- /* … */
+- _/\* … \*/_
 
 Asterisk solidus is the close comment syntax token for PL/I,
 used also for the C family of languages.

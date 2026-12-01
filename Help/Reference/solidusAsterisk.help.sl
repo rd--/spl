@@ -1,6 +1,6 @@
 # solidusAsterisk
 
-- /* … */
+- _/\* … \*/_
 
 Solidus asterisk is the open comment syntax token for PL/I,
 used also for the C family of languages.

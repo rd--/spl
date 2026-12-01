@@ -20,8 +20,8 @@ At fractional `Float`:
 >>> 3.141.printString
 '3.141'
 
-(1 / 2).printString = '0.5' /* division prints as floating point */
-
+>>> (1.0 / 2.0).printString
+'0.5'
 ```
 
 At `Integer`,
