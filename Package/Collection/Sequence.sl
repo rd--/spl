@@ -465,7 +465,11 @@
 	}
 
 	constantArray { :self :anObject |
-		List(self.product, anObject).reshapeList(self)
+		self.isVector.if {
+			List(self.product, anObject).reshapeList(self)
+		} {
+			anObject.adaptToCollectionAndApply(self, constantArray/2)
+		}
 	}
 
 	convergents { :self |

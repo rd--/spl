@@ -31,7 +31,7 @@ Select one row from a matrix:
 [5 6 7 8]
 ```
 
-The unary form answers a unary block that will select the indices _i_ from its argument:
+The unary form answers a unary function that will select the indices _i_ from its argument:
 
 ```
 >>> [3 3].iota.collect(

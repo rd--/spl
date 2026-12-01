@@ -1222,6 +1222,16 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 		}
 	}
 
+	parseRadixInteger { :self :radix :elseClause/0 |
+		self.parseSmallInteger(radix, elseClause/0).L
+	}
+
+	parseRadixInteger { :self :radix |
+		self.parseRadixInteger(radix) {
+			self.error('parseRadixInteger: invalid input', [radix])
+		}
+	}
+
 	parseScientificNotation { :self :elseClause/0 |
 		self.isScientificNotationString.if {
 			self.uncheckedParseNumber
@@ -1243,10 +1253,6 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 		};
 		let [m, n] = [p, q].collect(size/1);
 		(p * (60L ^ (m - 1L).toBy(0L, -1L))).sum + (q / (60L ^ 1L.to(n))).sum
-	}
-
-	parseRadixInteger { :self :radix :elseClause/0 |
-		self.parseSmallInteger(radix, elseClause/0).L
 	}
 
 	parseSmallInteger { :self :radix :elseClause/0 |
@@ -1273,12 +1279,6 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 	parseSmallInteger { :self :radix |
 		self.parseSmallInteger(radix) {
 			self.error('parseSmallInteger: invalid input', [radix])
-		}
-	}
-
-	parseRadixInteger { :self :radix |
-		self.parseRadixInteger(radix) {
-			self.error('parseRadixInteger: invalid input', [radix])
 		}
 	}
 

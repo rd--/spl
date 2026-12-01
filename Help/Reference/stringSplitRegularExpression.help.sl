@@ -42,7 +42,7 @@ where _r_ is a `RegularExpression` value:
 
 * * *
 
-See also: RegularExpression, String, splitOn
+See also: RegularExpression, String, splitOn, stringSplit
 
 Guides: Regular Expression Functions, String Functions
 

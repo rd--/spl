@@ -1,4 +1,4 @@
-# ;; (semicolonSemicolon)
+# semicolonSemicolon
 
 Double semicolon is a syntax token, it is not an operator.
 
@@ -13,7 +13,7 @@ The name of this token is `semicolonSemicolon`.
 
 * * *
 
-See also: ;
+See also: semicolon
 
 Guides: Comment Syntax
 

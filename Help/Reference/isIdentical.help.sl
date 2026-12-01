@@ -54,7 +54,7 @@ true
 ```
 
 `Function`s can be compared for identity,
-including the block `==`:
+including the function `==`:
 
 ```
 >>> == == ==

@@ -1,6 +1,8 @@
-# ' (apostrophe)
+# apostrophe
 
-`'` is a syntax token, it is not an operator.
+- '…'
+
+Apostrophe is a syntax token, it is not an operator.
 
 It is part of `String Syntax`.
 
@@ -19,9 +21,11 @@ Guides: Literals Syntax, String Syntax
 
 References:
 _W_
-[1](https://en.wikipedia.org/wiki/Apostrophe)a
+[1](https://en.wikipedia.org/wiki/Apostrophe)
 [2](https://en.wikipedia.org/wiki/Right_single_quotation_mark)
 
-Unicode: U+0027 Apostrophe, U+2019 ’ Right Single Quotation Mark
+Unicode:
+U+0027 Apostrophe,
+U+2019 ’ Right Single Quotation Mark
 
 Categories: Syntax

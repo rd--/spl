@@ -33,7 +33,7 @@ When written infix, methods may also take an adverb, in which case the `:` is el
 
 * * *
 
-See also: :
+See also: colon
 
 Guides: Apply Syntax, Binary Operator Syntax, Method Syntax, Operator Adverbs
 

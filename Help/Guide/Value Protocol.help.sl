@@ -38,4 +38,4 @@ Sᴘʟ does not implement the value protocol.
 
 See also: Association, Function, apply, nullaryApply, value
 
-Guides: Apply Syntax, Value Apply Syntax
+Guides: Apply Syntax, Method Syntax

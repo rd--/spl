@@ -131,7 +131,7 @@ A banded matrix:
 
 ~~~spl svg=C
 let a = [7 23].iota;
-((a * 5).sin - (a * 13).cos)
+((a * 5.0).sin - (a * 13.0).cos)
 .colourMatrixPlot
 ~~~
 

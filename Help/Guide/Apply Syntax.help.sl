@@ -1,8 +1,14 @@
 # Apply Syntax
 
+- _f()_
+- _f(x)_
+- _f(x, y…)_
+
 Ordinarily function and method application is written _f(x, …)_,
 where _f_ is the _unqualified name_ of the function or method,
 and _x…_ are the arguments.
+
+Apply syntax is not rewritten by the simplifier:
 
 ```
 >> 'f()'.splSimplify
@@ -82,8 +88,8 @@ introduce distinct bindings:
 
 * * *
 
-See also: Function, Method, (, ), .
+See also: Function, Method, comma, leftParenthesis, rightParenthesis
 
-Guides: Method Syntax, Syntax Guides, Value Apply Syntax
+Guides: Method Syntax, Syntax Guides
 
 Categories: Syntax

@@ -5,7 +5,7 @@
 Answer a unary `Function` form of the object _x_.
 
 At `UnivariatePolynomial`,
-answer a block that evaluates the polynomial:
+answer a function that evaluates the polynomial:
 
 ~~~spl svg=A
 (-1.0 -- 1.0).functionPlot(

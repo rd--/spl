@@ -2,7 +2,7 @@
 
 - _between(min -- max)_
 
-Answer a unary block that will
+Answer a unary function that will
 answer `true` if the argument is between (inclusively) _min_ and _max_,
 else `false`.
 

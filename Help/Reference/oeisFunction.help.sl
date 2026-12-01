@@ -2,13 +2,15 @@
 
 - _oeisFunction(s)_
 
-Answer a unary block that will answer the _n_-th term of the OEIS sequence _s_.
+Answer a unary function that will answer the _n_-th term of the OEIS sequence _s_.
 
 Sierpiński’s triangle converted to decimal,
 OEIS [A001317](http://oeis.org/A001317):
 
 ```
->>> 0:11.collect('A001317'.oeisFunction)
+>>> 0:11.collect(
+>>> 	'A001317'.oeisFunction
+>>> )
 [1 3 5 15 17 51 85 255 257 771 1285 3855]
 ```
 

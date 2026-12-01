@@ -3,7 +3,7 @@
 - _findBinaryDoIfNone([x₁ x₂ …], f/1, g/1, h/2)_
 
 Search for an element in the the sequence _x_ using binary search.
-The argument _f_ is a one-element block returning
+The argument _f_ is a one-argument function returning:
 
 - 0: if the element is the one searched for
 - <0: if the search should continue in the first half

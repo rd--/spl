@@ -10,7 +10,7 @@ using the boolean sort function _f_,
 and answers _x_.
 The copying form first shallow copies the input and then sorts it in-place,
 answering the new sorted sequence.
-If the sort block is omitted,
+If the sort function is omitted,
 sort by `precedes`.
 The sort is _stable_.
 

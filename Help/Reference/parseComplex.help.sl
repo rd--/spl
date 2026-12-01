@@ -31,6 +31,13 @@ nil
 true
 ```
 
+The letter _J_ may be either upper or lower case:
+
+```
+>>> '2j3'.parseComplex
+Complex(2.0, 3.0)
+```
+
 At `Record`:
 
 ```
@@ -38,8 +45,8 @@ At `Record`:
 >>> .parseComplex
 2J3
 
->>> 2J3.Record
-(real: 2, imaginary: 3)
+>>> 2J3.complexToRecord
+(real: 2.0, imaginary: 3.0)
 ```
 
 * * *

@@ -3,7 +3,7 @@
 - _repeatForever(f/0)_
 
 Evaluate the no-argument function _f_ repeatedly,
-ending only if the block explicitly returns (non-locally):
+ending only if the function explicitly returns (non-locally):
 
 ```
 >>> { :return/1 |

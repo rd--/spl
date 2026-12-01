@@ -27,7 +27,7 @@ Note that aliased blocks are not identical, because they have different names:
 false
 ```
 
-The name of an anonymous block is the empty `String`:
+The name of an anonymous function is the empty `String`:
 
 ```
 >>> { }.name

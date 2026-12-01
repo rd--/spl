@@ -2,7 +2,7 @@
 
 - _f/1 <$ x_
 
-Sometimes define as the operator form of `unaryApply`:
+Sometimes defined as the operator form of `unaryApply`:
 
 ```
 >>> let <$ = unaryApply/2;
@@ -30,4 +30,4 @@ The name of this operator is `lessThanSignDollarSign`.
 
 See also: $>
 
-Guides: Apply Syntax, Binary Operators, Function Functions, Value Apply Syntax
+Guides: Apply Syntax, Binary Operators, Function Functions

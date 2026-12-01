@@ -16,7 +16,7 @@ Answers _x_.
 true
 ```
 
-In the unary case assert that a block evaluates to `true`.
+In the unary case assert that a function evaluates to `true`.
 Answers nil.
 
 ```

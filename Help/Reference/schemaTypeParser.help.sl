@@ -2,7 +2,7 @@
 
 - _schemaTypeParser(t)_
 
-Answer a parser block for the specified Schema type _t_.
+Answer a binary parser function for the specified Schema type _t_.
 
 ```
 >>> 'Boolean'.schemaTypeParser

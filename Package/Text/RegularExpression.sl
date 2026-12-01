@@ -1,6 +1,6 @@
 RegExp! : [Object, Store, Equal] {
 
-	RegularExpression { :self |
+	[RegularExpression, identity] { :self |
 		self
 	}
 

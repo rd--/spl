@@ -22,7 +22,7 @@ At an `Association` list, sort by ascending key:
 [1 -> 'b', 2 -> 'c', 3 -> 'a']
 ```
 
-It is an error to provide a comparison block that does not answer a `sign` value,
+It is an error to provide a comparison function that does not answer a `sign` value,
 in particular `<` and related methods:
 
 ```

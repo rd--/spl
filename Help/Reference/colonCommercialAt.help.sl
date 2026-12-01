@@ -1,4 +1,4 @@
-# :@ (colonCommercialAt)
+# colonCommercialAt
 
 `:@` is a syntax token, it is not an operator.
 
@@ -12,7 +12,7 @@ The name of this token is `colonCommercialAt`.
 
 See also: @, at
 
-Guides: Slot Access Syntax, Syntax Guides
+Guides: Experimental Slot Access Syntax, Syntax Guides
 
 Unicode: U+22C4 ⋄ Diamond Operator
 

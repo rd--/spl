@@ -81,6 +81,17 @@ A matrix of lists:
 ]
 ```
 
+Threads over lists:
+
+```
+>>> constantArray([2 2; 2 3; 3 2], [1 2 3])
+[
+	[1 1; 1 1],
+	[2 2 2; 2 2 2],
+	[3 3; 3 3; 3 3]
+]
+```
+
 * * *
 
 See also: Range, !, #, identityMatrix, iota, reshape, table, unitVector

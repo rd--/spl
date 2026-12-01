@@ -1,4 +1,6 @@
-# () (leftParenthesisRightParenthesis)
+# leftParenthesisRightParenthesis
+
+- _()_
 
 `()` is part of `Apply Syntax`,
 where it represents an empty parameter list:
@@ -8,8 +10,8 @@ where it represents an empty parameter list:
 []
 ```
 
-Note that _()_ is not part of the `Record Syntax`,
-it does not construct an empty `Record`:
+Note that _()_ is not part of either `Record Syntax` or `Tuple Syntax`,
+it does not construct an empty `Record` or an empty `Tuple`:
 
 ```
 >>> (:)
@@ -18,6 +20,6 @@ Record()
 
 * * *
 
-See also: Record
+See also: Record, Tuple
 
-Guides: Apply Syntax, Value Apply Syntax
+Guides: Apply Syntax, Method Syntax, Tuple Syntax

@@ -8,7 +8,7 @@ Apply the function _f_ with up to _n_ arguments.
 `cull` calls `argumentCount` to ask how many arguments are required by _f_,
 and passes only the required number of arguments.
 
-A no-argument block with one, two or three arguments:
+A no-argument function with one, two or three arguments:
 
 ```
 >>> { }.cull(23)
@@ -21,7 +21,7 @@ nil
 nil
 ```
 
-A one-argument block with one, two or three arguments:
+A one-argument function with one, two or three arguments:
 
 ```
 >>> { :x | 0 - x }.cull(23)
@@ -34,7 +34,7 @@ A one-argument block with one, two or three arguments:
 -23
 ```
 
-A two-argument block with two and three arguments:
+A two-argument function with two and three arguments:
 
 ```
 >>> { :x :y | x - y }.cull(23, 3.141)
@@ -44,7 +44,7 @@ A two-argument block with two and three arguments:
 19.859
 ```
 
-A three-argument block with three and four arguments:
+A three-argument function with three and four arguments:
 
 ```
 >>> { :x :y :z | x * y + z }.cull(3, 5, 7)
@@ -54,7 +54,7 @@ A three-argument block with three and four arguments:
 22
 ```
 
-It is an error if there are too few arguments for the block:
+It is an error if there are too few arguments for the function:
 
 ```
 >>> {

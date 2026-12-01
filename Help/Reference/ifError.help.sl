@@ -6,7 +6,7 @@ Evaluate the no-argument function _f_ and if there is no error then that is the 
 If an error occurs evaluate the unary function _g_ with the `Error` signalled by _f_,
 and that is the answer.
 
-Evaluate a block that raises an error:
+Evaluate a function that raises an error:
 
 ```
 >>> {
@@ -17,7 +17,7 @@ Evaluate a block that raises an error:
 true
 ```
 
-Evaluate a block that does not raise an error:
+Evaluate a function that does not raise an error:
 
 ```
 >>> {

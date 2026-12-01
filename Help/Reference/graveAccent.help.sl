@@ -1,6 +1,8 @@
-# ` (graveAccent)
+# graveAccent
 
-` is a syntax token, it is not an operator.
+- \`…\`
+
+Grave accent is a syntax token, it is not an operator.
 
 It is part of `String Syntax`,
 where it is the quotation character for `Symbol` values.
@@ -9,8 +11,8 @@ where it is the quotation character for `Symbol` values.
 >>> `x`.isSymbol
 true
 
->>> `x` == Symbol('x')
-true
+>>> `x`
+Symbol('x')
 ```
 
 The name of this syntax token is `graveAccent`.

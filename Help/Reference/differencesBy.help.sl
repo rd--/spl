@@ -24,7 +24,7 @@ At `List`:
 [1 2 3 -7]
 ```
 
-distances between successive Cartesian vectors:
+Distances between successive Cartesian vectors:
 
 ```
 >>> [0 0; 1 0; 0 1; 0 0]
@@ -44,7 +44,7 @@ Use `complement` to find the elements of each sublist that are absent from the p
 [3; 2 4]
 ```
 
-The block need not be a subtraction:
+The function need not be a subtraction:
 
 ```
 >>> 1:10.differencesBy(*)
@@ -53,8 +53,6 @@ The block need not be a subtraction:
 
 * * *
 
-See also: -, differences, ratios
+See also: differences, ratios, subtract
 
 Guides: List Functions
-
-Categories: Math

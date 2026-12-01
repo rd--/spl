@@ -22,7 +22,7 @@ and there is no possibility of arity errors.
 
 The `/` syntax allows writing the name of the arity specific function,
 allowing methods to be given as arguments to other methods,
-or local variables to be arity-correct names
+or local variables to be given arity-correct names
 
 Note that the application syntax cannot be used to apply a name that was not initialised using one of the ways noted above.
 
@@ -42,6 +42,6 @@ and must be called using _apply_ or _applyList_.
 
 * * *
 
-See also: /
+See also: Function, solidus
 
-Guides: Syntax Guides
+Guides: Arity Model, Arity Notation, Syntax Guides

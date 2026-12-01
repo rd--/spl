@@ -59,9 +59,6 @@ Guide/Emacs Editor.help.sl
 Guide/Enumeration Functions.help.sl
 Guide/Error Functions.help.sl
 Guide/Error Handling.help.sl
-Guide/Experimantal Property Read Syntax.help.sl
-Guide/Experimantal Property Syntax.help.sl
-Guide/Experimantal Property Write Syntax.help.sl
 Guide/Experimental Assignment Operator Syntax.help.sl
 Guide/Experimental AtAllPath Syntax.help.sl
 Guide/Experimental AtIfAbsentPut Syntax.help.sl
@@ -73,6 +70,9 @@ Guide/Experimental Implicit Dictionary.help.sl
 Guide/Experimental Infix Method Syntax.help.sl
 Guide/Experimental Initialised Temporaries Syntax.help.sl
 Guide/Experimental MessageSend Syntax.help.sl
+Guide/Experimental Property Read Syntax.help.sl
+Guide/Experimental Property Syntax.help.sl
+Guide/Experimental Property Write Syntax.help.sl
 Guide/Experimental PutDelegateTo Syntax.help.sl
 Guide/Experimental Quoted AtIfAbsentPut Syntax.help.sl
 Guide/Experimental Quoted AtIfAbsent Syntax.help.sl

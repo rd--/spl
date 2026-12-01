@@ -1,4 +1,4 @@
-# Experimantal Property Read Syntax
+# Experimental Property Read Syntax
 
 - _c::p_
 
@@ -29,7 +29,7 @@ Where supported `::` is displayed as _·_.
 
 See also: ::
 
-Guides: At Syntax, Experimantal Property Write Syntax, Put Syntax, Record Syntax
+Guides: At Syntax, Experimental Property Write Syntax, Put Syntax, Record Syntax
 
 Unicode: U+00B7 · Middle Dot
 

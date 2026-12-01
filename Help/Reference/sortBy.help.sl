@@ -5,7 +5,7 @@
 Sort the sequence _x_ using the boolean comparator function _f_.
 There are both copying and in-place forms.
 Answers _x_.
-The comparison block must be valid, not `nil`.
+The comparison function must be valid, not `nil`.
 
 At `List`, sort into descending order:
 
@@ -41,7 +41,7 @@ At a matrix:
 ['4' '5' '6'; '1' '2' '3']
 ```
 
-It is an error to provide a sort block that does not answer a `Boolean` value,
+It is an error to provide a sort function that does not answer a `Boolean` value,
 in particular `compare` and related methods:
 
 ```

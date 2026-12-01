@@ -7,7 +7,7 @@ which is answered by `scheduleAfter` and related methods.
 Answers `nil`.
 If no scheduled activity is associated with _x_ do nothing.
 
-Schedule a no-argument block to run in five seconds,
+Schedule a no-argument function to run in five seconds,
 and then immediately cancel it:
 
 ```

@@ -2,8 +2,8 @@
 
 - _x $> f/1_
 
+Sometimes defined as the operator form of `in` and `with`.
 Apply the unary function _f_ to the object _x_.
-This is the operator form of `in` and `with`.
 
 ```
 >>> let $> = in/2;
@@ -23,4 +23,4 @@ The name of this operator is `dollarSignGreaterThanSign`.
 
 See also: <$
 
-Guides: Apply Syntax, Binary Operators, Function Functions, Value Apply Syntax
+Guides: Apply Syntax, Binary Operators, Function Functions

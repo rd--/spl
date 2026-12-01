@@ -62,9 +62,9 @@ Guides (A-Z):
 - `Enumeration Functions`
 - `Error Functions`
 - `Error Handling`
-- `Experimantal Property Read Syntax`
-- `Experimantal Property Syntax`
-- `Experimantal Property Write Syntax`
+- `Experimental Property Read Syntax`
+- `Experimental Property Syntax`
+- `Experimental Property Write Syntax`
 - `Experimental Assignment Operator Syntax`
 - `Experimental AtAllPath Syntax`
 - `Experimental AtIfAbsent Syntax`

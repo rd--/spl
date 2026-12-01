@@ -11,6 +11,14 @@ The second row of a 3×3 matrix:
 [4 5 6]
 ```
 
+Threads over lists of matrices:
+
+```
+>>> [1 2; 3 4:; 5 6; 7 8]
+>>> .row(2)
+[3 4; 7 8]
+```
+
 C.f. `submatrix` to answer a one row matrix:
 
 ```

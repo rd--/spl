@@ -18,7 +18,7 @@ Implemented for _n=0,1,2_.
 [; 1; 2; 1 2; 3; 1 3; 2 3; 1 2 3]
 ```
 
-Construct a zero-argument block that answers a constant value,
+Construct a zero-argument function that answers a constant value,
 ordinarily it is simpler to type the `Function` syntax directly:
 
 ```
@@ -29,7 +29,7 @@ ordinarily it is simpler to type the `Function` syntax directly:
 [42 42 42 42]
 ```
 
-Construct a two-argument block that answers a constant value:
+Construct a two-argument function that answers a constant value:
 
 ```
 >>> 42.constant(2)

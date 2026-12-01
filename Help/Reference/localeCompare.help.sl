@@ -18,8 +18,8 @@ Compare two strings using the locale _l_.
 1
 ```
 
-The unary form answers a compare block for the indicated locale,
-sort a `List`:
+The unary form answers a comparison function for the indicated locale,
+sort a `List` using the French locale comparison function:
 
 ```
 >>> [

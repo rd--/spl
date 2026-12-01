@@ -15,10 +15,10 @@
 ## Brackets
 
 - `leftCurlyBracket`: {
-- `rightCurlyBracket`: }
 - `leftParenthesis`: (
-- `rightParenthesis`: )
 - `leftSquareBracket`: [
+- `rightCurlyBracket`: }
+- `rightParenthesis`: )
 - `rightSquareBracket`: ]
 
 ## Naming

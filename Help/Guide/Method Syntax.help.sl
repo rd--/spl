@@ -13,6 +13,9 @@ f(x)
 
 >> 'x.f(y)'.splSimplify
 f(x,y)
+
+>> 'x.f(y, z)'.splSimplify
+f(x, y, z)
 ```
 
 The unary case:

@@ -3,17 +3,20 @@
 - _repeatForeverWithBreak(f/1)_
 
 Evaluate the one-argument function _f_ repeatedly,
-passing a no-argument break block to exit:
+passing a no-argument break function to exit:
 
 ```
+>>> let a = [];
+>>> let r = Sfc32(367814);
 >>> { :break/0 |
->>> 	system
->>> 	.randomBoolean(0.5, [])
->>> 	.ifTrue {
+>>> 	let b = r.nextRandomFloat;
+>>> 	a.add!(b);
+>>> 	(b < 0.125).ifTrue {
 >>> 		break()
 >>> 	}
->>> }.repeatForeverWithBreak
-nil
+>>> }.repeatForeverWithBreak;
+>>> a
+[0.26380 0.17762 0.10300]
 ```
 
 * * *

@@ -7,7 +7,7 @@ and semicolons (`;`) replace periods (`.`).
 
 The general form is:
 
-> _{ arguments? temporaries? statements? }_
+> _{ arguments? statements? }_
 
 A no argument function that returns a random real number between -1.0 and 1.0 can be written:
 
@@ -39,6 +39,6 @@ _p.q(r)_ is _q(p, r)_, not _(q(p))(r)_.
 
 * * *
 
-See also: :, ;, {, |, }, let, var
+See also: colon, leftCurlyBracket, let, rightCurlyBracket, semicolon, verticalLine
 
 Guides: Apply Syntax, Function Semantics, Let Syntax, Temporary Function Syntax

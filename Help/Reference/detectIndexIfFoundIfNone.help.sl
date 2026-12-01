@@ -3,7 +3,7 @@
 - _detectIndexIfFoundIfNone(a, f/1, g/1, h/0)_
 
 Detect index of first item at the sequence _a_ that answers `true` for the predicate function _f_,
-applying the block _g_ to the located index,
+applying the function _g_ to the located index,
 else evaluating _h_.
 
 ```
@@ -22,3 +22,5 @@ else evaluating _h_.
 * * *
 
 See also: bisect, detect, detectIndex, indexOf
+
+Guides: Indexing Functions

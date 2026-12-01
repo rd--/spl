@@ -1,7 +1,9 @@
-# \/\* (solidusAsterisk)
+# solidusAsterisk
 
-`/*` is the open comment syntax token for PL/I, used also for the C family of languages.
-It is closed by `*/`.
+- /* … */
+
+Solidus asterisk is the open comment syntax token for PL/I,
+used also for the C family of languages.
 
 Sum two numbers and comment upon this:
 

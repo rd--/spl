@@ -38,7 +38,7 @@ The binary case at `List` is `reshape`:
 ]
 ```
 
-To duplicate a scalar value it can be enclosed in either a block or a list:
+To duplicate a scalar value it can be enclosed in either a function or a list:
 
 ~~~spl svg=A
 let r = Sfc32(738219);

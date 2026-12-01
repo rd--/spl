@@ -7,7 +7,7 @@ This lets one place signal processing in the feedback loop.
 
 A _buffer_ is required to store the delay.
 The maximum delay time is the length of the buffer minus the block size.
-The minimum delay time is equal to the block size + 1.
+The minimum delay time is equal to the block size plus one.
 
 - buffer: the memory for the delay line
 - input: the input signal to write to the delay line

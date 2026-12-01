@@ -2,7 +2,7 @@
 
 - _… , …_
 
-`,` is a syntax token, it is not an operator.
+Comma is a syntax token, it is not an operator.
 
 Comma separates items in `List Syntax`:
 
@@ -46,7 +46,7 @@ The name of this syntax token is `comma`.
 
 * * *
 
-See also: ++, fullStop, fullStopFullStop, semicolon, comma
+See also: ++, comma, fullStop, fullStopFullStop, semicolon
 
 Guides: Syntax Tokens
 

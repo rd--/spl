@@ -17,7 +17,7 @@ At an anonymous block:
 ['x' 'y']
 ```
 
-At the block implementing a method:
+At the function implementing a method:
 
 ```
 >>> system.methodLookupAtType(

@@ -15,7 +15,7 @@ if the value would answer `true` for `isSmallInteger`:
 ```
 >>> let x = normalInteger(23L);
 >>> (x, x.isFloat, x.isSmallInteger)
-(23, true, true)
+(23.0, true, true)
 
 >>> let x = normalInteger(2L ^ 54L);
 >>> (x, x.isInteger)
@@ -23,12 +23,12 @@ if the value would answer `true` for `isSmallInteger`:
 ```
 
 At `Float`,
-answer a `Float` if it is an integer,
+answer a `Float` if it is a small integer,
 else signal an error:
 
 ```
->>> 23.normalInteger
-23
+>>> 23.0.normalInteger
+23.0
 
 >>> {
 >>> 	3.141.normalInteger
@@ -39,8 +39,8 @@ true
 Threads over lists:
 
 ```
->>> [23 23D 23L].normalInteger
-[23 23 23]
+>>> [23.0 23D 23L].normalInteger
+[23.0 23.0 23.0]
 ```
 
 _Rationale_:

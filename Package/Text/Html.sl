@@ -3,7 +3,9 @@ Html : [Object, Store, Equal] {
 	| htmlString | <String>
 
 	HtmlElement { :self :document |
-		document.parseHtml(self.htmlString)
+		document.parseHtml(
+			self.htmlString
+		)
 	}
 
 	isDocument { :self |

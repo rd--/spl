@@ -4,7 +4,7 @@
 
 Apply the function _f_ cumulatively to the elements of the iterable collection _c_.
 
-Initially evaluates the block with the first two elements of the collecton,
+Initially evaluates the function with the first two elements of the collecton,
 then with the result of the first evaluation and the next element,
 and so on.
 Answers the result of the final evaluation.

@@ -1,6 +1,6 @@
 # withCollectTable
 
-- _withCollectTable(u, v)_
+- _withCollectTable(u, v, f/2)_
 
 Given vectors _u_ & _v_ generates the table _[u₁v u₂v …]_.
 
@@ -69,6 +69,6 @@ Written out:
 
 * * *
 
-See also: withCollectCrossed
+See also: withCollect, withCollectCrossed
 
-Categories: Arithmetic
+Guides: Arithmetic Functions

@@ -1,4 +1,4 @@
-# Experimantal Property Syntax
+# Experimental Property Syntax
 
 Rewrite rules:
 
@@ -32,6 +32,6 @@ the message is interpreted as a field access message.
 
 * * *
 
-See also: Experimantal Property Read Syntax, Experimantal Property Write Syntax, Indexable Syntax
+See also: Experimental Property Read Syntax, Experimental Property Write Syntax, Indexable Syntax
 
 Categories: Syntax

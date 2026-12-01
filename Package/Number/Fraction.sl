@@ -595,7 +595,7 @@ Fraction : [Object, Store, Copy, Equal, Compare, Number, ImplicitFloat, Implicit
 	}
 
 	sternBrocotLevel { :self |
-		self.continuedFraction.sum.normalInteger
+		self.continuedFraction.sum
 	}
 
 	sternBrocotParent { :self |

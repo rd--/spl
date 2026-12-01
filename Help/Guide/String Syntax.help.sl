@@ -60,9 +60,9 @@ true
 true
 ```
 
-At `String` the `List`,
-aliased as `characters`
-method answers single character strings that make up the quoted string:
+At `String` the `List` method,
+aliased as `characters`,
+answers single character strings that make up the quoted string:
 
 ```
 >>> List'Single Quoted String'

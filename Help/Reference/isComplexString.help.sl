@@ -42,11 +42,14 @@ false
 false
 ```
 
-The separator must be a capital _J_:
+The separator may be either an upper or lower case _J_:
 
 ```
 >>> '3j4'.isComplexString
-false
+true
+
+>>> 3j4
+Complex(3.0, 4.0)
 ```
 
 * * *

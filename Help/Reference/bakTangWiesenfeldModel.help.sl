@@ -2,13 +2,12 @@
 
 - _bakTangWiesenfeldModel(m, [x y], f/2)_
 
-Implement one step,
-of the Bak–Tang–Wiesenfeld Model,
+Implement one step of the Bak–Tang–Wiesenfeld Model,
 also called the Abelian sandpile model,
 which ends when the model reaches a stable configuration.
 _m_ is the model state matrix,
 _x,y_ is the index of the initial cell to step,
-_f_ is a block that monitors the cell index at each intermediate step.
+_f_ is a binary function that monitors the cell index at each intermediate step.
 
 Step a 5×5 matrix where the centre cell has an initial value of twenty-four,
 count the number of intermediate steps before a stable configuration is arrived at:

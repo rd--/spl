@@ -11,7 +11,7 @@ The process runs at the interval _delayTime_.
 
 In the program below the _sound_ generates a random sine tone,
 the _envelope_ applies a `release` envelope,
-and the _delayTime_ block selects a random integer to divide down:
+and the _delayTime_ function selects a random integer to divide down:
 
 ~~~spl texture
 {

@@ -5,7 +5,7 @@
 Signal the occurrence of an exceptional condition _e_.
 Execution of the current `Function` will stop, the statements after `signal` will not be executed.
 Control will be passed to the first `error` handler `Function` in the call stack.
-If no such block exists, the program will terminate.
+If no such handler exists, the program will terminate.
 
 ```
 >>> {

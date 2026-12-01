@@ -1,8 +1,11 @@
-# */ (asteriskSolidus)
+# asteriskSolidus
 
-`*/` is the close comment syntax token for PL/I, used also for the C family of languages.
+- /* … */
 
-Where supported `*/` is displayed as ».
+Asterisk solidus is the close comment syntax token for PL/I,
+used also for the C family of languages.
+
+Where supported, `*/` is displayed as ».
 
 The name of this token is `asteriskSolidus`.
 

@@ -4,7 +4,7 @@
 
 A `Type` representing observations _x_ with weights _w_.
 Weights are specified either as a list of the same size as _x_,
-or as a unary block to be applied to each data value.
+or as a unary function to be applied to each data value.
 
 Compute a weighted `mean`, `variance` and `standardDeviation`:
 

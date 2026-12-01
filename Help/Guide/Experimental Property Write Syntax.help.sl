@@ -1,4 +1,4 @@
-# Experimantal Property Write Syntax
+# Experimental Property Write Syntax
 
 - _r::p := x_
 
@@ -26,7 +26,7 @@ Where supported `::` is displayed as ·.
 
 * * *
 
-See also: At Syntax, Experimantal Property Read Syntax, Put Syntax
+See also: At Syntax, Experimental Property Read Syntax, Put Syntax
 
 Unicode: U+00B7 · Middle Dot
 

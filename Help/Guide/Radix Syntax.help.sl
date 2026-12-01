@@ -13,11 +13,11 @@ followed by the literal in the indicated radix.
 Rewrite rules:
 
 ```
->> '2B101010'.splSimplify
-42
+>>> '2B101010'.splSimplify
+'42L'
 
->> '16bF0F0F0'.splSimplify
-15790320
+>>> '16bF0F0F0'.splSimplify
+'15790320L'
 ```
 
 Below are equivalent ways of writing the integer twenty three
@@ -158,7 +158,7 @@ This is the _J_ language notation for radix integers.
 It is similar to the _Smalltalk_ notation,
 which however uses the letter _r_.
 The _J_ notation is preferred for Sᴘʟ since _R_ is used in `Fraction Syntax`.
-Sᴘʟ also requires that letters used as digits be written in upper case.
+Sᴘʟ requires that letters used as digits be written in upper case.
 
 * * *
 

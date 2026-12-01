@@ -2,7 +2,9 @@
 
 - _swap(f/2)_
 
-Answer a block that applies the function _f_ with the arguments reversed.
+Answer a function that applies the function _f_ with the arguments reversed.
+
+As operator adverb:
 
 ```
 >>> 3 - 1

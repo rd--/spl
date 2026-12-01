@@ -15,11 +15,13 @@ however they are not used and imply a kind of nonsense.
 `//` means quotient in Smalltalk.
 
 The ML bracket tokens,
-also used for Pascal and Mathematica and AppleScript.
+also used for Pascal and Mathematica and AppleScript,
 are `(*` and `*)`.
 `(*` dissallows `c.reduce(*)`.
 
-The Haskell prefix token is `--` (also used for Ada and Lua) and the bracket tokens are `{-` and `-}`.
+The Haskell prefix token is `--`,
+also used for Ada and Lua,
+and the bracket tokens are `{-` and `-}`.
 The Haskell comment token `{-` disallows `{-}`,
 however the ordinary notation for functions includes spaces,
 and `{ - }` is allowed.
@@ -27,11 +29,12 @@ In Sᴘʟ lines often begin with `{` to open a block, and end with `}` to close 
 which makes Haskell comments confusing, especially where there is not colour distinction.
 
 _Rationale_:
-Comment syntax is selected to use token sequences that are otherwise invalid or that are valid but unconventional.
+Comment syntax is selected to use token sequences that are otherwise invalid,
+or that are valid but unconventional.
 
 * * *
 
-See also: *, */, /, /*
+See also: asterisk, asteriskSolidus, solidus, solidusAsterisk
 
 See also: Syntax Guides
 

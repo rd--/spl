@@ -2,7 +2,7 @@
 
 `{` is a balanced syntax token, closed by `}`.
 It is not an operator.
-`{` begins a block that is subsequently ended by `}`.
+`{` begins a function that is subsequently ended by `}`.
 
 `Function Syntax`:
 

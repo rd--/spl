@@ -1,11 +1,13 @@
-# := (colonEqualsSign)
+# colonEqualsSign
+
+- _x := y_
 
 `:=` is a syntax token, it is not an operator.
 
 `:=` separates the variable name and the expression in `Assignment Syntax`.
 
 ```
->>> var x;
+>>> let x = nil;
 >>> x := 3;
 >>> x * x
 9
@@ -22,7 +24,8 @@ The value of an assignment expression is the value being assigned:
 Assigning to multiple variables:
 
 ```
->>> var x, y;
+>>> let x = nil;
+>>> let y = nil;
 >>> x := y := 1;
 >>> (x, y)
 (1, 1)
@@ -31,7 +34,9 @@ Assigning to multiple variables:
 It is an error to assign to an undeclared variable:
 
 ```
->>> { x := 3 }.hasError
+>>> {
+>>> 	x := 3
+>>> }.hasError
 true
 ```
 

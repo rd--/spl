@@ -134,7 +134,7 @@ TimeSeries[1 2; 2 1; 3 6; 4 5; 5 7; 6 4]
 )
 ```
 
-The ternary form allows a two argument block that is used to resolve conflicts,
+The ternary form or `merge` allows a two argument function that is used to resolve conflicts,
 else conflicts are treated as errors:
 
 ```

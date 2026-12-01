@@ -68,10 +68,10 @@ OEIS [A000668](https://oeis.org/A000668):
 
 Unlike `toDo`,
 or `do` at a `Range`,
-the block does not receive the iteration counter as a parameter.
+the function does not receive the iteration counter as a parameter.
 
 * * *
 
 See also: do, iterate, toDo
 
-Categories: Enumerating
+Guides: Enumeration Functions

@@ -1,5 +1,7 @@
 # withCollectOuter
 
+- _withCollectOuter(u, v, f/2)_
+
 Given vectors _u_ & _v_ generates the table _[u₁v₁ u₁v₂ …; u₂v₁ u₂v₂ …; …]_,
 which can calculate the _outer product_ (⊗) of two vectors.
 
@@ -45,6 +47,6 @@ Written out:
 
 * * *
 
-See also: withCollectCrossed
+See also: withCollectCrossed, withCollectTable
 
-Categories: Arithmetic
+Guides: Arithmetic Functions

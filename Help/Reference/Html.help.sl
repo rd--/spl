@@ -5,19 +5,13 @@
 A `Type` holding a Hypertext Markup Language document,
 or document fragment.
 
-```
->>> Html(
->>> 	'<p>A paragraph.</p>'
->>> ).isFragment
-true
-```
+The `isDocument` and `isFragment` methods tell if the document is complete or fragmentary:
 
-Methods are:
-
-- `HtmlElement`: document node
-- `string`: Html string
-- `isDocument`: is document
-- `isFragment`: is fragment
+```
+>>> let a = Html('<p>Makeda</p>');
+>>> (a.isFragment, a.isDocument, a.htmlString)
+(true, false, '<p>Makeda</p>')
+```
 
 * * *
 

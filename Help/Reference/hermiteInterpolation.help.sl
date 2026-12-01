@@ -15,7 +15,7 @@ With tension and bias values of `zero` the answer is equal to `catmullRomInterpo
 2.4375
 ```
 
-The binary form anwers a five argument block specialised to the specified _tension_ and _bias_ parameters.
+The binary form anwers a five argument function specialised to the specified _tension_ and _bias_ parameters.
 
 Hermite impulse response, tension of negative three:
 

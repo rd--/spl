@@ -11,7 +11,7 @@ The provided methods are:
 - `new`
 - `newFrom`
 
-`species` answers a block that can be used to contruct a value of the requires type.
+`species` answers a function that can be used to contruct a value of the required type.
 
 `New` is a `Trait`:
 

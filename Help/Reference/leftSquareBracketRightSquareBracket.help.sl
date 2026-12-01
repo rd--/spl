@@ -1,4 +1,6 @@
-# [] (leftSquareBracketRightSquareBracket)
+# leftSquareBracketRightSquareBracket
+
+- _[]_
 
 This is the empty `List Syntax`.
 
@@ -11,6 +13,6 @@ List()
 
 * * *
 
-See also: List, Record, (:)
+See also: List, Record
 
 Guides: List Syntax, Syntax Guides

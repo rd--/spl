@@ -97,6 +97,18 @@ A 7×7 block diagonal matrix of 2×2, 3×2 and 2×3 submatrices:
 ]
 ```
 
+A 7×7 block diagonal matrix of 2×2, 3×2 and 2×3 submatrices:
+
+~~~spl svg=A
+constantArray(
+	[2 2; 3 2; 2 3],
+	[1 2 3]
+).blockDiagonalMatrix
+.matrixPlot
+~~~
+
+![](Help/Image/blockDiagonalMatrix-A.svg)
+
 * * *
 
 See also: diagonalMatrix

@@ -1,6 +1,8 @@
-# " (quotationMark)
+# quotationMark
 
-`"` is a syntax token, it is not an operator.
+- "…"
+
+Quotation mark is a syntax token, it is not an operator.
 
 It is part of `String Syntax`.
 

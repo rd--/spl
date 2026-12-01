@@ -255,7 +255,7 @@ any statements:
 ]
 ```
 
-Control strucures are ordinary applications with block arguments:
+Control strucures are ordinary applications with function arguments:
 
 ```
 >>> 'x.if { 1.0 } { 0.0 }'.splParseTree[2]

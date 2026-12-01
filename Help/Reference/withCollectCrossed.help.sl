@@ -1,6 +1,6 @@
 # withCollectCrossed
 
-- _withCollectCrossed(u, v)_
+- _withCollectCrossed(u, v, f/2)_
 
 A variant on `withCollectTable` that removes one layer of stucture.
 

@@ -39,7 +39,7 @@ The name of this syntax token is `semicolon`.
 
 * * *
 
-See also: comma, colon, fullStop
+See also: colon, comma, fullStop
 
 Guides: Function Syntax, Matrix Syntax, Syntax Tokens
 

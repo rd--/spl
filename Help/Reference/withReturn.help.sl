@@ -3,8 +3,8 @@
 - _withReturn(f/1)_
 
 Non-local control flow.
-Provides a return block to the function _f_,
-which can be used exit directly from _f_,
+Provides a return function as the argument to the function _f_,
+which can be used to exit directly from _f_,
 returning a value.
 
 In the example below if _k_ were between one and nine the answer would be `one`,
@@ -23,8 +23,8 @@ but it is not and the answer is negative `one`:
 -1
 ```
 
-By convention the return block is called return/1.
-`repeatForever` repeats a block until it exits non-locally:
+By convention the return function is called return/1.
+`repeatForever` repeats a function until it exits non-locally:
 
 ```
 >>> let count = 1;

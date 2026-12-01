@@ -40,7 +40,7 @@ The arity is given by `argumentCount`:
 1
 ```
 
-The empty block answers `nil`:
+The empty function answers `nil`:
 
 ```
 >>> let f = { };
@@ -79,7 +79,7 @@ Instead there is the delimited control method `withReturn`.
 
 See also: apply, argumentCount, isFunction, withReturn
 
-Guides: Apply Syntax, Function Functions, Function Semantics, Function Syntax, Value Apply Syntax
+Guides: Apply Syntax, Function Functions, Function Semantics, Function Syntax, Method Syntax
 
 References:
 _Smalltalk_

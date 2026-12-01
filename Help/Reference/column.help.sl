@@ -11,6 +11,14 @@ The second column of a 3×3 matrix:
 [2 5 8]
 ```
 
+Threads over lists of matrices:
+
+```
+>>> [1 2; 3 4:; 5 6; 7 8]
+>>> .column(2)
+[2 4; 6 8]
+```
+
 C.f. `columns` to answer a column vector:
 
 ```

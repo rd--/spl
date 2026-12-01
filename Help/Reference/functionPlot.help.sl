@@ -18,11 +18,11 @@ Plot one cycle of the sine function:
 
 ![](Help/Image/functionPlot-A.svg)
 
-Plot a `sin` function, defined as a block literal, over an interval:
+Plot a `sin` function, defined as a function literal, over an interval:
 
 ~~~spl svg=B
 (0.0 -- 15.0).functionPlot { :x |
-	2 * x.sin + x
+	2.0 * x.sin + x
 }
 ~~~
 
@@ -32,7 +32,7 @@ Function with varying rate of change:
 
 ~~~spl svg=C
 (0.0 -- 2.pi).functionPlot { :x |
-	(15 * x.sin).sin
+	(15.0 * x.sin).sin
 }
 ~~~
 
@@ -42,7 +42,7 @@ Plot range selection:
 
 ~~~spl svg=D
 (-1.0 -- 1.0).functionPlot { :x |
-	(1 / x).clip(-10, 10)
+	(1.0 / x).clip(-10.0, 10.0)
 }
 ~~~
 
@@ -53,7 +53,7 @@ Exclude non-real values:
 ~~~spl svg=E
 (-1.0 -- 1.0).functionPlot { :x |
 	let y = x.sqrt;
-	y.isComplex.if { 0 } { y }
+	y.isComplex.if { 0.0 } { y }
 }
 ~~~
 
@@ -73,7 +73,7 @@ Focusing on areas of interest:
 
 ~~~spl svg=G
 (-1.25 -- 1.25).functionPlot { :x |
-	(x ^ 4) - (x ^ 2) + 1
+	(x ^ 4.0) - (x ^ 2.0) + 1.0
 }
 ~~~
 
@@ -93,7 +93,7 @@ Zero crossings:
 
 ~~~spl svg=I
 (0.0 -- 20.0).functionPlot { :x |
-	(2.sqrt * x).sin + x.sin
+	(2.0.sqrt * x).sin + x.sin
 }
 ~~~
 
@@ -102,7 +102,9 @@ Zero crossings:
 At `Range`, a discrete domain:
 
 ~~~spl svg=J
-1:99.functionPlot(log/1)
+(1.0 .. 99.0).functionPlot(
+	log/1
+)
 ~~~
 
 ![](Help/Image/functionPlot-J.svg)
@@ -110,10 +112,10 @@ At `Range`, a discrete domain:
 Answering two-dimensional values, plot answer as _x,y_:
 
 ~~~spl svg=K
-(-1.pi -- 1.pi).functionPlot { :x |
+(-1.0.pi -- 1.0.pi).functionPlot { :x |
 	[
 		x.cos,
-		(x * 3).sin
+		(x * 3.0).sin
 	]
 }
 ~~~
@@ -123,12 +125,12 @@ Answering two-dimensional values, plot answer as _x,y_:
 Answering three-dimensional values, plot answer as _x,y,z_:
 
 ~~~spl svg=L
-(-1.pi -- 1.pi).functionPlot { :x |
+(-1.0.pi -- 1.0.pi).functionPlot { :x |
 	[
-		(x / 2).cos,
-		(x * 3).sin,
+		(x / 2.0).cos,
+		(x * 3.0).sin,
 		x.cos
-	] + [0 0 1.5]
+	] + [0.0 0.0 1.5]
 }
 ~~~
 
@@ -139,7 +141,7 @@ a spiral:
 
 ~~~spl svg=M
 (0.0 -- 1.0).functionPlot { :t |
-	t * (2.pi * 1.i * t).exp
+	t * (2.0.pi * 1.0.i * t).exp
 }
 ~~~
 
@@ -148,7 +150,7 @@ a spiral:
 At `Range`, a straight line:
 
 ~~~spl svg=N
-(-3 .. 3).functionPlot { :x |
+(-3.0 .. 3.0).functionPlot { :x |
 	x + x.I
 }
 ~~~
@@ -160,20 +162,24 @@ At `Range`:
 ~~~spl svg=O
 let n = 15;
 1:n.functionPlot { :x |
-	let y = x.isEven.if { x } { 2 * x % n };
-	(2.pi.i * y / n).exp
+	let y = x.isEven.if {
+		x
+	} {
+		2.0 * x % n
+	};
+	(2.0.pi.i * y / n).exp
 }
 ~~~
 
 ![](Help/Image/functionPlot-O.svg)
 
 `functionPlot` is a special case of `parametricPlot`,
-where the _x_ parameter block is the identity.
+where the _x_ parameter function is the identity.
 A `sin` function:
 
 ~~~spl svg=P
 (0.0 -- 5.0).functionPlot { :x |
-	(x ^ 2).sin
+	(x ^ 2.0).sin
 }
 ~~~
 
@@ -185,7 +191,7 @@ The same `sin` function at `parametricPlot`:
 (0.0 -- 5.0).parametricPlot { :u |
 	u
 } { :u |
-	(u ^ 2).sin
+	(u ^ 2.0).sin
 }
 ~~~
 
@@ -194,11 +200,13 @@ The same `sin` function at `parametricPlot`:
 Plot multiple functions:
 
 ~~~spl svg=R
-(0.0 -- 1.pi).functionPlot([
-	{ :x | x.sin },
-	{ :x | (2 * x).sin },
-	{ :x | (3 * x).sin }
-])
+(0.0 -- 1.pi).functionPlot(
+	[
+		{ :x | x.sin },
+		{ :x | (2.0 * x).sin },
+		{ :x | (3.0 * x).sin }
+	]
+)
 ~~~
 
 ![](Help/Image/functionPlot-R.svg)
@@ -214,10 +222,12 @@ Plot `sin` and `cos`:
 Plot two `sin` functions:
 
 ~~~spl svg=T
-(0.0 -- 3.pi).functionPlot([
-	{ :x | x.sin + (x / 2) },
-	{ :x | x.sin + x }
-])
+(0.0 -- 3.pi).functionPlot(
+	[
+		{ :x | x.sin + (x / 2.0) },
+		{ :x | x.sin + x }
+	]
+)
 ~~~
 
 ![](Help/Image/functionPlot-T.svg)
@@ -227,8 +237,8 @@ Trace over a sphere:
 ~~~spl svg=U
 (0.0 -- 1.pi).functionPlot { :t |
 	[
-		t.sin * (10 * t).cos,
-		t.sin * (10 * t).sin,
+		t.sin * (10.0 * t).cos,
+		t.sin * (10.0 * t).sin,
 		t.cos
 	]
 }
@@ -236,7 +246,7 @@ Trace over a sphere:
 
 ![](Help/Image/functionPlot-U.svg)
 
-Alternating the signs of the reciprocals of positive integers produces a  conditionally convergent series,
+Alternating the signs of the reciprocals of positive integers produces a conditionally convergent series,
 called the alternating harmonic series:
 
 ~~~spl svg=V
@@ -250,10 +260,10 @@ called the alternating harmonic series:
 Plot a potential energy equation:
 
 ~~~spl svg=W
-let lambda = 2;
-let b = 0 - ((2 * lambda) - 4);
+let lambda = 2.0;
+let b = 0.0 - ((2.0 * lambda) - 4.0);
 let p = UnivariatePolynomial(
-	[9 b -1 0 0.25]
+	[9.0 b -1.0 0.0 0.25]
 );
 (-2.1 -- 2.1).functionPlot(
 	p.unaryFunction
@@ -265,9 +275,9 @@ let p = UnivariatePolynomial(
 Plot a helix:
 
 ~~~spl svg=X
-let r = 2;
-let c = 1;
-(0.0 -- 3.pi).functionPlot { :t |
+let r = 2.0;
+let c = 1.0;
+(0.0 -- 3.0.pi).functionPlot { :t |
 	[r * t.cos, r * t.sin, c * t]
 }
 ~~~
@@ -277,10 +287,10 @@ let c = 1;
 Plot a trefoil knot:
 
 ~~~spl svg=Y
-(0.0 -- 2.pi).functionPlot { :t |
-	let x = t.sin + (2 * (2 * t).sin);
-	let y = t.cos - (2 * (2 * t).cos);
-	let z = 0 - (3 * t).sin;
+(0.0 -- 2.0.pi).functionPlot { :t |
+	let x = t.sin + (2.0 * (2.0 * t).sin);
+	let y = t.cos - (2.0 * (2.0 * t).cos);
+	let z = 0.0 - (3.0 * t).sin;
 	[z x y]
 }
 ~~~
@@ -290,9 +300,9 @@ Plot a trefoil knot:
 Plot a (2,3)-torus knot:
 
 ~~~spl svg=Z
-let p = 2;
-let q = 3;
-(0.0 -- 2.pi).functionPlot { :t |
+let p = 2.0;
+let q = 3.0;
+(0.0 -- 2.0.pi).functionPlot { :t |
 	let r = p + (q * t).cos;
 	let x = r * (p * t).cos;
 	let y = r * (p * t).sin;

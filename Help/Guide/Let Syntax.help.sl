@@ -32,6 +32,17 @@ Let bindings may be interspersed with other statements:
 (9, 10)
 ```
 
+Write a statement within a `let` binding sequence:
+
+```
+>>> let x = 3;
+>>> 5.timesRepeat { x := x * x };
+>>> let y = x - 1;
+>>> (x, y)
+(1853020188851841, 1853020188851840)
+```
+
+
 Initialising a value to a `Function` literal rewrites the bound name to its arity qualified form,
 unless it is already arity qualified:
 

@@ -26,10 +26,20 @@ The middle column, i.e. a column vector:
 ]
 ```
 
+Threads over lists of matrices:
+
+```
+>>> [1 2 3; 4 5 6:; 7 8 9; -1 -2 -3]
+>>> .columns([1 3])
+[1 3; 4 6:; 7 9; -1 -3]
+```
+
 At `Table`:
 
 ~~~spl html=A
-Table([3 3].iota).columns([1 3]).htmlString
+Table([3 3].iota)
+.columns([1 3])
+.htmlString
 ~~~
 
 <table class="TableData">

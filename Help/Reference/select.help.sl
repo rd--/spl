@@ -20,7 +20,7 @@ Select prime numbers:
 [101 103 107 109]
 ```
 
-Use a literal block to test each element:
+Use a literal function to test each element:
 
 ```
 >>> [1 2 4 7 6 2].select { :x |

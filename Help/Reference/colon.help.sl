@@ -1,4 +1,4 @@
-# : (colon)
+# colon
 
 `:` is a syntax token, it is not an operator.
 
@@ -23,19 +23,19 @@ An infix colon defines a `Range` in `Range Syntax`:
 >>> 1:9 % 2
 [1 0 1 0 1 0 1 0 1]
 
->>> 1:9:2.List
-[1 3 5 7 9]
+>>> 1:9:2 * -1
+[-1 -3 -5 -7 -9]
 ```
 
 An infix colon declares a type in `Type Definition Syntax`.
 
-A colon suffix in `Experimental Infix Method Syntax` allows two argument methods to be written infix:
+A colon suffix in `Experimental Infix Method Syntax` allows two argument methods to be written infix.
 
 The name of this syntax token is `colon`.
 
 * * *
 
-See also: ,, ., :;, :=, ;
+See also: colonEqualsSign, colonSemicolon, comma, fullStop, semicolon
 
 Guides: Function Syntax, Infix Method Syntax, Range Syntax, Record Syntax, Syntax Tokens, Type Definition Syntax
 

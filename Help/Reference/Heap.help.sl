@@ -6,7 +6,7 @@ A binary heap, a kind of binary tree stored in a linear list.
 
 Heaps are useful for priority queues because:
 
-1) greatest priority element according to the sort block will be stored in first position
+1) greatest priority element according to the sort function will be stored in first position
 2) worst case time for inserting or removing an element is O(log n) where n is the size of the Heap
 3) there is no need to fully sort the Heap
 

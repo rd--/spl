@@ -2,6 +2,7 @@
 
 ## Core Syntax
 
+- `Apply Syntax`
 - `Assignment Syntax`
 - `Function Syntax`
 - `Identifier Syntax`
@@ -9,7 +10,6 @@
 - `Literals Syntax`
 - `Program Syntax`
 - `String Syntax`
-- `Value Apply Syntax`
 - `Type Definition Syntax`
 
 ## Standard Syntax

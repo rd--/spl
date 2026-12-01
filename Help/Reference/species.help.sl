@@ -4,7 +4,7 @@
 
 Answers the primary factory method for the type of the object _x_,
 or a more specific constructor if required.
-The answer block is unary,
+The answer is a unary function,
 even for collection types that ignore the requested size argument.
 
 ```

@@ -23,10 +23,20 @@ The middle row:
 ]
 ```
 
+Threads over lists of matrices:
+
+```
+>>> [1 2; 3 4; 5 6:; 7 8; 9 -1; -2 -3]
+>>> .rows([1 3])
+[1 2; 5 6:; 7 8; -2 -3]
+```
+
 At `Table`:
 
 ~~~spl html=A
-Table([3 3].iota).rows([1 3]).htmlString
+Table([3 3].iota)
+.rows([1 3])
+.htmlString
 ~~~
 
 <table class="TableData">

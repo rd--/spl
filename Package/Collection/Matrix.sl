@@ -125,13 +125,15 @@
 	}
 
 	column { :self :anInteger |
-		let [m, n] = self.shape;
-		anInteger.isBetween(1, n).if {
-			1.to(m).collect { :i |
-				self[i][anInteger]
+		self.atMatrixOrElementwise { :each |
+			let [m, n] = each.shape;
+			anInteger.isBetween(1, n).if {
+				1.to(m).collect { :i |
+					each[i][anInteger]
+				}
+			} {
+				self.error('column: illegal index', [anInteger])
 			}
-		} {
-			self.error('List>>column: illegal index')
 		}
 	}
 
@@ -144,17 +146,19 @@
 	}
 
 	columns { :self :aList |
-		let [m, n] = self.shape;
-		aList.allSatisfy { :each |
-			each.isBetween(1, n)
-		}.if {
-			1.to(m).collect { :i |
-				aList.collect { :j |
-					self[i][j]
+		self.atMatrixOrElementwise { :each |
+			let [m, n] = each.shape;
+			aList.allSatisfy { :each |
+				each.isBetween(1, n)
+			}.if {
+				1.to(m).collect { :i |
+					aList.collect { :j |
+						each[i][j]
+					}
 				}
+			} {
+				self.error('columns: illegal index', [aList])
 			}
-		} {
-			self.error('List>>columns: illegal index')
 		}
 	}
 
@@ -440,10 +444,10 @@
 	matrixRotate { :self :k |
 		k.caseOf(
 			[
-				0 -> { self.copy },
-				1 -> { self.transpose.reverse },
-				2 -> { self.reverse.collect(reverse/1) },
-				3 -> { self.transpose.collect(reverse/1) }
+				0L -> { self.copy },
+				1L -> { self.transpose.reverse },
+				2L -> { self.reverse.collect(reverse/1) },
+				3L -> { self.transpose.collect(reverse/1) }
 			]
 		) {
 			self.error('List>>matrixRotate: k not 0,1,2,3')
@@ -451,24 +455,26 @@
 	}
 
 	matrixRotate { :self |
-		self.matrixRotate(1)
+		self.matrixRotate(1L)
 	}
 
 	repeatMatrix { :self :d |
 		let k = d.size;
 		let m = self;
-		1.toDo(k) { :i |
+		1L.toDo(k) { :i |
 			m := List(d[i], m).join(i)
 		};
 		m
 	}
 
 	row { :self :anInteger |
-		let [m, n] = self.shape;
-		anInteger.isBetween(1, m).if {
-			self[anInteger]
-		} {
-			self.error('List>>row: illegal index')
+		self.atMatrixOrElementwise { :each |
+			let [m, n] = each.shape;
+			anInteger.isBetween(1L, m).if {
+				each[anInteger]
+			} {
+				self.error('row: illegal index', [anInteger])
+			}
 		}
 	}
 
@@ -481,13 +487,15 @@
 	}
 
 	rows { :self :aList |
-		let [m, n] = self.shape;
-		aList.allSatisfy { :each |
-			each.isBetween(1, m)
-		}.if {
-			self.atAll(aList)
-		} {
-			self.error('List>>rows: illegal index')
+		self.atMatrixOrElementwise { :each |
+			let [m, n] = each.shape;
+			aList.allSatisfy { :each |
+				each.isBetween(1, m)
+			}.if {
+				each.atAll(aList)
+			} {
+				self.error('rows: illegal index', [aList])
+			}
 		}
 	}
 
