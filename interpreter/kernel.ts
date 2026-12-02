@@ -13,7 +13,7 @@ export {
 import { PriorityQueue } from './libraries/scsynth-wasm-builds/lib/ext/PriorityQueue.js';
 
 import * as evaluate from './evaluate.ts';
-import { isSmallInteger } from './predicates.ts';
+import { isFloat, isInteger, isSmallInteger } from './predicates.ts';
 
 export { slGrammar, slParse, slSemantics } from './grammar.ts';
 
@@ -316,30 +316,37 @@ function methodExists(methodName: MethodName): boolean {
 export function addMethodToExistingTrait(
 	traitName: TraitName,
 	packageName: PackageName,
-	methodName: MethodName,
+	methodNameList: MethodName[],
 	parameterNames: ParameterNames,
 	compiledFunction: Function,
 	sourceCode: MethodSourceCode,
-): Method {
-	// console.debug(`addMethodToExistingTrait: ${traitName}, ${packageName}, ${methodName}, ${parameterNames}`);
+): Method[] {
+	// console.debug(`addMethodToExistingTrait: ${traitName}, ${packageName}, ${methodNameList}, ${parameterNames}`);
 	if (!traitExists(traitName)) {
 		throw new Error(
-			`addMethodToExistingTrait: trait does not exist: ${traitName}, ${methodName}, ${parameterNames.length}`,
+			`addMethodToExistingTrait: trait does not exist: ${traitName}, ${methodNameList}, ${parameterNames.length}`,
 		);
 	}
 	const trait = getTrait(traitName);
-	const method = new Method(
-		compiledFunction,
-		new MethodInformation(
-			methodName,
-			packageName,
-			parameterNames,
-			sourceCode,
-			trait,
-		),
+	const methodList = methodNameList.map(
+		(methodName) => new Method(
+			compiledFunction,
+			new MethodInformation(
+				methodName,
+				packageName,
+				parameterNames,
+				sourceCode,
+				trait,
+			),
+		)
 	);
-	trait.methodDictionary.set(method.qualifiedName(), method);
-	return method;
+	methodList.forEach(
+		(method) => trait.methodDictionary.set(
+			method.qualifiedName(),
+			method
+		)
+	);
+	return methodList;
 }
 
 // addMethodFor decides if the trait method is copied or not.
@@ -390,25 +397,25 @@ export function annotateFunction(
 export function extendTraitWithMethod(
 	traitName: TraitName,
 	packageName: PackageName,
-	name: MethodName,
+	nameList: MethodName[],
 	parameterNames: ParameterNames,
 	compiledFunction: Function,
 	sourceCode: MethodSourceCode,
-): Method {
-	const method = addMethodToExistingTrait(
+): Method[] {
+	const methodList = addMethodToExistingTrait(
 		traitName,
 		packageName,
-		name,
+		nameList,
 		parameterNames,
 		compiledFunction,
 		sourceCode,
 	);
 	typesImplementingTrait(traitName).forEach(
-		function (typeName) {
-			addMethodFor(typeName, method, true);
-		},
+		(typeName) => methodList.forEach(
+			(method) => addMethodFor(typeName, method, true)
+		)
 	);
-	return method;
+	return methodList;
 }
 
 // Trait names being with an ampersand (@T)
@@ -420,18 +427,18 @@ function isTraitName(x: string): boolean {
 export function extendTypeOrTraitWithMethod(
 	typeOrTraitName: TypeOrTraitName,
 	packageName: PackageName,
-	name: MethodName,
+	nameList: MethodName[],
 	parameterNames: ParameterNames,
 	compiledFunction: Function,
 	sourceCode: MethodSourceCode,
-): Method {
+): Method[] {
 	const builderFunction = isTraitName(typeOrTraitName)
 		? extendTraitWithMethod
 		: addMethodToExistingType;
 	return builderFunction(
 		typeOrTraitName,
 		packageName,
-		name,
+		nameList,
 		parameterNames,
 		compiledFunction,
 		sourceCode,
@@ -616,29 +623,33 @@ export function addMethodFor(
 export function addMethodToExistingType(
 	typeName: TypeName,
 	packageName: PackageName,
-	methodName: MethodName,
+	methodNameList: MethodName[],
 	parameterNames: ParameterNames,
 	compiledFunction: Function,
 	sourceCode: MethodSourceCode,
-): Method {
-	// console.debug(`addMethod: ${typeName}, ${packageName}, ${methodName}, ${parameterNames}`);
+): Method[] {
+	// console.debug(`addMethod: ${typeName}, ${packageName}, ${methodNameList}, ${parameterNames}`);
 	if (!typeExists(typeName)) {
 		throw new Error(
-			`addMethod: type does not exist: ${typeName}, ${methodName}, ${parameterNames.length}`,
+			`addMethod: type does not exist: ${typeName}, ${methodNameList}, ${parameterNames.length}`,
 		);
 	}
 	const typeValue = system.typeDictionary.get(typeName)!;
-	const method = new Method(
-		compiledFunction,
-		new MethodInformation(
-			methodName,
-			packageName,
-			parameterNames,
-			sourceCode,
-			typeValue,
-		),
+	const methodList = methodNameList.map(
+		(methodName) => new Method(
+			compiledFunction,
+			new MethodInformation(
+				methodName,
+				packageName,
+				parameterNames,
+				sourceCode,
+				typeValue,
+			),
+		)
 	);
-	return addMethodFor(typeName, method, true);
+	return methodList.map(
+		(method) => addMethodFor(typeName, method, true)
+	);
 }
 
 // Allows methods to be added to 'pre-installed' types before the type is added.
@@ -652,25 +663,27 @@ export function addType(
 	typeName: TypeName,
 	packageName: PackageName,
 	traitList: TraitName[],
-	slotNames: string[],
-    uncheckedConstructorName: string,
+	slotNameList: string[],
+    uncheckedConstructorTypeOrTraitName: string,
 ): void {
 	if (typeExists(typeName) && !preinstalledTypes.includes(typeName)) {
 		throw new Error(
 			`addType: type exists and is not pre-installed: ${typeName}`,
 		);
 	}
-	const initializeSlots = slotNames.map(
-		(each) => `anInstance.${each} = ${each}`,
+	const initializeSlots = slotNameList.map(
+		(slotName) => `anInstance.${slotName} = ${slotName}`,
 	).join('; ');
-	const nilSlots = slotNames.map((each) => `${each}: null`).join(', ');
+	const nilSlots = slotNameList.map(
+		(slotName) => `${slotName}: null`,
+	).join(', ');
 	const defNewType = isHostType
 		? ''
 		: `
 sl.addMethodToExistingType(
 	'Void',
 	'${packageName}',
-	'new${typeName}',
+	['new${typeName}'],
 	[],
 	function() {
 		return {_splType: '${typeName}', ${nilSlots} };
@@ -683,26 +696,26 @@ sl.addMethodToExistingType(
 sl.addMethodToExistingType(
 	'${typeName}',
 	'${packageName}',
-	'initializeSlots',
-	${JSON.stringify(['self'].concat(slotNames))},
-	function(anInstance, ${slotNames.join(', ')}) {
+	['initializeSlots'],
+	${JSON.stringify(['self'].concat(slotNameList))},
+	function(anInstance, ${slotNameList.join(', ')}) {
 		${initializeSlots};
 		return anInstance;
 	},
 	'<primitive: initializer>'
 )`;
-	const defUncheckedConstructor = (uncheckedConstructorName === '')
+	const defUncheckedConstructor = (uncheckedConstructorTypeOrTraitName === '')
 		? ''
 		: `
 sl.extendTypeOrTraitWithMethod(
-	'${uncheckedConstructorName}',
+	'${uncheckedConstructorTypeOrTraitName}',
 	'${packageName}',
-	'unchecked${typeName}',
-	${JSON.stringify(slotNames)},
-	function(${slotNames.join(', ')}) {
-		return _initializeSlots_${1 + slotNames.length}(
+	['unchecked${typeName}', '${typeName}'],
+	${JSON.stringify(slotNameList)},
+	function(${slotNameList.join(', ')}) {
+		return _initializeSlots_${1 + slotNameList.length}(
 			_new${typeName}_0(),
-			${slotNames.join(', ')}
+			${slotNameList.join(', ')}
 		);
 	},
 	'<primitive: unchecked constructor>'
@@ -711,7 +724,7 @@ sl.extendTypeOrTraitWithMethod(
 sl.extendTraitWithMethod(
 	'@Object',
 	'${packageName}',
-	'is${typeName}',
+	['is${typeName}'],
 	['self'],
 	function(anObject) { return false; },
 	'<primitive: type predicate>'
@@ -720,39 +733,39 @@ sl.extendTraitWithMethod(
 sl.addMethodToExistingType(
 	'${typeName}',
 	'${packageName}',
-	'is${typeName}',
+	['is${typeName}'],
 	['self'],
 	function(anInstance) { return true; },
 	'<primitive: type predicate>'
 )`;
-	// console.debug(`addType: ${typeName}, ${packageName}, ${slotNames}`);
+	// console.debug(`addType: ${typeName}, ${packageName}, ${slotNameList}`);
 	const methodDictionary = typeExists(typeName)
 		? system.typeDictionary.get(typeName)!.methodDictionary
 		: new Map();
 	system.typeDictionary.set(
 		typeName,
-		new Type(typeName, packageName, traitList, slotNames, methodDictionary),
+		new Type(typeName, packageName, traitList, slotNameList, methodDictionary),
 	);
-	const defSlotAccess = slotNames.map(
-		(each) => `
+	const defSlotAccess = slotNameList.map(
+		(slotName) => `
 sl.addMethodToExistingType(
 	'${typeName}',
 	'${packageName}',
-	'${each}',
+	['${slotName}'],
 	['self'],
-	function(anInstance) { return anInstance.${each} },
+	function(anInstance) { return anInstance.${slotName} },
 	'<primitive: accessor>'
 );`,
 	).join('; ');
-	const defSlotMutate = slotNames.map(
-		(each) => `
+	const defSlotMutate = slotNameList.map(
+		(slotName) => `
 sl.addMethodToExistingType(
 	'${typeName}',
 	'${packageName}',
-	'${each}MutateInPlace',
+	['${slotName}MutateInPlace'],
 	['self', 'anObject'],
 	function(anInstance, anObject) {
-		anInstance.${each} = anObject;
+		anInstance.${slotName} = anObject;
 		return anObject;
 	},
 	'<primitive: mutator>'
@@ -795,25 +808,27 @@ export function initializeLocalPackages(
 	qualifiedPackageNames: string[],
 ): Package[] {
 	const packageArray: Package[] = [];
-	qualifiedPackageNames.forEach((qualifiedName) => {
-		const parts = qualifiedName.split('-');
-		const category = parts[0];
-		const name = parts[1];
-		const url = `${category}/${name}.sl`;
-		const pkg = new Package(
-			category,
-			name,
-			[],
-			url,
-			'', // text
-			true, // preCompiled
-			false, // isLoaded
-		);
-		/* NB. Requires text and preCompiled are set after fetch. */
-		/* Add to dictionary (initialized & fetched, not loaded) */
-		system.packageDictionary.set(name, pkg);
-		packageArray.push(pkg);
-	});
+	qualifiedPackageNames.forEach(
+		(qualifiedName) => {
+			const parts = qualifiedName.split('-');
+			const category = parts[0];
+			const name = parts[1];
+			const url = `${category}/${name}.sl`;
+			const pkg = new Package(
+				category,
+				name,
+				[],
+				url,
+				'', // text
+				true, // preCompiled
+				false, // isLoaded
+			);
+			/* NB. Requires text and preCompiled are set after fetch. */
+			/* Add to dictionary (initialized & fetched, not loaded) */
+			system.packageDictionary.set(name, pkg);
+			packageArray.push(pkg);
+		}
+	);
 	return packageArray;
 }
 
@@ -893,22 +908,20 @@ export function splArityCheck(f: Function, n: number, c: string): void {
 }
 
 export function toFloat(x: number | bigint): number {
-	const xType = typeof x;
-	if (xType === 'number') {
+	if (isFloat(x)) {
 		return x;
 	}
-	if (xType === 'bigint') {
+	if (isInteger(x)) {
 		return Number(x);
 	}
 	throw new Error(`toFloat: not Float or Integer: ${x}`);
 }
 
 export function toInteger(x: number | bigint): bigint {
-	const xType = typeof x;
-	if (xType === 'number') {
+	if (isFloat(x)) {
 		return BigInt(x);
 	}
-	if (xType === 'bigint') {
+	if (isInteger(x)) {
 		return x;
 	}
 	throw new Error(`toInteger: not Float or Integer: ${x}`);

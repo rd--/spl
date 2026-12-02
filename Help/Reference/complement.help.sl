@@ -10,7 +10,7 @@ The `complement` of a `BitSet` is a `BitSet` with each bit having the `bitNot` o
 
 ```
 >>> let b = BitSet([0 2 4 5 7 9 11], 12);
->>> (b.List, b.complement.List)
+>>> (b.positionVector, b.complement.positionVector)
 ([0 2 4 5 7 9 11], [1 3 6 8 10])
 ```
 
@@ -20,7 +20,7 @@ The complement of a `ResidueSet` is the difference to the complete residue set _
 >>> [0 2 4 5 7 9 11]
 >>> .ResidueSet(12)
 >>> .complement
->>> .List
+>>> .positionVector
 [1 3 6 8 10]
 ```
 

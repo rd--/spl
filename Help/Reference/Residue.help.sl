@@ -197,3 +197,9 @@ true
 See also: ResidueSet, %, commonResidue, mod, modularInverse
 
 Guides: Modular Arithmetic Functions
+
+References:
+_Mathematica_
+[1](https://mathworld.wolfram.com/Congruence.html)
+[2](https://mathworld.wolfram.com/Residue.html)
+[3](https://mathworld.wolfram.com/CommonResidue.html)

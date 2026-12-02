@@ -45,16 +45,11 @@ OctPc : [Object] {
 	cps { :self |
 		self.midi.midiCps
 	}
+
 	midi { :self |
 		(self.octave + 1)
 		* 12
 		+ self.pitchClass
-	}
-}
-
-+@Number {
-	OctPc { :oct :pc |
-		uncheckedOctPc(oct, pc)
 	}
 }
 ~~~

@@ -58,7 +58,7 @@ Annulus : [Object, Store, Equal, Geometry] {
 
 AnnulusSector : [Object, Store, Equal, Geometry] {
 
-	| center radii angles |
+	| center radii angles | <List>
 
 	area { :self |
 		let [r, bigR] = self.radii;
@@ -128,7 +128,7 @@ AnnulusSector : [Object, Store, Equal, Geometry] {
 +List {
 
 	AnnulusSector { :center :radii :angles |
-		newAnnulusSector().initializeSlots(center, radii, angles)
+		uncheckedAnnulusSector(center, radii, angles)
 	}
 
 }

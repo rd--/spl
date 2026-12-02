@@ -1,3 +1,5 @@
+// @ts-nocheck
+
 import ohm from 'https://unpkg.com/ohm-js@17.1.0/dist/ohm.esm.js';
 
 import { slParse, slSemantics } from './grammar.ts';

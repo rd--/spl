@@ -1,3 +1,5 @@
+// @ts-nocheck
+
 import ohm from 'https://unpkg.com/ohm-js@17.1.0/dist/ohm.esm.js';
 
 import { slParse, slSemantics } from './grammar.ts';
@@ -67,11 +69,22 @@ function makeMethod(
 	const blkParameters = methodFunction.parametersOf;
 	const blkJs = methodFunction.asJs;
 	const blkSrc = JSON.stringify(blkInitialSource);
-	return typeOrTraitNameArray.map(function (typeOrTraitName) {
-		return `sl.${slProc}(\n\t'${typeOrTraitName}',\n\t'${rewrite.rewriteContext.packageName}',\n\t'${methodName}',\n\t${
-			JSON.stringify(blkParameters)
-		},\n\t${blkJs},\n\t${blkSrc}\n);\n\n`;
-	}).join('\n');
+	return typeOrTraitNameArray.map(
+		function (typeOrTraitName) {
+			return `
+sl.${slProc}(
+	'${typeOrTraitName}',
+	'${rewrite.rewriteContext.packageName}',
+	['${methodName}'],
+	${
+		JSON.stringify(blkParameters)
+	},
+	${blkJs},
+	${blkSrc}
+);
+`;
+		}
+	).join('\n');
 }
 
 function extractMethodNameList(
@@ -143,7 +156,11 @@ sl.copyTraitMethodsToType(
 		methodNames,
 		methodFunctions,
 	);
-	return `${addType}\n\n${copyTraits}\n\n${addMethods}\n`;
+	return `
+${addType}
+${copyTraits}
+${addMethods}
+`;
 }
 
 const asJs: ohm.ActionDict<string> = {

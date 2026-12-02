@@ -61,7 +61,7 @@ Valid indices start from `zero` and run to one less than the capacity:
 ```
 >>> let l = [0 2 4 5 7 9 11];
 >>> let b = BitSet(l, 12L);
->>> (b.capacity, b.size, b.String)
+>>> (b.capacity, b.size, b.bitString)
 (12, 7, '101011010101')
 ```
 
@@ -125,7 +125,8 @@ either as a list or as a string:
 (12, 7, [0 2 4 5 7 9 11])
 ```
 
-A three element `BitSet`, set entries using `put` which requires `zero` or `one` values:
+A three element `BitSet`,
+set entries using `put` which requires `zero` or `one` values:
 
 ```
 >>> let b = BitSet([], 64);
@@ -211,11 +212,11 @@ Answer a `String` of `capacity` places with '0' for indices that are 0 and '1' f
 
 ```
 >>> BitSet([0 2 4 5 7 9 11], 12)
->>> .String
+>>> .bitString
 '101011010101'
 
 >>> BitSet([0 2 5], 8)
->>> .String
+>>> .bitString
 '10100100'
 ```
 
@@ -292,12 +293,12 @@ Print the 32-bit twos-complement encodings of five and negative five:
 ```
 >>> 5.encodeInt32(true)
 >>> .BitSet
->>> .String
+>>> .bitString
 '10100000000000000000000000000000'
 
 >>> -5.encodeInt32(true)
 >>> .BitSet
->>> .String
+>>> .bitString
 '11011111111111111111111111111111'
 ```
 
@@ -307,6 +308,6 @@ See also: ResidueSet, add, at, bitAt, clearBitAt, includes, put, remove, setBitA
 
 Guides: Bitwise Functions, Collection Functions
 
-Unicode: U+25FB ◻ White Medium Square, U+25FC ◼ Black Medium Square
-
-Categories: Collection, Type
+Unicode:
+U+25FB ◻ White Medium Square,
+U+25FC ◼ Black Medium Square

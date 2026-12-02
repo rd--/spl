@@ -1,6 +1,10 @@
-# .. (fullStopFullStop)
+# fullStopFullStop
 
-`..` is a syntax token, it is not an operator.
+- _(i .. j)_
+- _(i, j .. k)_
+- _(i .. j; k)_
+
+Full stop full stop is a syntax token, it is not an operator.
 
 It forms a part of `Range Syntax`.
 

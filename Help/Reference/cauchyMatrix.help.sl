@@ -35,6 +35,28 @@ Generate a rectangular Cauchy matrix:
 ]
 ```
 
+A 13×13 Cauchy matrix:
+
+~~~spl svg=A
+let x = [1 .. 13];
+let y = 1/2 - x;
+cauchyMatrix(x, y)
+.colourMatrixPlot
+~~~
+
+![](Help/Image/cauchyMatrix-A.svg)
+
+A 6×6 Cauchy matrix:
+
+~~~spl svg=B
+let x = [-1 .. 1; 2/5];
+let y = [-2 .. 2; 4/5];
+cauchyMatrix(x, y)
+.colourMatrixPlot
+~~~
+
+![](Help/Image/cauchyMatrix-B.svg)
+
 * * *
 
 See also: hilbertMatrix, toeplitzMatrix, vandermondeMatrix

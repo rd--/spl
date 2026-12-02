@@ -4,7 +4,7 @@ ResidueSet : [Object, New, Store, Equal, Do, Collection, Add, Remove] {
 
 	| commonResidueSet modulus | <IdentitySet>
 
-	BitSet { :self |
+	[BitSet, residueSetToBitSet] { :self |
 		BitSet(
 			self.commonResidueSet,
 			self.modulus
@@ -15,12 +15,12 @@ ResidueSet : [Object, New, Store, Equal, Do, Collection, Add, Remove] {
 		self.positionVector
 	}
 
-	Set { :self |
+	[IdentitySet, residueSetToIdentitySet] { :self |
 		self.commonResidueSet.copy
 	}
 
 	bitString { :self |
-		self.BitSet.String
+		BitSet(self).bitString
 	}
 
 	bitVector { :self |
@@ -43,7 +43,9 @@ ResidueSet : [Object, New, Store, Equal, Do, Collection, Add, Remove] {
 	}
 
 	include! { :self :anInteger |
-		self.commonResidueSet.include!(anInteger % self.modulus)
+		self.commonResidueSet.include!(
+			anInteger % self.modulus
+		)
 	}
 
 	[plus, +] { :self :anInteger |
@@ -103,15 +105,24 @@ ResidueSet : [Object, New, Store, Equal, Do, Collection, Add, Remove] {
 
 }
 
++IdentitySet {
+
+	ResidueSet { :self :modulus |
+		uncheckedResidueSet(
+			self % modulus,
+			modulus
+		)
+	}
+
+}
+
 +@Collection {
 
 	ResidueSet { :self :modulus |
-		let r = uncheckedResidueSet(
-			IdentitySet(),
+		ResidueSet(
+			IdentitySet(self),
 			modulus
-		);
-		r.includeAll!(self % modulus);
-		r
+		)
 	}
 
 }
@@ -120,7 +131,7 @@ ResidueSet : [Object, New, Store, Equal, Do, Collection, Add, Remove] {
 
 	ResidueSet { :self |
 		ResidueSet(
-			Integer(self.positionVector),
+			self.positionVector,
 			self.capacity
 		)
 	}

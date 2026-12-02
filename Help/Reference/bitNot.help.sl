@@ -55,7 +55,7 @@ At `BitSet`, mutates set:
 ```
 >>> let b = '1001'.BitSet;
 >>> b.bitNot;
->>> b.String
+>>> b.bitString
 '0110'
 ```
 

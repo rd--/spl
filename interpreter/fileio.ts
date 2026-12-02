@@ -59,7 +59,7 @@ export function addLoadFileMethods(): void {
 	kernel.addMethodToExistingType(
 		'List',
 		'Kernel',
-		'primitiveReadLocalPackages',
+		['primitiveReadLocalPackages'],
 		['self'],
 		primitiveReadLocalPackages,
 		'<primitive: package reader>',
@@ -67,7 +67,7 @@ export function addLoadFileMethods(): void {
 	kernel.addMethodToExistingType(
 		'List',
 		'Kernel',
-		'primitiveLoadPackageSequence',
+		['primitiveLoadPackageSequence'],
 		['self'],
 		kernel.primitiveLoadPackageSequence,
 		'<primitive: package loader>',
@@ -75,7 +75,7 @@ export function addLoadFileMethods(): void {
 	kernel.addMethodToExistingType(
 		'String',
 		'Kernel',
-		'primitiveReadLocalBinaryFile',
+		['primitiveReadLocalBinaryFile'],
 		['self'],
 		primitiveReadLocalBinaryFile,
 		'<primitive: file reader>',

@@ -21,13 +21,13 @@ Compare with `>>`:
 >>> -5
 >>> .encodeInt32(true)
 >>> .BitSet
->>> .String
+>>> .bitString
 '11011111111111111111111111111111'
 
 >>> 1073741822
 >>> .encodeInt32(true)
 >>> .BitSet
->>> .String
+>>> .bitString
 '01111111111111111111111111111100'
 
 >>> 9.0 >>> 2.0

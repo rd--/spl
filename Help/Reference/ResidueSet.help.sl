@@ -154,6 +154,7 @@ Guides: Modular Arithmetic Functions, Set Functions
 
 References:
 _Mathematica_
-[1](https://mathworld.wolfram.com/x.html)
+[1](https://mathworld.wolfram.com/Residue.html)
+[2](https://mathworld.wolfram.com/CompleteResidueSystem.html),
 _W_
 [1](https://en.wikipedia.org/wiki/Modular_arithmetic)
