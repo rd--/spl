@@ -26,6 +26,7 @@ _W_
 
 Unicode:
 U+0027 Apostrophe,
+U+2018 ‘ Left Single Quotation Mark,
 U+2019 ’ Right Single Quotation Mark
 
 Categories: Syntax

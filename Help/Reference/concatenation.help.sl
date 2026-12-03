@@ -128,5 +128,7 @@ _Mathematica_
 [4](https://reference.wolfram.com/language/ref/Catenate.html),
 _Smalltalk_
 5.7.8.1,
+_Swift_
+[1](https://developer.apple.com/documentation/swift/array/append(contentsof:)),
 _Tc39_
 [1](https://tc39.es/ecma262/multipage/indexed-collections.html#sec-array.prototype.concat)

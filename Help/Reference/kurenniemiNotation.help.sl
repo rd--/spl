@@ -67,30 +67,37 @@ The divisor lattices of all five-smooth numbers from 30 to 60:
 
 ![](Help/Image/kurenniemiNotation-E.svg)
 
-The approximate pitches of a set of Gamelan instruments from Yogyakarta:
+The approximate pitches of a set of Gamelan instruments from Yogyakarta,
+the instruments are, in sequence,
+_Kempul_ (Slendro=1),
+_Gender Barung_ (Slendro=1+5+5+3=14),
+_Bonang Barung_ (Slendro=4+5+1=10, Pelog=7+7=14),
+_Saron Demung_ (Slendro=1+5=6),
+_Saron Barung_ (Slendro=5),
+_Saron Panerus_ (Slendro=5+1=6):
 
 ~~~spl svg=F
 let a = [
 	77.7
 	;
-	117.5
+	117.5;
 	136.0 156.0 178.5 206.0 236.0;
 	273.5 313.5 360.0 412.5	474.5;
 	548.2 631.0 724.0
 	;
 	321.0 362.5 413.4 475.0;
-	548.0 632.0 725.0 832.0 954.0
+	548.0 632.0 725.0 832.0 954.0;
 	1098.0
 	;
 	285.5 333.0 354.2 413.4 444.0 476.6 526.0;
 	600.8 652.0 708.6 832.5 894.0 954.3 1059.5
 	;
-	236.0
+	236.0;
 	273.0 313.4 359.5 413.0 473.0
 	;
 	546.4 630.0 723.0 829.0 950.4
 	;
-	1100.0 1270.0 1457.0 1670.0 1919.0
+	1100.0 1270.0 1457.0 1670.0 1919.0;
 	2210.0
 ];
 let b = (60 - 36).midiCps;
@@ -106,9 +113,7 @@ Url(
 	'json/Suhirdjan.json',
 	'https://rohandrape.net/uc/sp-id/'
 ).fetchJson.then { :a |
-	let b = a.deepCollect { :p |
-		p['Frequency']
-	};
+	let b = a.column(5);
 	let c = (60 - 36).midiCps;
 	(b / c).kurenniemiNotation
 }

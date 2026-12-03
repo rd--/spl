@@ -600,7 +600,7 @@
 - `RandomNumberGenerator`, `Stream`
 - `LinearCongruential`, `MersenneTwister`, `Sfc32`, `SplitMix`
 - `nextRandomFloat`, `randomComplex`, `randomReal`, `randomInteger`, `randomPoint`, `randomPrime`
-- `atRandom`, `randomByteArray`
+- `randomElement`, `randomByteArray`
 - `randomChoice`, `randomWeightedChoice`, `randomSample`
 - `randomRealBipolar`, `randomIntegerBipolar`
 - `randomWeightedIndex`

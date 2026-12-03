@@ -4,7 +4,7 @@
 		let ph = [
 			sinOsc(
 				{
-					i * k ^ i / (2 ^ [-2 .. 4].atRandom)
+					i * k ^ i / (2 ^ [-2 .. 4].randomElement)
 				} ! 2,
 				0
 			),

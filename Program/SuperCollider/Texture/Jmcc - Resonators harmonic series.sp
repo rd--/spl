@@ -3,7 +3,7 @@
 	let p = 12;
 	let noise = brownNoise() * 0.001;
 	let rat = [1.0 1.125 1.25 1.333 1.5 1.667 1.875 2.0 2.25 2.5 2.667 3.0 3.333 3.75 4.0];
-	let freq0 = rat.atRandom * 120;
+	let freq0 = rat.randomElement * 120;
 	let frequencies = [1 .. p].collect { :i |
 		i * freq0 + rand(-0.5, 0.5)
 	};

@@ -10,5 +10,5 @@
 	let flt = ringzBank(exc, fltFreq, fltAmp, fltRtm);
 	eqPan(release(flt, 0, 3, 0.001), rand(-1, 1))
 }.spawnTextureProgram {
-	(0.6 -- 1.2).atRandom
+	(0.6 -- 1.2).randomElement
 }

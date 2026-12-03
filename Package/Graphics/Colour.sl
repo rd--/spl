@@ -192,7 +192,7 @@ RgbColour : [Object, Copy, Store, Equal, Colour] {
 	| rgb alpha | <List>
 
 	initialize! { :self |
-		self.rgb := [0.0 0.0 0.0];
+		self.rgb := [0.0, 0.0, 0.0];
 		self.alpha := 1.0;
 		self
 	}
@@ -200,7 +200,7 @@ RgbColour : [Object, Copy, Store, Equal, Colour] {
 	lighten { :self :aNumber |
 		RgbColour(
 			self.rgb.linearInterpolation(
-				[1.0 1.0 1.0],
+				[1.0, 1.0, 1.0],
 				aNumber
 			),
 			self.alpha
@@ -261,16 +261,14 @@ RgbColour : [Object, Copy, Store, Equal, Colour] {
 	}
 
 	RgbColour { :self :alpha |
-		self.atVectorOrElementwise { :v |
+		self.atVectorOrElementwise { :v FloatVector |
 			let [r, g, b] = v;
 			uncheckedRgbColour([r, g, b], alpha)
 		}
 	}
 
 	RgbColour { :self |
-		self.atVectorOrElementwise { :v |
-			RgbColour(v, 1.0)
-		}
+		RgbColour(self, 1.0)
 	}
 
 	RybColour { :ryb :alpha |
@@ -284,31 +282,31 @@ RgbColour : [Object, Copy, Store, Equal, Colour] {
 	}
 
 	isBlue { :self |
-		self.Colour.isBlue
+		Colour(self).isBlue
 	}
 
 	isCyan { :self |
-		self.Colour.isCyan
+		Colour(self).isCyan
 	}
 
 	isGreen { :self |
-		self.Colour.isGreen
+		Colour(self).isGreen
 	}
 
 	isGrey { :self |
-		self.Colour.isGrey
+		Colour(self).isGrey
 	}
 
 	isMagenta { :self |
-		self.Colour.isMagenta
+		Colour(self).isMagenta
 	}
 
 	isRed { :self |
-		self.Colour.isRed
+		Colour(self).isRed
 	}
 
 	isYellow { :self |
-		self.Colour.isYellow
+		Colour(self).isYellow
 	}
 
 }
@@ -324,11 +322,11 @@ RgbColour : [Object, Copy, Store, Equal, Colour] {
 	}
 
 	black { :alpha |
-		RgbColour([0 0 0], alpha)
+		RgbColour([0.0, 0.0, 0.0], alpha)
 	}
 
 	blue { :alpha |
-		RgbColour([0.0 0.0 1.0], alpha)
+		RgbColour([0.0, 0.0, 1.0], alpha)
 	}
 
 	cubeHelix { :start :rotations :hue :gamma |
@@ -346,7 +344,7 @@ RgbColour : [Object, Copy, Store, Equal, Colour] {
 	}
 
 	green { :alpha |
-		RgbColour([0.0 1.0 0.0], alpha)
+		RgbColour([0.0, 1.0, 0.0], alpha)
 	}
 
 	greyLevel { :level :alpha |
@@ -378,7 +376,7 @@ RgbColour : [Object, Copy, Store, Equal, Colour] {
 	}
 
 	red { :alpha |
-		RgbColour([1.0 0.0 0.0], alpha)
+		RgbColour([1.0, 0.0, 0.0], alpha)
 	}
 
 	saturate { :self |
@@ -432,7 +430,7 @@ RgbColour : [Object, Copy, Store, Equal, Colour] {
 	}
 
 	white { :alpha |
-		RgbColour([1.0 1.0 1.0], alpha)
+		RgbColour([1.0, 1.0, 1.0], alpha)
 	}
 
 }
@@ -968,7 +966,7 @@ RgbColour : [Object, Copy, Store, Equal, Colour] {
 +Nil {
 
 	Colour { :unused |
-		RgbColour([0.0 0.0 0.0], 0.0)
+		RgbColour([0.0, 0.0, 0.0], 0.0)
 	}
 
 }

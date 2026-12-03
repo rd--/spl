@@ -42,7 +42,7 @@ let inSig = saw(xLine(100, 1000, 0.1)) * gainEnv;
 let order = 8;
 let size = ctl['size'] + modEnv.linLin(0, 1, 0, ctl['sizeEnvAmount']);
 let delTimes = {
-	[1000 .. 4599].atRandom.nextPrime
+	[1000 .. 4599].randomElement.nextPrime
 } ! order;
 let sampleRate = 48000;
 let delTimesSec = (delTimes * delMod) / sampleRate;

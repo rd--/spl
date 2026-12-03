@@ -10,7 +10,7 @@ let noteList = [
 {
 	ringzBank(
 		release(pinkNoise([0.001] # 2, 0), 2, 1, 2),
-		noteList.atRandom.midiCps,
+		noteList.randomElement.midiCps,
 		1,
 		ringTimes
 	)

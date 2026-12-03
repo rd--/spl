@@ -35,13 +35,14 @@ The provided methods are:
 - `randomByteArray`
 - `randomComplex`
 - `randomCycle`
+- `randomElement`
 - `randomInteger`
-- `randomSmallInteger`
-- `randomPermutation`
 - `randomPermutationList`
+- `randomPermutation`
 - `randomPoint`
 - `randomPrime`
 - `randomReal`
+- `randomSmallInteger`
 - `randomSubsequence`
 - `randomWeightedChoice`
 
@@ -57,7 +58,9 @@ Guides: Random Number Generators
 
 References:
 _Mathworks_
-[1](https://mathworks.com/help/matlab/ref/randstream.html)
+[1](https://mathworks.com/help/matlab/ref/randstream.html),
+_Swift_
+[1](https://developer.apple.com/documentation/swift/randomnumbergenerator)
 
 Further Reading: L’Ecuyer 2007
 

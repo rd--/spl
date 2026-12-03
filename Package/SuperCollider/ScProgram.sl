@@ -23,7 +23,7 @@ SuperColliderProgramIndex : [Object] {
 		)
 	}
 
-	atRandom { :self |
+	randomElement { :self |
 		self.programList.randomChoice(system, [])
 	}
 

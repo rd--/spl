@@ -59,6 +59,6 @@ _J_
 _Mathematica_
 [1](https://reference.wolfram.com/language/ref/Last.html),
 _Smalltalk_
-5.7.8.25
-
-Categories: Accessing
+5.7.8.25,
+_Swift_
+[1](https://developer.apple.com/documentation/swift/array/last)

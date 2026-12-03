@@ -32,7 +32,7 @@ with random inter-offset delays, durations and pan locations:
 				1,
 				3 / 2,
 				5
-			].atRandom,
+			].randomElement,
 			n + 1
 		]
 	}

@@ -159,6 +159,8 @@ _Mathematica_
 [3](https://reference.wolfram.com/language/ref/IntervalMemberQ.html),
 _Smalltalk_
 5.7.1.15,
+_Swift_
+[1](https://developer.apple.com/documentation/swift/array/contains(_:)),
 _W_
 [1](https://en.wikipedia.org/wiki/Element_of_a_set)
 

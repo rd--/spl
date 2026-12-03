@@ -92,4 +92,6 @@ _Haskell_
 _J_
 [1](https://www.jsoftware.com/help/dictionary/d521.htm),
 _Mathematica_
-[1](https://reference.wolfram.com/language/ref/Take.html)
+[1](https://reference.wolfram.com/language/ref/Take.html),
+_Swift_
+[1](https://developer.apple.com/documentation/swift/array/prefix(_:))

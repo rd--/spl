@@ -2,7 +2,7 @@
 {
 	let lfoFreq = 6;
 	let lfo = lfNoise0(lfoFreq) * 1000 + 1200;
-	let f = [25, 30, 34, 37, 41, 42, 46, 49, 53, 54, 58, 61, 63, 66].atRandom.midiCps;
+	let f = [25, 30, 34, 37, 41, 42, 46, 49, 53, 54, 58, 61, 63, 66].randomElement.midiCps;
 	let z = lfPulse(f, 0, 0.2) + lfPulse(2 * f + rand(-0.5, 0.5), 0, 0.2);
 	let left = rlpf(
 		z * 0.02,

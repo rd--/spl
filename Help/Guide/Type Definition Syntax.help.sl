@@ -10,7 +10,7 @@ and a closing brace (`}`).
 ~~~
 Foo : [Object] { | bar |
 	randomMutation { :self |
-		self.bar := 1:99.atRandom
+		self.bar := 1:99.randomElement
 	}
 }
 ~~~

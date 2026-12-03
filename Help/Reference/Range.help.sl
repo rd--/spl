@@ -419,6 +419,9 @@ _Mathematica_
 _Octave_
 [1](https://docs.octave.org/latest/Ranges.html),
 _Smalltalk_
-5.7.19
+5.7.19,
+_Swift_
+[1](https://developer.apple.com/documentation/swift/range)
+[2](https://developer.apple.com/documentation/swift/closedrange)
 
 Categories: Collection, Type

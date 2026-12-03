@@ -42,7 +42,7 @@ let f = { :p |
 	let o2 = { sinOsc(rand(f1, f2) * line(l2, l1, 60), 0) } !+ 128;
 	(o1 + o2) / 128
 };
-f([20 20000; 20 200; 200 2000; 2000 20000].atRandom)
+f([20 20000; 20 200; 200 2000; 2000 20000].randomElement)
 
 /* https://scsynth.org/t/6452 */
 let f = { :p |
@@ -52,4 +52,4 @@ let f = { :p |
 	let o2 = { sinOsc(tRand(f1, f2, tr) * line(l1, l2, 60), 0) } !+ 128;
 	(o1 + o2) / 128
 };
-f([20 20000; 20 2000; 200 2000; 20 200].atRandom)
+f([20 20000; 20 2000; 200 2000; 20 200].randomElement)

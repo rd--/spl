@@ -871,7 +871,7 @@ Reference (a-z):
 - `atPathPut`
 - `atPathWrap`
 - `atPin`
-- `atRandom`
+- `randomElement`
 - `atSymmetrical`
 - `atVectorOrElementwise`
 - `atWrap`

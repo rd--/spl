@@ -157,8 +157,8 @@ Non-graph variant:
 ~~~spl texture
 {
 	let table = [0 2 4 5 7 9 11 12];
-	let octave = [0 .. 2].atRandom;
-	let note = 48 + table.atRandom;
+	let octave = [0 .. 2].randomElement;
+	let note = 48 + table.randomElement;
 	let freq = (octave * 12 + note).midiCps;
 	let in = freqShift(
 		inFb(1, 0) * 3.2,

@@ -1,6 +1,6 @@
 /* https://sccode.org/1-4Qy ; F0 ; 0005 */
 { :currentTime |
-	let z = (1 -- 61).atRandom;
+	let z = (1 -- 61).randomElement;
 	let d = z / 3;
 	let y = lfTri(z, 0).abs / z;
 	let s = rlpf(

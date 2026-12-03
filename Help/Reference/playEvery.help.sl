@@ -15,8 +15,8 @@ so that is does not overlap by very much with the next sound:
 
 ~~~spl scheduler
 { :nextDelay |
-	let attack = (0.0 -- 1.0).atRandom;
-	let decay = (2.0 -- 3.0).atRandom;
+	let attack = (0.0 -- 1.0).randomElement;
+	let decay = (2.0 -- 3.0).randomElement;
 	let transition = attack + decay;
 	let sustain = nextDelay - transition + 0.5;
 	release(
@@ -33,7 +33,7 @@ so that is does not overlap by very much with the next sound:
 		decay
 	)
 }.playEvery {
-	(1.0 -- 3.5).atRandom
+	(1.0 -- 3.5).randomElement
 }
 ~~~
 

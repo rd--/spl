@@ -846,14 +846,14 @@
 		self.dropFirst(1L)
 	}
 
-	dropLast { :self :count |
+	[dropLast, allButLast] { :self :count |
 		self.copyFromTo(
 			1L,
 			self.size - count
 		)
 	}
 
-	dropLast { :self |
+	[dropLast, allButLast] { :self |
 		self.dropLast(1L)
 	}
 

@@ -1,6 +1,6 @@
-# atRandom
+# randomElement
 
-- _atRandom(x)_
+- _randomElement(x, r)_
 
 Select elements at random from the collection or collection-like object _x_.
 
@@ -9,7 +9,7 @@ select one at random:
 
 ```
 >>> system.seedRandom(52137);
->>> { 1L:5L.atRandom } ! [3 3]
+>>> { 1L:5L.randomElement } ! [3 3]
 [
 	4 1 1;
 	2 4 5;
@@ -22,7 +22,7 @@ select between the left and right boundaries at random:
 
 ```
 >>> system.seedRandom(83014);
->>> { (0.0 -- 1.pi).atRandom } ! [3 3]
+>>> { (0.0 -- 1.pi).randomElement } ! [3 3]
 [
 	1.79715 1.06430 0.23637;
 	1.53715 1.10037 2.02229;
@@ -31,7 +31,7 @@ select between the left and right boundaries at random:
 
 >>> let i = 1.0 -- 5.0;
 >>> system.seedRandom(69197);
->>> { i.atRandom } ! [3 3]
+>>> { i.randomElement } ! [3 3]
 [
 	1.8204 2.7704 2.1866;
 	1.3028 4.5151 4.1276;
@@ -45,11 +45,11 @@ Plot at `Interval`:
 let i = 1.0 -- 5.0;
 system.seedRandom(297142);
 (
-	{ i.atRandom } ! [43]
+	{ i.randomElement } ! [43]
 ).stepPlot
 ~~~
 
-![](Help/Image/atRandom-A.svg)
+![](Help/Image/randomElement-A.svg)
 
 * * *
 
@@ -59,6 +59,8 @@ Guides: Random Number Functions
 
 References:
 _Mathematica_
-[1](https://reference.wolfram.com/language/ref/RandomChoice.html)
+[1](https://reference.wolfram.com/language/ref/RandomChoice.html),
+_Swift_
+[1](https://developer.apple.com/documentation/swift/array/randomelement())
 
 Categories: Random

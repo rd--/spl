@@ -241,4 +241,6 @@ References:
 _Mathematica_
 [1](https://reference.wolfram.com/language/ref/Sort.html),
 _Python_
-[1](https://docs.python.org/3/library/functions.html#sorted)
+[1](https://docs.python.org/3/library/functions.html#sorted),
+_Swift_
+[1](https://developer.apple.com/documentation/swift/array/sort())

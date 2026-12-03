@@ -1,19 +1,19 @@
 /* Arachnid espresso ; Jmcc */
 {
-	let p = [1 1; 1 1; -1 2].atRandom; /* choose string or pipe */
-	let r = [8 4 2].atRandom;
+	let p = [1 1; 1 1; -1 2].randomElement; /* choose string or pipe */
+	let r = [8 4 2].randomElement;
 	let c = impulse(r, 0);
 	let t = impulseSequencer(
 		[
 			1 1 0 0 0 0 0 0;
 			1 1 1 0 0 0 0 0;
 			1 1 1 1 0 0 0 0
-		].atRandom.shuffle,
+		].randomElement.shuffle,
 		c
 	);
 	let e = trig(t, rand(0.3, 0.9) / r);
 	let f = p[2] * sequencer(
-		{ rand(24, 96).midiCps } ! [1 .. 4].atRandom,
+		{ rand(24, 96).midiCps } ! [1 .. 4].randomElement,
 		t
 	).lag(0.1 / r);
 	let n = lpz2(lfNoise2(Min(f * 24, 12000)) * 0.2 * e);

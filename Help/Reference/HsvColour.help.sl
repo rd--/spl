@@ -10,8 +10,8 @@ Value of `zero` is black:
 
 ```
 >>> HsvColour[
->>> 	(0.0 -- 1.0).atRandom,
->>> 	(0.0 -- 1.0).atRandom,
+>>> 	(0.0 -- 1.0).randomElement,
+>>> 	(0.0 -- 1.0).randomElement,
 >>> 	0.0
 >>> ].isBlack
 true
@@ -21,9 +21,9 @@ Saturation of `zero` is grey:
 
 ```
 >>> HsvColour[
->>> 	(0.0 -- 1.0).atRandom,
+>>> 	(0.0 -- 1.0).randomElement,
 >>> 	0.0,
->>> 	(0.0 -- 1.0).atRandom
+>>> 	(0.0 -- 1.0).randomElement
 >>> ].isGrey
 true
 ```
@@ -32,7 +32,7 @@ Saturation of `zero` and value of `one` is white:
 
 ```
 >>> HsvColour[
->>> 	(0.0 -- 1.0).atRandom,
+>>> 	(0.0 -- 1.0).randomElement,
 >>> 	0.0,
 >>> 	1.0
 >>> ].isWhite

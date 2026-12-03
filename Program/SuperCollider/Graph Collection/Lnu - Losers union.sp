@@ -363,7 +363,7 @@ let l = { :mul |
 let d = {
 	{
 		demand(
-			impulse(1 / [30 .. 53].atRandom, 0),
+			impulse(1 / [30 .. 53].randomElement, 0),
 			0,
 			dxrand(Infinity, f)
 		)

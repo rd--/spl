@@ -9,7 +9,7 @@
 		{ rand(50, 2000) } ! 4,
 		nil,
 		{ rand(0.2, 4) } ! 4
-	).abs * [-1, 1].atRandom;
+	).abs * [-1, 1].randomElement;
 	let flt = rlpf(sig, sinOsc(linRand(0, 1, 0), 0) * 0.7 * f + f, 0.1);
 	let z = eqPan(flt * amp, pan);
 	6.timesRepeat {

@@ -14,7 +14,7 @@ voicer(1, 16) { :e |
 		128 144 160 170.666 192 213.333 240
 		256 288 320 341.333
 	];
-	let freq = { baseFreq * rat.atRandom } ! numPartials;
+	let freq = { baseFreq * rat.randomElement } ! numPartials;
 	let amp = { rand(0.1, 0.9) } ! numPartials;
 	let dcy = { rand(0.5, 9) } ! numPartials;
 	let osc = dynRingzBank(sig, freq, amp, dcy);

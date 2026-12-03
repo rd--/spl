@@ -55,7 +55,7 @@ Sfc32(701459)
 
 * * *
 
-See also: atRandom, randomBoolean, randomComplex, randomReal, randomSmallInteger, seedRandom
+See also: randomElement, randomBoolean, randomComplex, randomReal, randomSmallInteger, seedRandom
 
 Guides: Random Number Functions
 

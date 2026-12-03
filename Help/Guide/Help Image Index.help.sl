@@ -261,8 +261,8 @@
   1. ![](Help/Image/atAllBlend-A.svg)
 - `atBlend`
   1. ![](Help/Image/atBlend-A.svg)
-- `atRandom`
-  1. ![](Help/Image/atRandom-A.svg)
+- `randomElement`
+  1. ![](Help/Image/randomElement-A.svg)
 - `autocorrelationPlot`
   1. ![](Help/Image/autocorrelationPlot-A.svg)
   2. ![](Help/Image/autocorrelationPlot-B.svg)

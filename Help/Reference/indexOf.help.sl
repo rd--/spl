@@ -85,6 +85,8 @@ References:
 _Mathematica_
 [1](https://reference.wolfram.com/language/ref/FirstPosition.html),
 _Smalltalk_
-5.7.8.20
+5.7.8.20,
+_Swift_
+[1](https://developer.apple.com/documentation/swift/array/index(of:))
 
 Categories: Accessing

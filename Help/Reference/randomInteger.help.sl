@@ -31,7 +31,7 @@ At `Integer`:
 
 * * *
 
-See also: atRandom, randomByteArray, randomInteger, randomReal, randomSample
+See also: randomElement, randomByteArray, randomReal, randomSample, randomSmallInteger
 
 Guides: Random Number Functions
 

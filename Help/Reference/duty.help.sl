@@ -81,19 +81,19 @@ let n = 5;
 let m = 32;
 let a = {
 	let r = {
-		(-0.2 -- 0.2).atRandom
+		(-0.2 -- 0.2).randomElement
 	} ! m;
 	let x = [
 		r,
 		{
 			let r = {
-				(-0.2 -- 0.2).atRandom
+				(-0.2 -- 0.2).randomElement
 			} ! n;
 			drand(
 				1,
 				r
 			)
-		} ! [1 .. m].atRandom
+		} ! [1 .. m].randomElement
 	].++;
 	dseq(Infinity, x.scramble)
 } ! n;

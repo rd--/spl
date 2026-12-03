@@ -225,7 +225,7 @@ If Strings are made Collections and SequenceableCollections then:
 'string'.indexOf('i') = 4
 'string'.atWrap(13) = 's'
 var a = Array(6); 'string'.collectInto({ :each | each.toUpperCase }, a); a.join = 'STRING'
-'string'.atRandom.isString = true
+'string'.randomElement.isString = true
 ````
 
 However, Strings are not collections in the ordinary sense.

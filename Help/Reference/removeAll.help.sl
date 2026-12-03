@@ -50,6 +50,6 @@ Guides: Dictionary Functions, List Functions
 
 References:
 _Smalltalk_
-5.7.5.5
-
-Categories: Removing
+5.7.5.5,
+_Swift_
+[1](https://developer.apple.com/documentation/swift/array/removelast(_:))

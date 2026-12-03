@@ -115,6 +115,6 @@ _J_
 _Mathematica_
 [1](https://reference.wolfram.com/language/ref/First.html),
 _Smalltalk_
-5.7.8.17
-
-Categories: Accessing
+5.7.8.17,
+_Swift_
+[1](https://developer.apple.com/documentation/swift/array/first)

@@ -23,8 +23,11 @@ In the binary case remove the last _n_ items:
 
 See also: allButLast, remove, removeFirst
 
+Guides: List Functions
+
 References:
 _Smalltalk_
-5.7.16.3
-
-Categories: Removing
+5.7.16.3,
+_Swift_
+[1](https://developer.apple.com/documentation/swift/array/removelast())
+[2](https://developer.apple.com/documentation/swift/array/removelast(_:))

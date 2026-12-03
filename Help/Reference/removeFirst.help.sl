@@ -1,6 +1,6 @@
 # removeFirst!
 
-- _removeFirst!([x₁ x₂ …],  n)_
+- _removeFirst!([x₁ x₂ …], n=1)_
 
 Remove the first _n_ element of the sequence _x_ in-place,
 and answer the item (or items) removed.
@@ -40,6 +40,7 @@ Guides: List Functions
 
 References:
 _Smalltalk_
-5.7.16.2
-
-Categories: Removing
+5.7.16.2,
+_Swift_
+[1](https://developer.apple.com/documentation/swift/array/removefirst())
+[2](https://developer.apple.com/documentation/swift/array/removefirst(_:))

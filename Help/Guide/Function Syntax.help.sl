@@ -11,7 +11,7 @@ The general form is:
 
 A no argument function that returns a random real number between -1.0 and 1.0 can be written:
 
-> _{ (-1.0 -- 1.0).atRandom }_
+> _{ (-1.0 -- 1.0).randomElement }_
 
 Arguments are written with a colon (`:`) prefix directly following the open brace and are terminated by a vertical bar (`|`).
 
@@ -27,7 +27,7 @@ Temporaries are written using a `var` keyword, statements are separated by semi-
 
 A one argument function that returns two random numbers, the second constrained by the first, is written
 
-> _{ :n | var i, j; i := (0 -- n).atRandom; j := (0 -- i).atRandom; [i, j] }_
+> _{ :n | var i, j; i := (0 -- n).randomElement; j := (0 -- i).randomElement; [i, j] }_
 
 There is no return operator, the value of a function is the value of the last statement.
 

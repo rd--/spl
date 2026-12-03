@@ -5,10 +5,10 @@
 			60 63 67;
 			65 68 72;
 			55 58 62
-		].atRandom;
-		let iot = (1 / [3 5 7 11 13 17]).atRandom;
+		].randomElement;
+		let iot = (1 / [3 5 7 11 13 17]).randomElement;
 		(iot * [0 .. 2]).do { :startTime |
-			let note = (chord.atRandom - [0 12 24].atRandom).midiCps;
+			let note = (chord.randomElement - [0 12 24].randomElement).midiCps;
 			let x = decay(
 				impulse(0, 0) * rand(0.1, 0.2),
 				rand(0.1, 0.3)

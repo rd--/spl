@@ -57,3 +57,7 @@ true
 See also: Exception, cause, causeText, description, error, ifError, messageText, name, signal
 
 Guides: Control Functions, Error Functions
+
+References:
+_Swift_
+[1](https://developer.apple.com/documentation/swift/error)

@@ -70,7 +70,7 @@ Guarantee that a set of random integers over a large range has no repetitions:
 
 * * *
 
-See also: atRandom, reservoirSampleAlgorithmL
+See also: randomElement, reservoirSampleAlgorithmL
 
 Guides: Permutation Functions, Random Number Functions
 

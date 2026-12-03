@@ -7,7 +7,7 @@
 			sinOsc(rand(0.05, 0.15), rand(0, 2.pi)) * 5 + 5.2,
 			0
 		) * 0.3;
-		[s0, s1, s2].atRandom
+		[s0, s1, s2].randomElement
 	};
 	{
 		let dt = 1 / rand(60, 90).floor.midiCps;

@@ -22,7 +22,7 @@ let r = Sfc32(37914);
 
 * * *
 
-See also: atRandom, nextRandomFloat
+See also: randomElement, nextRandomFloat
 
 Guides: Random Number Functions
 

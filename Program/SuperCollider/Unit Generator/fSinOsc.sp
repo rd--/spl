@@ -1,7 +1,7 @@
 /* fSinOsc */
-let freq = [lfNoise0([3, 5]), fSinOsc([3, 5], 0)].atRandom * 500 + 800;
-let amp = [lfNoise1(2.2).max(0) * 0.5, fSinOsc(2.2, 0) * 0.25 + 0.25].atRandom;
-[sinOsc(freq, 0), blip(freq, 8)].atRandom * amp * 0.2
+let freq = [lfNoise0([3, 5]), fSinOsc([3, 5], 0)].randomElement * 500 + 800;
+let amp = [lfNoise1(2.2).max(0) * 0.5, fSinOsc(2.2, 0) * 0.25 + 0.25].randomElement;
+[sinOsc(freq, 0), blip(freq, 8)].randomElement * amp * 0.2
 
 /* additive synthesis of bell (Risset) */
 let pFreqList = [
@@ -12,7 +12,7 @@ let pDetune = [0 1 0 1.7 0 0 0 0 0 0 0];
 let pAmp = [1 0.67 1 1.8 2.67 1.67 1.46 1.33 1.33 1 1.33];
 let pDur = [1 0.9 0.65 0.55 0.325 0.35 0.25 0.2 0.15 0.1 0.075];
 {
-	let pFreq = pFreqList.atRandom;
+	let pFreq = pFreqList.randomElement;
 	let tr = impulse(0, 0) + dust(1 / 13);
 	let freq = tRand(220, 440, tr);
 	let amp = tRand(0.1, 0.2, tr);

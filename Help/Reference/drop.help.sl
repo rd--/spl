@@ -93,4 +93,6 @@ _J_
 [1](https://code.jsoftware.com/wiki/Vocabulary/curlyrtco)
 [2](https://www.jsoftware.com/help/dictionary/d531.htm),
 _Mathematica_
-[1](https://reference.wolfram.com/language/ref/Drop.html)
+[1](https://reference.wolfram.com/language/ref/Drop.html),
+_Swift_
+[1](https://developer.apple.com/documentation/swift/array/dropfirst(_:))

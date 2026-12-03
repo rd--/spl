@@ -13,9 +13,9 @@ sparseMatrixMixer(24, sinOsc([220, 221], 0) * 0.1, [1 9 1; 2 13 1])
 		} ! 4,
 		{
 			[
-				[1 .. 4].atRandom,
-				[1 .. 24].atRandom,
-				0.01 + (0.0 -- 0.05).atRandom
+				[1 .. 4].randomElement,
+				[1 .. 24].randomElement,
+				0.01 + (0.0 -- 0.05).randomElement
 			]
 		} ! 6
 	)

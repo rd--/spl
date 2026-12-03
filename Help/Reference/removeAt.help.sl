@@ -55,4 +55,8 @@ Copying form:
 
 See also: at, insertAt, removeAtAll, removeFirst, removeKey, removeLast
 
-Categories: Removing
+Guides: List Functions
+
+References:
+_Swift_
+[1](https://developer.apple.com/documentation/swift/array/remove(at:))

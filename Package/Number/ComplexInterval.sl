@@ -4,7 +4,7 @@ ComplexInterval : [Object, Store, Equal] {
 
 	| lowerLeft upperRight | <Complex>
 
-	atRandom { :self |
+	randomElement { :self |
 		system.randomComplex([self.lowerLeft, self.upperRight], [])
 	}
 

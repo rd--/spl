@@ -7,10 +7,11 @@ There are both copying and in-place forms.
 Answer _y_.
 
 ```
->>> let l = [1];
->>> l.addLast!(2);
->>> l.addLast!(3) = 3 & { l = [1 2 3] }
-true
+>>> let a = [1];
+>>> let b = a.addLast!(2);
+>>> let c = a.addLast!(3);
+>>> (a, b, c)
+([1, 2, 3], 2, 3)
 ```
 
 Append a row to a matrix:
@@ -47,7 +48,8 @@ Copying form:
 
 ```
 >>> let a = [1 2 3 4];
->>> (a, a.addLast(5))
+>>> let b = a.addLast(5);
+>>> (a, b)
 ([1 2 3 4], [1 2 3 4 5])
 ```
 
@@ -62,6 +64,6 @@ _Mathematica_
 [1](https://reference.wolfram.com/language/ref/AppendTo.html)
 [2](https://reference.wolfram.com/language/ref/Append.html),
 _Smalltalk_
-5.7.18.13
-
-Categories: Adding
+5.7.18.13,
+_Swift_
+[1](https://developer.apple.com/documentation/swift/array/append(_:))

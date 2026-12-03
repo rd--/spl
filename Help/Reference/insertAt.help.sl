@@ -89,4 +89,6 @@ Guides: List Functions
 
 References:
 _Mathematica_
-[1](https://reference.wolfram.com/language/ref/Insert.html)
+[1](https://reference.wolfram.com/language/ref/Insert.html),
+_Swift_
+[1](https://developer.apple.com/documentation/swift/array/insert(_:at:))

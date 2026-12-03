@@ -29,7 +29,7 @@ At `String`:
 
 * * *
 
-See also: any, atRandom
+See also: any, randomElement
 
 Guides: Collection Functions
 

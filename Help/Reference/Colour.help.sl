@@ -9,7 +9,7 @@ or as _(r,g,b)_ or _(r,g,b,α)_ parameters.
 Threads over lists:
 
 ```
->>> [0 0 0; 1 1 1].Colour
+>>> Colour[0 0 0; 1 1 1]
 [
 	RgbColour([0 0 0], 1),
 	RgbColour([1 1 1], 1)

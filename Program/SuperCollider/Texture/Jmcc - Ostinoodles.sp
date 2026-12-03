@@ -1,8 +1,8 @@
 /* Ostinoodles (Jmcc) #9 */
-let root = 81 + [-6 .. 6].atRandom;
+let root = 81 + [-6 .. 6].randomElement;
 let major = [0 2 4 5 7 9 11];
 {
-	let offset = [-16 .. 16].atRandom;
+	let offset = [-16 .. 16].randomElement;
 	let seq = major.degreeToKey(
 		([0 .. 3] + offset).shuffle,
 		12

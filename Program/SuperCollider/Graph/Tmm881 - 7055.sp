@@ -24,13 +24,13 @@ let tendencyMask = [
 		)
 	} ! 2;
 	let dur = [1 .. 3].collect { :i |
-		rand(0.25, 4) * mod[1][i] * (mouse + 0.1).atRandom
+		rand(0.25, 4) * mod[1][i] * (mouse + 0.1).randomElement
 	};
 	let triggerRate = [1 .. 3].collect { :i |
-		rand(0.25, 4) * mod[2][i] * (mouse / 10 + 0.1).atRandom
+		rand(0.25, 4) * mod[2][i] * (mouse / 10 + 0.1).randomElement
 	};
 	let freqMul = {
-		(mouse * 10 + 0.1).atRandom
+		(mouse * 10 + 0.1).randomElement
 	} ! 3;
 	let dry = [1 .. 3].collect { :i |
 		let freqRange = 10 ^ i * [22, 88] * freqMul[i];

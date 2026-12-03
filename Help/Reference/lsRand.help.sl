@@ -21,11 +21,11 @@ The ternary form is equivalent to `take` _k_ of the binary form:
 IdentitySet[1 3 5 7 9]
 ```
 
-Can be implemented using `FunctionStream` and `atRandom`:
+Can be implemented using `FunctionStream` and `randomElement`:
 
 ```
 >>> FunctionStream {
->>> 	[1 3 5 7 9].atRandom
+>>> 	[1 3 5 7 9].randomElement
 >>> } {
 >>> }.take(99)
 >>> .upToEnd
@@ -48,7 +48,7 @@ lsRand(
 
 * * *
 
-See also: FunctionStream, atRandom, lsWhite, lsXRand
+See also: FunctionStream, randomElement, lsWhite, lsXRand
 
 Guides: Patterns and Streams
 

@@ -5,9 +5,9 @@
 	let m = 5; /* harmonics per note */
 	let p = [];
 	let q = [];
-	let k = 24 + [1 .. 12].atRandom;
+	let k = 24 + [1 .. 12].randomElement;
 	n.timesRepeat {
-		let freq = ([0 2 4 5 7 9].atRandom + (iRand(0, 7) * 12) + k).midiCps;
+		let freq = ([0 2 4 5 7 9].randomElement + (iRand(0, 7) * 12) + k).midiCps;
 		[p q].do { :each |
 			[1 2 4 5 6].do { :h |
 				each.add!(freq * h + rand(-d, d))

@@ -147,6 +147,8 @@ _Mathematica_
 _Python_
 [1](https://docs.python.org/3/library/functions.html#reverse),
 _Smalltalk_
-5.7.8.26
+5.7.8.26,
+_Swift_
+[1](https://developer.apple.com/documentation/swift/array/reverse())
 
 Unicode: U+1D19 ᴙ Latin Letter Small Capital Reversed R

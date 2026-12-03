@@ -142,7 +142,7 @@ voicer(1, 16) { :e |
 let root = 5;
 let scale = [0 2 4 5 7 9 11] + root;
 let oct = [24 36 48 60 72 84];
-let f = (scale.atRandom + oct.atRandom).midiCps;
+let f = (scale.randomElement + oct.randomElement).midiCps;
 let x = brownNoise([0.007] # 2, 0) * (lfNoise1(expRand(0.125, 0.5)) * 0.6 + 0.4).max(0);
 let k = ringzBank(x, 12.arithmeticProgression(f, f), 12.geometricProgression(1, rand(0.7, 0.9)), { rand(1, 3) } ! 12);
 (k * 0.1).softClip
@@ -151,13 +151,13 @@ let k = ringzBank(x, 12.arithmeticProgression(f, f), 12.geometricProgression(1, 
 let root = 5;
 let scale = [0 2 4 5 7 9 11] + root;
 let oct = [24 36 48 60 72 84];
-let f = (scale.atRandom + oct.atRandom).midiCps;
+let f = (scale.randomElement + oct.randomElement).midiCps;
 let x = brownNoise([0.007] # 2, 0) * (lfNoise1(expRand(0.125, 0.5)) * 0.6 + 0.4).max(0);
 let k = ringzBank(
 	x,
 	12.arithmeticProgression(f, f),
-	12.geometricProgression(1, (0.7 -- 0.9).atRandom),
-	{ (1 -- 3).atRandom } ! 12
+	12.geometricProgression(1, (0.7 -- 0.9).randomElement),
+	{ (1 -- 3).randomElement } ! 12
 );
 (k * 0.1).softClip
 
@@ -165,7 +165,7 @@ let k = ringzBank(
 let root = 5;
 let scale = [0 2 4 5 7 9 11] + root;
 let oct = [24 36 48 60 72 84];
-let f = (scale.atRandom + oct.atRandom).midiCps;
+let f = (scale.randomElement + oct.randomElement).midiCps;
 let x = brownNoise([0.007] # 2, 0) * (lfNoise1(expRand(0.125, 0.5)) * 0.6 + 0.4).max(0);
 let d = [
 	12.arithmeticProgression(f, f),
@@ -182,7 +182,7 @@ let k = klank(x, 1, 0, 1, d);
 { ringzBank(onePole(brownNoise() * 0.002, 0.95), { rand(40, 2040) } ! 10, nil, nil) } ! 2 * 0.1
 
 /* Coolant (Jmcc) ; rand->rand */
-{ ringzBank(onePole(brownNoise() * 0.002, 0.95), { (40 -- 2040).atRandom } ! 10, [0.1], [1]) } ! 2
+{ ringzBank(onePole(brownNoise() * 0.002, 0.95), { (40 -- 2040).randomElement } ! 10, [0.1], [1]) } ! 2
 
 /* Coolant (Jmcc) ; ringz */
 let o = onePole(brownNoise() * 0.01, 0.95);

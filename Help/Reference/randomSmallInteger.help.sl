@@ -9,7 +9,7 @@ Generate a random small integer between one and nine, inclusive:
 ```
 >>> Sfc32(79143)
 >>> .randomSmallInteger([1 9], [])
-5
+5.0
 ```
 
 Generate a random small integer between 3 and 11, inclusive:
@@ -17,7 +17,7 @@ Generate a random small integer between 3 and 11, inclusive:
 ```
 >>> Sfc32(79143)
 >>> .randomSmallInteger([3 11], [])
-7
+7.0
 ```
 
 Generate a `List` of thirteen random small integers:
@@ -63,7 +63,7 @@ Sfc32(79143)
 
 * * *
 
-See also: RandomNumberGenerator, atRandom, randomByteArray, randomInteger, randomReal, randomSample
+See also: RandomNumberGenerator, randomElement, randomByteArray, randomInteger, randomReal, randomSample
 
 Guides: Random Number Functions
 

@@ -20,7 +20,7 @@ Interval : [Object, Store, Equal, Compare, Number] {
 		aFunction(Interval(operand, operand), self)
 	}
 
-	atRandom { :self |
+	randomElement { :self |
 		system.nextRandomFloat(self.min, self.max)
 	}
 

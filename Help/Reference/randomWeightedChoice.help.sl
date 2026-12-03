@@ -76,7 +76,7 @@ Sfc32(380514)
 
 * * *
 
-See also: anyOne, atRandom, randomChoice, randomSample, randomSmallInteger
+See also: anyOne, randomElement, randomChoice, randomSample, randomSmallInteger
 
 Guides: Random Number Functions
 

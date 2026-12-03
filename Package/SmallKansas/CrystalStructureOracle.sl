@@ -4,7 +4,7 @@ CrystalStructureOracle : [Object, SmallKansan] {
 		system.requestLibraryItem(
 			'LeitnerCrystalStructureCatalogue'
 		).then { :leitnerCatalogue |
-			let cls = leitnerCatalogue.atRandom;
+			let cls = leitnerCatalogue.randomElement;
 			let prj/1 = 'CabinetOblique'.namedAxonometricProjection(1/6.pi).unaryFunction;
 			smallKansas.SvgViewer(
 				'Cls - ' ++ cls.name,

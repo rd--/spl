@@ -43,9 +43,9 @@ Random Geometry:
 
 Random Sampling:
 
-- `atRandom`
 - `poissonDiskSampling`
 - `randomChoice`
+- `randomElement`
 - `randomSample`
 
 Weighted Functions:

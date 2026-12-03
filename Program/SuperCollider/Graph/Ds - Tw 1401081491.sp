@@ -5,7 +5,7 @@ let x = line(0, [0.9, 1], 30);
 		{ :f | saw(f) },
 		{ :f | sinOsc(f, 0) },
 		{ :f | pulse(f, 0.5) }
-	].atRandom;
+	].randomElement;
 	x := o(x.linLin(-1, 1, 10, 1000))
 };
 x * 0.1

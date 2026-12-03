@@ -35,7 +35,7 @@ let scale = [0 2 4 5 7 9 10 12].localBuf;
 			mnn.midiCps,
 			numHarm
 		) * rand(0.01, 0.1)
-	} !^ 3:7.atRandom
+	} !^ 3:7.randomElement
 }.overlapTextureProgram(3, 3, 3)
 ~~~
 

@@ -2,7 +2,7 @@
 let k = 20;
 let mouseX = mouseX(0, k, 0, 0.2);
 let select = [0 .. k].collect { :i | mouseX > i };
-let note = { [0, 2, 3, 5, 7, 9, 10].atRandom + [48, 60].atRandom } ! k;
+let note = { [0, 2, 3, 5, 7, 9, 10].randomElement + [48, 60].randomElement } ! k;
 let osc = sinOsc(note.midiCps, 0) * select * 0.05;
 osc.splay
 

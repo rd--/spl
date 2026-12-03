@@ -10,7 +10,7 @@ SuperColliderProgramOracle : [Object, SmallKansan] {
 				smallKansas.addFrame(
 					smallKansas.SuperColliderProgramBrowser(
 						superColliderProgramIndex,
-						superColliderProgramOracle.atRandom
+						superColliderProgramOracle.randomElement
 					),
 					event
 				)

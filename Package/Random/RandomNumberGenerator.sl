@@ -117,12 +117,12 @@
 			count := aCollection.size
 		};
 		{
-			count > 0
+			count > 0L
 		}.whileTrue {
 			let next = aCollection.randomChoice(self, []);
 			answer.includes(next).ifFalse {
 				answer.add!(next);
-				count := count - 1
+				count := count - 1L
 			}
 		};
 		answer
@@ -135,12 +135,12 @@
 			count := aCollection.size
 		};
 		{
-			count > 0
+			count > 0L
 		}.whileTrue {
 			let next = pool.randomChoice(self, []);
 			answer.add!(next);
 			pool.remove!(next);
-			count := count - 1
+			count := count - 1L
 		};
 		answer
 	}
@@ -148,7 +148,7 @@
 	randomSmallInteger { :self :range :shape |
 		let min = range.min;
 		let max = range.max;
-		self.randomReal([min, max + 1], shape).floor
+		self.randomReal([min, max + 1.0], shape).floorFloat
 	}
 
 	randomSmallIntegerExcluding { :self :range :aFunction/1 :shape |
@@ -157,7 +157,7 @@
 		{
 			let x = nil;
 			{
-				x := (self.nextRandomFloat * (max + 1 - min) + min).floor
+				x := (self.nextRandomFloat * (max + 1.0 - min) + min).floorFloat
 			}.doWhileTrue {
 				aFunction(x)
 			};

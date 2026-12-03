@@ -14,7 +14,7 @@ Print a message every few seconds indefinitely:
 		'About to delay for', d
 	].printLine
 }.repeatEvery {
-	1:5.atRandom
+	1:5.randomElement
 }
 ~~~
 

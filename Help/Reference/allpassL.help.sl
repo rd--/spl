@@ -15,7 +15,7 @@ let z = pinkNoise() * decay(
 let decayTime = mouseY(0.5, 1.5, 0, 0.2);
 8.timesRepeat {
 	let delayTime = {
-		(0.0 -- 0.1).atRandom
+		(0.0 -- 0.1).randomElement
 	} ! 2;
 	z := allpassL(
 		z,
@@ -40,7 +40,7 @@ let feedbackCoefficient = mouseY(
 );
 8.timesRepeat {
 	let delayTime = {
-		(0.0 -- 0.1).atRandom
+		(0.0 -- 0.1).randomElement
 	} ! 2;
 	let decayTime = delayTime / (
 		feedbackCoefficient.log

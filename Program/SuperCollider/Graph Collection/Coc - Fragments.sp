@@ -150,7 +150,7 @@ let harmonics = 16;
 	pan2(
 		sinOsc(f0 * partial, 0),
 		rand(-1, 1),
-		sinOsc(speeds.atRandom, 0).max(0)
+		sinOsc(speeds.randomElement, 0).max(0)
 	)
 }.mix / harmonics * 0.5
 

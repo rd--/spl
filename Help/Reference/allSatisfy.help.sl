@@ -60,6 +60,8 @@ _Mathematica_
 [2](https://reference.wolfram.com/language/ref/AllTrue.html)
 [3](https://reference.wolfram.com/language/ref/ArrayQ.html),
 _Smalltalk_
-5.7.1.1
+5.7.1.1,
+_Swift_
+[1](https://developer.apple.com/documentation/swift/array/allsatisfy(_:))
 
 Categories: Testing

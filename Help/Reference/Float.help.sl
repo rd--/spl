@@ -201,4 +201,6 @@ Guides: Number Functions, Numeric Types
 
 References:
 _Smalltalk_
-5.6.2.11
+5.6.2.11,
+_Swift_
+[1](https://developer.apple.com/documentation/swift/double)

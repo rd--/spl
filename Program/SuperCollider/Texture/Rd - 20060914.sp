@@ -11,6 +11,6 @@
 		eqPan(osc, pos).sum * env
 	};
 	let mnn = ([4 5 6 7] * 12) +.x [0 2 4 5 7 9 11];
-	let chd = { mnn.atRandom } ! 6;
+	let chd = { mnn.randomElement } ! 6;
 	{ chd.chord } !+ 9
 }.overlapTextureProgram(21, 0, 3)

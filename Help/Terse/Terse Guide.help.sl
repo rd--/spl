@@ -160,7 +160,7 @@ NaN.isNaN /* literal for NaN */
 10.minOn(20, negate/1) = 20 /* comparison of translated values */
 1.pi.isVeryClose(3.141592653589793) /* pi = 3.141592653589793 */
 1.exp.isVeryClose(2.718281828459) /* e = 2.718281828459 */
-let n = (0 -- 100).atRandom; (n >= 0) & { n < 100 } /* random number in (0, self-1) */
+let n = (0 -- 100).randomElement; (n >= 0) & { n < 100 } /* random number in (0, self-1) */
 4 + 5 * 6 = 54 /* operators are evaluated left to right */
 0.arcCos = (1.pi / 2) /* arc cosine */
 1.arcCos = 0 /* arc cosine */
@@ -400,19 +400,19 @@ withReturn { :return/1 | 1.toDo(10) { :index | (index = 5).ifTrue { 5.return } }
 { 1.pi.assert { false } }.hasError /* raise an error if function does not evaluate to true */
 { true }.assert = nil /* assert that function evaluates to true, answers nil */
 { { false }.assert }.hasError /* raise an error if function does not evaluate to true */
-withReturn { :return/1 | { ((0.0 -- 9.0).atRandom > 7.0).ifTrue { true.return } }.repeatForever } /* repeat a function until it returns */
+withReturn { :return/1 | { ((0.0 -- 9.0).randomElement > 7.0).ifTrue { true.return } }.repeatForever } /* repeat a function until it returns */
 { 1.anUnknownMessage }.ifError { :err | err }.isError /* evaluate error function on error */
 let f = { let x = 0; { x := x + 1; x } }; let g = f/0.apply; [g.apply, g.apply] = [1, 2] /* closure */
 let f = { let x = 0; { x := x + 1; x } }; [f/0.apply.apply, f/0.apply.apply] = [1, 1] /* closures */
 let f = { :n | (n = 1).if { 1 } { f(n - 1) * n } }; 7:9.collect(f/1) = [5040, 40320, 362880]
 let f = { system.nextRandomFloat }; f/0.once = f/0.once /* evaluate function once and cache result */
-let f = { 1:9.atRandom }; f/0.once = f/0.once & { f/0.once = f/0.once } /* the cache is kept in a weak map */
+let f = { 1:9.randomElement }; f/0.once = f/0.once & { f/0.once = f/0.once } /* the cache is kept in a weak map */
 [3] # 2 = [3 3] /* answer an array of n places each having the same value */
 [3] # 2 = List(2, 3) /* constructor with fill value */
 let m = { system.nextRandomFloat }.!(9).mean; m > 0 & { m < 1 }
 { 1 } ! 2 = [1 1] /* evaluate a function twice and collect the answers in an array */
 { '3' } ! 3 = ['3', '3', '3'] /* evaluate function indicated number of times and collect answers in an array */
-{ 1L:9L.atRandom }.!(9).allSatisfy(isInteger/1) /* evaluate a function n times and collect answers in an array */
+{ 1L:9L.randomElement }.!(9).allSatisfy(isInteger/1) /* evaluate a function n times and collect answers in an array */
 { '3' } ! 3 = ['3', '3', '3'] /* operator notation */
 ({ system.nextRandomFloat } ! 9).size = 9 /* the size of the answer is as requested */
 ({ system.nextRandomFloat } ! 3).allSatisfy(isNumber/1) = true
@@ -686,7 +686,7 @@ let c = 1:9; c.sum / c.size = 5 /* sum of collection divided by size */
 [9, 4, 5, 7, 8, 6].allSatisfy { :item | item.isEven } = false /* do all elements satisfy predicate */
 [].allSatisfy { :item | false } = true /* allSatisfy is true for empty collections */
 [9, 4, 5, 7, 8, 6].occurrencesOf(7) = 1 /* count elements that are equal to object */
-[1, 2, 3, 4, 5].atRandom <= 5 /* random element of collection */
+[1, 2, 3, 4, 5].randomElement <= 5 /* random element of collection */
 1:9.range = (9 - 1) /* maxima - minima */
 [-9, 0, 9].sign = [-1, 0, 1] /* signs of elements */
 [1, 3, 5].select { :x | x > 1 } = [3, 5]
@@ -1746,7 +1746,7 @@ let x = [[1, 2], [3, 4, 5]]; x.collect(nest/1) = x /* identity */
 [1, 2, 3] == [1, 2, 3] = false /* arrays are not identical, even if equal */
 let a = [1, 2, 3]; a == a = true /* array self identity */
 [1, 2, 3].isList = true /* array predicate */
-[1, 2.3, '4'].atRandom.isList.not /* array predicate */
+[1, 2.3, '4'].randomElement.isList.not /* array predicate */
 4 * [1, 2, 3] = [4, 8, 12] /* scalar List math */
 [1, 3, 5, 7].reverse = [7, 5, 3, 1] /* reverse answers new array */
 let a = [1, 3, 5, 7]; a.reverse != a /* reverse answers new array */
@@ -1904,7 +1904,7 @@ let c = []; [1 .. 9].splitOnDo([3 .. 5]) { :each | c.add!(each) }; c = [[1, 2], 
 ['x'].detectIfNone { :each | each.isString } { 42 } = 'x'
 ['x'].detectIfNone { :each | each.isNumber } { 42 } = 42
 let a = List(9, nil); a.atAllPut!('x'); a.allSatisfy { :each | each = 'x' } /* set all entries to the same value */
-let a = List(9, nil); a.atAllPut!('x') = 'x' & { a.atRandom = 'x' } /* answers object put */
+let a = List(9, nil); a.atAllPut!('x') = 'x' & { a.randomElement = 'x' } /* answers object put */
 [1 .. 9].collect { :each | 10 - each } = [9, 8 .. 1]
 [1, 2, 3] ++ [4, 5, 6] = [1, 2, 3, 4, 5, 6]
 [1 .. 5].reverse = [5, 4 .. 1]
@@ -2378,8 +2378,8 @@ let p = Promise { :t/1 :f | t('t') }; p.then { :t | { t = 't' }.assert }; p.isPr
 let p = Promise { :t :f/1 | f('f') }; p.thenElse { :t | t } { :f | { f = 'f' }.assert }; p.isPromise
 let p = Promise { :t :f/1 | f('f') }; p.then { :t | t }.onRejection { :f | { f = 'f' }.assert }; p.isPromise
 let p = Promise { :t :f/1 | f('f') }; p.thenElse { :t | t } { :f | { f = 'f' }.assert }.finally { { true }.assert }; p.isPromise
-let f = { :c | Promise { :t/1 :f | { t(c) }.scheduleAfter((0 -- 0.15).atRandom) } }; [1.f, 2.f, 3.f].anyFulfilled.then { :t | { [1, 2, 3].includes(t) }.assert }; true
-let f = { :c | Promise { :t/1 :f | { t(c) }.scheduleAfter((0 -- 0.05).atRandom) } }; ['x'.f, 'y'.f, 'z'.f].allFulfilled.then { :t | { t = ['x', 'y', 'z'] }.assert }; true
+let f = { :c | Promise { :t/1 :f | { t(c) }.scheduleAfter((0 -- 0.15).randomElement) } }; [1.f, 2.f, 3.f].anyFulfilled.then { :t | { [1, 2, 3].includes(t) }.assert }; true
+let f = { :c | Promise { :t/1 :f | { t(c) }.scheduleAfter((0 -- 0.05).randomElement) } }; ['x'.f, 'y'.f, 'z'.f].allFulfilled.then { :t | { t = ['x', 'y', 'z'] }.assert }; true
 ```
 
 ## Pseudo Variables -- reserved words
@@ -2402,18 +2402,18 @@ let d = 2.seconds; let c = d.copy; d !== c & { d = c } /* copy quantity */
 system.includesPackage('RandomNumberGenerator') /* package */
 let r = Sfc32(); r.randomSmallInteger([1 9], []).isInteger /* random integer between 1 and 9 inclusive */
 system.randomSmallInteger([1 9], []).isInteger /* random integers (1 to self) */
-let s = IdentitySet(); 729.timesRepeat { s.include!(1:9.atRandom) }; s.minMax = [1, 9] /* check distribution */
-let s = IdentitySet(); 729.timesRepeat { s.include!(1:9.atRandom) }; s = 1:9.IdentitySet /* check distribution */
+let s = IdentitySet(); 729.timesRepeat { s.include!(1:9.randomElement) }; s.minMax = [1, 9] /* check distribution */
+let s = IdentitySet(); 729.timesRepeat { s.include!(1:9.randomElement) }; s = 1:9.IdentitySet /* check distribution */
 let s = IdentitySet(); 729.timesRepeat { s.include!(system.randomSmallInteger([-3 3], [])) }; s = -3:3.IdentitySet /* check distribution */
 system.randomReal([0 9], []).isNumber /* random floating point number (0 to self) */
 let s = IdentitySet(); 729.timesRepeat { s.include!(system.randomReal([0 9], []).round) }; s.minMax = [0, 9] /* check distribution */
 system.randomSmallInteger([3 9], []).isInteger /* random integer in range */
 system.randomReal([3 9], []).isNumber /* random float in range */
-let b = Multiset([], ==); 5000.timesRepeat { b.add!(1:5.atRandom) }; b.valuesAndCounts.values.allSatisfy { :each | (each / 5000 * 5 - 1).abs < 0.1}
-{ [].atRandom = nil }.hasError /* random element of empty collection (nil if unsafe indexing is allowed) */
-[1].atRandom = 1 /* random element of one-element collection */
-let c = [1 .. 5]; c.includes(c.atRandom) /* answer random element from a collection */
-let a = [1 .. 5].IdentitySet; let b = Multiset([], ==); 250.timesRepeat { b.add!(a.atRandom) }; a = b.IdentitySet /* random element of collection */
+let b = Multiset([], ==); 5000.timesRepeat { b.add!(1:5.randomElement) }; b.valuesAndCounts.values.allSatisfy { :each | (each / 5000 * 5 - 1).abs < 0.1}
+{ [].randomElement = nil }.hasError /* random element of empty collection (nil if unsafe indexing is allowed) */
+[1].randomElement = 1 /* random element of one-element collection */
+let c = [1 .. 5]; c.includes(c.randomElement) /* answer random element from a collection */
+let a = [1 .. 5].IdentitySet; let b = Multiset([], ==); 250.timesRepeat { b.add!(a.randomElement) }; a = b.IdentitySet /* random element of collection */
 ```
 
 ## Random -- Sfc32
@@ -3037,11 +3037,11 @@ IdentitySet().isEmpty /* is set empty? */
 let s = [1 .. 5].IdentitySet; s !== s.IdentitySet /* a Set formed from a Set is not identical to the initial set */
 let s = [1 .. 5].IdentitySet; s = s.IdentitySet /* a Set formed from a Set is equal to the initial set */
 let s = [1, 3, 5, 3, 1].IdentitySet; s.remove!(3) = 3; s.List = [1, 5] /* remove answers removed element */
-[1 .. 9].IdentitySet.atRandom.isBetween(1, 9) /* inclusive */
+[1 .. 9].IdentitySet.randomElement.isBetween(1, 9) /* inclusive */
 let s = IdentitySet(); s.add!(5); s.includes(5) = true /* add element to Set */
 { [5].IdentitySet.add!(5) }.hasError /* add can only include elements if they do not already exist */
 let s = ['x', 5].IdentitySet; let t = s.copy; t.include!(5); s = t
-let s = [1 .. 4].IdentitySet; s.includes(s.atRandom) = true
+let s = [1 .. 4].IdentitySet; s.includes(s.randomElement) = true
 let s = 1:10.IdentitySet; let t = s.collect { :each | (each >= 1).if { each } { 'no' } }; s = t
 let s = 1:10.IdentitySet.collect { :each | (each >= 5).if { each } { 'no' } }; s = [5, 6, 7, 8, 9, 10, 'no'].IdentitySet
 let s = 1:10.IdentitySet; s.size = s.copy.size
@@ -3122,7 +3122,7 @@ let total = 0; 9.timesRepeat { total := total + system.nextRandomFloat }; total 
 12345.truncate(600) = 12000
 13.isBetween(11, 14) = true /* is number between two numbers, inclusive */
 [1 .. 5].collect { :each | each.isBetween(2, 4) } = [false, true, true, true, false]
-1L:9L.atRandom.isInteger = true /* random number between 1 and 9 */
+1L:9L.randomElement.isInteger = true /* random number between 1 and 9 */
 system.randomSmallInteger([1 9], []).isInteger = true
 system.randomReal([0 9], []).isInteger = false /* possible it could be an integer, but very unlikely */
 system.randomReal([0 1.pi], []).isInteger = false
@@ -3753,8 +3753,8 @@ system.splPunctuationCharacterNameTable['^'] = 'circumflexAccent' /* table of op
 ## System -- cache
 ```
 system.cache.isMap /* cache is a map from string keys to cached values */
-let f = { system.cached('aUniqueKey') { (0 -- 1).atRandom } }; f() = f() & { f() = system.cache['aUniqueKey'] }
-let f = { { (0 -- 1).atRandom }.once(system, 'anotherUniqueKey') }; f() = f() & { f() = system.cache['anotherUniqueKey'] }
+let f = { system.cached('aUniqueKey') { (0 -- 1).randomElement } }; f() = f() & { f() = system.cache['aUniqueKey'] }
+let f = { { (0 -- 1).randomElement }.once(system, 'anotherUniqueKey') }; f() = f() & { f() = system.cache['anotherUniqueKey'] }
 ```
 
 ## System -- evaluate

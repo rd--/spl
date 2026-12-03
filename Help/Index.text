@@ -53,6 +53,7 @@ Guide/Distance Functions.help.sl
 Guide/Divisions of the Tetrachord.help.sl
 Guide/Documentation Tests.help.sl
 Guide/Dot Assignment Syntax.help.sl
+Guide/Drawing for Gyrostasis.help.sl
 Guide/Drawing Functions.help.sl
 Guide/Elementwise Functions.help.sl
 Guide/Emacs Editor.help.sl
@@ -524,7 +525,6 @@ Reference/atPath.help.sl
 Reference/atPathPut.help.sl
 Reference/atPathWrap.help.sl
 Reference/atPin.help.sl
-Reference/atRandom.help.sl
 Reference/atSymmetrical.help.sl
 Reference/atVectorOrElementwise.help.sl
 Reference/atWrap.help.sl
@@ -3437,6 +3437,7 @@ Reference/randomColour.help.sl
 Reference/randomComplex.help.sl
 Reference/randomConvexHullPolygon.help.sl
 Reference/randomCycle.help.sl
+Reference/randomElement.help.sl
 Reference/randomFunction.help.sl
 Reference/randomInteger.help.sl
 Reference/RandomNumberGenerator.help.sl

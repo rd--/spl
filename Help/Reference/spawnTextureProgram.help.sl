@@ -22,7 +22,7 @@ Texture of overlapping sine tone dyads:
 		)
 	} ! 2 * 0.1
 }.spawnTextureProgram {
-	(0.5 -- 1.5).atRandom
+	(0.5 -- 1.5).randomElement
 }
 ~~~
 

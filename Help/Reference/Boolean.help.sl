@@ -127,6 +127,8 @@ _Smalltalk_
 5.3.3,
 _SuperCollider_
 [1](https://doc.sccode.org/Classes/Boolean.html),
+_Swift_
+[1](https://developer.apple.com/documentation/swift/bool),
 _W_
 [1](https://en.wikipedia.org/wiki/Boolean_data_type)
 

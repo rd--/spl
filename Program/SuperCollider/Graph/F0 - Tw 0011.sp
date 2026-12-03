@@ -5,5 +5,5 @@ let s = { :o :i |
 let f = { :o :i |
 	(i > 0).if { s(o, i) } { o }
 };
-let k = 10 + [1 .. 50].atRandom;
+let k = 10 + [1 .. 50].randomElement;
 f(k, 6) / k

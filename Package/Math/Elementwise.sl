@@ -306,6 +306,10 @@
 		self.collect(floor/1)
 	}
 
+	floorFloat { :self |
+		self.collect(floorFloat/1)
+	}
+
 	fold { :self |
 		self.fold(-1, 1)
 	}

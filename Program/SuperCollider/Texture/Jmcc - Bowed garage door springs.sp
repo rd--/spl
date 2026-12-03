@@ -6,7 +6,7 @@
 		{ rand(50, 2000) } ! 4,
 		nil,
 		{ rand(0.2, 12) } ! 4
-	).abs * [-1, 1].atRandom;
+	).abs * [-1, 1].randomElement;
 	let z = eqPan(sig, lfNoise1(rand(0, 1)));
 	6.timesRepeat {
 		z := allpassN(z, 0.04, { rand(0, 0.04) } ! 2, 16)

@@ -22,7 +22,7 @@ let k = 23;
 	[0 .. 7].collect { :i |
 		let ph = [
 			sinOsc(
-				{ i * k ^ i / (2 ^ [-2 .. 4].atRandom) }
+				{ i * k ^ i / (2 ^ [-2 .. 4].randomElement) }
 				! 2,
 				0
 			),

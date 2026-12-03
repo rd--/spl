@@ -25,7 +25,7 @@ The expression below schedules random sine tones of random durations at random i
 		rand(1.0, 2.0),
 		rand(2.0, 3.0)
 	).playAt(currentTime);
-	(1.0 -- 1.5).atRandom
+	(1.0 -- 1.5).randomElement
 }.schedule
 ~~~
 

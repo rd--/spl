@@ -78,7 +78,7 @@
 		}
 	}
 
-	atRandom { :self |
+	randomElement { :self |
 		self.randomChoice(system, [])
 	}
 

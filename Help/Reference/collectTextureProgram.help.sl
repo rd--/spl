@@ -23,7 +23,7 @@ Play slowly ascending diatonic scale:
 		3, 4, 3
 	)
 } {
-	[1 3 5 7].atRandom
+	[1 3 5 7].randomElement
 }
 ~~~
 

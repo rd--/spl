@@ -25,7 +25,7 @@ and the _delayTime_ function selects a random integer to divide down:
 }.TextureProgram { :x |
 	release(x, 1, 3, 1)
 } {
-	3:7.atRandom / 9
+	3:7.randomElement / 9
 }
 ~~~
 
