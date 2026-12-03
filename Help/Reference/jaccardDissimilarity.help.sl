@@ -26,10 +26,10 @@ Compute dissimilarity between any 0, 1 vectors of equal length:
 
 ```
 >>> let r = Sfc32(934712);
->>> let u = r.randomSmallInteger([0 1], 1000);
->>> let v = r.randomSmallInteger([0 1], 1000);
+>>> let u = r.randomBit(0.5, 1000);
+>>> let v = r.randomBit(0.5, 1000);
 >>> u.jaccardDissimilarity(v)
-521/775
+521/746
 ```
 
 Jaccard dissimilarity is bounded by 0 and 1:

@@ -23,7 +23,7 @@
 	}
 
 	nextRandomSmallInteger { :self :min :max |
-		self.nextRandomFloat(min, max + 1).floor
+		self.nextRandomFloat(min, max + 1).floorFloat
 	}
 
 	randomBit { :self :probablity :shape |
@@ -43,8 +43,8 @@
 	randomColour { :self :shape |
 		{
 			RgbColour(
-				self.randomReal([0, 1], [3]),
-				self.randomReal([0, 1], [])
+				self.randomReal([0.0, 1.0], [3]),
+				self.randomReal([0.0, 1.0], [])
 			)
 		} ! shape
 	}
@@ -63,12 +63,25 @@
 
 	randomInteger { :self :range :shape |
 		let [a, b] = range;
+		(
+			a.isSmallIntegerValuedNumber & {
+				b.isSmallIntegerValuedNumber
+			}
+		).if {
+			self.randomSmallInteger(range, shape).L
+		} {
+			self.randomLargeInteger(range, shape)
+		}
+	}
+
+	randomLargeInteger { :self :range :shape |
+		let [a, b] = range;
 		{
-			a + self.randomIntegerUpTo(b - a)
+			a + self.randomLargeIntegerUpTo(b - a)
 		} ! shape
 	}
 
-	randomIntegerUpTo { :self :u |
+	randomLargeIntegerUpTo { :self :u |
 		let k = u.digitLength;
 		let h = u.highBitOfInteger;
 		let m = (2L ^ h) - 1L;
@@ -206,15 +219,15 @@
 
 	reservoirSampleAlgorithmL { :self :s :k |
 		let n = s.size;
-		let r = s.copyFromTo(1, k);
+		let r = s.copyFromTo(1L, k);
 		let w = (self.nextRandomFloat.log / k).exp;
-		let i = k + 1;
+		let i = k + 1L;
 		{
 			i <= n
 		}.whileTrue {
-			i := i + (self.nextRandomFloat.log / (1 - w).log).floor + 1;
+			i := i + (self.nextRandomFloat.log / (1.0 - w).log).floor + 1L;
 			(i <= n).ifTrue {
-				r[self.nextRandomSmallInteger(1, k)] := s[i];
+				r[self.nextRandomSmallInteger(1L, k)] := s[i];
 				w := w * (self.nextRandomFloat.log / k).exp
 			}
 		};

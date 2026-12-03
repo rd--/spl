@@ -20,10 +20,6 @@ Interval : [Object, Store, Equal, Compare, Number] {
 		aFunction(Interval(operand, operand), self)
 	}
 
-	randomElement { :self |
-		system.nextRandomFloat(self.min, self.max)
-	}
-
 	between { :self |
 		let min = self.min;
 		let max = self.max;
@@ -195,6 +191,10 @@ Interval : [Object, Store, Equal, Compare, Number] {
 
 	radius { :self |
 		(self.max - self.min).abs / 2
+	}
+
+	randomElement { :self |
+		system.nextRandomFloat(self.min, self.max)
 	}
 
 	square { :self |

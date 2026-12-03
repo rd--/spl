@@ -23,10 +23,6 @@ SuperColliderProgramIndex : [Object] {
 		)
 	}
 
-	randomElement { :self |
-		self.programList.randomChoice(system, [])
-	}
-
 	authors { :self :category |
 		self.programList.select { :each |
 			each[1] = category
@@ -50,6 +46,10 @@ SuperColliderProgramIndex : [Object] {
 				each[2] = author
 			}
 		}.collect(third/1).sort
+	}
+
+	randomElement { :self |
+		self.programList.randomChoice(system, [])
 	}
 
 	size { :self |

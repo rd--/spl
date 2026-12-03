@@ -4,14 +4,6 @@ BitSet : [Object, Copy, Store, Equal, Do, Collection, Add, Remove] {
 
 	| bytes capacity tally | <ByteArray>
 
-	[bitString, bitSetToString] { :self |
-		let ascii = ByteArray(self.capacity, 0L);
-		self.bitsWithIndexDo { :each :index |
-			ascii[index + 1L] := 48L + each
-		};
-		ascii.asciiString
-	}
-
 	add! { :self :anInteger |
 		self.assert {
 			anInteger.isIntegerValuedNumber & {
@@ -50,6 +42,14 @@ BitSet : [Object, Copy, Store, Equal, Do, Collection, Add, Remove] {
 			]
 		);
 		aBit
+	}
+
+	[bitString, bitSetToString] { :self |
+		let ascii = ByteArray(self.capacity, 0L);
+		self.bitsWithIndexDo { :each :index |
+			ascii[index + 1L] := 48L + each
+		};
+		ascii.asciiString
 	}
 
 	bitVector { :self |

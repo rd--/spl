@@ -63,7 +63,7 @@ Sfc32(79143)
 
 * * *
 
-See also: RandomNumberGenerator, randomElement, randomByteArray, randomInteger, randomReal, randomSample
+See also: RandomNumberGenerator, randomByteArray, randomElement, randomInteger, randomReal, randomSample
 
 Guides: Random Number Functions
 

@@ -78,10 +78,6 @@
 		}
 	}
 
-	randomElement { :self |
-		self.randomChoice(system, [])
-	}
-
 	capacity { :self |
 		self.size
 	}
@@ -554,6 +550,10 @@
 				}
 			}
 		} ! shape
+	}
+
+	randomElement { :self |
+		self.randomChoice(system, [])
 	}
 
 	rankedMax { :self :n |

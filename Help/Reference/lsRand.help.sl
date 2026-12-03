@@ -48,7 +48,7 @@ lsRand(
 
 * * *
 
-See also: FunctionStream, randomElement, lsWhite, lsXRand
+See also: FunctionStream, lsWhite, lsXRand, randomElement
 
 Guides: Patterns and Streams
 

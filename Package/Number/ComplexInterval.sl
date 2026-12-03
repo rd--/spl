@@ -4,10 +4,6 @@ ComplexInterval : [Object, Store, Equal] {
 
 	| lowerLeft upperRight | <Complex>
 
-	randomElement { :self |
-		system.randomComplex([self.lowerLeft, self.upperRight], [])
-	}
-
 	between { :self |
 		{ :z |
 			z.isBetweenUsing(
@@ -94,6 +90,10 @@ ComplexInterval : [Object, Store, Equal] {
 
 	printString { :self |
 		self.literalPrintStringUsing(printString/1)
+	}
+
+	randomElement { :self |
+		system.randomComplex([self.lowerLeft, self.upperRight], [])
 	}
 
 	subdivide { :self :n |

@@ -11,12 +11,12 @@ ResidueSet : [Object, New, Store, Equal, Do, Collection, Add, Remove] {
 		)
 	}
 
-	[List, residueSetToList] { :self |
-		self.positionVector
-	}
-
 	[IdentitySet, residueSetToIdentitySet] { :self |
 		self.commonResidueSet.copy
+	}
+
+	[List, residueSetToList] { :self |
+		self.positionVector
 	}
 
 	bitString { :self |

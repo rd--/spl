@@ -486,7 +486,7 @@
 				k := k - 1L;
 				k >= 0L
 			}.whileTrue {
-				let [a] = system.randomSmallInteger([2L, self - 2L], [1L]);
+				let [a] = system.randomInteger([2L, self - 2L], [1L]);
 				let x = (a ^ d) \\ self;
 				(x = 1L).ifFalse {
 					let r = -1L;

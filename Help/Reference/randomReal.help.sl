@@ -83,7 +83,7 @@ Sfc32(814789)
 
 * * *
 
-See also: RandomNumberGenerator, System, randomElement, nextRandomFloat, randomChoice, randomComplex, randomPoint, randomSmallInteger, randomVariate
+See also: RandomNumberGenerator, System, nextRandomFloat, randomChoice, randomComplex, randomElement, randomPoint, randomSmallInteger, randomVariate
 
 Guides: Random Number Functions
 
