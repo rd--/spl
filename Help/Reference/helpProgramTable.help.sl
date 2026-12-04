@@ -20,7 +20,7 @@ count programs that answer images:
 >>> system.helpProgramTable(
 >>> 	isImageProgram/1
 >>> ).size.round(25)
-5100
+5125
 ```
 
 Count synthesiser programs:
@@ -46,7 +46,7 @@ and integer sequence programs:
 >>> 		.includesKey(k)
 >>> 	}.round(25)
 >>> }
-[4900 200 575 1825]
+[4925 200 575 1825]
 ```
 
 * * *

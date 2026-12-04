@@ -659,7 +659,7 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 		).ifTrue {
 			self := self.allButLast
 		};
-		self.parseDecimalInteger(elseClause/1)
+		self.parseDecimalInteger(elseClause/0)
 	}
 
 	parseInteger { :self |
