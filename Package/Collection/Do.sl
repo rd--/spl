@@ -176,7 +176,7 @@
 	}
 
 	deepReduce { :self :aFunction/2 |
-		self.reduceBy(aFunction/2, deepDo/2)
+		self.reduceUsing(aFunction/2, identity/1, deepDo/2)
 	}
 
 	deepSum { :self |
@@ -264,14 +264,6 @@
 			}
 		};
 		minElement
-	}
-
-	detectSum { :self :aFunction/1 |
-		let sum = 0L;
-		self.do { :each |
-			sum := sum + aFunction(each)
-		};
-		sum
 	}
 
 	do { :self :aFunction/1 |
@@ -576,22 +568,22 @@
 	}
 
 	reduce { :self :aFunction/2 |
-		self.reduceBy(aFunction/2, do/2)
+		self.reduceUsing(aFunction/2, identity/1, do/2)
 	}
 
-	reduceBy { :self :aFunction/2 :iterationFunction/2 |
+	reduceUsing { :self :reduceFunction/2 :priorFunction/1 :iterationFunction/2 |
 		let isFirst = true;
 		let nextValue = nil;
 		self.iterationFunction { :each |
 			isFirst.if {
-				nextValue := each;
+				nextValue := priorFunction(each);
 				isFirst := false
 			} {
-				nextValue := aFunction(nextValue, each)
+				nextValue := reduceFunction(nextValue, priorFunction(each))
 			}
 		};
 		isFirst.ifTrue {
-			self.error('reduceBy: empty collection')
+			self.error('reduceUsing: empty collection')
 		};
 		nextValue
 	}
@@ -621,19 +613,19 @@
 	}
 
 	sum { :self :aFunction/1 |
-		self.isEmpty.if {
+		self.ifEmpty {
 			0L
 		} {
-			let a = aFunction(self.first);
-			let b = self.allButFirst;
-			b.injectInto(a) { :i :j |
-				i + aFunction(j)
-			}
+			self.reduceUsing(plus/2, aFunction/1, do/2)
 		}
 	}
 
 	sum { :self |
-		self.reduce(plus/2)
+		self.ifEmpty {
+			0L
+		} {
+			self.reduce(plus/2)
+		}
 	}
 
 	sumOfSquares { :self |

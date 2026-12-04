@@ -179,7 +179,7 @@ a.discretePlot
 
 * * *
 
-See also: isPerfectCube, sqrt, square
+See also: isPerfectCube, isSquare, isIntegerSquare, sqrt, square
 
 Guides: Integer Functions, Integer Sequence Functions
 

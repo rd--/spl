@@ -1,18 +1,19 @@
 # Small Integers
 
-Sᴘʟ has no distinct small integer type.
+Sᴘʟ has two primitive numeric types, `Integer` and `Float`.
+
+There is no distinct small integer type.
+
 The `Float` type,
 an IEEE 754 64-bit double-precision floating-point number,
-allows for correct 53-bit small integer math.
+allows for correct implementation of signed 53-bit small integer math.
 
-The literal small integer syntax answers `Float` values:
+The literal syntax for writing integer valued `Float` values:
 
 ```
->>> 23.0.isSmallInteger
-true
-
->>> 23.0.isFloat
-true
+>>> let x = 23.0;
+>>> (x.isFloat, x.isSmallInteger)
+(true, true)
 ```
 
 The syntax performs bounds checking,
@@ -53,6 +54,10 @@ Non-type predicates:
 - `isRealValuedNumber`
 - `isSmallIntegerValuedNumber`
 - `isSmallInteger`
+
+Assertion:
+
+- `assertIsSmallInteger`
 
 * * *
 

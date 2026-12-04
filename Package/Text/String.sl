@@ -132,7 +132,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	beginsWith { :self :aString |
 		<primitive:
-		if(typeof _aString === 'string') {
+		if (sl.isString(_aString)) {
 			return _self.startsWith(_aString);
 		}
 		>
@@ -346,7 +346,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	endsWith { :self :aString |
 		<primitive:
-		if(typeof _aString === 'string') {
+		if (sl.isString(_aString)) {
 			return _self.endsWith(_aString);
 		}
 		>

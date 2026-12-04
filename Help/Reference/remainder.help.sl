@@ -7,10 +7,10 @@ Answers a number with the same sign as _m_.
 The operator form is `\\`.
 
 ```
->>> 9.remainder(4)
+>>> 9L.remainder(4L)
 1L
 
->>> -9.remainder(4)
+>>> -9L.remainder(4L)
 -1L
 ```
 
@@ -30,8 +30,8 @@ The operator form is `\\`:
 >>> 9.0 \\ 4.0
 1.0
 
->>> -9 \\ [4 5]
-[-1 -4]
+>>> -9L \\ [4L 5L]
+[-1L -4L]
 
 >>> 9 \\ [-4 -5]
 [1 4]

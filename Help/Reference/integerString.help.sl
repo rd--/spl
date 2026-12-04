@@ -1,8 +1,19 @@
 # integerString
 
-- _integerString(n, b=10)_
+- _integerString(x, b=10)_
 
-Answer a string consisting of the base-_b_ digits in the integer _n_.
+Answer a string consisting of the base-_b_ digits in the integer-valued number _x_.
+
+```
+>>> 23L.integerString
+'23'
+
+>>> 23.0.integerString
+'23'
+
+>>> 23/1.integerString
+'23'
+```
 
 Convert to binary,
 giving the result as a string:
@@ -85,7 +96,7 @@ threads over lists:
 
 See also: digitSum, floatString, fromDigits, integerDigits, integerLength, printString, romanNumeral
 
-Guides: Integer Functions
+Guides: Integer Functions, Printing Functions
 
 References:
 _Mathematica_

@@ -6,18 +6,28 @@ Answer a copy of the sequence _x_ containing all but the first _n_ elements.
 Alias for `dropFirst`.
 Signal an error if there are not enough elements.
 
+At `List`:
+
 ```
 >>> [1 .. 9].allButFirst(5)
 [6 .. 9]
-
->>> [1 .. 9].drop(5)
-[6 .. 9]
-
->>> 'text'.allButFirst(3)
-'t'
 ```
 
-The unary form answers all but the first element.
+Compare to `drop`:
+
+```
+>>> [1 .. 9].drop(5)
+[6 .. 9]
+```
+
+At `String`:
+
+```
+>>> 'Lermontov'.allButFirst(4)
+'ontov'
+```
+
+The unary form answers all but the first element:
 
 ```
 >>> [1 .. 9].allButFirst

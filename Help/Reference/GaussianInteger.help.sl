@@ -4,6 +4,7 @@
 - _GaussianInteger([a, b])_
 
 Answer a `Complex` number where _a_ and _b_ are integers.
+`GaussianInteger` is not a type, it is a construtor for `Complex` numbers.
 
 ```
 >>> GaussianInteger(1, 2)
@@ -18,6 +19,9 @@ Threads over lists:
 
 >>> GaussianInteger(1, [2 3])
 [1J2 1J3]
+
+>>> GaussianInteger([1 2], [3 4])
+[1J3 2J4]
 ```
 
 The unary form maps over appropriately shaped arrays:

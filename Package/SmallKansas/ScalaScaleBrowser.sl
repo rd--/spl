@@ -16,38 +16,38 @@
 			false, true, [1, 1, 4], nil, nil
 		) { :browser :path |
 			path.size.caseOf([
-				0 -> {
+				0L -> {
 					browser.setStatus('Size/TuningSize/Name');
 					sizes
 				},
-				1 -> {
-					browser.setStatus('Size = ' ++ path[1]);
-					selectedSize := path[1].parseSmallInteger(10);
+				1L -> {
+					browser.setStatus('Size = ' ++ path[1L]);
+					selectedSize := path[1L].parseInteger;
 					scalaModenam.select { :each |
 						each.size = selectedSize
 					}.collect { :each |
 						each.tuningSize
-					}.copyWithoutIdenticalElements.sort.collect(printString/1)
+					}.copyWithoutIdenticalElements.sort.collect(integerString/1)
 				},
-				2 -> {
+				2L -> {
 					browser.setStatus(
 						[
-							'Size = ', path[1], ', ',
-							'TuningSize = ', path[2]
+							'Size = ', path[1L], ', ',
+							'TuningSize = ', path[2L]
 						].stringJoin
 					);
-					selectedTuningSize := path[2].parseSmallInteger(10);
+					selectedTuningSize := path[2L].parseInteger;
 					scalaModenam.select { :each |
 						each.size = selectedSize & {
 							each.tuningSize = selectedTuningSize
 						}
 					}.collect(description/1)
 				},
-				3 -> {
+				3L -> {
 					let modenam = scalaModenam.detect { :each |
-						each.description = path[3]
+						each.description = path[3L]
 					};
-					browser.setStatus(path[3]);
+					browser.setStatus(path[3L]);
 					[
 						modenam.printString,
 						modenam.tuningIndices.printString

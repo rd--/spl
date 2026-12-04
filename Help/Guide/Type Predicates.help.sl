@@ -3,7 +3,8 @@
 Each type definition generates an associated type predicate.
 The predicate name is the type name with an _is_ prefix.
 
-The type predicate is the ordinary way to test if a value is of a particular type.
+The type predicate is the ordinary way to test if a value is of a particular type,
+rather than checking the value of `typeName`.
 
 At `Integer`:
 
@@ -38,6 +39,9 @@ true
 At `Complex`:
 
 ```
+>>> 1J1.isComplex
+true
+
 >>> 1I.isComplex
 true
 
@@ -47,6 +51,6 @@ true
 
 * * *
 
-See also: typeName
+See also: Type, typeName
 
 Guides: Reflection Functions

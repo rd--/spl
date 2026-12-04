@@ -2,25 +2,28 @@
 
 - _quotient(m, n)_
 
-Answer the integer quotient of the Euclidean division of_m_ and _n_,
+Answer the `Integer` quotient of the Euclidean division of _m_ and _n_,
 defined by division with truncation toward zero.
 
 ```
->>> quotient(-9, 4)
--2
+>>> quotient(-9.0, 4.0)
+-2L
 
 >>> quotient(-0.9, 0.4)
--2
+-2L
 ```
 
 The operator form is `//`:
 
 ```
->>> (-9 // 4, -9 / 4)
-(-2, -2.25)
+>>> (-9.0 // 4.0, -9.0 / 4.0)
+(-2L, -2.25)
+
+>>> (-9L // 4L, -9L / 4L)
+(-2L, -9/4)
 
 >>> (-0.9 // 0.4, -0.9 / 0.4)
-(-2, -2.25)
+(-2L, -2.25)
 
 >>> 9 // -5
 -1
@@ -47,7 +50,7 @@ The operator form is `//`:
 Compare to ceiling and floor division:
 
 ```
->>> -7 / 3
+>>> -7.0 / 3.0
 -2.3333
 
 >>> -7L // 3L
@@ -59,7 +62,7 @@ Compare to ceiling and floor division:
 >>> -7L.floorDivide(3L)
 -3L
 
->>> -7 / -3
+>>> -7.0 / -3.0
 2.3333
 
 >>> -7L // -3L
@@ -71,7 +74,7 @@ Compare to ceiling and floor division:
 >>> -7L.floorDivide(-3L)
 2L
 
->>> 7 / -3
+>>> 7.0 / -3.0
 -2.3333
 
 >>> 7L // -3L
@@ -87,11 +90,11 @@ Compare to ceiling and floor division:
 At `Infinity`:
 
 ```
->>> Infinity // 23
+>>> Infinity // 23.0
 Infinity
 
->>> 23 // Infinity
-0
+>>> 23.0 // Infinity
+0L
 ```
 
 Quotient table:
@@ -118,21 +121,21 @@ At `Fraction`:
 
 ```
 >>> 19/3 // 5/2
-2
+2L
 
 >>> 19/3.quotient(5/2)
-2
+2L
 ```
 
 At `Float`, i.e. inexact numbers:
 
 ```
 >>> 4.56 // 2.5
-1
+1L
 
 >>> let e = 1.e;
 >>> (e ^ (e ^ e)) // 1.pi
-1214122
+1214122L
 ```
 
 Quotient threads elementwise over lists:
@@ -149,30 +152,36 @@ Quotient is equivalent to `truncate` of division for integers,
 and `truncate` is equivalent to `floor` for positive integers:
 
 ```
->>> 83 // 16
-5
+>>> 83.0 // 16.0
+5L
 
->>> (83 / 16).truncate
-5
+>>> (83.0 / 16.0).truncate
+5L
 
->>> -83 // 16
--5
+>>> -83.0 // 16.0
+-5L
 
->>> (-83 / 16).truncate
--5
+>>> (-83.0 / 16.0).truncate
+-5L
 ```
 
 For positive integers _quotient(m, n) + fractionalPart(m / n)_ is always equal to _m / n_:
 
 ```
->>> (24 // 7) + (24 / 7).fractionalPart
-(24 / 7)
+>>> (24.0 // 7.0) + (24.0 / 7.0).fractionalPart
+24.0 / 7.0
+
+>>> (24L // 7L) + (24L / 7L).fractionalPart
+24/7
 ```
 
 Division by `zero` is an `error`:
 
 ```
->>> { 3 // 0 }.hasError
+>>> { 3L // 0L }.hasError
+true
+
+>>> { 3.0 // 0.0 }.hasError
 true
 ```
 

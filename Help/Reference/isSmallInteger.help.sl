@@ -97,59 +97,6 @@ false
 
 For other numeric types,
 see `isSmallIntegerValuedNumber`.
-At `Integer`,
-answers `true` the value can be accurately represented as a small integer:
-
-```
->>> 23L.isSmallIntegerValuedNumber
-true
-
->>> let x = (2L ^ 54L);
->>> (
->>> 	x.isInteger,
->>> 	x.isSmallIntegerValuedNumber
->>> )
-(true, false)
-```
-
-At `Decimal`:
-
-```
->>> 3.000D.isSmallIntegerValuedNumber
-true
-
->>> 3.141D.isSmallIntegerValuedNumber
-false
-
->>> 9904578032905937D
->>> .isSmallIntegerValuedNumber
-false
-```
-
-At `Fraction`:
-
-```
->>> let x = 23/1;
->>> (
->>> 	x.isIntegerValuedNumber,
->>> 	x.isSmallIntegerValuedNumber
->>> )
-(true, true)
-
->>> let x = 9904578032905937/1;
->>> (
->>> 	x.isIntegerValuedNumber,
->>> 	x.isSmallIntegerValuedNumber
->>> )
-(true, false)
-
->>> let x = 23/7;
->>> (
->>> 	x.isIntegerValuedNumber,
->>> 	x.isSmallIntegerValuedNumber
->>> )
-(false, false)
-```
 
 A `List` is not a small integer:
 
@@ -178,7 +125,7 @@ false
 
 * * *
 
-See also: Float, isFloat, isGaussianInteger, isInteger, isNumber
+See also: Float, isFloat, isGaussianInteger, isInteger, isNumber, isSmallIntegerValuedNumber
 
 Guides: Integer Functions
 

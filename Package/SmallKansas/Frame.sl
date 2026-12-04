@@ -5,7 +5,7 @@ Frame : [Object, UserEventTarget] {
 	| smallKansas framePane titlePane closeButton menuButton titleText inMove x y x0 y0 subject eventListeners |
 
 	bringToFront { :self |
-		self.zIndex := self.smallKansas.zIndices.max + 1
+		self.zIndex := self.smallKansas.zIndices.max + 1L
 	}
 
 	close { :self |
@@ -171,11 +171,11 @@ Frame : [Object, UserEventTarget] {
 	}
 
 	zIndex { :self |
-		self.framePane.style.getPropertyValue('z-index').parseSmallInteger(10)
+		self.framePane.style.getPropertyValue('z-index').parseInteger
 	}
 
 	zIndexMutate! { :self :anInteger |
-		self.framePane.style.setProperty('z-index', anInteger.printString, '')
+		self.framePane.style.setProperty('z-index', anInteger.integerString, '')
 	}
 
 }

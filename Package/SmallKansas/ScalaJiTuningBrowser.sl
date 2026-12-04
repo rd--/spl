@@ -66,13 +66,13 @@
 		self.ColumnBrowser('Scala Ji Tuning Browser', 'text/html', false, true, [1, 1, 4], nil, nil) { :browser :path |
 			path.size.caseOf(
 				[
-					0 -> {
+					0L -> {
 						browser.setStatus('Size/Limit/Name');
 						sizes
 					},
-					1 -> {
-						browser.setStatus('Size = ' ++ path[1]);
-						selectedSize := path[1].parseSmallInteger(10);
+					1L -> {
+						browser.setStatus('Size = ' ++ path[1L]);
+						selectedSize := path[1L].parseInteger;
 						jiTunings.select { :each |
 							each.size = selectedSize
 						}.collect { :each |
@@ -80,24 +80,24 @@
 						}.values
 						.copyWithoutIdenticalElements
 						.sort
-						.collect(printString/1)
+						.collect(integerString/1)
 					},
-					2 -> {
+					2L -> {
 						browser.setStatus(
 							[
-								'Size = ', path[1], ', ',
-								'Limit = ', path[2]
+								'Size = ', path[1L], ', ',
+								'Limit = ', path[2L]
 							].stringJoin
 						);
-						selectedLimit := path[2].parseSmallInteger(10);
+						selectedLimit := path[2L].parseInteger;
 						jiTunings.select { :each |
 							each.size = selectedSize & {
 								each.primeLimit = selectedLimit
 							}
 						}.indices
 					},
-					3 -> {
-						let jiTuning = jiTunings[path[3]];
+					3L -> {
+						let jiTuning = jiTunings[path[3L]];
 						browser.setStatus(jiTuning.description);
 						jiTuning.htmlView.outerHtml
 					}

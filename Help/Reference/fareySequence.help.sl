@@ -6,7 +6,7 @@ Answer the Farey sequence of order _n_.
 
 The Farey sequence of order _n_ is the sorted sequence of reduced fractions between 0 and 1 with denominators not exceeding _n_.
 
-The first four Farey sequence:
+The first four Farey sequences:
 
 ```
 >>> 1:4.collect(fareySequence/1)
@@ -68,7 +68,8 @@ and the 500th of order 50:
 775
 ```
 
-Denominators of Farey sequence of order 12:
+Denominators of Farey sequence of order twelve,
+a subsequence of OEIS [A006843](https://oeis.org/A006843):
 
 ```
 >>> 12.fareySequence
@@ -161,7 +162,8 @@ OEIS [A049806](https://oeis.org/A049806):
 Terms of Farey sequence:
 
 ~~~spl svg=A
-23.fareySequence.linePlot
+23.fareySequence
+.linePlot
 ~~~
 
 ![](Help/Image/fareySequence-A.svg)

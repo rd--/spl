@@ -563,7 +563,7 @@ System! : [Object, Cache, RandomNumberGenerator] {
 						p[1].parseNumber
 					},
 					'SmallInteger' -> {
-						p[1].parseSmallInteger(10)
+						p[1].parseSmallInteger(10L)
 					},
 					'Statements' -> {
 						p.collect(f/1)

@@ -301,7 +301,7 @@
 
 	gcd { :self |
 		self.isEmpty.if {
-			0
+			0L
 		} {
 			self.reduce(gcd/2)
 		}
@@ -407,7 +407,7 @@
 	}
 
 	isNotEmpty { :self |
-		self.size > 0
+		self.size > 0L
 	}
 
 	isOfSameSizeCheck { :self :otherCollection |
@@ -417,7 +417,7 @@
 	}
 
 	isSingleton { :self |
-		self.size = 1
+		self.size = 1L
 	}
 
 	kroneckerDelta { :self |
@@ -425,13 +425,13 @@
 	}
 
 	leafCount { :self |
-		self.collect { :each |
+		self.sum { :each |
 			each.isCollection.if {
 				each.leafCount
 			} {
-				1
+				1L
 			}
-		}.sum
+		}
 	}
 
 	logSumExp { :self |
@@ -601,14 +601,6 @@
 			}
 		};
 		answer
-	}
-
-	sum { :self |
-		self.isEmpty.if {
-			0L
-		} {
-			self.reduce(plus/2)
-		}
 	}
 
 	symmetricDifference { :self :aCollection |

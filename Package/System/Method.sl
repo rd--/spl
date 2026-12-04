@@ -149,7 +149,7 @@ Method! : [Object, Equal] {
 
 	parseMethodSignature { :self |
 		let parts = self.splitOn('>>');
-		(parts.size = 2).if {
+		(parts.size = 2L).if {
 			parts
 		} {
 			self.error('parseMethodSignature')
@@ -158,8 +158,8 @@ Method! : [Object, Equal] {
 
 	parseQualifiedMethodName { :self |
 		let parts = self.splitOn('/');
-		(parts.size = 2).if {
-			[parts[1], parts[2].parseSmallInteger(10)]
+		(parts.size = 2L).if {
+			[parts[1L], parts[2L].parseInteger]
 		} {
 			self.error('parseQualifiedMethodName')
 		}

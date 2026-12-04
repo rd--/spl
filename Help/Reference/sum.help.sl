@@ -5,6 +5,8 @@
 
 Answer the sum of all the elements in the collection _c_.
 
+At `List`:
+
 ```
 >>> [1 2 3 5 7 9].sum
 27
@@ -12,11 +14,12 @@ Answer the sum of all the elements in the collection _c_.
 >>> [1.pi 1 4 1.e 7 8].sum
 25.8599
 
->>> (1:10 ^ 2).sum
+>>> (1:10 ^ 2)
+>>> .sum
 385
 ```
 
-At `RelativeRange` and `Range`,
+At `Range`,
 the `sum` is calculated directly using a closed form:
 
 ```
@@ -24,6 +27,9 @@ the `sum` is calculated directly using a closed form:
 45
 
 >>> 9 * (9 + 1) / 2
+45
+
+>>> 1:9.sum(identity/1)
 45
 
 >>> 1:9.reduce(+)
@@ -117,13 +123,24 @@ The binary form applies the function _f_ to each element before summing:
 
 >>> 1L:10L.square.sum
 385L
+
+>>> [1 3 5 7 9].sum(square/1)
+165
+
+>>> [1 3 5 7 9].square.sum
+165
+
+>>> 1:5.sum { :n |
+>>> 	n.isOdd.boole
+>>> }
+3
 ```
 
 An instance of a family of cutoff, or weighting, functions that answer _-1/12_ for a partial sum of the integers:
 
 ```
->>> let n = 5;
->>> (1 .. 99).sum { :x |
+>>> let n = 5.0;
+>>> (1.0 .. 99.0).sum { :x |
 >>> 	x * (x / n).-.exp * (x / n).cos
 >>> }
 -1/12

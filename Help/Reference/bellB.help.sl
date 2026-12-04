@@ -66,7 +66,7 @@ OEIS [A024429](https://oeis.org/A024429):
 Plot the seven degree Bell polynomial over a subset of the reals:
 
 ~~~spl svg=A
-(-2 -- 0.75).functionPlot(
+(-2.0 -- 0.75).functionPlot(
 	7.bellB.unaryFunction
 )
 ~~~

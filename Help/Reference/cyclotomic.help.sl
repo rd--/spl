@@ -139,12 +139,28 @@ OEIS [A020513](https://oeis.org/A020513):
 [-2 0 1 2 1 3 1 2 1 5 1 1 1 7 1 2 1 3 1 1]
 ```
 
-The answers are cached for efficiency:
+Unique period lengths,
+OEIS [A007498](https://oeis.org/A007498),
+of primes with unique period length,
+OEIS [A007615](https://oeis.org/A007615):
 
 ```
->>> system.cachedCyclotomic
->>> .isMap
-true
+>>> let a = [1];
+>>> let b = [3];
+>>> 1:15.do { :n |
+>>> 	let c = n.cyclotomic;
+>>> 	let x = c.at(10);
+>>> 	let p = x // gcd(n, x);
+>>> 	p.isPrime.ifTrue {
+>>> 		a.add!(n);
+>>> 		b.add!(p)
+>>> 	}
+>>> };
+>>> (a, b)
+(
+	[1 2 3 4 9 10 12 14],
+	[3 11 37 101 333667 9091 9901 909091]
+)
 ```
 
 Plot first few cyclotomic polynomials:
@@ -235,6 +251,14 @@ OEIS [A013595](https://oeis.org/A013595):
 ~~~
 
 ![](Help/Image/cyclotomic-H.svg)
+
+The answers are cached for efficiency:
+
+```
+>>> system.cachedCyclotomic
+>>> .isMap
+true
+```
 
 * * *
 

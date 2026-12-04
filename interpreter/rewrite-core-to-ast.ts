@@ -69,10 +69,13 @@ const asAst: ohm.ActionDict<SlAst> = {
 	argumentName(_, x) {
 		return ['Identifier', x.sourceString];
 	},
-	arityQualifiedIdentifier(c1, cN, ip, _solidus, a) {
+	arityQualifiedIdentifier(c0, c, _ip, _solidus, a) {
+		const c0Str = c0.sourceString;
+		const cStr = c.sourceString;
+		const aStr = a.sourceString;
 		return [
 			'Identifier',
-			`${rewrite.rewriteInPlaceName(c1, cN, ip)}/${a.sourceString}`,
+			`${c0Str}${cStr}/${aStr}`,
 		];
 	},
 	floatLiteral(s, i, _, f, _f) {
@@ -82,14 +85,13 @@ const asAst: ohm.ActionDict<SlAst> = {
 	infinityLiteral(s, i) {
 		return ['Float', s.sourceString + i.sourceString];
 	},
-	smallIntegerLiteral(s, i) {
-		return ['SmallInteger', s.sourceString + i.sourceString];
-	},
 	largeIntegerLiteral(s, i, _l) {
 		return ['Integer', s.sourceString + i.sourceString + 'L'];
 	},
-	lowercaseIdentifier(c1, cN, ip) {
-		return ['Identifier', rewrite.rewriteInPlaceName(c1, cN, ip)];
+	lowercaseIdentifier(c0, c, _ip) {
+		const c0Str = c0.sourceString;
+		const cStr = c.sourceString;
+		return ['Identifier', `${c0Str}${cStr}`];
 	},
 	nanLiteral(_n) {
 		return ['Float', 'NaN'];
@@ -100,11 +102,15 @@ const asAst: ohm.ActionDict<SlAst> = {
 	singleQuotedStringLiteral(_l, s, _r) {
 		return ['String', s.sourceString];
 	},
-	unqualifiedIdentifier(c1, cN, ip) {
-		return ['Identifier', rewrite.rewriteInPlaceName(c1, cN, ip)];
+	unqualifiedIdentifier(c0, c, _ip) {
+		const c0Str = c0.sourceString;
+		const cStr = c.sourceString;
+		return ['Identifier', `${c0Str}${cStr}`];
 	},
-	uppercaseIdentifier(c1, cN) {
-		return ['Identifier', c1.sourceString + cN.sourceString];
+	uppercaseIdentifier(c0, c) {
+		const c0Str = c0.sourceString;
+		const cStr = c.sourceString;
+		return ['Identifier', `${c0Str}${cStr}`];
 	},
 
 	EmptyListOf() {

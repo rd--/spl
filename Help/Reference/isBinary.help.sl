@@ -4,13 +4,19 @@
 
 Predicate to test if a value implements the `Binary` trait.
 
+At `Float`:
+
 ```
->>> 23.isBinary
+>>> 23.0.isBinary
 true
 
 >>> 3.141.isBinary
 false
+```
 
+At `Fraction`:
+
+```
 >>> 3/4.isBinary
 false
 ```
@@ -18,16 +24,16 @@ false
 At `Float` only 31-bit integer values answer `true`:
 
 ```
->>> 2 ^ 31 - 1
-2_147_483_647
+>>> 2.0 ^ 31.0 - 1.0
+2_147_483_647.0
 
->>> (2 ^ 31 - 1).isBinary
+>>> (2.0 ^ 31.0 - 1.0).isBinary
 true
 
->>> -2 ^ 31
--2_147_483_648
+>>> -2.0 ^ 31.0
+-2_147_483_648.0
 
->>> (-2 ^ 31).isBinary
+>>> (-2.0 ^ 31.0).isBinary
 true
 ```
 
@@ -55,6 +61,4 @@ true
 
 See also: Binary, Tree
 
-Guides: Tree Functions
-
-Categories: Testing
+Guides: Bitwise Functions, Tree Functions

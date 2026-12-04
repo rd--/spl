@@ -218,7 +218,7 @@ Sl {
 		| fractionLiteral // S
 		| largeIntegerLiteral
 		| radixIntegerLiteral // S
-		| smallIntegerLiteral // S
+		| unqualifiedIntegerLiteral // S
 		| infinityLiteral
 		| nanLiteral
 	rangeLiteral // S
@@ -245,14 +245,14 @@ Sl {
 	radixIntegerLiteral = plusOrMinus? digit+ ("b" | "B") radixDigits // S
     infinityLiteral = plusOrMinus? "Infinity"
 	nanLiteral = "NaN"
-	smallIntegerLiteral = plusOrMinus? decimalDigits
+	unqualifiedIntegerLiteral = plusOrMinus? decimalDigits
 	decimalDigits = digit digitOrUnderscore*
 	digitOrUnderscore = digit | "_"
 	digits = digit digitOrUnderscore*
     integerLiteral
 		= largeIntegerLiteral
 		| radixIntegerLiteral // S
-		| smallIntegerLiteral
+		| unqualifiedIntegerLiteral // S
     integerOrFloatLiteral
 		= floatLiteral
 		| integerLiteral
@@ -280,6 +280,7 @@ export function slParse(str: string): ohm.Dict {
 	return slSemantics(slGrammar.match(str));
 }
 
+/*
 export function slParseToAst(str: string) {
 	return extras.toAST(slGrammar.match(str));
 }
@@ -289,7 +290,6 @@ export function slFunctionArity(str: string): number {
 	return arg === null ? 0 : arg.length;
 }
 
-/*
 import * as sl from './grammar.ts'
 sl.slParseToAst('3 + 4')
 sl.slFunctionArity('{ :i :j | i + 1 * j }') === 2

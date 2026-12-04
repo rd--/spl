@@ -3,7 +3,7 @@
 - _deepReduce(c, f/2)_
 
 Apply the function _f_ cumulatively to the deep elements of the iterable collection _c_.
-This is `reduceBy` of `deepDo`, see `reduce` for details.
+This is `reduceUsing` of `deepDo`, see `reduce` for details.
 
 Sum the numeric elements of a matrix,
 compare to `reduce` which sums the columns:
@@ -55,6 +55,6 @@ Finding the maximum value of a matrix:
 
 * * *
 
-See also: injectInto, reduce, reduceBy, scan
+See also: injectInto, reduce, reduceUsing, scan
 
 Categories: Enumerating

@@ -1453,7 +1453,6 @@ Reference (a-z):
 - `detectMax`
 - `detectMin`
 - `detectStartingAt`
-- `detectSum`
 - `determinant`
 - `dfm1`
 - `dft`

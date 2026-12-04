@@ -72,4 +72,13 @@ Underscores are allowed as separators in the integer part:
 
 See also: Float
 
-Guides: Number Syntax, Scientific Notation
+Guides: Integer Syntax, Number Syntax, Scientific Notation
+
+References:
+_Mathematica_
+[1](https://mathworld.wolfram.com/Decimal.html)
+[2](https://mathworld.wolfram.com/DecimalDigit.html)
+[3](https://mathworld.wolfram.com/DecimalPoint.html)
+[5](https://mathworld.wolfram.com/DecimalExpansion.html),
+_W_
+[1](https://en.wikipedia.org/wiki/Decimal_separator)

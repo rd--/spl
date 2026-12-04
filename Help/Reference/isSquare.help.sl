@@ -8,20 +8,20 @@ Square numbers,
 OEIS [A000290](https://oeis.org/A000290):
 
 ```
->>> 0L:99.select(isSquare/1)
+>>> 0L:99L.select(isSquare/1)
 [0 1 4 9 16 25 36 49 64 81]
 
->>> 0L:9 ^ 2
+>>> 0L:9L ^ 2L
 [0 1 4 9 16 25 36 49 64 81]
 ```
 
 At `Float`:
 
 ```
->>> 81.isSquare
+>>> 81.0.isSquare
 true
 
->>> 0:99.select(isSquare/1)
+>>> (0.0 .. 99.0).select(isSquare/1)
 [0 1 4 9 16 25 36 49 64 81]
 ```
 

@@ -2,7 +2,7 @@
 
 - _isIntegerValuedNumber(x)_
 
-Answer `true` if _x_ is a real valued number,
+Answer `true` if _x_ is a real integer valued number,
 else `false`.
 
 At `Integer`:
@@ -22,42 +22,7 @@ true
 false
 ```
 
-At `Fraction`:
-
-```
->>> 3/1.isIntegerValuedNumber
-true
-
->>> 1/3.isIntegerValuedNumber
-false
-```
-
-At `Complex`:
-
-```
->>> 3J0.isIntegerValuedNumber
-true
-
->>> 0J3.isIntegerValuedNumber
-false
-```
-
-Infinity is not an integer:
-
-```
->>> Infinity.isIntegerValuedNumber
-false
-```
-
-Not-a-number is not an integer:
-
-```
->>> NaN.isIntegerValuedNumber
-false
-```
-
-At `Float`,
-values that are integers but not small integers answer `false`,
+`Float` values that are integers but not small integers answer `false`,
 see also `isIeeeInteger`:
 
 ```
@@ -73,13 +38,14 @@ true
 At `Fraction`:
 
 ```
->>> 1/3.isIntegerValuedNumber
-false
-
 >>> 3/1.isIntegerValuedNumber
 true
 
->>> (1/3 * 3).isIntegerValuedNumber
+>>> 1/3.isIntegerValuedNumber
+false
+
+>>> (1/3 * 3)
+>>> .isIntegerValuedNumber
 true
 
 >>> 0/1.isIntegerValuedNumber
@@ -92,7 +58,24 @@ At `Complex`:
 >>> 1J0.isIntegerValuedNumber
 true
 
->>> 1J2.isIntegerValuedNumber
+>>> 0J1.isIntegerValuedNumber
+false
+
+>>> 1J1.isIntegerValuedNumber
+false
+```
+
+Infinity is not an integer:
+
+```
+>>> Infinity.isIntegerValuedNumber
+false
+```
+
+Not-a-number is not an integer:
+
+```
+>>> NaN.isIntegerValuedNumber
 false
 ```
 
@@ -287,4 +270,4 @@ The specific type predicates are `isInteger`, `isFraction`, `isFloat` and `isDec
 
 See also: isComplex, isFloat, isFraction, isInteger, isRealValuedNumber
 
-Guides: Predicate Functions
+Guides: Integer Functions, Predicate Functions

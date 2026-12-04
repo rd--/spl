@@ -191,6 +191,17 @@ OEIS [A002329](https://oeis.org/A002329):
 
 ![](Help/Image/decimalPeriod-C.svg)
 
+Period of decimal expansion of _1/P(n)_,
+OEIS [A002371](https://oeis.org/A002371):
+
+~~~spl svg=D oeis=A002371
+1:67.collect { :n |
+	(1 / n.prime).decimalPeriod
+}.scatterPlot
+~~~
+
+![](Help/Image/decimalPeriod-D.svg)
+
 * * *
 
 See also: Fraction, isRepeatingDecimal, multiplicativeOrder

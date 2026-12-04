@@ -2,19 +2,23 @@
 
 - _previousPowerOfTwo(n)_
 
-Answers a power of two that is not greater than the integer _n_.
+Answers largest power of two that is not greater than,
+but may be equal to,
+the integer _n_.
+
+At `Float`:
 
 ```
->>> 300.previousPowerOfTwo
-256
+>>> 300.0.previousPowerOfTwo
+256.0
 
->>> 512.previousPowerOfTwo
-512
+>>> 512.0.previousPowerOfTwo
+512.0
 
->>> (2 ^ 1:9).collect { :n |
->>> 	(n - 1).previousPowerOfTwo
+>>> (2.0 ^ 1:9).collect { :n |
+>>> 	(n - 1.0).previousPowerOfTwo
 >>> }
-2 ^ 0:8
+2.0 ^ 0:8
 ```
 
 At `Integer`:

@@ -180,3 +180,9 @@ Matrix plot of the magic square given by the reordered multiples of _1/17_:
 * * *
 
 See also: binaryExpansion, integerDigits
+
+Guides: Number Functions
+
+References:
+_Mathematica_
+[1](https://mathworld.wolfram.com/DecimalExpansion.html)

@@ -1,10 +1,12 @@
 // Shared context and functions for spl->core, core->js and core->ast rewriters
 
+type SlProgramText = string; // Pre spl->core rewrite
+type SlCoreProgramText = string; // Post spl->core rewrite
+
 export const rewriteContext = {
 	packageName: '*UnknownPackage*',
 	packageSymCounter: 0,
-	// key = sl core text (post-rewrite), value = sl text (pre-rewrite)
-	methodBodyInitialSourceTable: new Map<string, string>(),
+	methodBodyInitialSourceTable: new Map<SlCoreProgramText, SlProgramText>(),
 };
 
 export function initializeRewriteContext(name: string): void {
@@ -31,33 +33,36 @@ export function deleteLeadingZeroes(s: string): string {
 	return s.replace(/^0+(?!\.|$)/, '');
 }
 
-export function rewriteInPlaceName(c1: any, cN: any, ip: any): string {
-	const ipStr = ip.sourceString;
-	const preInPlace = c1.sourceString + cN.sourceString;
-	if (ipStr === '!') {
+export function rewriteInPlaceName(c0: string, c: string, ip: string): string {
+	// console.debug('rewriteInPlaceName', [c0, c, ip]);
+	const preInPlace = c0 + c;
+	if (ip === '!') {
 		return preInPlace + 'InPlace';
-	} else {
-		return preInPlace;
-	}
+	};
+	return preInPlace;
 }
 
-export function procList(
-	nodeArray: any[],
-	fn: (x: any) => string,
+export function procList<T>(
+	nodeArray: T[],
+	fn: (x: T) => string,
 	sep: string,
 ): string {
 	return nodeArray.map(fn).join(sep);
 }
 
-export function commaList(nodeArray: any[], fn: (x: any) => string): string {
+export function commaList<T>(nodeArray: T[], fn: (x: T) => string): string {
 	return procList(nodeArray, fn, ', ');
 }
 
-export function commaListJs(nodeArray: any[]): string {
+interface AsJs { asJs: string }
+
+export function commaListJs<T extends AsJs>(nodeArray: T[]): string {
 	return commaList(nodeArray, (e) => e.asJs);
 }
 
-export function commaListSl(nodeArray: any[]): string {
+interface AsSl { asSl: string }
+
+export function commaListSl<T extends AsSl>(nodeArray: T[]): string {
 	return commaList(nodeArray, (e) => e.asSl);
 }
 

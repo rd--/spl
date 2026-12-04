@@ -8,17 +8,17 @@ At `Range`:
 
 ```
 >>> 1:9.leafCount
-9
+9L
 ```
 
 At `List`:
 
 ```
 >>> [1 2 3].leafCount
-3
+3L
 
 >>> [1, [2, [3, [4, [5]]]]].leafCount
-5
+5L
 ```
 
 At `Record`:

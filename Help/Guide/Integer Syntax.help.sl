@@ -1,12 +1,30 @@
 # Integer Syntax
 
-There are a two kinds of integer values:
+- _nL_
+
+`Integer` values are written with a trailing _L_:
 
 ```
->>> 23.0.isSmallInteger
+>>> let x = 23L;
+>>> (x.isInteger, x.isIntegerValuedNumber)
+(true, true)
+```
+
+Integer floating point values are written with a zero fractional part:
+
+```
+>>> let x = 23.0;
+>>> (x.isFloat, x.isIntegerValuedNumber)
+(true, true)
+```
+
+In the first, called `Small Integer Syntax`:
+
+```
+>>> 23.isSmallIntegerValuedNumber
 true
 
->>> 23L.isInteger
+>>> 23.0.isSmallInteger
 true
 ```
 
@@ -73,30 +91,30 @@ including when a radix is indicated:
 1193046
 ```
 
-For small integer values `SmallInteger` and `Integer` give equal answers,
-except for the case of division:
+For small integer values `Float` and `Integer` generally give equal answers,
+except for the case of `divide`:
 
 ```
->>> (23 + 17, 23L + 17L)
-(40, 40L)
+>>> (23.0 + 17.0, 23L + 17L)
+(40.0, 40L)
 
->>> (23 - 17, 23L - 17L)
-(6, 6L)
+>>> (23.0 - 17.0, 23L - 17L)
+(6.0, 6L)
 
->>> (23 * 17, 23L * 17L)
-(391, 391L)
+>>> (23.0 * 17.0, 23L * 17L)
+(391.0, 391L)
 
->>> (23 / 17, 23L / 17L)
+>>> (23.0 / 17.0, 23L / 17L)
 (1.35294, 23/17)
 
->>> (23 % 17, 23L % 17L)
-(6, 6L)
+>>> (23.0 % 17.0, 23L % 17L)
+(6.0, 6L)
 
->>> (23 // 17, 23L // 17L)
+>>> (23.0 // 17.0, 23L // 17L)
 (1L, 1L)
 
->>> (23 \\ 17, 23L \\ 17L)
-(6, 6L)
+>>> (23.0 \\ 17.0, 23L \\ 17L)
+(6.0, 6L)
 ```
 
 * * *

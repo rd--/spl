@@ -4,23 +4,37 @@
 
 Answer `true` if the number _x_ is `zero` or `one`.
 
-At `Float`:
+At `Integer`:
 
 ```
->>> 0.isBit
+>>> 0L.isBit
 true
 
->>> -0.isBit
+>>> 1L.isBit
 true
 
->>> 1.isBit
-true
-
->>> 2.isBit
+>>> -1L.isBit
 false
 ```
 
-Very close to zero but not zero or one:
+At `Float`:
+
+```
+>>> 0.0.isBit
+true
+
+>>> -0.0.isBit
+true
+
+>>> 1.0.isBit
+true
+
+>>> 2.0.isBit
+false
+```
+
+Very close to zero,
+but not zero or one:
 
 ```
 >>> let n = 1.0E-53;

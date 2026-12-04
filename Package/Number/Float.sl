@@ -108,7 +108,7 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 	}
 
 	bitTest { :self :anInteger |
-		self.bitAnd(1 << (anInteger - 1)) != 0
+		self.bitAnd(1.0 << (anInteger - 1.0)) != 0.0
 	}
 
 	bitXor { :self :operand |
@@ -527,10 +527,6 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 		>
 	}
 
-	isExact { :self |
-		self.isSmallInteger
-	}
-
 	[isFinite, isRealValuedNumber] { :self |
 		<primitive:
 		return Number.isFinite(_self);
@@ -607,7 +603,7 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 		self.isIntegerValuedNumber
 	}
 
-	[isSmallInteger, isSmallIntegerValuedNumber] { :self |
+	[isSmallInteger, isSmallIntegerValuedNumber, isExact] { :self |
 		/* self.abs <= 9_007_199_254_740_991 */
 		<primitive:
 		return Number.isSafeInteger(_self);
@@ -760,7 +756,7 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 		Integer(self)
 	}
 
-	one { :self |
+	one { :unused |
 		1.0
 	}
 
@@ -828,7 +824,7 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 		} {
 			let unsignedAnswer = '%b%'.format(
 				[
-					radix.integerString(10),
+					radix.integerString(10L),
 					self.abs.integerString(radix)
 				]
 			);
@@ -1138,7 +1134,7 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 		>
 	}
 
-	zero { :self |
+	zero { :unused |
 		0.0
 	}
 

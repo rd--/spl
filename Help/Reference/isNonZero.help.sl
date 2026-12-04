@@ -10,13 +10,23 @@ following the convention that `zero` if `false` and all other values are `true`.
 At `Float`:
 
 ```
->>> 0.isNonZero
+>>> 0.0.isNonZero
 false
 
->>> -0.isNonZero
+>>> -0.0.isNonZero
 false
 
->>> 1.isNonZero
+>>> 1.0.isNonZero
+true
+```
+
+At `Integer`:
+
+```
+>>> 0L.isNonZero
+false
+
+>>> -1L.isNonZero
 true
 ```
 
@@ -79,5 +89,3 @@ _Mathematica_
 _W_
 [1](https://en.wikipedia.org/wiki/0)
 [2](https://en.wikipedia.org/wiki/Zero_element)
-
-Categories: Testing, Math

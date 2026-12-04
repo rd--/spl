@@ -67,6 +67,40 @@ Find which triples of digits do not occur in the binary decomposition of 12345:
 [0 1 0; 1 0 1]
 ```
 
+Triangle of prime numbers in which the _n_-th row lists all primes _p_ such that _1/p_ has decimal period _n_,
+OEIS [A046107](https://oeis.org/A046107),
+the period of each entry is given by
+OEIS [A046108](https://oeis.org/A046108):
+
+```
+>>> let pp = [];
+>>> 1:16.collect { :n |
+>>> 	let m = 10 ^ n - 1;
+>>> 	let f = m.factorInteger.transpose.first;
+>>> 	let p = f.complement(pp);
+>>> 	pp.includeAll!(p);
+>>> 	p
+>>> }
+[
+	3;
+	11;
+	37;
+	101;
+	41 271;
+	7 13;
+	239 4649;
+	73 137;
+	333667;
+	9091;
+	21649 513239;
+	9901;
+	53 79 265371653;
+	909091;
+	31 2906161;
+	17 5882353
+]
+```
+
 Where supported `complement` is displayed as ∁.
 
 * * *

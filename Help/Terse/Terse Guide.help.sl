@@ -708,7 +708,7 @@ let s = [1 .. 4].IdentitySet; let c = s.copyWith(5); s != c & { c = [1 .. 5].Ide
 [].ifEmpty { true } { false } /* evaluate first lock if collection is empty */
 [1].ifEmpty { false } { true } /* evaluate second function if collection is not empty */
 let c = [1]; c.ifEmpty { false } { c = [1] } /* evaluate second function if not empty */
-1:9.detectSum(square/1) = 285 /* apply function to each element and sum */
+1:9.sum(square/1) = 285 /* apply function to each element and sum */
 1:9.collect(square/1).sum = 285
 let a = [1 .. 9]; a.removeAll!(3:7); a = [1, 2, 8, 9] /* remove all indicated elements */
 let a = [1, 2, 3, 2, 1]; let r = a.removeAll!([1, 2, 3]); [a, r] = [[2, 1], nil] /* answer nil, only remove first instance */

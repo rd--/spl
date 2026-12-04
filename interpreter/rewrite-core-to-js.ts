@@ -289,8 +289,15 @@ const asJs: ohm.ActionDict<string> = {
 	argumentName(_c, name) {
 		return name.asJs;
 	},
-	arityQualifiedIdentifier(c1, cN, ip, _solidus, a) {
-		return `_${rewrite.rewriteInPlaceName(c1, cN, ip)}_${a.sourceString}`;
+	arityQualifiedIdentifier(c0, c, ip, _solidus, a) {
+		const c0Str = c0.sourceString;
+		const cStr = c.sourceString;
+		const ipStr = ip.sourceString;
+		const aStr = a.sourceString;
+		if (ipStr !== '') {
+			throw new Error(`arityQualifiedIdentifier: ${ipStr}`);
+		}
+		return `_${c0Str}${cStr}_${aStr}`;
 	},
 	floatLiteral(s, i, _, f, _f) {
 		const sStr = s.sourceString;
@@ -301,16 +308,29 @@ const asJs: ohm.ActionDict<string> = {
 	infinityLiteral(s, i) {
 		return s.sourceString + i.sourceString;
 	},
-	lowercaseArityQualifiedIdentifier(c1, cN, ip, _solidus, a) {
-		return `_${rewrite.rewriteInPlaceName(c1, cN, ip)}_${a.sourceString}`;
+	lowercaseArityQualifiedIdentifier(c0, c, ip, _solidus, a) {
+		const c0Str = c0.sourceString;
+		const cStr = c.sourceString;
+		const ipStr = ip.sourceString;
+		const aStr = a.sourceString;
+		if (ipStr !== '') {
+			throw new Error(`lowercaseArityQualifiedIdentifier: ${ipStr}`);
+		}
+		return `_${c0Str}${cStr}_${aStr}`;
 	},
 	largeIntegerLiteral(s, i, _letterL) {
 		const sStr = s.sourceString;
 		let iStr = i.sourceString;
 		return `${sStr}${iStr}n`;
 	},
-	lowercaseIdentifier(c1, cN, ip) {
-		return `_${rewrite.rewriteInPlaceName(c1, cN, ip)}`;
+	lowercaseIdentifier(c0, c, ip) {
+		const c0Str = c0.sourceString;
+		const cStr = c.sourceString;
+		const ipStr = ip.sourceString;
+		if (ipStr !== '') {
+			throw new Error(`lowercaseIdentifier: ${ipStr}`);
+		}
+		return `_${c0Str}${cStr}`;
 	},
 	reservedIdentifier(id) {
 		switch (id.sourceString) {
@@ -330,14 +350,22 @@ const asJs: ohm.ActionDict<string> = {
 	systemVariableIdentifier(p, k) {
 		return p.sourceString + k.sourceString;
 	},
-	unqualifiedIdentifier(c1, cN, ip) {
-		return `_${rewrite.rewriteInPlaceName(c1, cN, ip)}`;
+	unqualifiedIdentifier(c0, c, ip) {
+		const c0Str = c0.sourceString;
+		const cStr = c.sourceString;
+		const ipStr = ip.sourceString;
+		if (ipStr !== '') {
+			throw new Error(`unqualifiedIdentifier: ${ipStr}`);
+		}
+		return `_${c0Str}${cStr}`;
 	},
 	unusedVariableIdentifier(_underscore) {
 		return rewrite.genPackageSym('__SplUnused');
 	},
-	uppercaseIdentifier(c1, cN) {
-		return `_${c1.sourceString}${cN.sourceString}`;
+	uppercaseIdentifier(c0, c) {
+		const c0Str = c0.sourceString;
+		const cStr = c.sourceString;
+		return `_${c0Str}${cStr}`;
 	},
 
 	EmptyListOf() {

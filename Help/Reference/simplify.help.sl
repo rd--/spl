@@ -36,6 +36,6 @@ Copying form at `Fraction`:
 
 * * *
 
-See also: Fraction, normalInteger, uncheckedFraction
+See also: Fraction, uncheckedFraction
 
 Guides: Number Functions

@@ -409,16 +409,20 @@ UnivariatePolynomial : [Object, Copy, Store, Equal] {
 
 +[Integer, @SmallInteger] {
 
-	bellB { :n |
-		(n = 0L).if {
-			UnivariatePolynomial([1L])
-		} {
-			1L.to(n).sum { :k |
-				let x = UnivariatePolynomial([0L 1L]);
-				let c = UnivariatePolynomial([integerBinomial(n - 1L, k - 1L)]);
-				x * c * bellB(k - 1L)
+	bellB { :self |
+		let f/1 = { :n |
+			(n = 0L).if {
+				UnivariatePolynomial([1L])
+			} {
+				1L.to(n).sum { :k |
+					let x = UnivariatePolynomial([0L 1L]);
+					let c = UnivariatePolynomial([integerBinomial(n - 1L, k - 1L)]);
+					let p = f(k - 1L);
+					x * c * p
+				}
 			}
-		}
+		}.memoize(false);
+		f(self)
 	}
 
 	bellB { :n :x |

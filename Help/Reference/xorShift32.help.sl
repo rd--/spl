@@ -8,7 +8,7 @@ Answers an array of shape _⍴_ with initial value _n_.
 First few terms:
 
 ```
->>> xorShift32(123456789.0, [11])
+>>> xorShift32(123456789.0, [11L])
 [
 	  123456789
 	-1579999415
@@ -37,7 +37,7 @@ Step plot of first few terms:
 Plot histogram:
 
 ~~~spl svg=B
-123456789.0.xorShift32([1E4])
+123456789.0.xorShift32([10_000])
 .histogramPlot
 ~~~
 

@@ -3,13 +3,13 @@
 - _isRational(x)_
 
 At `Number`,
-answer `true` if the number is either an `Integer` or a `Fraction`,
+answer `true` if the number is either an `Integer` or a `SmallInteger` or a `Fraction`,
 else `false`.
 
 At `Float`:
 
 ```
->>> 23.isRational
+>>> 23.0.isRational
 true
 
 >>> 0.5.isRational
@@ -33,14 +33,20 @@ true
 At `Complex`:
 
 ```
+>>> 1J0.isRational
+false
+
 >>> 2J3.isRational
 false
 ```
 
-A `List` is not a rational number:
+A `List` is not a rational number,
+see `allTrue`:
 
 ```
->>> { [1/2 3/4].isRational }.hasError
+>>> {
+>>> 	[1/2 3/4].isRational
+>>> }.hasError
 true
 
 >>> [1/2 3/3].allTrue(isRational/1)

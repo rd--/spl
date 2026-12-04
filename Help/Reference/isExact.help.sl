@@ -2,7 +2,8 @@
 
 - _isExact(x)_
 
-Answer `true` if the number _x_ is an exact real or complex number, and `false` otherwise.
+Answer `true` if the number _x_ is an exact real or complex number,
+and `false` otherwise.
 
 At `Float`,
 answers `true` if `isSmallInteger` would answer `true`:

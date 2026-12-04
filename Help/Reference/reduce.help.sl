@@ -82,7 +82,7 @@ true
 
 * * *
 
-See also: deepReduce, foldLeft, foldRight, injectInto, reduceBy, scan
+See also: deepReduce, foldLeft, foldRight, injectInto, reduceUsing, scan
 
 Guides: List Functions
 

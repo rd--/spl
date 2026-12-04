@@ -11,6 +11,19 @@ function isSplArityQualifiedName(s: string): boolean {
 	return s.includes('/');
 }
 
+function rewriteInPlaceUnqualified(c0: ohm.Node, c: ohm.Node, ip: ohm.Node): string {
+	const c0Str = c0.sourceString;
+	const cStr = c.sourceString;
+	const ipStr = ip.sourceString;
+	// console.debug('rewriteInPlaceUnqualified', [c0Str, cStr, ipStr]);
+	return rewrite.rewriteInPlaceName(c0Str, cStr, ipStr);
+}
+
+function rewriteInPlaceQualified(c0: ohm.Node, c: ohm.Node, ip: ohm.Node, a: ohm.Node): string {
+	const aStr = a.sourceString;
+	return `${rewriteInPlaceUnqualified(c0, c, ip)}/${aStr}`;
+}
+
 // Spl allows both + and - as prefixes to number literals.
 // This function removes +, retains -, and reports errors.
 function validateSign(x: string): string {
@@ -284,7 +297,7 @@ const asSl: ohm.ActionDict<string> = {
 		return tmp.asSl + stm.asSl;
 	},
 	PutSyntax(c, _leftBracket, k, _rightBracket, _colonEquals, v) {
-		return `put!(${c.asSl}, ${k.asSl}, ${v.asSl})`;
+		return `putInPlace(${c.asSl}, ${k.asSl}, ${v.asSl})`;
 	},
 	Statements(nonFinal, final) {
 		return nonFinal.asSl + final.asSl;
@@ -405,8 +418,8 @@ const asSl: ohm.ActionDict<string> = {
 	argumentName(_c, name) {
 		return ':' + name.sourceString;
 	},
-	arityQualifiedIdentifier(c1, cN, ip, _solidus, a) {
-		return `${rewrite.rewriteInPlaceName(c1, cN, ip)}/${a.sourceString}`;
+	arityQualifiedIdentifier(c0, c, ip, _solidus, a) {
+		return `${rewriteInPlaceQualified(c0, c, ip, a)}`;
 	},
 	backtickQuotedStringLiteral(_l, s, _r) {
 		return `Symbol('${s.sourceString}')`;
@@ -460,10 +473,10 @@ const asSl: ohm.ActionDict<string> = {
 		}
 		return `Decimal(Fraction(${sStr}${iStr}L, 1L), ${kStr}L)`;
 	},
-	lowercaseArityQualifiedIdentifier(c1, cN, ip, _solidus, a) {
-		return `${rewrite.rewriteInPlaceName(c1, cN, ip)}/${a.sourceString}`;
+	lowercaseArityQualifiedIdentifier(c0, c, ip, _solidus, a) {
+		return `${rewriteInPlaceQualified(c0, c, ip, a)}`;
 	},
-	smallIntegerLiteral(s, i) {
+	unqualifiedIntegerLiteral(s, i) {
 		const sStr = validateSign(s.sourceString);
 		const iStr = rewrite.simplifyIntegerDigits(i.sourceString);
 		const iValue = parseInt(sStr + iStr);
@@ -471,7 +484,7 @@ const asSl: ohm.ActionDict<string> = {
 			/* SmallInteger: Integer | Float */
 			return `${sStr + iStr}L`;
 		} else {
-			throw new Error('smallIntegerLiteral: not small integer: ' + iValue);
+			throw new Error('unqualifiedIntegerLiteral: not small integer: ' + iValue);
 		}
 	},
 	recordKeyToken(n, _c) {
@@ -482,8 +495,8 @@ const asSl: ohm.ActionDict<string> = {
 		const iStr = i.sourceString;
 		return validateSign(sStr) + rewrite.simplifyIntegerDigits(iStr) + 'L';
 	},
-	lowercaseIdentifier(c1, cN, ip) {
-		return rewrite.rewriteInPlaceName(c1, cN, ip);
+	lowercaseIdentifier(c0, c, ip) {
+		return `${rewriteInPlaceUnqualified(c0, c, ip)}`;
 	},
 	nanLiteral(x) {
 		return x.sourceString;
@@ -549,8 +562,8 @@ const asSl: ohm.ActionDict<string> = {
 	singleQuotedStringLiteral(_l, s, _r) {
 		return "'" + s.sourceString + "'";
 	},
-	unqualifiedIdentifier(c1, cN, ip) {
-		return rewrite.rewriteInPlaceName(c1, cN, ip);
+	unqualifiedIdentifier(c0, c, ip) {
+		return `${rewriteInPlaceUnqualified(c0, c, ip)}`;
 	},
 	uppercaseIdentifier(c1, cN) {
 		return c1.sourceString + cN.sourceString;

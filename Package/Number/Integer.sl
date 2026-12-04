@@ -651,14 +651,15 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 	}
 
 	parseInteger { :self :elseClause/0 |
-		self.endsWith('L').ifTrue {
+		let lastLetter = self.last;
+		(
+			lastLetter = 'L' | {
+				lastLetter = 'l'
+			}
+		).ifTrue {
 			self := self.allButLast
 		};
-		self.isDecimalIntegerString.if {
-			self.uncheckedParseDecimalInteger
-		} {
-			elseClause()
-		}
+		self.parseDecimalInteger(elseClause/1)
 	}
 
 	parseInteger { :self |

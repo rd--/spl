@@ -7,28 +7,28 @@
 	}
 
 	bitAt { :self :anInteger |
-		self.bitShift(1 - anInteger).bitAnd(1)
+		self.bitShift(1L - anInteger).bitAnd(1L)
 	}
 
 	bitCount { :self |
-		(self < 0).if {
+		self.isNegative.ifTrue {
 			self.error('@Binary>>bitCount: cannot count bits of negative integers')
-		} {
-			let n = self;
-			let bitCount = 0;
-			{
-				n = 0
-			}.whileFalse {
-				let byte = n.bitAnd(16bFF) + 1;
-				bitCount := bitCount + system.bitCountPerByteTable[byte];
-				n := n.bitShift(-8)
-			};
-			bitCount
-		}
+		};
+		let n = self;
+		let bitCount = 0L;
+		let table = system.bitCountPerByteTable;
+		{
+			n = 0L
+		}.whileFalse {
+			let byte = n.bitAnd(16bFF) + 1L;
+			bitCount := bitCount + table[byte];
+			n := n.bitShift(-8L)
+		};
+		bitCount
 	}
 
 	bitCountOfByte { :self |
-		system.bitCountPerByteTable[self + 1]
+		system.bitCountPerByteTable[self + 1L]
 	}
 
 	bitNot { :self |
@@ -41,38 +41,38 @@
 
 	bitPut { :self :anInteger :value |
 		let b = self.bitAt(anInteger);
-		(b = value).if {
-			self
-		} {
-			(0 = value).if {
-				self.bitAnd(1.bitShift(anInteger - 1).bitNot)
-			} {
-				(1 = value).if {
-					self.bitOr(1.bitShift(anInteger - 1))
-				} {
-					self.error('@Binary>>bitPut: bit value should be 0 or 1')
+		value.caseOf(
+			[
+				b -> {
+					self
+				},
+				0L -> {
+					self.bitAnd(1L.bitShift(anInteger - 1L).bitNot)
+				},
+				1L -> {
+					self.bitOr(1L.bitShift(anInteger - 1L))
 				}
-			}
+			]
+		) {
+			self.error('@Binary>>bitPut: bit value should be 0 or 1')
 		}
 	}
 
 	bitReverse { :self :anInteger |
-		self.integerDigits(2, anInteger)
+		self.integerDigits(2L, anInteger)
 		.reverse
-		.fromDigits(2)
+		.fromDigits(2L)
 	}
 
 	bitRotateLeft { :self :shift :k |
-		let one = self.one;
-		let mask = (one << k) - one;
+		let mask = (1L << k) - 1L;
 		((self << shift).bitOr(
 			self >> (k - shift))
 		).bitAnd(mask)
 	}
 
 	bitRotateRight { :self :shift :k |
-		let one = self.one;
-		let mask = (one << k) - one;
+		let mask = (1L << k) - 1L;
 		((self >> shift).bitOr(
 			self << (k - shift))
 		).bitAnd(mask)
@@ -80,7 +80,7 @@
 
 	bitSet { :self :anInteger |
 		self.bitOr(
-			1.bitShift(anInteger)
+			1L.bitShift(anInteger)
 		)
 	}
 
@@ -114,7 +114,7 @@
 	}
 
 	highBit { :self |
-		(self < 0).if {
+		(self < 0L).if {
 			self.error('@Binary>>highBit is not defined for negative integers')
 		} {
 			self.promoteBinary.highBitOfPositiveInteger
@@ -154,18 +154,18 @@
 	}
 
 	lowBit { :self |
-		(self = 0).if {
-			0
+		(self = 0L).if {
+			0L
 		} {
 			let n = self;
-			let result = 0;
+			let result = 0L;
 			let lastByte = nil;
 			{
 				lastByte := n.bitAnd(16bFF);
-				n = 0
+				n = 0L
 			}.whileTrue {
-				result := result + 8;
-				n := n.bitShift(-8)
+				result := result + 8L;
+				n := n.bitShift(-8L)
 			};
 			result + system.lowBitPerByteTable[lastByte]
 		}
@@ -231,7 +231,7 @@
 
 	xorShift32 { :n :shape |
 		let k = shape.product;
-		[13, 17, 5].xorShift32.nestList(n, k).reshape(shape)
+		[13L, 17L, 5L].xorShift32.nestList(n, k).reshape(shape)
 	}
 
 }
@@ -262,7 +262,7 @@
 		} {
 			self.isNonNegative.if {
 				self.one.bitShiftLeft(
-					self.highBitOfPositiveInteger - 1
+					self.highBitOfPositiveInteger - 1L
 				)
 			} {
 				self.error('@Binary>>previousPowerOfTwo: non-positive')

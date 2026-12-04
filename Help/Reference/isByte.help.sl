@@ -2,7 +2,8 @@
 
 - _isByte(n)_
 
-Answer `true` if the number _n_ is an integer in the closed interval _(0,255)_.
+Answer `true` if the number _n_ is an integer in the closed interval _(0,255)_,
+else `false`.
 
 At `Float`:
 

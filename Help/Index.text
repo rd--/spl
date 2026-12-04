@@ -638,6 +638,7 @@ Reference/bisect.help.sl
 Reference/bitAnd.help.sl
 Reference/bitAt.help.sl
 Reference/bitCount.help.sl
+Reference/bitCountPerByteTable.help.sl
 Reference/bitIff.help.sl
 Reference/bitImplies.help.sl
 Reference/bitLength.help.sl
@@ -1165,7 +1166,6 @@ Reference/detectLast.help.sl
 Reference/detectMax.help.sl
 Reference/detectMin.help.sl
 Reference/detectStartingAt.help.sl
-Reference/detectSum.help.sl
 Reference/determinant.help.sl
 Reference/dfm1.help.sl
 Reference/dft.help.sl
@@ -2298,6 +2298,7 @@ Reference/isSiPrefix.help.sl
 Reference/isSiteswap.help.sl
 Reference/isSiUnit.help.sl
 Reference/isSmallInteger.help.sl
+Reference/isSmallIntegerValuedNumber.help.sl
 Reference/isSmoothNumber.help.sl
 Reference/isSortedBetween.help.sl
 Reference/isSortedBy.help.sl
@@ -3109,6 +3110,7 @@ Reference/parseJson.help.sl
 Reference/parseMethodSignature.help.sl
 Reference/parseNcs.help.sl
 Reference/parseNumber.help.sl
+Reference/parseQualifiedMethodName.help.sl
 Reference/parseRgbColour.help.sl
 Reference/parseRgbTriplet.help.sl
 Reference/parseSchemaType.help.sl

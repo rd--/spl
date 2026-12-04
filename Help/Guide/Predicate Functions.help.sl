@@ -1,18 +1,16 @@
 # Predicate Functions
 
-Numeric Trait & Type Predicates:
+Numeric Type Predicates:
 
 - `isComplex`
 - `isDecimal`
 - `isFraction`
 - `isInteger`
-- `isIntegerValuedNumber`
-- `isNumber`
-- `isRational`
-- `isRealValuedNumber`
-- `isScalar`
 - `isFloat`
-- `isSmallInteger`
+
+Numeric Trait Predicates:
+
+- `isNumber`
 
 Number Predicates:
 
@@ -23,21 +21,33 @@ Number Predicates:
 - `isByte`
 - `isCarmichaelNumber`
 - `isComposite`
+- `isDyadicRational`
 - `isEven`
 - `isExact`
+- `isFinite`
 - `isGaussianInteger`
+- `isIntegerSquare`
+- `isIntegerValuedNumber`
 - `isNegative`
 - `isNonNegativeInteger`
 - `isNonPositive`
 - `isNonZero`
 - `isOdd`
 - `isOne`
+- `isPerfectCube`
 - `isPerfectNumber`
 - `isPerfectPower`
 - `isPerfectSquare`
+- `isPoliteNumber`
 - `isPositive`
+- `isPowerOfTwo`
 - `isPseudoperfectNumber`
+- `isRational`
+- `isRealValuedNumber`
+- `isScalar`
+- `isSmallInteger`
 - `isSphenicNumber`
+- `isSquare`
 - `isWeirdNumber`
 - `isZero`
 

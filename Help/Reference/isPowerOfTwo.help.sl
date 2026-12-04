@@ -63,6 +63,4 @@ true
 
 See also: isDyadicRational, isPoliteNumber, nextPowerOfTwo, previousPowerOfTwo
 
-Guides: Integer Functions, Mathematical Functions
-
-Categories: Testing
+Guides: Integer Functions, Mathematical Functions, Predicate Functions

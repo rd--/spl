@@ -143,9 +143,9 @@ Tree : [Object, Store, Equal, Do, At, Indices] {
 	}
 
 	leafCount { :self |
-		let answer = 0;
+		let answer = 0L;
 		self.leavesDo { :each |
-			answer := answer + 1
+			answer := answer + 1L
 		};
 		answer
 	}

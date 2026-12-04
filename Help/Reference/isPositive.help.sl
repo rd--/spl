@@ -2,14 +2,21 @@
 
 - _isPositive(x)_
 
-Answer `true` if the number _x_ is greater than `zero`.
+Answer `true` if the number _x_ is greater than `zero`,
+else `false`.
 
 Evaluate at different types of numbers,
 threads over lists:
 
 ```
->>> [1.6 3/4 1.pi 0 -5].isPositive
+>>> [1.6 3/4 1.pi 0L -5L].isPositive
 [true true true false false]
+
+>>> [-Infinity Infinity NaN].isPositive
+[false true false]
+
+>>> [-0.0 +0.0].isPositive
+[false, false]
 ```
 
 The product of the nonzero digits of _n_ written in base nine,

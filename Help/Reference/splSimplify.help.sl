@@ -321,7 +321,7 @@ F(Record([['k', v]]))
 
 ```
 >>> 'c[i] := x'.splSimplify
-'put!(c, i, x)'
+'putInPlace(c, i, x)'
 ```
 
 `AtAll Syntax` is rewritten as `Apply Syntax`:
