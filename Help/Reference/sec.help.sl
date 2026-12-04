@@ -26,7 +26,7 @@ At `Float`:
 
 ```
 >>> 1/6.pi.sec
-2 / 3.sqrt
+2.0 / 3.0.sqrt
 ```
 
 Threads elementwise over lists and matrices:

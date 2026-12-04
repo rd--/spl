@@ -10,11 +10,11 @@ The second function is `smootherstep`.
 Evaluate at `Float`:
 
 ```
->>> let f/1 = 3.smoothStepFunction;
->>> f(1 / 3)
-379 / 2187
+>>> let f/1 = 3.0.smoothStepFunction;
+>>> f(1.0 / 3.0)
+379.0 / 2187.0
 
->>> let f/1 = 15.smoothStepFunction;
+>>> let f/1 = 15.0.smoothStepFunction;
 >>> f(0.9125) > 1
 true
 ```
@@ -34,7 +34,7 @@ false
 Evaluate at `Float`:
 
 ```
->>> let f/1 = 3.smoothStepFunction;
+>>> let f/1 = 3.0.smoothStepFunction;
 >>> f(0.33)
 0.1682
 ```

@@ -10,11 +10,11 @@ The operator form in `-`.
 At `Float`:
 
 ```
->>> 3.-
+>>> 3.0.-
 -3
 
->>> -3.-
-3
+>>> -3.0.-
+3.0
 ```
 
 At `Integer`:

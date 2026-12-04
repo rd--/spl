@@ -1800,33 +1800,31 @@
 +[Integer, @SmallInteger] {
 
 	digitAt { :self :n |
-		let value = Integer(self);
 		(n = 1L).if {
-			(value < 0L).if {
-				-256L - value.bitAnd(255L)
+			(self < 0L).if {
+				-256L - self.bitAnd(255L)
 			} {
-				value.bitAnd(255L)
+				self.bitAnd(255L)
 			}
 		} {
-			(value < 0L).if {
-				(-256L - value.bitShift(-8L) + 1L).digitAt(n - 1L)
+			(self < 0L).if {
+				(-256L - self.bitShift(-8L) + 1L).digitAt(n - 1L)
 			} {
-				value.bitShift(8L - n.bitShift(3L)).bitAnd(255L)
+				self.bitShift(8L - n.bitShift(3L)).bitAnd(255L)
 			}
 		}
 	}
 
 	digitLength { :self |
-		let value = Integer(self);
 		let length = 1L;
-		(value < -255L).ifTrue {
+		(self < -255L).ifTrue {
 			length := 2L;
-			value := (-256L - self.bitShift(-8L)) + 1L
+			self := (-256L - self.bitShift(-8L)) + 1L
 		};
 		{
-			value > 255L
+			self > 255L
 		}.whileTrue {
-			value := value.bitShift(-8L);
+			self := self.bitShift(-8L);
 			length := length + 1L
 		};
 		length

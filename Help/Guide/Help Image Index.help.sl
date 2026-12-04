@@ -3559,8 +3559,8 @@
   1. ![](Help/Image/LineSegment-A.svg)
 - `linLin`
   1. ![](Help/Image/linLin-A.svg)
-- `linspace`
-  1. ![](Help/Image/linspace-A.svg)
+- `linSpace`
+  1. ![](Help/Image/linSpace-A.svg)
 - `liouvilleLambda`
   1. ![](Help/Image/liouvilleLambda-A.svg)
   2. ![](Help/Image/liouvilleLambda-B.svg)

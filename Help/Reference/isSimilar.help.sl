@@ -9,7 +9,7 @@ The meaning of _similar_ is determined by the type of _p_.
 At `Float`:
 
 ```
->>> 1.e ~ 2.7183
+>>> 1.0.e ~ 2.7183
 true
 
 >>> 1.pi ~ 3.1416

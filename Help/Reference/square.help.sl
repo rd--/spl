@@ -8,14 +8,14 @@ the number _n_ multiplied by itself.
 At `Float`:
 
 ```
->>> (3 * 3, 3 ^ 2, 3.square)
-(9, 9, 9)
+>>> (3.0 * 3.0, 3.0 ^ 2.0, 3.0.square)
+(9.0, 9.0, 9.0)
 
->>> 12.square + 33.square
-1233
+>>> 12.0.square + 33.0.square
+1233.0
 
->>> 25840.square + 43776.square
-2584043776
+>>> 25840.0.square + 43776.0.square
+2584043776.0
 ```
 
 At `Integer`:

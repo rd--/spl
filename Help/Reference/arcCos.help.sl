@@ -8,7 +8,7 @@ The arc cosine is the inverse cosine function.
 `Float` arguments:
 
 ```
->>> 0.arcCos
+>>> 0.0.arcCos
 0.5.pi
 
 >>> 0.4.arcCos

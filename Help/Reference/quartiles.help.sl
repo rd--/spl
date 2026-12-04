@@ -8,11 +8,11 @@ Quartiles for a list of exact numbers:
 
 ```
 >>> [1 3 4 2 5 6].quartiles
-[2 3.5 5]
+[2/1 7/2 5/1]
 
 >>> [3 6 7 8 8 9 10 13 15 16 20]
 >>> .quartiles
-[7.25 9 14.5]
+[29/4 9/1 29/2]
 ```
 
 Exact input yields exact output:
@@ -20,6 +20,9 @@ Exact input yields exact output:
 ```
 >>> 1:4.quartiles
 [3/2 5/2 7/2]
+
+>>> [1.0 .. 4.0].quartiles
+[1.5 2.5 3.5]
 ```
 
 Compute results using other parametrizations:

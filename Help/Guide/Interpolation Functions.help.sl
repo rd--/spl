@@ -52,8 +52,8 @@ Polynomial Interpolation Functions:
 Interval Functions:
 
 - `discretize`
-- `linspace`
-- `logspace`
+- `linSpace`
+- `logSpace`
 - `subdivide`
 
 SuperCollider Functions:

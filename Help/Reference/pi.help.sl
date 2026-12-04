@@ -290,7 +290,7 @@ OEIS [A001203](https://oeis.org/A001203):
 At `Float` the continued fraction expansion is accurate to thirteen places:
 
 ```
->>> 1.pi.continuedFraction(13)
+>>> 1.0.pi.continuedFraction(13)
 [3 7 15 1 292 1 1 1 2 1	3 1 14]
 ```
 

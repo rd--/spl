@@ -12,10 +12,10 @@ At `String`:
 99
 ```
 
-At `Float`:
+At `Integer`:
 
 ```
->>> Character(99)
+>>> Character(99L)
 >>> .characterString
 'c'
 ```

@@ -2566,7 +2566,7 @@ Reference/Link.help.sl
 Reference/linLin.help.sl
 Reference/linPan2.help.sl
 Reference/linRand.help.sl
-Reference/linspace.help.sl
+Reference/linSpace.help.sl
 Reference/linXFade2.help.sl
 Reference/liouvilleLambda.help.sl
 Reference/lissajousCurve.help.sl
@@ -2605,7 +2605,7 @@ Reference/logLinearPlot.help.sl
 Reference/LogNormalDistribution.help.sl
 Reference/logPlot.help.sl
 Reference/logScale.help.sl
-Reference/logspace.help.sl
+Reference/logSpace.help.sl
 Reference/logSumExp.help.sl
 Reference/longestCommonPrefix.help.sl
 Reference/longestCommonSubsequence.help.sl

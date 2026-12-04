@@ -49,7 +49,7 @@ ByteArray[
 note that the answer is a `Float` value:
 
 ```
->>> ByteArray[1 3 5 7].at(3)
+>>> ByteArray[1L 3L 5L 7L].at(3L)
 5.0
 ```
 

@@ -6,8 +6,8 @@ At `Float`,
 answer a `Quantity` value:
 
 ```
->>> 2.pi.radians
-Quantity(2.pi, 'radians')
+>>> 2.0.pi.radians
+Quantity(2.0.pi, 'radians')
 ```
 
 Threads over lists:

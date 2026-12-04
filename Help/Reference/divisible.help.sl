@@ -51,16 +51,16 @@ true
 At `Float`:
 
 ```
->>> 2.pi.divisible(0.5.pi)
+>>> 2.0.pi.divisible(0.5.pi)
 true
 
->>> 2.pi % 0.5.pi = 0
+>>> 2.0.pi % 0.5.pi = 0.0
 true
 
->>> 6.sqrt.divisible(2.sqrt)
+>>> 6.0.sqrt.divisible(2.0.sqrt)
 false
 
->>> 6.sqrt % 2.sqrt = 0
+>>> 6.0.sqrt % 2.0.sqrt = 0.0
 false
 ```
 

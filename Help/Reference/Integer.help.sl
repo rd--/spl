@@ -82,7 +82,7 @@ it is an error if the value is not an integer:
 
 ```
 >>> {
->>> 	Integer(1.pi)
+>>> 	Integer(1.0.pi)
 >>> }.hasError
 true
 

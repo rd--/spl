@@ -5,17 +5,17 @@
 At `Float`, answer a `Quantity` value:
 
 ```
->>> 2.weeks
-Quantity(1209600, 'second')
+>>> 2.0.weeks
+Quantity(1209600.0, 'second')
 
->>> 5.weeks
-50400.minutes
+>>> 5.0.weeks
+50400.0.minutes
 
->>> 3.weeks
-(3 * 7 * 24).hours
+>>> 3.0.weeks
+(3.0 * 7.0 * 24.0).hours
 
->>> 7.weeks
-49.days
+>>> 7.0.weeks
+49.0.days
 ```
 
 * * *

@@ -9,20 +9,20 @@ also called the common logarithm.
 At `Float`:
 
 ```
->>> (10 ^ 6).log10
-6
+>>> (10.0 ^ 6.0).log10
+6.0
 
->>> 5.log10
+>>> 5.0.log10
 0.69897
 
->>> (2.log10, 2.log(10))
+>>> (2.0.log10, 2.0.log(10L))
 (0.30103, 0.30103)
 
 >>> 1.75.log10
 0.243038
 
->>> 0.log10
-(0 - Infinity)
+>>> 0.0.log10
+(0.0 - Infinity)
 
 >>> let n = system.nextRandomFloat;
 >>> n.log10

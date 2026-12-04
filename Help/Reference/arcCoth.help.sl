@@ -4,13 +4,13 @@
 
 Answers the inverse hyperbolic secant of the complex number _z_.
 
-`Float` arguments:
+At `Float`:
 
 ```
 >>> 2.5.arcCoth
 0.423649
 
->>> 2.arcCoth
+>>> 2.0.arcCoth
 0.549306
 ```
 

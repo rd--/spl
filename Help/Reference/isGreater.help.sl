@@ -16,7 +16,7 @@ true
 At `Float`, `Integer` and `Fraction`:
 
 ```
->>> 1.pi > 1.e
+>>> 1.0.pi > 1.0.e
 true
 
 >>> 32L > 23L

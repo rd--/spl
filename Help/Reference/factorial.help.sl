@@ -42,7 +42,7 @@ c.f. `gamma` at `Float`:
 ```
 
 At `Integer`,
-always answers a large integer:
+always answers an `Integer`:
 
 ```
 >>> 5L.factorial
@@ -131,11 +131,14 @@ Exact `Integer` and inexact `Float` results for 30! and 47!:
 >>> 30L.factorial
 265252859812191058636308480000000L
 
+>>> 30.0.!
+2.652528598E32
+
 >>> Float(30L.factorial)
-2.65252859812191E32
+2.652528598E32
 
 >>> (30.0 + 1.0).gamma
-2.65252859812E32
+2.652528598E32
 
 >> 47L.factorial
 258623241511168

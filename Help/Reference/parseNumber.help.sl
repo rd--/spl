@@ -9,14 +9,14 @@ Parse decimal integer:
 
 ```
 >>> '23'.parseNumber
-23
+23.0
 ```
 
 Parse negative decimal integer:
 
 ```
 >>> '-23'.parseNumber
--23
+-23.0
 ```
 
 Parse decimal real number:
@@ -37,23 +37,23 @@ Parse negative zero:
 
 ```
 >>> '-0'.parseNumber
--0
+-0.0
 ```
 
 Parse scientific notation:
 
 ```
 >>> '1E6'.parseNumber
-1E6
+1.0E6
 
 >>> '-1E6'.parseNumber
--1E6
+-1.0E6
 
 >>> '1E-6'.parseNumber
-1E-6
+1.0E-6
 
 >>> '-1E-6'.parseNumber
--1E-6
+-1.0E-6
 
 >>> '3.141E3'.parseNumber
 3.141E3

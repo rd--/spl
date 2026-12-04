@@ -46,10 +46,10 @@ At `Float`:
 
 ```
 >>> 5.89.quotientRemainder(2.4)
-[2 1.09]
+[2L, 1.09]
 
->>> (1.e ^ 1.e).quotientRemainder(1.pi)
-[4, (1.e ^ 1.e) - 4.pi]
+>>> (1.0.e ^ 1.0.e).quotientRemainder(1.0.pi)
+[4L, (1.0.e ^ 1.0.e) - 4.0.pi]
 ```
 
 Calculate the first few terms of OEIS [A118006](https://oeis.org/A118006):

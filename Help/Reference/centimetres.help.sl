@@ -7,7 +7,7 @@ answer a `Quantity` representing _x_ centimetres.
 _Note:_ English spelling.
 
 ```
->>> 30.centimetres
+>>> 30.0.centimetres
 Quantity(0.3, 'metre')
 ```
 
@@ -16,7 +16,7 @@ use `inCentimetres` to answer the value in centimetres:
 
 ```
 >>> 0.3.metres.inCentimetres
-30
+30.0
 ```
 
 * * *

@@ -1,6 +1,6 @@
-# logspace
+# logSpace
 
-- _logspace(a, b, n)_
+- _logSpace(a, b, n)_
 
 Answer an _n_ point logarithmically spaced list from _10^a_ to _10^b_.
 
@@ -8,7 +8,7 @@ At `Float`,
 create a `List` of seven logarithmically spaced points in the interval _10^1 -- 10^5_:
 
 ```
->>> 1.logspace(5, 7)
+>>> 1.0.logSpace(5.0, 7L)
 [
 	    10.00
 	    46.42
@@ -23,7 +23,7 @@ create a `List` of seven logarithmically spaced points in the interval _10^1 -- 
 At `Complex`, create a `List` of eight evenly spaced points in the interval _10^1J2 -- 10^5J5_:
 
 ```
->>> 1J2.logspace(5J5, 8)
+>>> 1J2.logSpace(5J5, 8L)
 [
 	-1.0701J-9.9426
 	28.72J-23.76
@@ -39,16 +39,16 @@ At `Complex`, create a `List` of eight evenly spaced points in the interval _10^
 Variant to exclude end point:
 
 ```
->>> logspace(2, 3, 4)
-[100 215.44 464.16 1000]
+>>> logSpace(2.0, 3.0, 4L)
+[100.0 215.44 464.16 1000.0]
 
->>> logspace(2, 3, 5).allButLast
-[100 177.83 316.23 562.34]
+>>> logSpace(2.0, 3.0, 5L).allButLast
+[100.0 177.83 316.23 562.34]
 ```
 
 * * *
 
-See also: discretize, linspace, subdivide
+See also: discretize, linSpace, subdivide
 
 Guides: Interpolation Functions
 

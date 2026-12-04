@@ -117,13 +117,13 @@ A `Dictionary` with `Float` keys:
 
 ```
 >>> let d = Dictionary[
->>> 	1 -> 'x', 2 -> 'y', 3 -> 'z'
+>>> 	1.0 -> 'x', 2.0 -> 'y', 3.0 -> 'z'
 >>> ];
 >>> (d.keys, d.values, d.associations)
 (
-	[1 2 3],
+	[1.0 2.0 3.0],
 	['x' 'y' 'z'],
-	[1 -> 'x', 2 -> 'y', 3 -> 'z']
+	[1.0 -> 'x', 2.0 -> 'y', 3.0 -> 'z']
 )
 ```
 

@@ -336,7 +336,7 @@ OEIS [A017173](https://oeis.org/A017173):
 [1 10 19 28 37 46 55 64 73 82 91 100 109 118]
 ```
 
-At `LargeInteger` and `Float`,
+At `Integer` and `Float`,
 the answer type is `Float`:
 
 ```

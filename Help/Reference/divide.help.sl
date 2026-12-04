@@ -8,17 +8,17 @@ The operator form is `/`, also called `solidus`.
 At `Float`:
 
 ```
->>> 77 / 11
-7
+>>> 77.0 / 11.0
+7.0
 
->>> 77 * (11 ^ -1)
-7
+>>> 77.0 * (11.0 ^ -1.0)
+7.0
 
->>> 2 / 4
-1/2
+>>> 2.0 / 4.0
+0.5
 
->>> 1 / 81
-1/81
+>>> 1.0 / 81.0
+0.012345679
 ```
 
 Divide threads element-wise over lists:

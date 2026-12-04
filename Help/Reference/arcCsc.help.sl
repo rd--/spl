@@ -4,33 +4,33 @@
 
 Answers the arc cosecant of the complex number _z_ in radians.
 
-`Float` arguments:
+At `Float`:
 
 ```
->>> 1.arcCsc
+>>> 1.0.arcCsc
 1/2.pi
 
->>> 5.arcCsc
+>>> 5.0.arcCsc
 0.201358
 
->>> (2 / 3.sqrt).arcCsc
+>>> (2.0 / 3.sqrt).arcCsc
 1/3.pi
 ```
 
 At `one`:
 
 ```
->>> 1.arcCsc
+>>> 1.0.arcCsc
 1/2.pi
 
->>> -1.arcCsc
+>>> -1.0.arcCsc
 -1/2.pi
 ```
 
 `arcCsc` is not defined for the interval _(-1,1)_:
 
 ```
->>> [-0.5 0 0.5].arcCsc
+>>> [-0.5 0.0 0.5].arcCsc
 >>> .isFinite
 [true false true]
 ```
@@ -46,13 +46,13 @@ At infinity:
 
 ```
 >>> Infinity.arcCsc
-0
+0.0
 ```
 
 Threads elementwise over lists:
 
 ```
->>> [2.sqrt.-, 0, 2.sqrt].arcCsc
+>>> [2.0.sqrt.- 0.0 2.0.sqrt].arcCsc
 [-1/4.pi Infinity 1/4.pi]
 ```
 
@@ -69,7 +69,7 @@ Relation to `arcSin`:
 ```
 >>> let z = 1.65;
 >>> z.arcCsc
-(1 / z).arcSin
+(1.0 / z).arcSin
 ```
 
 Plot over a subset of the reals:

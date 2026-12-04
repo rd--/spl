@@ -324,7 +324,7 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 	floatString { :self :radix |
 		radix.isIntegerValuedNumber.if {
 			let answer = self.uncheckedFloatString(radix);
-			self.isSmallInteger.ifTrue {
+			self.isIeeeInteger.ifTrue {
 				answer := answer ++ '.0'
 			};
 			answer

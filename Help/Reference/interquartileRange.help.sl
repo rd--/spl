@@ -21,8 +21,8 @@ Exact input yields exact output:
 At `Float`:
 
 ```
->>> [1.pi 1.e 2].interquartileRange
-(3 / 4 * (-2 + 1.pi))
+>>> [1.0.pi 1.0.e 2.0].interquartileRange
+3.0 / 4.0 * (-2.0 + 1.0.pi)
 ```
 
 Compute results using other parametrizations:
@@ -34,7 +34,7 @@ Compute results using other parametrizations:
 
 >>> [-1 5 10 4 25 2 1]
 >>> .interquartileRange([0 0; 1 0])
-9
+9/1
 ```
 
 * * *

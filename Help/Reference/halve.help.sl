@@ -7,11 +7,11 @@ Answer the number _x_ divided by two.
 At `Float`:
 
 ```
->>> 4.halve
-2
+>>> 4.0.halve
+2.0
 
->>> -2.halve
--1
+>>> -2.0.halve
+-1.0
 
 >>> 6.4.halve
 3.2

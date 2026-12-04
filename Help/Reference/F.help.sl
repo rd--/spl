@@ -9,7 +9,7 @@ little used,
 literal syntax for floating point numbers.
 
 ```
->>> 3.F
+>>> 3/1.F
 3.0
 
 >>> 3L.F

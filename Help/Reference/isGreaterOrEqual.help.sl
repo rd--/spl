@@ -8,7 +8,7 @@ The operator form is `>=`.
 At `Float`:
 
 ```
->>> 1.pi >= 1.e
+>>> 1.0.pi >= 1.0.e
 true
 
 >>> 1.pi >= 1.pi

@@ -7,7 +7,7 @@ Answer `true` if the point _p_ is at the origin.
 At `Float`, the real number line:
 
 ```
->>> 0.isOrigin
+>>> 0.0.isOrigin
 true
 ```
 

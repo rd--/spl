@@ -137,7 +137,7 @@ let n = 256;
 
 * * *
 
-See also: Interval, Range, --, discretize, linspace
+See also: Interval, Range, --, discretize, linSpace
 
 Guides: Coordinate System Functions, Interpolation Functions, List Functions
 

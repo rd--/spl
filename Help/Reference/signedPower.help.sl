@@ -66,7 +66,7 @@ and will not report integer overflow:
 >>> 2L ^ 59L
 576460752303423488L
 
->>> 2 ^* 59
+>>> 2.0 ^* 59.0
 576460752303423500.0
 
 >>> Float(2L ^ 59L)

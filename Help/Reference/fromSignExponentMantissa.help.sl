@@ -7,10 +7,10 @@ The components are, in sequence, _sign_, _exponent_ and _mantissa_.
 The reconstruction is _(-1 ^ sign) * (2 ^ exponent) * mantissa_.
 
 ```
->>> [0 -4 1.968].fromSignExponentMantissa
+>>> [0L -4L 1.968].fromSignExponentMantissa
 0.123
 
->>> (-1 ^ 0) * (2 ^ -4) * 1.968
+>>> (-1L ^ 0L) * (2L ^ -4L) * 1.968
 0.123
 ```
 

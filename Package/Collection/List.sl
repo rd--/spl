@@ -430,13 +430,16 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 
 +@Number {
 
-	linspace { :x1 :x2 :n |
-		let step = (x2 - x1) / (n - 1);
-		{ :x | x + step }.nestList(x1, n - 1)
+	linSpace { :x1 :x2 :n |
+		let m = n - 1L;
+		let step = (x2 - x1) / m;
+		{ :x |
+			x + step
+		}.nestList(x1, m)
 	}
 
-	logspace { :a :b :n |
-		10 ^ a.linspace(b, n)
+	logSpace { :a :b :n |
+		10.0 ^ a.linSpace(b, n)
 	}
 
 }

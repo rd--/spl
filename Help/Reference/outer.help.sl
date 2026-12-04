@@ -151,9 +151,9 @@ Outer product of a three-vector and a two-square matrix:
 Make a grid of complex numbers:
 
 ```
->>> let o = [5].ones;
->>> let r = *.outer(o, linspace(-2, 2, 5));
->>> let i = *.outer(linspace(2, -2, 5).I, o);
+>>> let o = [5L].ones;
+>>> let r = *.outer(o, linSpace(-2.0, 2.0, 5L));
+>>> let i = *.outer(linSpace(2.0, -2.0, 5L).I, o);
 >>> r + i
 [
 	-2J2  -1J2  0J2  1J2  2J2;

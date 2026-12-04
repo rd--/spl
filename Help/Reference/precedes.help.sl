@@ -9,7 +9,7 @@ else `false`.
 At `Float`:
 
 ```
->>> 1.precedes(3)
+>>> 1.0.precedes(3.0)
 true
 ```
 

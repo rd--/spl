@@ -6,14 +6,14 @@ At `Float`,
 answer a `Quantity` value:
 
 ```
->>> 90.degrees
+>>> 90.0.degrees
 Quantity(1/2.pi, 'radians')
 ```
 
 Threads over lists:
 
 ```
->>> [30 60 120].degrees
+>>> [30.0 60.0 120.0].degrees
 [1/6 1/3 2/3].pi.radians
 ```
 

@@ -22,7 +22,9 @@ select between the left and right boundaries at random:
 
 ```
 >>> system.seedRandom(83014);
->>> { (0.0 -- 1.pi).randomElement } ! [3 3]
+>>> {
+>>> 	(0.0 -- 1.0.pi).randomElement
+>>> } ! [3 3]
 [
 	1.79715 1.06430 0.23637;
 	1.53715 1.10037 2.02229;
@@ -31,7 +33,9 @@ select between the left and right boundaries at random:
 
 >>> let i = 1.0 -- 5.0;
 >>> system.seedRandom(69197);
->>> { i.randomElement } ! [3 3]
+>>> {
+>>> 	i.randomElement
+>>> } ! [3 3]
 [
 	1.8204 2.7704 2.1866;
 	1.3028 4.5151 4.1276;

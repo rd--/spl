@@ -5,27 +5,27 @@
 At `Float` answer a `Quantity` value:
 
 ```
->>> 2.days
-Quantity(172800, 'second')
+>>> 2.0.days
+Quantity(172800.0, 'second')
 
->>> 5.days
-7200.minutes
+>>> 5.0.days
+7200.0.minutes
 
->>> 3.days
-(3 * 24).hours
+>>> 3.0.days
+(3.0 * 24.0).hours
 
->>> 21.days
-3.weeks
+>>> 21.0.days
+3.0.weeks
 ```
 
 At `Quantity`,
 use `inDays` to answer the number of days:
 
 ```
->>> 3.weeks.inDays
-21
+>>> 3.0.weeks.inDays
+21.0
 
->>> 12.hours.inDays
+>>> 12.0.hours.inDays
 0.5
 ```
 

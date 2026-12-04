@@ -7,11 +7,11 @@ Answer the number _x_ multiplied by two.
 At `Float`:
 
 ```
->>> 2.double
-4
+>>> 2.0.double
+4.0
 
->>> -1.double
--2
+>>> -1.0.double
+-2.0
 
 >>> 3.2.double
 6.4

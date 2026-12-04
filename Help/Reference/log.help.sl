@@ -10,7 +10,7 @@ sometimes written _ln_.
 At `Float`:
 
 ```
->>> 1000.log
+>>> 1000.0.log
 6.90776
 
 >>> 1.5.log
@@ -19,20 +19,20 @@ At `Float`:
 >>> 2.71828.log
 1
 
->>> 1.e.log
+>>> 1.0.e.log
 1
 
->>> 2.log
+>>> 2.0.log
 0.693147
 ```
 
 At `zero` and `one`:
 
 ```
->>> 0.log
+>>> 0.0.log
 -Infinity
 
->>> 1.log
+>>> 1.0.log
 0
 ```
 

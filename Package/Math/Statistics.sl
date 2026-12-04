@@ -109,15 +109,15 @@
 	}
 
 	moment { :self :r |
-		(1 / self.size) * (self ^ r).sum
+		(1L / self.size) * (self ^ r).sum
 	}
 
 	percentile { :self :p :o |
-		self.quantile(p / 100, o)
+		self.quantile(p / 100L, o)
 	}
 
 	percentile { :self :p |
-		self.percentile(p, [0 1; 0 1])
+		self.percentile(p, [0L 1L; 0L 1L])
 	}
 
 	quantile { :self :p :o |
@@ -135,15 +135,15 @@
 	}
 
 	quantile { :self :p |
-		self.quantile(p, [0 0; 1 0])
+		self.quantile(p, [0L 0L; 1L 0L])
 	}
 
 	quartiles { :self :o |
-		self.quantile([1 2 3] / 4, o)
+		self.quantile([1L 2L 3L] / 4L, o)
 	}
 
 	quartiles { :self |
-		self.quartiles([0.5 0; 0 1])
+		self.quartiles([1/2 0L; 0L 1L])
 	}
 
 	rootMeanSquare { :self |

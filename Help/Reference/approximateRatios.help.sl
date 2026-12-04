@@ -6,7 +6,7 @@ At `CentsTuning`,
 answer a list of `Float` values (c.f. `rationalize`):
 
 ```
->>> 12.equalTemperamentTuning
+>>> 12L.equalTemperamentTuning
 >>> .approximateRatios
 [
 	1.0000 1.0595 1.1225 1.1892

@@ -3,16 +3,22 @@
 - _isIeeeInteger(x)_
 
 Answer `true` if the `Float` _x_ is an integer,
-though it would answer `false` to `isInteger`.
+even if it would answer `false` to `isSmallInteger` and `isInteger`.
 
 ```
->>> Float(2L ^ 54L)
+>>> 23.0.isIeeeInteger
+true
+
+>>> (2.0 ^ 54.0)
 >>> .isIeeeInteger
 true
 
->>> Float(2L ^ 54L)
->>> .isInteger
+>>> (2.0 ^ 54.0)
+>>> .isSmallInteger
 false
+
+>>> (2.0 ^ 54.0)
+>>> .isInteger
 ```
 
 * * *

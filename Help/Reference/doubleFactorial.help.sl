@@ -55,14 +55,13 @@ Value at `zero`:
 1
 ```
 
-At `Integer` answers `normal` integer,
-at `Float` may answer `Integer`:
+At `Integer` and `Float` answers `Integer`:
 
 ```
 >>> 27L.doubleFactorial
 213458046676875
 
->>> 43.doubleFactorial
+>>> 43.0.doubleFactorial
 563862029680583509947946875L
 ```
 

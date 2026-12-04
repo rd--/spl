@@ -10,7 +10,7 @@ Where `degree` scales _x_ to lie in _(0,2π)_,
 At `Float`:
 
 ```
->>> 60.unitDegree
+>>> 60.0.unitDegree
 1/6
 
 >>> 360.unitDegree

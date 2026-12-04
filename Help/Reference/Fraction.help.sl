@@ -136,7 +136,7 @@ integers, however, are not fractions:
 A `Fraction` can be derived from a `Float` using `rationalize`:
 
 ```
->>> 1.pi.rationalize
+>>> 1.0.pi.rationalize
 355/113
 
 >>> 6.75.rationalize
@@ -156,11 +156,17 @@ A `Fraction` can be derived from a `Float` using `rationalize`:
 A tolerance may be specified:
 
 ```
->>> 1.pi.rationalize(0.01)
+>>> 1.0.pi
+>>> .rationalize(0.01)
 22/7
 
->>> 2.sqrt.exp.rationalize(0.0001)
+>>> 2.0.sqrt.exp
+>>> .rationalize(0.0001)
 218/53
+
+>>> 702.0.centsToRatio
+>>> .rationalize(0.0001)
+3/2
 ```
 
 Threads over lists:

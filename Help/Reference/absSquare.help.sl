@@ -4,13 +4,20 @@
 
 Answer the square of the absolute value of the number _x_.
 
+At `Integer`:
+
+```
+>>> -3L.absSquare
+9L
+```
+
 At `Float`:
 
 ```
->>> -3.absSquare
+>>> -3.0.absSquare
 9
 
->>> -3.abs.square
+>>> -3.0.abs.square
 9
 ```
 

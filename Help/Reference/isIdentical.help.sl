@@ -49,7 +49,7 @@ and therefore identical to,
 zero:
 
 ```
->>> -0 == 0
+>>> -0.0 == 0.0
 true
 ```
 

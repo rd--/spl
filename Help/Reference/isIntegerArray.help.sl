@@ -44,7 +44,7 @@ false
 Element type of `Float`:
 
 ```
->>> [1 2].isIntegerArray
+>>> [1.0 2.0].isIntegerArray
 true
 ```
 

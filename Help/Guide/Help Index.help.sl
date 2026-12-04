@@ -2752,7 +2752,7 @@ Reference (a-z):
 - `linLin`
 - `linPan2`
 - `linRand`
-- `linspace`
+- `linSpace`
 - `linXFade2`
 - `liouvilleLambda`
 - `lissajousCurve`

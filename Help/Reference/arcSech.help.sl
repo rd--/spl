@@ -10,7 +10,7 @@ Answers the inverse hyperbolic secant of the complex number _z_.
 >>> 0.5.arcSech
 1.31696
 
->>> (1 / 3).arcSech
+>>> (1.0 / 3.0).arcSech
 1.76275
 ```
 

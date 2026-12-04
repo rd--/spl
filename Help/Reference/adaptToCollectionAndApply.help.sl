@@ -8,14 +8,14 @@ and then apply the function _f_ with itself as the second parameter.
 At `Float`, adapting to `List`:
 
 ```
->>> 4.adaptToCollectionAndApply(
->>> 	[1 2 3],
+>>> 4.0.adaptToCollectionAndApply(
+>>> 	[1.0 2.0 3.0],
 >>> 	-
 >>> )
-[-3 -2 -1]
+[-3.0 -2.0 -1.0]
 
->>> [1 2 3] - 4
-[-3 -2 -1]
+>>> [1.0 2.0 3.0] - 4.0
+[-3.0 -2.0 -1.0]
 ```
 
 At `List`, adapting to `Range`:

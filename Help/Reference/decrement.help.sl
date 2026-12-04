@@ -7,11 +7,11 @@ Answer _x_ minus `one`.
 At `Float`:
 
 ```
->>> -5.decrement
--6
+>>> -5.0.decrement
+-6.0
 
->>> 0.decrement
--1
+>>> 0.0.decrement
+-1.0
 ```
 
 At `Complex`:

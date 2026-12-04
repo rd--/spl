@@ -30,8 +30,8 @@ At `Fraction`:
 At `Float`:
 
 ```
->>> let u = 1:10.square.differences;
->>> let v = 1 / 1:20;
+>>> let u = [1.0 .. 10.0].square.differences;
+>>> let v = 1.0 / [1.0 .. 20.0];
 >>> u.listCorrelate(v)
 [
 	20.829 16.071 13.440 11.651 10.322

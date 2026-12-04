@@ -6,8 +6,8 @@ Answer a `Float` representing the size of the interval _c_ cents as a ratio.
 There are 1200 cents in an octave.
 
 ```
->>> 1200.centsToRatio
-2
+>>> 1200.0.centsToRatio
+2.0
 
 >>> 386.3.centsToRatio
 1.25
@@ -16,28 +16,28 @@ There are 1200 cents in an octave.
 >>> .rationalize
 5/4
 
->>> 400.centsToRatio
-2 ^ 1/3
+>>> 400.0.centsToRatio
+2.0 ^ 1/3
 
 >>> 21.5.centsToRatio
 >>> .rationalize
 81/80
 
->>> 702.centsToRatio
+>>> 702.0.centsToRatio
 3/2
 
->>> 2 ^ (702 / 1200)
+>>> 2.0 ^ (702.0 / 1200.0)
 3/2
 ```
 
 The ratio of one cent:
 
 ```
->>> 1.centsToRatio
-2.nthRoot(1200)
+>>> 1.0.centsToRatio
+2.0.nthRoot(1200.0)
 
->>> 1.centsToRatio ^ 1200
-2
+>>> 1.0.centsToRatio ^ 1200.0
+2.0
 ```
 
 Threads over lists:

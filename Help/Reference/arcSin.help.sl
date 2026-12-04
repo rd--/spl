@@ -8,7 +8,7 @@ The arc sine is the inverse sine function.
 `Float` arguments:
 
 ```
->>> 1.arcSin
+>>> 1.0.arcSin
 0.5.pi
 
 >>> 0.4.arcSin
