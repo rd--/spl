@@ -6,7 +6,7 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 		self
 	}
 
-	[SmallInteger, normalInteger] { :self |
+	SmallInteger { :self |
 		self.isSmallInteger.if {
 			self
 		} {

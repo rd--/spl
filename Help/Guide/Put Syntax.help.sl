@@ -8,13 +8,13 @@ Rewrite rule:
 
 ```
 >> 'c[i] := x'.splSimplify
-put!(c, i, x)
+putInPlace(c, i, x)
 
 >> 'c[i][j] := x'.splSimplify
-put!(at(c, i), j, x)
+putInPlace(at(c, i), j, x)
 
 >> 'c[i][j][k] := x'.splSimplify
-put!(at(at(c, i), j), k, x)
+putInPlace(at(at(c, i), j), k, x)
 ```
 
 At `List`:

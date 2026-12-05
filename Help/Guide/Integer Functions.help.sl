@@ -18,10 +18,6 @@ Combinatorial Functions:
 
 - `Combinatorial Functions`: Guide
 
-Converting:
-
-- `normalInteger`
-
 Division-Related Functions:
 
 - `divisible`

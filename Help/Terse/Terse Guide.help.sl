@@ -319,7 +319,7 @@ let a = []; let b = BitSet(64); let c = [1, 3, 9, 27]; b.addAll!(c); b.positions
 let b = BitSet([1, 7], 8); let c = b.copy; c.add!(3); b != c & { c = BitSet([1, 3, 7], 8) } /* copy bitset */
 BitSet([1, 3, 9], 10).bitAt(3) = 1 /* bitAt is equal to at */
 BitSet(64).with { :b | b.setBitAt(3); b.bitAt(3) = 1 } /* setBitAt is equal to add */
-BitSet([1, 3, 9], 10).with { :b | b.clearBitAt(3); b.List = [1, 9] } /* clearBitAt is equal to remove */
+BitSet([1, 3, 9], 10).with { :b | b.clearBitAt(3); b.positionVector = [1, 9] } /* clearBitAt is equal to remove */
 ```
 
 ## Bitwise Manipulation
@@ -2400,14 +2400,14 @@ let d = 2.seconds; let c = d.copy; d !== c & { d = c } /* copy quantity */
 ## RandomNumberGenerator -- trait and system random number generator
 ```
 system.includesPackage('RandomNumberGenerator') /* package */
-let r = Sfc32(); r.randomSmallInteger([1 9], []).isInteger /* random integer between 1 and 9 inclusive */
-system.randomSmallInteger([1 9], []).isInteger /* random integers (1 to self) */
+let r = Sfc32(); r.randomSmallInteger([1 9], []).isSmallInteger /* random integer between 1 and 9 inclusive */
+system.randomSmallInteger([1 9], []).isSmallInteger /* random integers (1 to self) */
 let s = IdentitySet(); 729.timesRepeat { s.include!(1:9.randomElement) }; s.minMax = [1, 9] /* check distribution */
 let s = IdentitySet(); 729.timesRepeat { s.include!(1:9.randomElement) }; s = 1:9.IdentitySet /* check distribution */
 let s = IdentitySet(); 729.timesRepeat { s.include!(system.randomSmallInteger([-3 3], [])) }; s = -3:3.IdentitySet /* check distribution */
 system.randomReal([0 9], []).isNumber /* random floating point number (0 to self) */
 let s = IdentitySet(); 729.timesRepeat { s.include!(system.randomReal([0 9], []).round) }; s.minMax = [0, 9] /* check distribution */
-system.randomSmallInteger([3 9], []).isInteger /* random integer in range */
+system.randomSmallInteger([3 9], []).isSmallInteger /* random integer in range */
 system.randomReal([3 9], []).isNumber /* random float in range */
 let b = Multiset([], ==); 5000.timesRepeat { b.add!(1:5.randomElement) }; b.valuesAndCounts.values.allSatisfy { :each | (each / 5000 * 5 - 1).abs < 0.1}
 { [].randomElement = nil }.hasError /* random element of empty collection (nil if unsafe indexing is allowed) */
@@ -3786,7 +3786,7 @@ system.allMethods.collect { :each | each.signature }.includes('@Do>>do/2') = tru
 '@Do>>do/2'.parseMethodSignature = ['@Do', 'do/2']
 system.methodLookupAtType('collect', 2, 'List').isMethod = true
 let m = system.methodLookupAtType('plusSign', 2, 'Float'); m.operatorTokenOrQualifiedName = '+'
-system.methodImplementations('sum').collect { :each | each.origin.name }.includes('@Collection') = true
+system.methodImplementations('sum').collect { :each | each.origin.name }.includes('@Do') = true
 system.methodSignatures('addInPlace').includes('@Dictionary>>addInPlace/2') = true
 '@Do>>sum/1'.parseMethodSignature = ['@Do', 'sum/1']
 system.methodLookupAtSignature('@Do>>sum/1').isMethod = true
@@ -3829,8 +3829,8 @@ let [t, r] = { system.absoluteTime }.repeatedTiming(0.01); t < 0.00001 & { r > 1
 system.traitDictionary.isDictionary = true
 system.traitDictionary.includesIndex('@Collection') = true
 system.traitTypes('@Collection').includes('List') = true
-system.methodTraits('sum/1').includesAll(['@Collection', '@Do']) = true
-system.methodTraits('sum/1') = ['@ArithmeticProgression', '@Do', '@Collection']
+system.methodTraits('sum/1').includesAll(['@ArithmeticProgression', '@Do']) = true
+system.methodTraits('sum/1') = ['@ArithmeticProgression', '@Do']
 system.traitTypes('@Object').includes('Float') = true
 system.traitLookup('@Object').methodDictionary.includesIndex('respondsTo/2') = true
 system.traitLookup('@Collection').isTrait = true

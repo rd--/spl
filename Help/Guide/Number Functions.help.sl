@@ -19,7 +19,6 @@ Types:
 Converting:
 
 - `boole`
-- `normalInteger`
 - `rationalize`
 
 Predicates:

@@ -3117,7 +3117,6 @@ Reference (a-z):
 - `norm`
 - `normalArray`
 - `normalFraction`
-- `normalInteger`
 - `normalize`
 - `normalizedSquaredEuclideanDistance`
 - `normalizer`

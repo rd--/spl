@@ -8,12 +8,20 @@ The `Float` type,
 an IEEE 754 64-bit double-precision floating-point number,
 allows for correct implementation of signed 53-bit small integer math.
 
+The literal syntax for writing `Integer` values:
+
+```
+>>> let x = 23L;
+>>> (x.isInteger, x.isFloat)
+(true, false)
+```
+
 The literal syntax for writing integer valued `Float` values:
 
 ```
 >>> let x = 23.0;
->>> (x.isFloat, x.isSmallInteger)
-(true, true)
+>>> (x.isFloat, x.isInteger, x.isSmallInteger)
+(true, false, true)
 ```
 
 The syntax performs bounds checking,

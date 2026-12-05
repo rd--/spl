@@ -681,10 +681,6 @@
 		self.collect(nimSquareRoot/1)
 	}
 
-	normalInteger { :self |
-		self.collect(normalInteger/1)
-	}
-
 	numerator { :self |
 		self.collect(numerator/1)
 	}

@@ -426,7 +426,7 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 		self * -1L
 	}
 
-	normalInteger { :self |
+	demoteInteger { :self |
 		self.isSmallIntegerValuedNumber.if {
 			Float(self)
 		} {

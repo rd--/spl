@@ -402,10 +402,6 @@ Fraction : [Object, Store, Copy, Equal, Compare, Number, ImplicitFloat, Implicit
 		self.copy.normalize
 	}
 
-	normalInteger { :self |
-		Integer(self).normalInteger
-	}
-
 	normalize { :self |
 		self.denominator.isZero.if {
 			self.error('Fraction>>normalize: zeroDenominatorError')

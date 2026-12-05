@@ -183,10 +183,6 @@ Decimal : [Object, Store, Equal, Compare, Number] {
 		)
 	}
 
-	normalInteger { :self |
-		Integer(self).normalInteger
-	}
-
 	numerator { :self |
 		self.decimalFraction.numerator
 	}

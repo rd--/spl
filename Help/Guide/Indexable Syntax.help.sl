@@ -18,7 +18,7 @@ The second rule, `Put Syntax`, provides the usual indexing notation for writing 
 
 ```
 >> 'c[i] := x'.splSimplify
-put!(c, i, x)
+putInPlace(c, i, x)
 ```
 
 There are two further experimental syntaxes:
