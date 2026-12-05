@@ -8,25 +8,25 @@ if the key is not present the default answer _m_ is given.
 Look up the value associated with the key:
 
 ```
->>> (a: 1, b: 2).lookup('a', nil)
-1
+>>> (a: 1.0, b: 2.0).lookup('a', nil)
+1.0
 ```
 
 When a key is not found, answer the `value` of the default answer _m_:
 
 ```
->>> (a: 1, b: 2).lookup('c', nil)
+>>> (a: 1.0, b: 2.0).lookup('c', nil)
 nil
 
->>> (a: 1, b: 2).lookup('c', 0)
-0
+>>> (a: 1.0, b: 2.0).lookup('c', 0.0)
+0.0
 ```
 
 Look up multiple keys at once:
 
 ```
->>> (a: 1, b: 2).lookup(['a' 'b' 'c'], nil)
-[1 2 nil]
+>>> (a: 1.0, b: 2.0).lookup(['a' 'b' 'c'], nil)
+[1.0 2.0 nil]
 ```
 
 Threads over lists of dictionaries:

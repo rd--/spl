@@ -10,11 +10,11 @@ answer 1 if _x_ succeeds _y_.
 At `Float`:
 
 ```
->>> (compare(1, 2), 1 < 2)
-(-1, true)
+>>> (compare(1.0, 2.0), 1.0 < 2.0)
+(-1L, true)
 
->>> (compare(1.e, 1.pi), 1.e < 1.pi)
-(-1, true)
+>>> (compare(1.0.e, 1.0.pi), 1.0.e < 1.0.pi)
+(-1L, true)
 ```
 
 At `Fraction`:

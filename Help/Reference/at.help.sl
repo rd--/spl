@@ -14,7 +14,7 @@ are indexable,
 the indices being the ordinal numbers from `one` up to the size of the collection:
 
 ```
->>> ['x' 'y'].at(1)
+>>> ['x' 'y'].at(1.0)
 'x'
 
 >>> ['x' 'y'].at(2L)
@@ -25,7 +25,7 @@ Invalid indices signal an `error`:
 
 ```
 >>> {
->>> 	['x' 'y'].at(3)
+>>> 	['x' 'y'].at(3.0)
 >>> }.hasError
 true
 ```
@@ -33,7 +33,7 @@ true
 At `Range`:
 
 ```
->>> 3L:19L.at(15)
+>>> 3L:19L.at(15.0)
 17L
 
 >>> 3L + (1L * (15L - 1L))
@@ -61,11 +61,26 @@ At `Record`:
 At `Map`:
 
 ```
->>> Map['x' -> 1, 'y' -> 2].at('x')
-1
+>>> Map['x' -> 1.0, 'y' -> 2.0].at('x')
+1.0
+```
 
->>> Map[1 -> 'x', 2 -> 'y'].at(1)
+At `Map`,
+note that `Float` and `Integer` values are distinct keys:
+
+>>> Map[1.0 -> 'x', 2.0 -> 'y'].at(1.0)
 'x'
+
+>>> Map[1L -> 'x', 2L -> 'y'].at(1L)
+'x'
+
+>>> Map[1.0 -> 'x', 2.0 -> 'y']
+>>> .atIfAbsent(1L) { nil }
+nil
+
+>>> Map[1L -> 'x', 2L -> 'y']
+>>> .atIfAbsent(1.0) { nil }
+nil
 ```
 
 A non-existing key signals an `error`:

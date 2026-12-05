@@ -154,7 +154,7 @@
 
 	uncheckedAt { :self :index |
 		<primitive:
-		return _self[sl.toFloat(_index) - 1];
+		return _self[sl.toFloat(_index) - 1.0];
 		>
 	}
 
@@ -167,14 +167,14 @@
 
 	uncheckedPut! { :self :index :value |
 		<primitive:
-		_self[sl.toFloat(_index) - 1] = _value;
+		_self[sl.toFloat(_index) - 1.0] = _value;
 		>
 		value
 	}
 
 	uncheckedRemoveAt { :self :index |
 		<primitive:
-		return _self.splice(sl.toFloat(_index) - 1, 1)[0];
+		return _self.splice(sl.toFloat(_index) - 1.0, 1.0)[0.0];
 		>
 	}
 

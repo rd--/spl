@@ -9,32 +9,32 @@ however the behaviour is undefined.
 Lookup and existing index:
 
 ```
->>> [1 3 5 7 9]
->>> .uncheckedAt(3)
-5
+>>> [1.0 3.0 5.0 7.0 9.0]
+>>> .uncheckedAt(3.0)
+5.0
 
->>> (x: 1, y: 2, z: 3)
+>>> (x: 1.0, y: 2.0, z: 3.0)
 >>> .uncheckedAt('x')
-1
+1.0
 
->>> Map[1 -> 'x', 2 -> 'y', 3 -> 'z']
->>> .uncheckedAt(3)
+>>> Map[1.0 -> 'x', 2.0 -> 'y', 3.0 -> 'z']
+>>> .uncheckedAt(3.0)
 'z'
 ```
 
 Out of bounds indices answer `nil`:
 
 ```
->>> [1 3 5 7 9]
->>> .uncheckedAt(13)
+>>> [1.0 3.0 5.0 7.0 9.0]
+>>> .uncheckedAt(13.0)
 nil
 
->>> (x: 1, y: 2, z: 3)
+>>> (x: 1.0, y: 2.0, z: 3.0)
 >>> .uncheckedAt('u')
 nil
 
->>> Map[1 -> 'x', 2 -> 'y', 3 -> 'z']
->>> .uncheckedAt(0)
+>>> Map[1.0 -> 'x', 2.0 -> 'y', 3.0 -> 'z']
+>>> .uncheckedAt(0.0)
 nil
 ```
 
@@ -42,7 +42,7 @@ At `List`,
 non-integer numeric indices answer `nil`:
 
 ```
->>> [1 .. 9].uncheckedAt(1.pi)
+>>> [1.0 .. 9.0].uncheckedAt(1.0.pi)
 nil
 ```
 
@@ -51,7 +51,7 @@ non-numeric indices signal errors:
 
 ```
 >>> {
->>> 	[1 .. 9].uncheckedAt('x')
+>>> 	[1.0 .. 9.0].uncheckedAt('x')
 >>> }.hasError
 true
 ```

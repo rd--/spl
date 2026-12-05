@@ -23,11 +23,13 @@ At `Integer`:
 [3L 1L]
 ```
 
-At `Float`:
+Not implemented at `Float`:
 
 ```
->>> 3.numeratorDenominator
-[3L 1L]
+>>> {
+>>> 	3.0.numeratorDenominator
+>>> }.hasError
+true
 ```
 
 * * *

@@ -11,11 +11,11 @@ The answer is given in radians:
 At `Float`:
 
 ```
->>> -1.arg
-1.pi
+>>> -1.0.arg
+1.0.pi
 
->>> -123.arg
-1.pi
+>>> -123.0.arg
+1.0.pi
 
 >> NaN.arg
 NaN

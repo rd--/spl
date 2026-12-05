@@ -6,25 +6,25 @@ At `Float`,
 answer a `Quantity` value holding _t_ seconds:
 
 ```
->>> 3.seconds
-Quantity(3, 'second')
+>>> 3.0.seconds
+Quantity(3.0, 'second')
 
->>> 180.seconds
-3.minutes
+>>> 180.0.seconds
+3.0.minutes
 ```
 
 At `Quantity`,
 use `inSeconds` to answer the number of seconds:
 
 ```
->>> 3.hours.inSeconds
-10800
+>>> 3.0.hours.inSeconds
+10800.0
 
->>> 3.minutes.inSeconds
-180
+>>> 3.0.minutes.inSeconds
+180.0
 
 >>> 365.25.days.inSeconds
-31557600
+31557600.0
 ```
 
 * * *

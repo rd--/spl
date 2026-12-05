@@ -24,7 +24,7 @@ At `Float`,
 it is an error if the value is not an integer:
 
 ```
->>> 2.numerator
+>>> 2.0.numerator
 2L
 
 >>> {

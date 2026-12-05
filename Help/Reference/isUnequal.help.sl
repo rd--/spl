@@ -10,7 +10,7 @@ The operator form is `!=`.
 At `Float`:
 
 ```
->>> 2 != 2.5
+>>> 2.0 != 2.5
 true
 ```
 

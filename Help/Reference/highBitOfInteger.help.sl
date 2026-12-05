@@ -8,7 +8,7 @@ or `zero` if _n_ is `zero`.
 At `Float`:
 
 ```
->>> (127 << 8).highBitOfInteger
+>>> (127.0 << 8.0).highBitOfInteger
 15L
 ```
 
@@ -22,6 +22,6 @@ At `Integer`:
 
 * * *
 
-See also: Binary, highBit
+See also: Binary, highBit, highBitOfPositiveInteger
 
 Guides: Bitwise Functions

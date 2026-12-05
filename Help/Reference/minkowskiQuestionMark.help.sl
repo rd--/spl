@@ -15,7 +15,7 @@ At a quadratic irrational number:
 At `Float`:
 
 ```
->>> (1 + 5.sqrt / 7)
+>>> (1.0 + 5.0.sqrt / 7.0)
 >>> .minkowskiQuestionMark
 11822865281537472L
 /
@@ -24,7 +24,7 @@ At `Float`:
 >>> 1.0.pi.minkowskiQuestionMark
 3.015624761581421
 
->>> (13.sqrt - 7 / 6)
+>>> (13.0.sqrt - 7.0 / 6.0)
 >>> .minkowskiQuestionMark
 -5/9
 ```
@@ -35,22 +35,22 @@ At `Fraction` answers a dyadic rational:
 >>> 7/11.minkowskiQuestionMark
 23/32
 
->>> (7 / 11).minkowskiQuestionMark
-23 / 32
+>>> (7.0 / 11.0).minkowskiQuestionMark
+23.0 / 32.0
 
 >>> 77913/12387.minkowskiQuestionMark
 >>> .isDyadicRational
 true
 ```
 
-At small integer:
+At integer `Float`:
 
 ```
 >>> 1.0.minkowskiQuestionMark
-1
+1.0
 
 >>> 2.0.minkowskiQuestionMark
-2
+2.0
 ```
 
 At `goldenRatio`:
@@ -58,11 +58,11 @@ At `goldenRatio`:
 ```
 >>> 1.0.goldenRatio
 >>> .minkowskiQuestionMark
-5/3
+5.0 / 3.0
 
 >>> (1.0.goldenRatio - 1.0)
 >>> .minkowskiQuestionMark
-2/3
+2.0 / 3.0
 ```
 
 Threads over lists:

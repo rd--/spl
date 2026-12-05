@@ -7,11 +7,11 @@ Answer _x_ plus `one`.
 At `Float`:
 
 ```
->>> -5.increment
--4
+>>> -5.0.increment
+-4.0
 
->>> 0.increment
-1
+>>> 0.0.increment
+1.0
 ```
 
 At `Complex`:

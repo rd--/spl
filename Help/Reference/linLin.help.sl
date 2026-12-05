@@ -60,18 +60,21 @@ sinOsc(f.lag(0.05), 0) * 0.1
 At `Float`:
 
 ```
->>> [0 0.5 1].collect { :each |
->>> 	each.linLin(0, 1, 3, 9)
+>>> [0.0 0.5 1.0].collect { :each |
+>>> 	each.linLin(0.0, 1.0, 3.0, 9.0)
 >>> }
-[3 6 9]
+[3.0 6.0 9.0]
 ```
 
 Invert a bipolar sine signal and scale to be unipolar:
 
 ~~~spl svg=A
-(0.0 -- 2.pi).functionPlot { :x |
-	x.sin.linLin(-1, 1, 1, 0)
-}
+(0.0 -- 2.0.pi).functionPlot(
+	[
+		{ :x | x.sin },
+		{ :x | x.sin.linLin(-1, 1, 1, 0) }
+	]
+)
 ~~~
 
 ![](Help/Image/linLin-A.svg)

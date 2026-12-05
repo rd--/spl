@@ -8,11 +8,11 @@ On a circle there are two distances between two points,
 the arcs traversed clockwise and counterclockwise.
 The modular distance is the least of the two arcs.
 
-At `Float`:
+At `Integer`:
 
 ```
->>> modularDistance(11, 2, 12)
-3
+>>> modularDistance(11L, 2L, 12L)
+3L
 
 >>> (11 - 2) % 12
 9

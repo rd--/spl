@@ -66,11 +66,11 @@ At `Float`:
 
 ```
 >>> 3.01507
->>> .decimalStringToScale(5)
+>>> .decimalStringToScale(5L)
 '3.01507'
 
 >>> 3.1416
->>> .decimalStringToScale(4)
+>>> .decimalStringToScale(4L)
 '3.1416'
 ```
 

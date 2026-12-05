@@ -5,28 +5,28 @@
 At `Float` answer a `Quantity` value:
 
 ```
->>> 3.hours
-Quantity(3 * 60 * 60, 'second')
+>>> 3.0.hours
+Quantity(3.0 * 60.0 * 60.0, 'second')
 
->>> 3.hours
-180.minutes
+>>> 3.0.hours
+180.0.minutes
 ```
 
 At `Quantity`,
 use `inHours` to answer the number of hours:
 
 ```
->>> (3 * 60 * 60).seconds.inHours
-3
+>>> (3.0 * 60.0 * 60.0).seconds.inHours
+3.0
 
->>> 180.minutes.inHours
-3
+>>> 180.0.minutes.inHours
+3.0
 
->>> 45.minutes.inHours
+>>> 45.0.minutes.inHours
 0.75
 
->>> 3.days.inHours
-72
+>>> 3.0.days.inHours
+72.0
 ```
 
 * * *

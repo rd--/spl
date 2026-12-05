@@ -11,7 +11,7 @@ Floating point literal:
 true
 ```
 
-Integer literals define `Float` values:
+Integral floating point literals:
 
 ```
 >>> 23.0.isFloat

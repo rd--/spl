@@ -9,11 +9,11 @@ Unlike `I` _i_ is also implemented at `Complex`.
 At `Float`:
 
 ```
->>> 3.i
-3I
+>>> 3.0.i
+3.0I
 
->>> 3 * 1I
-3I
+>>> 3.0 * 1.0I
+3.0I
 ```
 
 At `Fraction`:

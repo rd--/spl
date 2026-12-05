@@ -9,10 +9,10 @@ approximately equal to _0.01745_.
 At `Float`:
 
 ```
->>> 1.degree
+>>> 1.0.degree
 1/180.pi
 
->>> 360.degree
+>>> 360.0.degree
 2.pi
 ```
 

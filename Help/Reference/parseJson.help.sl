@@ -24,7 +24,7 @@ Parse `Float`:
 
 ```
 >>> ['3.141' '23'].collect(parseJson/1)
-[3.141 23]
+[3.141 23.0]
 ```
 
 Parse `String`:

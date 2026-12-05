@@ -7,44 +7,44 @@ Answer the real-valued _n_-th root of _x_.
 At `Float`:
 
 ```
->>> -32.nthRoot(5)
--2
+>>> -32.0.nthRoot(5.0)
+-2.0
 
->>> -2 ^ 5
--32
+>>> -2.0 ^ 5.0
+-32.0
 
->>> 5.nthRoot(3)
+>>> 5.0.nthRoot(3.0)
 1.70998
 
->>> 1.70998 ^ 3
-5
+>>> 1.70998 ^ 3.0
+5.0
 
->>> 2.nthRoot(8)
+>>> 2.0.nthRoot(8.0)
 1.09051
 
->>> 1.09051 ^ 8
-2
+>>> 1.09051 ^ 8.0
+2.0
 
->>> 3.nthRoot(3)
+>>> 3.0.nthRoot(3.0)
 1.44225
 
->>> 152.2756.nthRoot(2)
+>>> 152.2756.nthRoot(2.0)
 12.34
 
->>> 4192.nthRoot(3)
+>>> 4192.0.nthRoot(3.0)
 16.124
 
->>> (27.nthRoot(5) - 2.nthRoot(5)).nthRoot(3)
+>>> (27.0.nthRoot(5.0) - 2.0.nthRoot(5.0)).nthRoot(3.0)
 0.92228
 ```
 
 At `Integer`:
 
 ```
->>> 27L.nthRoot(3)
-3
+>>> 27L.nthRoot(3L)
+3.0
 
->>> 3L.nthRoot(3)
+>>> 3L.nthRoot(3L)
 1.44225
 ```
 

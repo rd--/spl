@@ -21,7 +21,7 @@ false
 At `Float`:
 
 ```
->>> 23.isFraction
+>>> 23.0.isFraction
 false
 
 >>> 3.141.isFraction
