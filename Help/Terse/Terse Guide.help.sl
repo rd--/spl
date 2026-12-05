@@ -3123,7 +3123,7 @@ let total = 0; 9.timesRepeat { total := total + system.nextRandomFloat }; total 
 13.isBetween(11, 14) = true /* is number between two numbers, inclusive */
 [1 .. 5].collect { :each | each.isBetween(2, 4) } = [false, true, true, true, false]
 1L:9L.randomElement.isInteger = true /* random number between 1 and 9 */
-system.randomSmallInteger([1 9], []).isInteger = true
+system.randomSmallInteger([1 9], []).isSmallInteger = true
 system.randomReal([0 9], []).isInteger = false /* possible it could be an integer, but very unlikely */
 system.randomReal([0 1.pi], []).isInteger = false
 [3.141.encodeJson, 23.0.encodeJson] = ['3.141', '23'] /* numbers have json encodings */
