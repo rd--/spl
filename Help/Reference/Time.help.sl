@@ -7,9 +7,14 @@ It is also a specialized constructor method for `Quantity` values.
 The base unit of time in the International System of Units (SI) is the second (_s_).
 
 ```
->>> let t = Time(1);
->>> (t.isTime, t.unit, t.magnitude)
-(true, 'second', 1)
+>>> let t = Time(1.0);
+>>> (
+>>> 	t.isTime,
+>>> 	t.isQuantity,
+>>> 	t.unit,
+>>> 	t.magnitude
+>>> )
+(true, true, 'second', 1.0)
 ```
 
 * * *

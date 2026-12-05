@@ -44,7 +44,7 @@ Parse code point and convert to a character:
 
 ```
 >>> Character(
->>> 	'03C0'.parseRadixInteger(16L)
+>>> 	'03C0'.parseInteger(16L)
 >>> )
 'π'
 ```

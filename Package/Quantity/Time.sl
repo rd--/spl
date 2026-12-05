@@ -72,9 +72,15 @@
 			let [h, m, s] = self.splitOn(':');
 			h := h.parseDecimalInteger;
 			m := m.parseDecimalInteger;
-			s := s.parseNumber;
-			(h < 24 | { m < 60 | { s < 60 } }).if {
-				Time((h * 60 * 60) + (m * 60) + s)
+			s := s.parseFloat;
+			(
+				h < 24L | {
+					m < 60L | {
+						s < 60L
+					}
+				}
+			).if {
+				Time((h * 60.0 * 60.0) + (m * 60.0) + s)
 			} {
 				elseClause()
 			}

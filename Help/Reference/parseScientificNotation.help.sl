@@ -11,13 +11,13 @@ With integer coefficient:
 
 ```
 >>> '3E4'.parseScientificNotation
-30000
+30000.0
 
 >>> '-3E4'.parseScientificNotation
--30000
+-30000.0
 
 >>> '+3E4'.parseScientificNotation
-30000
+30000.0
 
 >>> '3E-4'.parseScientificNotation
 0.0003
@@ -26,17 +26,17 @@ With integer coefficient:
 -0.0003
 
 >>> '+3E+4'.parseScientificNotation
-30000
+30000.0
 ```
 
 With fractional coefficient:
 
 ```
 >>> '3.141E4'.parseScientificNotation
-31410
+31410.0
 
 >>> '-3.141E4'.parseScientificNotation
--31410
+-31410.0
 
 >>> '3.141E-4'.parseScientificNotation
 0.0003141
@@ -59,6 +59,6 @@ true
 
 * * *
 
-See also: Float, parseScientificNotation
+See also: Float, isScientificNotationString, parseFloat
 
 Guides: Parsing Functions, Scientific Notation

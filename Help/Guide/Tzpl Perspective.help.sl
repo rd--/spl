@@ -674,35 +674,35 @@ indexOf=`indexOfSubstring`, lastIndexOf=`lastIndexOfSubstring`
 'value'
 ```
 
-parseInt=`parseSmallInteger`, parseFloat=`parseNumber`
+parseInt=`parseInteger`, `parseFloat`:
 
 ```
->>> parseSmallInteger('42', 10)
-42
+>>> parseInteger('42', 10)
+42L
 
->>> parseSmallInteger('-17', 10)
--17
+>>> parseInteger('-17', 10)
+-17L
 
->>> parseSmallInteger('12x', 10, { })
+>>> parseInteger('12x', 10, { })
 nil
 
->>> parseSmallInteger(' 12', 10, { })
+>>> parseInteger(' 12', 10, { })
 nil
 
->>> parseSmallInteger('ff', 16)
-255
+>>> parseInteger('ff', 16)
+255L
 
->>> parseSmallInteger('101', 2)
-5
+>>> parseInteger('101', 2)
+5L
 
->>> parseNumber('3.5')
+>>> parseFloat('3.5')
 3.5
 
->>> parseNumber('1e3')
-1000
+>>> parseFloat('1e3')
+1000.0
 
->>> parseNumber('nope', { 0 })
-0
+>>> parseFloat('nope', { 0.0 })
+0.0
 ```
 
 `codePoints`:

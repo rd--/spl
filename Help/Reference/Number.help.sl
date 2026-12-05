@@ -5,34 +5,41 @@
 `Number` is a `Trait` for numerical values:
 
 The `Number` function answers _x_ if it is a number, else error.
+
 In the `Number` case answer `identity`:
 
 ```
->>> Number(23)
-23
+>>> Number(23L)
+23L
 
->>> Number(1.pi)
-1.pi
+>>> Number(23.0)
+23.0
+
+>>> Number(1.0.pi)
+1.0.pi
 ```
 
 To convert a `Boolean` use `boole`:
 
 ```
 >>> false.boole
-0
+0L
 
 >>> true.boole
-1
+1L
 ```
 
-To convert a `String` use `parseNumber`:
+To convert a `String` use `parseFloat` or `parseInteger`:
 
 ```
->>> '23'.parseNumber
-23
+>>> '23'.parseFloat
+23.0
 
->>> '3.141'.parseNumber
+>>> '3.141'.parseFloat
 3.141
+
+>>> '23'.parseInteger
+23L
 ```
 
 Threads over lists:

@@ -21,9 +21,9 @@ Reserved words and numeric literals are represented by their values:
 >> .splParseExpression
 (𝒫 (𝓛 false nil true (𝓛)))
 
->> '[3.141 23.0 23L]'
+>> '[3.141 23.0 23L 23]'
 >> .splParseExpression
-(𝒫 (𝓛 3.141 23 23))
+(𝒫 (𝓛 3.141 23 23 23))
 ```
 
 Application is indicated ordinarily:

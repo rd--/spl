@@ -10,6 +10,9 @@ true
 
 >>> '-3/4'.isFractionString
 true
+
+>>> '+3/4'.isFractionString
+true
 ```
 
 The sign must be at the numerator:
@@ -17,11 +20,20 @@ The sign must be at the numerator:
 ```
 >>> '3/-4'.isFractionString
 false
+
+>>> '3/+4'.isFractionString
+false
 ```
 
 The separator must be a solidus:
 
 ```
+>>> '3R4'.isFractionString
+false
+
+>>> '3r4'.isFractionString
+false
+
 >>> '3:4'.isFractionString
 false
 ```

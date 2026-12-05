@@ -636,6 +636,29 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 
 +String {
 
+	parseInteger { :self :radix :elseClause/0 |
+		(radix = 10L).if {
+			self.parseDecimalInteger(elseClause/0)
+		} {
+			let answer = self.parseSmallInteger(radix, { nil });
+			answer.ifNil {
+				elseClause()
+			} {
+				Integer(answer)
+			}
+		}
+	}
+
+	parseInteger { :self :radix |
+		self.parseInteger(radix) {
+			self.error('parseInteger: invalid input', [radix])
+		}
+	}
+
+	parseInteger { :self |
+		self.parseInteger(10L)
+	}
+
 	parseDecimalInteger { :self :elseClause/0 |
 		self.isDecimalIntegerString.if {
 			self.uncheckedParseDecimalInteger
@@ -650,21 +673,22 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 		}
 	}
 
-	parseInteger { :self :elseClause/0 |
+	parseIntegerLiteral { :self :elseClause/0 |
 		let lastLetter = self.last;
 		(
 			lastLetter = 'L' | {
 				lastLetter = 'l'
 			}
-		).ifTrue {
-			self := self.allButLast
-		};
-		self.parseDecimalInteger(elseClause/0)
+		).if {
+			self.allButLast.parseDecimalInteger(elseClause/0)
+		} {
+			elseClause()
+		}
 	}
 
-	parseInteger { :self |
-		self.parseInteger {
-			self.error('parseInteger: invalid input')
+	parseIntegerLiteral { :self |
+		self.parseIntegerLiteral {
+			self.error('parseIntegerLiteral: invalid input')
 		}
 	}
 

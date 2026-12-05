@@ -22,7 +22,7 @@
 				'Integer' -> { parseDecimalInteger/2 },
 				'Fraction' -> { parseFraction/2 },
 				'Complex' -> { parseComplex/2 },
-				'Real' -> { parseNumber/2 },
+				'Real' -> { parseFloat/2 },
 				'Date' -> { parseDate/2 },
 				'DateAndTime' -> { parseDateAndTime/2 },
 				'Duration' -> { parseDuration/2 },

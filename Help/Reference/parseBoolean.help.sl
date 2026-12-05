@@ -30,7 +30,7 @@ true
 
 * * *
 
-See also: Boolean, isBooleanString, parseDecimalInteger, parseFraction, parseInteger, parseNumber
+See also: Boolean, isBooleanString, parseDecimalInteger, parseFraction, parseInteger, parseFloat
 
 Guides: Parsing Functions
 

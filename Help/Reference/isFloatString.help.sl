@@ -2,7 +2,7 @@
 
 - _isFloatString(s)_
 
-Answer true if the string _s_ would be parsed as a floating point number by `parseNumber`.
+Answer true if the string _s_ would be parsed as a floating point number by `parseFloat`.
 
 This does not allow missing integral or fractional parts,
 i.e. one must write _0.23_ not _.23_ and _23.0_ not _23._.
@@ -59,7 +59,7 @@ false
 
 * * *
 
-See also: Number, RegularExpression, isDecimalIntegerString, parseNumber
+See also: Number, RegularExpression, isDecimalIntegerString, parseFloat
 
 Guides: Parsing Functions
 

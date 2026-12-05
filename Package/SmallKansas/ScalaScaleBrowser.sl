@@ -22,7 +22,7 @@
 				},
 				1L -> {
 					browser.setStatus('Size = ' ++ path[1L]);
-					selectedSize := path[1L].parseInteger;
+					selectedSize := path[1L].parseDecimalInteger;
 					scalaModenam.select { :each |
 						each.size = selectedSize
 					}.collect { :each |
@@ -36,7 +36,7 @@
 							'TuningSize = ', path[2L]
 						].stringJoin
 					);
-					selectedTuningSize := path[2L].parseInteger;
+					selectedTuningSize := path[2L].parseDecimalInteger;
 					scalaModenam.select { :each |
 						each.size = selectedSize & {
 							each.tuningSize = selectedTuningSize

@@ -171,7 +171,7 @@ Frame : [Object, UserEventTarget] {
 	}
 
 	zIndex { :self |
-		self.framePane.style.getPropertyValue('z-index').parseInteger
+		self.framePane.style.getPropertyValue('z-index').parseDecimalInteger
 	}
 
 	zIndexMutate! { :self :anInteger |

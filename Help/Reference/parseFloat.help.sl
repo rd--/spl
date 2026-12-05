@@ -1,75 +1,75 @@
-# parseNumber
+# parseFloat
 
-- _parseNumber(s, f/0)_
+- _parseFloat(s, f/0)_
 
 Answer the `Float` represented by the string _s_,
 else evaluate _f_ is specified else signal an `error`.
 
-Parse decimal integer:
+Parse decimal integer with no fractional part:
 
 ```
->>> '23'.parseNumber
+>>> '23'.parseFloat
 23.0
 ```
 
-Parse negative decimal integer:
+Parse negative decimal integer with no fractional part:
 
 ```
->>> '-23'.parseNumber
+>>> '-23'.parseFloat
 -23.0
 ```
 
 Parse decimal real number:
 
 ```
->>> '3.141'.parseNumber
+>>> '3.141'.parseFloat
 3.141
 ```
 
 Parse negative decimal real number:
 
 ```
->>> '-672.433244'.parseNumber
+>>> '-672.433244'.parseFloat
 -672.433244
 ```
 
 Parse negative zero:
 
 ```
->>> '-0'.parseNumber
+>>> '-0'.parseFloat
 -0.0
 ```
 
 Parse scientific notation:
 
 ```
->>> '1E6'.parseNumber
+>>> '1.0E6'.parseFloat
 1.0E6
 
->>> '-1E6'.parseNumber
+>>> '-1.0E6'.parseFloat
 -1.0E6
 
->>> '1E-6'.parseNumber
+>>> '1.0E-6'.parseFloat
 1.0E-6
 
->>> '-1E-6'.parseNumber
+>>> '-1.0E-6'.parseFloat
 -1.0E-6
 
->>> '3.141E3'.parseNumber
+>>> '3.141E3'.parseFloat
 3.141E3
 
->>> '-3.141E3'.parseNumber
+>>> '-3.141E3'.parseFloat
 -3.141E3
 ```
 
 Does not parse infinity:
 
 ```
->>> 'Infinity'.parseNumber { nil }
+>>> 'Infinity'.parseFloat { nil }
 nil
 
 >>> {
->>> 	'Infinity'.parseNumber
+>>> 	'Infinity'.parseFloat
 >>> }.hasError
 true
 ```
@@ -78,11 +78,11 @@ Does not parse radix notation,
 signals `error` on failure:
 
 ```
->>> '2b1001'.parseNumber { nil }
+>>> '2b1001'.parseFloat { nil }
 nil
 
 >>> {
->>> 	'2b1001'.parseNumber
+>>> 	'2b1001'.parseFloat
 >>> }.hasError
 true
 

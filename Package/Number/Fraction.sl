@@ -902,39 +902,32 @@ Fraction : [Object, Store, Copy, Equal, Compare, Number, ImplicitFloat, Implicit
 +String {
 
 	isFractionString { :self |
-		self.matchesRegularExpression('^[-]?[0-9]+/[0-9]+$')
+		self.matchesRegularExpression('^[-+]?[0-9]+/[0-9]+$')
+	}
+
+	parseFraction { :self :elseClause/0 :separator |
+		self.includesSubstring(separator).if {
+			let parts = self.splitOn(separator);
+			(parts.size = 2).if {
+				Fraction(
+					parts[1].parseDecimalInteger(elseClause/0),
+					parts[2].parseDecimalInteger(elseClause/0)
+				)
+			} {
+					elseClause()
+			}
+		} {
+			elseClause()
+		}
 	}
 
 	parseFraction { :self :elseClause/0 |
-		self.parseFractionSeparatedBy('/', elseClause/0)
+		self.parseFraction(elseClause/0, '/')
 	}
 
 	parseFraction { :self |
 		self.parseFraction {
 			self.error('parseFraction: parse failed')
-		}
-	}
-
-	parseFractionSeparatedBy { :self :separator :elseClause/0 |
-		self.includesSubstring(separator).if {
-			let parts = self.splitOn(separator);
-			(parts.size = 2).if {
-				Fraction(
-					parts[1].parseInteger(elseClause/0),
-					parts[2].parseInteger(elseClause/0)
-				)
-			} {
-				self.isDecimalIntegerString.if {
-					uncheckedFraction(
-						self.parseInteger,
-						1L
-					)
-				} {
-					elseClause()
-				}
-			}
-		} {
-			elseClause()
 		}
 	}
 
@@ -964,7 +957,7 @@ Fraction : [Object, Store, Copy, Equal, Compare, Number, ImplicitFloat, Implicit
 
 +Record {
 
-	parseFraction { :self |
+	recordToFraction { :self |
 		Fraction(
 			self['numerator'],
 			self['denominator']

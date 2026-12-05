@@ -662,8 +662,8 @@ Complex : [Object, Copy, Store, Equal, Compare, Number] {
 		self.isComplexString.if {
 			let [real, imaginary] = self.stringSplitRegularExpression('j|J');
 			Complex(
-				real.parseNumber(elseClause/0),
-				imaginary.parseNumber(elseClause/0)
+				real.parseFloat(elseClause/0),
+				imaginary.parseFloat(elseClause/0)
 			)
 		} {
 			elseClause()

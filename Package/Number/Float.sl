@@ -1192,7 +1192,7 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 
 	parseDecimalNumeral { :self :elseClause/0 |
 		self.isDecimalNumeralString.if {
-			self.uncheckedParseNumber
+			self.uncheckedParseFloat
 		} {
 			elseClause()
 		}
@@ -1204,33 +1204,23 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 		}
 	}
 
-	parseNumber { :self :elseClause/0 |
+	parseFloat { :self :elseClause/0 |
 		self.isFloatString.if {
-			self.uncheckedParseNumber
+			self.uncheckedParseFloat
 		} {
 			elseClause()
 		}
 	}
 
-	parseNumber { :self |
-		self.parseNumber {
-			self.error('parseNumber: invalid input')
-		}
-	}
-
-	parseRadixInteger { :self :radix :elseClause/0 |
-		self.parseSmallInteger(radix, elseClause/0).L
-	}
-
-	parseRadixInteger { :self :radix |
-		self.parseRadixInteger(radix) {
-			self.error('parseRadixInteger: invalid input', [radix])
+	parseFloat { :self |
+		self.parseFloat {
+			self.error('parseFloat: invalid input')
 		}
 	}
 
 	parseScientificNotation { :self :elseClause/0 |
 		self.isScientificNotationString.if {
-			self.uncheckedParseNumber
+			self.uncheckedParseFloat
 		} {
 			elseClause()
 		}
@@ -1278,7 +1268,7 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 		}
 	}
 
-	uncheckedParseNumber { :self |
+	uncheckedParseFloat { :self |
 		<primitive:
 		return Number.parseFloat(_self);
 		>

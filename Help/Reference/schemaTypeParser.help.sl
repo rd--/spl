@@ -18,7 +18,7 @@ parseFraction/2
 parseComplex/2
 
 >>> 'Real'.schemaTypeParser
-parseNumber/2
+parseFloat/2
 
 >>> 'Date'.schemaTypeParser
 parseDate/2

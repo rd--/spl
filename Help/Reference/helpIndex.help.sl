@@ -5,7 +5,8 @@
 Answer a `HelpIndex` holding an index of the Sᴘʟ help files.
 
 ```
->>> system.helpIndex.typeName
+>>> system.helpIndex
+>>> .typeName
 'HelpIndex'
 ```
 

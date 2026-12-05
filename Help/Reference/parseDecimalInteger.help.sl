@@ -10,6 +10,14 @@ evaluate the else clause _f_ or signal an `error`.
 ```
 >>> '23'.parseDecimalInteger
 23L
+
+>>> '16719231864812753'
+>>> .parseDecimalInteger
+16719231864812753L
+
+>>> '20880467999847912034355032910567'
+>>> .parseDecimalInteger
+23L ^ 23L
 ```
 
 Does not allow a zero fractional part:
@@ -53,6 +61,6 @@ true
 
 * * *
 
-See also: asInteger, isDecimalIntegerString, parseDecimal, parseInteger, parseNumber, parseSmallInteger
+See also: asInteger, isDecimalIntegerString, parseDecimal, parseInteger, parseFloat, parseSmallInteger
 
 Guides: Parsing Functions

@@ -977,11 +977,11 @@ false.boole = 0 /* boole */
 true.boole = 1 /* boole */
 1.pi.Number = 1.pi /* identity */
 23.Number = 23 /* identity */
-'3.141'.parseNumber = 3.141 /* parse floating point */
-'-672.433244'.parseNumber = -672.433244 /* parse negative floating point */
-'0.03141E2'.parseNumber = 3.141 /* parse scientific */
-'23'.parseNumber = 23 /* parse integer */
-'-23'.parseNumber = -23 /* parse integer */
+'3.141'.parseFloat = 3.141 /* parse floating point */
+'-672.433244'.parseFloat = -672.433244 /* parse negative floating point */
+'0.03141E2'.parseFloat = 3.141 /* parse scientific */
+'23'.parseFloat = 23.0 /* parse integer */
+'-23'.parseFloat = -23.0 /* parse integer */
 1.pi.rationalize = 355/113 /* as fraction */
 1.pi.rationalize(0.01) = 22/7 /* with epsilon */
 22/7.rationalize = 22/7 /* identity */
@@ -1186,7 +1186,7 @@ let a = Float64Array[1.0 2.0 3.0]; let c = a.copy; c[1] := 3.0; c != a & { List(
 0.1 * 3.0 = 0.3 = false /* general floating point math */
 1.0 + 1.0 + 1.0 = 3.0 = true /* integral floating point math */
 0.1 + 0.1 + 0.1 = 0.3 = false /* general floating point math */
-'-1.4'.parseNumber = -1.4 /* parse float */
+'-1.4'.parseFloat = -1.4 /* parse float */
 ```
 
 ## Fraction -- numeric type
@@ -1319,8 +1319,8 @@ system.unicodeFractionsTable.isDictionary = true
 system.unicodeFractionsTable.associations.isList = true
 let n = system.unicodeFractionsTable.associations.collect(value/1); n = n.sort
 '4/3'.parseFraction = 4/3 /* parse fraction */
-'4/3'.parseFractionSeparatedBy('/') { } = 4/3 /* parse fraction given delimiter */
-{ '4/3'.parseNumber = 4/3 }.hasError /* the fraction module does not modify parseNumber to parse fractions */
+'4/3'.parseFraction({ }, '/') = 4/3 /* parse fraction given delimiter */
+{ '4/3'.parseFloat = 4/3 }.hasError /* the fraction module does not modify parseFloat to parse fractions */
 let x = Fraction(2L ^ 55L, 2L); x != (x - 1L) /* fractions of large large integers behave ordinarily */
 2/3 != 3/4 /* unequal fractions */
 (2/3 == 2/3).not /* non-identical fractions (equal fractions need not be the same object) */
@@ -3131,7 +3131,7 @@ system.randomReal([0 1.pi], []).isInteger = false
 let r = nil; 1.toDo(5) { :each | r := each }; r = 5
 let r = nil; 1.to(0).do { :each | r := each }; r = nil
 1.toDo(0) { :each | 'toDo'.error }; true /* end less than start */
-'3.141'.parseNumber = 3.141
+'3.141'.parseFloat = 3.141
 '23'.parseSmallInteger(10) = 23 /* 20 + 3 */
 '-23'.parseSmallInteger(10) = -23 /* can parse negative integers */
 '1001'.parseSmallInteger(2) = 9 /* 8 + 0 + 0 + 1 */
@@ -3298,7 +3298,7 @@ system.includesPackage('String') /* package */
 { 'x' ++ 1 }.hasError /* append, right hand side must be a string */
 'string'.asciiByteArray = [115, 116, 114, 105, 110, 103].ByteArray /* String to ByteArray of Ascii encoding */
 { 'Mačiūnas'.asciiByteArray }.hasError /* non-ascii characters */
-'3.4'.parseNumber = 3.4 /* parse float */
+'3.4'.parseFloat = 3.4 /* parse float */
 '3'.parseDecimalInteger = 3 /* parse integer */
 'string'.at(4) = 'i' /* one-indexing */
 'string'[4] = 'i' /* one-indexing (bracket notation) */
@@ -3465,8 +3465,8 @@ let a = 'string'.characters; a.stringJoin = 'string'
 'XYZ'.toLowerCase = 'xyz'
 'xyz'.toUpperCase = 'XYZ'
 'hilaire'.capitalize = 'Hilaire'
-'1.54'.parseNumber = 1.54 /* parse floating point number */
-'154'.parseNumber = 154 /* parse integral number */
+'1.54'.parseFloat = 1.54 /* parse floating point number */
+'154'.parseFloat = 154.0 /* parse integral number */
 'A clear but rather long-winded summary'.contractTo(19) = 'A clear ... summary' /* contract string to be of size */
 'antidisestablishmentarianism'.contractTo(10) = 'anti...ism' /* contract string to be of size */
 'string'.characters.sort!.stringJoin = 'ginrst'

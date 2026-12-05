@@ -159,7 +159,7 @@ Method! : [Object, Equal] {
 	parseQualifiedMethodName { :self |
 		let parts = self.splitOn('/');
 		(parts.size = 2L).if {
-			[parts[1L], parts[2L].parseInteger]
+			[parts[1L], parts[2L].parseDecimalInteger]
 		} {
 			self.error('parseQualifiedMethodName')
 		}

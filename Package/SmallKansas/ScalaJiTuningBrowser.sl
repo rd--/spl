@@ -72,7 +72,7 @@
 					},
 					1L -> {
 						browser.setStatus('Size = ' ++ path[1L]);
-						selectedSize := path[1L].parseInteger;
+						selectedSize := path[1L].parseDecimalInteger;
 						jiTunings.select { :each |
 							each.size = selectedSize
 						}.collect { :each |
@@ -89,7 +89,7 @@
 								'Limit = ', path[2L]
 							].stringJoin
 						);
-						selectedLimit := path[2L].parseInteger;
+						selectedLimit := path[2L].parseDecimalInteger;
 						jiTunings.select { :each |
 							each.size = selectedSize & {
 								each.primeLimit = selectedLimit

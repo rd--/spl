@@ -51,6 +51,6 @@ At `Record`:
 
 * * *
 
-See also: Complex, parseDecimal, parseInteger, parseNumber, parseSmallInteger
+See also: Complex, parseDecimal, parseInteger, parseFloat, parseSmallInteger
 
 Guides: Complex Number Functions, Parsing Functions

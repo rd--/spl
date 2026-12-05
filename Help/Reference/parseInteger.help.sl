@@ -1,20 +1,12 @@
 # parseInteger
 
-- _parseInteger(s, f/0)_
+- _parseInteger(s, b=10, f/0)_
 
-Answer the `Integer` value of the decimal integer held in the string _s_.
-The parser allows, but does not require, a trailing letter "L",
-either lower or upper case.
+Answer the `Integer` value of the base _b_ integer held in the string _s_.
 If the parse fails evaluate _f_,
 or signal an error if _f_ is elided.
 
 ```
->>> '23L'.parseInteger
-23L
-
->>> '23l'.parseInteger
-23L
-
 >>> '23'.parseInteger
 23L
 
@@ -27,11 +19,21 @@ or signal an error if _f_ is elided.
 23L ^ 23L
 ```
 
+Radix of two:
+
+```
+>>> '101100111000'.parseInteger(2L)
+2872L
+
+>>> 2872L.integerString(2L)
+'101100111000'
+```
+
 If the parse fails evaluate the else clause _f_,
 or signal an `error`:
 
 ```
->>> '2.3'.parseInteger { nil }
+>>> '2.3'.parseInteger(10) { nil }
 nil
 
 >>> {
@@ -42,6 +44,6 @@ true
 
 * * *
 
-See also: Integer, parseDecimal, parseFraction, parseNumber, parseSmallInteger
+See also: Integer, integerString, parseDecimal, parseDecimalInteger, parseFraction, parseFloat, parseSmallInteger
 
 Guides: Integer Functions, Parsing Functions

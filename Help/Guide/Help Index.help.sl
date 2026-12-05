@@ -3240,7 +3240,6 @@ Reference (a-z):
 - `parseDocumentationTest`
 - `parseDuration`
 - `parseFraction`
-- `parseFractionSeparatedBy`
 - `parseHexColour`
 - `parseHexTriplet`
 - `parseHtml`
@@ -3249,7 +3248,7 @@ Reference (a-z):
 - `parseJson`
 - `parseMethodSignature`
 - `parseNcs`
-- `parseNumber`
+- `parseFloat`
 - `parseRgbColour`
 - `parseRgbTriplet`
 - `parseSchemaType`

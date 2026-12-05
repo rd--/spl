@@ -521,7 +521,7 @@ Decimal : [Object, Store, Equal, Compare, Number] {
 				1L -> {
 					uncheckedDecimal(
 						uncheckedFraction(
-							parts[1].parseInteger(elseClause/0),
+							parts[1].parseDecimalInteger(elseClause/0),
 							1L
 						),
 						scaleOrNil.ifNil { 0L }
@@ -529,8 +529,10 @@ Decimal : [Object, Store, Equal, Compare, Number] {
 				},
 				2L -> {
 					let sign = self.beginsWith('-').if { -1L } { 1L };
-					let i = parts[1].parseInteger(elseClause/0);
-					let f = sign.copySign(parts[2].parseInteger(elseClause/0));
+					let i = parts[1].parseDecimalInteger(elseClause/0);
+					let f = sign.copySign(
+						parts[2].parseDecimalInteger(elseClause/0)
+					);
 					let k = parts[2].size;
 					scaleOrNil.ifNotNil {
 						(scaleOrNil >= k).if {

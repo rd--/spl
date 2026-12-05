@@ -2,12 +2,13 @@
 
 Parse Numbers:
 
-- `parseDecimal`
 - `parseDecimalInteger`
 - `parseDecimalNumeral`
+- `parseDecimal`
+- `parseFloat`
 - `parseFraction`
+- `parseIntegerLiteral`
 - `parseInteger`
-- `parseNumber`
 - `parseSexagesimal`
 - `parseSmallInteger`
 

@@ -536,7 +536,7 @@ System! : [Object, Cache, RandomNumberGenerator] {
 						Symbol(p[1])
 					},
 					'Integer' -> {
-						p[1].allButLast.parseInteger
+						p[1].parseIntegerLiteral
 					},
 					'Let' -> {
 						SymbolicExpression('≔', p.collect(f/1))
@@ -560,7 +560,7 @@ System! : [Object, Cache, RandomNumberGenerator] {
 						)
 					},
 					'Float' -> {
-						p[1].parseNumber
+						p[1].parseFloat
 					},
 					'SmallInteger' -> {
 						p[1].parseSmallInteger(10L)
