@@ -13,7 +13,7 @@ Answers the arc secant of the complex number _z_ in radians.
 >>> 5.0.arcSec
 1.36944
 
->>> (2.0 / 3.sqrt).arcSec
+>>> (2.0 / 3.0.sqrt).arcSec
 1/6.pi
 ```
 

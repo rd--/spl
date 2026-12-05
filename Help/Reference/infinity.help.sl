@@ -22,7 +22,7 @@ true
 Infinity is a `Float` value:
 
 ```
->>> 1.infinity.isFloat
+>>> 1.0.infinity.isFloat
 true
 ```
 
