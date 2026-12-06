@@ -7,21 +7,21 @@ Answer the integer nearest _x_ toward -∞, negative infinity.
 At `Integer`:
 
 ```
->>> 1.floor
-1
+>>> 1L.floor
+1L
 
->>> -2.floor
--2
+>>> -2L.floor
+-2L
 ```
 
 At `Float`:
 
 ```
 >>> 1.1.floor
-1
+1L
 
 >>> -2.1.floor
--3
+-3L
 ```
 
 At `Fraction`:

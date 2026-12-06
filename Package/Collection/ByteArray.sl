@@ -12,9 +12,17 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 		>
 	}
 
+	atIfAbsent { :self :index :aFunction/0 |
+		self.uncheckedAtIfPresentIfAbsent(
+			index,
+			floatToInteger/1,
+			aFunction/0
+		)
+	}
+
 	base16Encode { :self |
 		let map = '0123456789ABCDEF'.asciiByteArray;
-		let array = ByteArray(self.size * 2L, 0.0);
+		let array = ByteArray(self.size * 2L, 0L);
 		let index = 1L;
 		self.do { :each |
 			array[index] := map[each.bitShiftRight(4L) + 1L];
@@ -26,15 +34,18 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 
 	base64Encode { :self |
 		<primitive:
-		const binaryString = Array.from(_self, function(x) {
-			return String.fromCodePoint(x)
-		}).join('');
+		const binaryString = Array.from(
+			_self,
+			function(x) {
+				return String.fromCodePoint(x)
+			}
+		).join('');
 		return btoa(binaryString);
 		>
 	}
 
 	bitCount { :self |
-		let answer = 0;
+		let answer = 0L;
 		self.do { :each |
 			answer := answer + each.bitCount
 		};
@@ -80,13 +91,19 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 			16b4400 16b84C1 16b8581 16b4540 16b8701 16b47C0 16b4680 16b8641
 			16b8201 16b42C0 16b4380 16b8341 16b4100 16b81C1 16b8081 16b4040
 		];
-		let crc = 0;
+		let crc = 0L;
 		self.indicesDo { :index |
 			let octet = self[index];
-			let tableIndex = crc.bitXor(octet).bitAnd(16bFF) + 1;
-			crc := crc.bitShiftRight(8).bitXor(table[tableIndex])
+			let tableIndex = crc.bitXor(octet).bitAnd(16bFF) + 1L;
+			crc := crc.bitShiftRight(8L).bitXor(table[tableIndex])
 		};
 		crc
+	}
+
+	do { :self :aFunction/1 |
+		self.uncheckedDo { :each |
+			aFunction(Integer(each))
+		}
 	}
 
 	fnv1aHash { :self |
@@ -101,14 +118,7 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 	}
 
 	put! { :self :index :anObject |
-		<primitive:
-		const zeroIndex = sl.arrayCheckIndex(_self, _index);
-		const aFloat = sl.toFloat(_anObject);
-		if(zeroIndex != -1 && sl.isByte(aFloat)) {
-			_self[zeroIndex] = aFloat;
-			return _anObject;
-		}>
-		self.error('put!: invalid index or value not a byte')
+		self.putByte!(index, anObject)
 	}
 
 	shallowCopy { :self |
@@ -127,7 +137,13 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 
 	utf16String { :self |
 		<primitive:
-		return new TextDecoder('utf-16').decode(_self).normalize('NFC');
+		return new TextDecoder(
+			'utf-16'
+		).decode(
+			_self
+		).normalize(
+			'NFC'
+		);
 		>
 	}
 
@@ -166,12 +182,16 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 
 	uncheckedByteArray { :self :aByte |
 		<primitive:
-		return new Uint8Array(Number(_self)).fill(Number(_aByte));
+		return new Uint8Array(
+			sl.toFloat(_self)
+		).fill(
+			sl.toFloat(_aByte)
+		);
 		>
 	}
 
 	zeroByteArray { :n |
-		ByteArray(n, 0)
+		ByteArray(n, 0L)
 	}
 
 }
@@ -219,8 +239,11 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 
 	base16DecodeInto { :self :where |
 		<primitive:
-		for(let i = 0; i < _self.length; i++) {
-			_where[i] = parseInt(_self.substr(i * 2, 2), 16);
+		for(let i = 0.0; i < _self.length; i++) {
+			_where[i] = parseInt(
+				_self.substr(i * 2.0, 2.0),
+				16.0
+			);
 		};
 		return _where;
 		>

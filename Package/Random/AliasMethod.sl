@@ -7,7 +7,7 @@ AliasMethod : [Object, Store, Equal, Iterator] {
 	}
 
 	nextRandom { :self :r |
-		let column = r.nextRandomSmallInteger(1, self.probability.size).L;
+		let column = r.nextRandomSmallInteger(1L, self.probability.size);
 		let coinToss = r.nextRandomFloat < self.probability[column];
 		coinToss.if {
 			column

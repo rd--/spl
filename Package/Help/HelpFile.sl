@@ -73,9 +73,9 @@ HelpFile : [Object, Equal, Cache] {
 	}
 
 	description { :self |
-		let index = 3;
+		let index = 3L;
 		self.hasSignatures.ifTrue {
-			index := index + self.signatures.size + 1
+			index := index + self.signatures.size + 1L
 		};
 		self.paragraphFrom(index)
 	}
@@ -101,8 +101,8 @@ HelpFile : [Object, Equal, Cache] {
 		self.markdown.do { :each |
 			(each['type'] = 'codeBlock').ifTrue {
 				let [start, end] = each['sourcePosition'];
-				self.lines[start[1]].isCodeFence.ifTrue {
-					answer.add!(Range(start[1], end[1], 1))
+				self.lines[start[1L]].isCodeFence.ifTrue {
+					answer.add!(Range(start[1L], end[1L], 1L))
 				}
 			}
 		};
@@ -326,25 +326,25 @@ HelpFile : [Object, Equal, Cache] {
 	}
 
 	terseReferenceEntry { :self :options |
-		let testCount = 0;
-		let passCount = 0;
-		let errorCount = 0;
-		(self.documentationTests.size > 0).ifTrue {
+		let testCount = 0L;
+		let passCount = 0L;
+		let errorCount = 0L;
+		(self.documentationTests.size > 0L).ifTrue {
 			let verboseLevel = options['verboseLevel'];
 			self.evaluateDefinitionCodeBlocks;
 			self.documentationTests.do { :each |
-				testCount := testCount + 1;
-				(verboseLevel > 1).ifTrue {
+				testCount := testCount + 1L;
+				(verboseLevel > 1L).ifTrue {
 					('	' ++ each.format).printLine
 				};
 				{
 					each.evaluate
 				}.ifError { :unusedError |
 					('	ERROR: ' ++ each.format).printLine;
-					errorCount := errorCount + 1;
+					errorCount := errorCount + 1L;
 					false
 				}.if {
-					passCount := passCount + 1
+					passCount := passCount + 1L
 				} {
 					('	FAIL: ' ++ each.format).printLine
 				}

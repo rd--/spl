@@ -60,7 +60,7 @@
 				let [m, n] = u.shape;
 				{ :i :j |
 					u[i][j] * v
-				}.table(1.to(m), 1.to(n))
+				}.table(1L.to(m), 1L.to(n))
 			} {
 				u.collect { :alpha |
 					v.collect { :beta |

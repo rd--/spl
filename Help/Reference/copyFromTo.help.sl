@@ -60,6 +60,30 @@ At `String`:
 'x'
 ```
 
+At `Float64Array`:
+
+```
+>>> Float64Array[1.0 2.0 3.0 4.0 5.0]
+>>> .copyFromTo(2L, 4L)
+Float64Array[2.0 3.0 4.0]
+```
+
+At `ByteArray`:
+
+```
+>>> ByteArray'Yasunari Kawabata'
+>>> .copyFromTo(10L, 17L)
+ByteArray[75 97 119 97 98 97 116 97]
+```
+
+At `AsciiString`:
+
+```
+>>> AsciiString('Yasunari Kawabata')
+>>> .copyFromTo(10L, 17L)
+AsciiString'Kawabata'
+```
+
 It is an error if either index is out of bounds:
 
 ```

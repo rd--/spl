@@ -539,14 +539,14 @@
 
 	randomChoice { :self :r :shape |
 		{
-			let randomIndex = r.nextRandomSmallInteger(1, self.size);
-			let index = 1;
+			let randomIndex = r.nextRandomSmallInteger(1L, self.size);
+			let index = 1L;
 			withReturn { :return/1 |
 				self.do { :each |
 					(index = randomIndex).ifTrue {
 						each.return
 					};
-					index := index + 1
+					index := index + 1L
 				}
 			}
 		} ! shape

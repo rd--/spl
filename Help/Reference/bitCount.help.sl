@@ -7,14 +7,14 @@ Answer the number of bits set to one in the integer _n_,
 sometimes called the population count.
 
 ```
->>> 32.bitCount
-1
+>>> 32L.bitCount
+1L
 
->>> 31.bitCount
-5
+>>> 31L.bitCount
+5L
 
 >>> 16bFF.bitCount
-8
+8L
 ```
 
 At `BitSet`:
@@ -24,10 +24,12 @@ At `BitSet`:
 3
 ```
 
-At `ByteArray`, sum `bitCount` of each byte:
+At `ByteArray`,
+sum `bitCount` of each byte:
 
 ```
->>> 5.encodeInt32(true).bitCount
+>>> 5.encodeInt32(true)
+>>> .bitCount
 2
 
 >>> -5.encodeInt32(true).bitCount

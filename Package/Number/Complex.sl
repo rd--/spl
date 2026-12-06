@@ -79,7 +79,7 @@ Complex : [Object, Copy, Store, Equal, Compare, Number] {
 	chop { :self :epsilon |
 		let x = self.real;
 		let y = self.imaginary;
-		(y.abs < 1E-10).if {
+		(y.abs < 1.0E-10).if {
 			x.chop(epsilon)
 		} {
 			Complex(
@@ -90,7 +90,7 @@ Complex : [Object, Copy, Store, Equal, Compare, Number] {
 	}
 
 	chop { :self |
-		self.chop(1E-10)
+		self.chop(1.0E-10)
 	}
 
 	[compare, lexicographicCompare] { :self :operand |
@@ -191,7 +191,7 @@ Complex : [Object, Copy, Store, Equal, Compare, Number] {
 	}
 
 	integerChop { :self |
-		self.integerChop(1E-10)
+		self.integerChop(1.0E-10)
 	}
 
 	[integerPart, truncate] { :self |
@@ -248,7 +248,12 @@ Complex : [Object, Copy, Store, Equal, Compare, Number] {
 	}
 
 	isGaussianUnit { :self |
-		[1J0 -1J0 0J1 0J-1].includes(self)
+		[
+			1.0J0.0
+			-1.0J0.0
+			0.0J1.0
+			0.0J-1.0
+		].includes(self)
 	}
 
 	isIntegerValuedNumber { :self |
@@ -322,7 +327,7 @@ Complex : [Object, Copy, Store, Equal, Compare, Number] {
 
 	normalize { :self |
 		self.isZero.if {
-			0J0
+			0.0J0.0
 		} {
 			self / self.abs
 		}
@@ -390,7 +395,7 @@ Complex : [Object, Copy, Store, Equal, Compare, Number] {
 			/* self.error('reciprocal: zero divide') */
 			Infinity
 		} {
-			1J0 / self
+			1.0J0.0 / self
 		}
 	}
 
@@ -570,7 +575,7 @@ Complex : [Object, Copy, Store, Equal, Compare, Number] {
 +@Number {
 
 	cayleyTransform { :z |
-		(z - 0J1) / (z + 0J1)
+		(z - 0.0J1.0) / (z + 0.0J1.0)
 	}
 
 	conjugate { :self |
@@ -651,9 +656,9 @@ Complex : [Object, Copy, Store, Equal, Compare, Number] {
 
 	isComplexString { :self |
 		let parts = self.stringSplitRegularExpression('j|J');
-		parts.size = 2 & {
+		parts.size = 2L & {
 			parts.allSatisfy(isFloatString/1) & {
-				parts[2].beginsWith('-').not
+				parts[2L].beginsWith('-').not
 			}
 		}
 	}
@@ -694,7 +699,7 @@ Complex : [Object, Copy, Store, Equal, Compare, Number] {
 
 	polyominoes { :n |
 		let rot = { :p |
-			1I * p
+			1.0I * p
 		};
 		let ref = { :p |
 			p.collect { :x |
@@ -721,19 +726,19 @@ Complex : [Object, Copy, Store, Equal, Compare, Number] {
 			let a = p.real.min;
 			let b = p.imaginary.min;
 			p.collect { :x |
-				x - (a + (b * 1I))
+				x - (a + (b * 1.0I))
 			}.unique(=)
 		};
 		let allPieces = { :p |
 			p.dihedral.collect(canonical/1).unique(=)
 		};
 		(n = 1L).if {
-			[[0J0]]
+			[[0.0J0.0]]
 		} {
 			let a = [];
 			let fig = (n - 1L).polyominoes.collect { :f |
 				f.collect { :x |
-					[f, x + 1.0, f, x + 1I, f, x - 1.0, f, x - 1I]
+					[f, x + 1.0, f, x + 1.0I, f, x - 1.0, f, x - 1.0I]
 				}
 			}.flatten.partition(n);
 			let f = fig.collect(canonical/1).unique(=).select { :x |

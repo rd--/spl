@@ -23,12 +23,12 @@ Tetrahedron : [Object, Store, Equal, Geometry, PolygonMesh] {
 
 	circumsphere { :self |
 		let v = self.vertexCoordinates;
-		let a = v.arrayPad([0.0 0.0; 0.0 1.0], 1.0).determinant;
+		let a = v.arrayPad([0L 0L; 0L 1L], 1.0).determinant;
 		let vSquareSum = v.square.collect { :each |
 			each.sum.enclose
 		};
 		let c = [vSquareSum, v].join(2.0);
-		let d = c.arrayPad([0.0 0.0; 0.0 1.0], 1.0);
+		let d = c.arrayPad([0L 0L; 0L 1L], 1.0);
 		let f = { :m :i |
 			d.submatrix(
 				4L.iota,

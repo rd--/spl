@@ -7,7 +7,7 @@
 	}
 
 	atIfAbsent { :self :index :ifAbsent/0 |
-		self.typeResponsibility('atIfPresentIfAbsent')
+		self.typeResponsibility('@At>>atIfAbsent')
 	}
 
 	atIfPresent { :self :index :ifPresent/1 |

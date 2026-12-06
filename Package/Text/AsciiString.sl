@@ -21,7 +21,7 @@ AsciiString : [Object, New, Store, Copy, Equal, Do, At, Indices, Put, Collection
 	atIfAbsent { :self :anInteger :ifAbsent/0 |
 		self.byteArray.atIfAbsent(
 			anInteger, ifAbsent/0
-		).floatToInteger.Character
+		).Character
 	}
 
 	codePoints { :self |
@@ -45,7 +45,10 @@ AsciiString : [Object, New, Store, Copy, Equal, Do, At, Indices, Put, Collection
 	}
 
 	put! { :self :anInteger :aCharacter |
-		self.byteArray.put!(anInteger, aCharacter.codePoint)
+		self.byteArray.put!(
+			anInteger,
+			aCharacter.codePoint
+		)
 	}
 
 	size { :self |
@@ -70,7 +73,7 @@ AsciiString : [Object, New, Store, Copy, Equal, Do, At, Indices, Put, Collection
 
 	zeroAsciiString { :self |
 		uncheckedAsciiString(
-			ByteArray(self, 0)
+			ByteArray(self, 0L)
 		)
 	}
 

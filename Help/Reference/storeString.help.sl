@@ -60,7 +60,7 @@ At `ByteArray`:
 
 ```
 >>> ByteArray[1 2 3].storeString
-'ByteArray([1.0, 2.0, 3.0])'
+'ByteArray([1L, 2L, 3L])'
 ```
 
 Store strings can be evaluated,

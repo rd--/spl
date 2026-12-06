@@ -477,26 +477,26 @@
 	}
 
 	copyFromTo { :self :start :stop |
-		1.toAsCollect(stop - start + 1, self) { :index |
-			self[index + start - 1]
+		1L.toAsCollect(stop - start + 1L, self) { :index |
+			self[index + start - 1L]
 		}
 	}
 
 	copyFromToInto { :self :start :stop :aList |
-		1.toDo(stop - start + 1) { :index |
-			aList[index] := self[index + start - 1]
+		1L.toDo(stop - start + 1L) { :index |
+			aList[index] := self[index + start - 1L]
 		}
 	}
 
 	copyFromToPin { :self :start :stop |
-		1.toAsCollect(stop - start + 1, self) { :index |
-			self.atPin(index + start - 1)
+		1L.toAsCollect(stop - start + 1L, self) { :index |
+			self.atPin(index + start - 1L)
 		}
 	}
 
 	copyFromToWrap { :self :start :stop |
-		1.toAsCollect(stop - start + 1, self) { :index |
-			self.atWrap(index + start - 1)
+		1L.toAsCollect(stop - start + 1L, self) { :index |
+			self.atWrap(index + start - 1L)
 		}
 	}
 
@@ -509,15 +509,15 @@
 			(old.size = n).if {
 				let answer = self.copy;
 				indexList.do { :i |
-					answer.replaceFromToWith!(i, i + n - 1, new)
+					answer.replaceFromToWith!(i, i + n - 1L, new)
 				};
 				answer
 			} {
 				let answer = [];
-				let i = 1;
+				let i = 1L;
 				let k = old.size;
 				indexList.do { :j |
-					answer.add!(self.copyFromTo(i, j - 1));
+					answer.add!(self.copyFromTo(i, j - 1L));
 					answer.add!(new);
 					i := j + k
 				};
@@ -528,17 +528,17 @@
 	}
 
 	copyReplaceFromToWith { :self :start :stop :aCollection |
-		let end = start - 1 + aCollection.size;
+		let end = start - 1L + aCollection.size;
 		let newSize = self.size + end - stop;
 		let answer = self.newOfSize(newSize);
-		(start > 1).ifTrue {
-			answer.replaceFromToWithStartingAt!(1, start - 1, self, 1)
+		(start > 1L).ifTrue {
+			answer.replaceFromToWithStartingAt!(1L, start - 1L, self, 1L)
 		};
 		(start <= end).ifTrue {
-			answer.replaceFromToWithStartingAt!(start, end, aCollection, 1)
+			answer.replaceFromToWithStartingAt!(start, end, aCollection, 1L)
 		};
 		(end < newSize).ifTrue {
-			answer.replaceFromToWithStartingAt!(end + 1, newSize, self, stop + 1)
+			answer.replaceFromToWithStartingAt!(end + 1L, newSize, self, stop + 1L)
 		};
 		answer
 	}
@@ -547,13 +547,16 @@
 		self.copyReplaceFromToWith(
 			start,
 			stop,
-			List((stop - start + 1).max(1), anObject)
+			List(
+				(stop - start + 1L).max(1L),
+				anObject
+			)
 		)
 	}
 
 	copyUpThrough { :self :anElement |
 		let index = self.indexOf(anElement);
-		(index = 0).if {
+		(index = 0L).if {
 			self.copy
 		} {
 			self.first(index)
@@ -562,19 +565,19 @@
 
 	copyUpTo { :self :anElement |
 		let index = self.indexOf(anElement);
-		(index = 0).if {
+		(index = 0L).if {
 			self.copy
 		} {
-			self.first(index - 1)
+			self.first(index - 1L)
 		}
 	}
 
 	copyUpToLast { :self :anElement |
 		let index = self.lastIndexOf(anElement);
-		(index = 0).if {
+		(index = 0L).if {
 			self.copy
 		} {
-			self.first(index - 1)
+			self.first(index - 1L)
 		}
 	}
 
@@ -990,10 +993,10 @@
 	}
 
 	fillFromWith! { :self :aCollection :aFunction/1 |
-		let index = 1;
+		let index = 1L;
 		aCollection.do { :each |
 			self[index] := aFunction(each);
-			index := index + 1
+			index := index + 1L
 		};
 		self
 	}
@@ -1011,7 +1014,7 @@
 			actionFunction(self[foundIndex])
 		} { :previousIndex :nextIndex |
 			exceptionFunction.cull(
-				(previousIndex > 0).ifTrue { self[previousIndex] },
+				(previousIndex > 0L).ifTrue { self[previousIndex] },
 				(nextIndex <= self.size).ifTrue { self[nextIndex] }
 			)
 		}
@@ -1672,7 +1675,7 @@
 
 	kadanesAlgorithm { :self |
 		let answer = -Infinity;
-		let currentSum = 0;
+		let currentSum = 0L;
 		self.do { :x |
 			currentSum := max(x, currentSum + x);
 			answer := max(answer, currentSum)
@@ -1685,16 +1688,16 @@
 	}
 
 	last { :self :n |
-		let i = self.size;
-		self.copyFromTo(i - n + 1, i)
+		let k = self.size;
+		self.copyFromTo(k - n + 1L, k)
 	}
 
 	last { :self :n :zero |
-		let i = self.size;
-		(i >= n).if {
-			self.copyFromTo(i - n + 1, i)
+		let k = self.size;
+		(k >= n).if {
+			self.copyFromTo(k - n + 1L, k)
 		} {
-			List(n - i, zero) ++ self
+			List(n - k, zero) ++ self
 		}
 	}
 
@@ -2185,7 +2188,7 @@
 	randomChoice { :self :r :shape |
 		let k = self.size;
 		{
-			let i = r.nextRandomSmallInteger(1, k);
+			let i = r.nextRandomSmallInteger(1L, k);
 			self[i]
 		} ! shape
 	}

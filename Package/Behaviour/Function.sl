@@ -54,9 +54,9 @@ Function! : [Object, Equal] {
 	array { :aFunction :shape |
 		shape.size.caseOf(
 			[
-				1 -> { aFunction.table(1.to(shape[1])) },
-				2 -> { aFunction.table(1.to(shape[1]), 1.to(shape[2])) },
-				3 -> { aFunction.table(1.to(shape[1]), 1.to(shape[2]), 1.to(shape[3])) }
+				1L -> { aFunction.table(1L.to(shape[1L])) },
+				2L -> { aFunction.table(1L.to(shape[1L]), 1L.to(shape[2L])) },
+				3L -> { aFunction.table(1L.to(shape[1L]), 1L.to(shape[2L]), 1L.to(shape[3L])) }
 			]
 		) {
 			aFunction.error('array: not vector or matrix or volume')
@@ -64,7 +64,7 @@ Function! : [Object, Equal] {
 	}
 
 	arrayFilter { :aFunction/1 :aList :anInteger |
-		1.to(aList.size).collect { :i |
+		1L.to(aList.size).collect { :i |
 			aFunction(aList.copyFromToPin(i - anInteger, i + anInteger))
 		}
 	}
@@ -75,7 +75,7 @@ Function! : [Object, Equal] {
 	}
 
 	binaryFunction { :self |
-		(self.argumentCount = 2).if {
+		(self.argumentCount = 2L).if {
 			self
 		} {
 			self.error('binaryFunction: not binary fcuntion')
@@ -84,9 +84,9 @@ Function! : [Object, Equal] {
 
 	blockMap { :aFunction/1 :aList :n :d |
 		let answer = [];
-		let index = 1;
-		1.toBy(aList.size - n + 1, d).collect { :i |
-			answer.add!(aFunction(aList.copyFromTo(i, i + n - 1)))
+		let index = 1L;
+		1L.toBy(aList.size - n + 1L, d).collect { :i |
+			answer.add!(aFunction(aList.copyFromTo(i, i + n - 1L)))
 		};
 		answer
 	}
@@ -457,13 +457,13 @@ Function! : [Object, Equal] {
 	memoize { :self :requireImmediate |
 		self.argumentCount.caseOf(
 			[
-				0 -> {
+				0L -> {
 					self.memoizeNilary
 				},
-				1 -> {
+				1L -> {
 					self.memoizeUnary(requireImmediate)
 				},
-				2 -> {
+				2L -> {
 					self.memoizeBinary(requireImmediate)
 				}
 			]

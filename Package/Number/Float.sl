@@ -743,12 +743,12 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 		};
 		self.isNegative.if {
 			aPositiveInteger.isOdd.if {
-				(self.negate ^ Float(1 / aPositiveInteger)).negate
+				(self.negate ^ (1.0 / aPositiveInteger)).negate
 			} {
 				'nthRoot: negative numbers do not have even roots.'.error
 			}
 		} {
-			self ^ Float(1 / aPositiveInteger)
+			self ^ (1.0 / aPositiveInteger)
 		}
 	}
 
@@ -789,7 +789,7 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 	}
 
 	printString { :self |
-		self.floatString(10)
+		self.floatString(10L)
 	}
 
 	printStringToAtMostPlaces { :self :anInteger |
@@ -846,8 +846,10 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 		'Float>>raisedToFloat: not Float'.error
 	}
 
-	raisedToPositiveSmallInteger { :self :operand |
-		self.uncheckedPower(operand)
+	raisedToPositiveInteger { :self :operand |
+		self.uncheckedPower(
+			SmallInteger(operand)
+		)
 	}
 
 	realDigits { :self :base :size |
@@ -1019,27 +1021,27 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 		>
 	}
 
-	uncheckedBitShiftLeft { :self :anObject |
+	uncheckedBitShiftLeft { :self :operand |
 		<primitive:
-		return _self << sl.toFloat(_anObject);
+		return _self << sl.toFloat(_operand);
 		>
 	}
 
-	uncheckedBitShiftRight { :self :anObject |
+	uncheckedBitShiftRight { :self :operand |
 		<primitive:
-		return _self >> sl.toFloat(_anObject);
+		return _self >> sl.toFloat(_operand);
 		>
 	}
 
-	uncheckedBitShiftRightUnsigned { :self :anObject |
+	uncheckedBitShiftRightUnsigned { :self :operand |
 		<primitive:
-		return _self >>> sl.toFloat(_anObject);
+		return _self >>> sl.toFloat(_operand);
 		>
 	}
 
-	uncheckedBitXor { :self :anObject |
+	uncheckedBitXor { :self :operand |
 		<primitive:
-		return _self ^ sl.toFloat(_anObject);
+		return _self ^ sl.toFloat(_operand);
 		>
 	}
 
@@ -1055,12 +1057,12 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 	uncheckedCountTrailingZeroes { :self |
 		<primitive:
 		let n = _self;
-		n >>>= 0;
-		if (n === 0) {
-			return 32;
+		n >>>= 0.0;
+		if (n === 0.0) {
+			return 32.0;
 		}
 		n &= -n;
-		return 31 - Math.clz32(n);
+		return 31.0 - Math.clz32(n);
 		>
 	}
 
@@ -1072,7 +1074,7 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 
 	uncheckedFloatString { :self :radix |
 		<primitive:
-		if(Object.is(_self, -0)) {
+		if(Object.is(_self, -0.0)) {
 			return "-0"
 		};
 		if(Number.isFinite(_self)) {
@@ -1088,7 +1090,7 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 		<primitive:
 		const dividend = _self;
 		const divisor = _operand;
-		if (Object.is(divisor, 0)
+		if (Object.is(divisor, 0.0)
 			|| !Number.isFinite(dividend)
 			|| Number.isNaN(dividend)
 			|| Number.isNaN(divisor)
@@ -1096,15 +1098,15 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 			return NaN;
 		}
 		if (!Number.isFinite(divisor)
-			|| Object.is(dividend, 0)
+			|| Object.is(dividend, 0.0)
 		) {
 			return dividend;
 		}
 		const exactQuotient = dividend / divisor;
 		let roundedQuotient = Math.round(exactQuotient);
 		if (Math.abs(exactQuotient - roundedQuotient) === 0.5) {
-			if (roundedQuotient % 2 !== 0) {
-				roundedQuotient = roundedQuotient + (exactQuotient > roundedQuotient ? 1 : -1);
+			if (roundedQuotient % 2.0 !== 0.0) {
+				roundedQuotient = roundedQuotient + (exactQuotient > roundedQuotient ? 1.0 : -1.0);
 			}
 		}
 		const remainder = dividend - (divisor * roundedQuotient);

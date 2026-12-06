@@ -33,7 +33,7 @@ DelaunayTriangulation : [Object] {
 
 	faceCount { :self |
 		<primitive:
-		return sl.toInteger(_self.triangulation.triangles.length / 3);
+		return sl.toInteger(_self.triangulation.triangles.length / 3.0);
 		>
 	}
 

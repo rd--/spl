@@ -4,24 +4,20 @@
 
 Answers the next power of two greater than or equal to the integer _n_.
 
-At `Float`:
-
-```
->>> 300.0.nextPowerOfTwo
-512.0
-
->>> 512.0.nextPowerOfTwo
-512.0
-
->>> (2.0 ^ 0:8).collect { :n |
->>> 	(n + 1.0).nextPowerOfTwo
->>> }
-2.0 ^ 1:9
-```
-
 At `Integer`:
 
 ```
+>>> 300L.nextPowerOfTwo
+512L
+
+>>> 512L.nextPowerOfTwo
+512L
+
+>>> (2 ^ 0:8).collect { :n |
+>>> 	(n + 1).nextPowerOfTwo
+>>> }
+2 ^ 1:9
+
 >>> 13L.factorial.nextPowerOfTwo
 8589934592L
 

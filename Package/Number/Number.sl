@@ -895,7 +895,7 @@
 			operand.isOne.if {
 				self
 			} {
-				(operand < 0).if {
+				operand.isNegative.if {
 					self.raisedToPositiveInteger(operand.negate).reciprocal
 				} {
 					self.raisedToPositiveInteger(operand)
@@ -904,24 +904,17 @@
 		}
 	}
 
-	raisedToPositiveInteger { :self :operand |
-		operand.isIntegerValuedNumber.ifTrue {
-			operand := Float(operand)
-		};
-		self.raisedToPositiveSmallInteger(operand)
-	}
-
-	raisedToPositiveSmallInteger { :self :operand |
-		let count = 1.0.bitShiftLeft((operand - 1.0).highBit);
+	raisedToPositiveInteger { :self :operand Integer |
+		let count = 1L.bitShiftLeft((operand - 1L).highBit);
 		let result = self.one;
 		{
-			count > 0.0
+			count > 0L
 		}.whileTrue {
 			result := result.square;
 			operand.bitAnd(count).isZero.ifFalse {
 				result := result * self
 			};
-			count := count.bitShiftRight(1.0)
+			count := count.bitShiftRight(1L)
 		};
 		result
 	}

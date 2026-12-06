@@ -9,8 +9,8 @@ with _m_ elements at the beginning and _n_ elements at the end.
 Pad the edges of a list with zeroes:
 
 ```
->>> [1 2 3].arrayPad([1 1], 0)
-[0 1 2 3 0]
+>>> [1.0 2.0 3.0].arrayPad([1L 1L], 0.0)
+[0.0 1.0 2.0 3.0 0.0]
 ```
 
 Pad the edges of a matrix:

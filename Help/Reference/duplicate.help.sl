@@ -101,9 +101,9 @@ With external state:
 
 >>> let r = Sfc32(12345);
 >>> {
->>> 	r.nextRandomSmallInteger(1, 9)
->>> } ! [5]
-[8 5 9 9 4]
+>>> 	r.nextRandomSmallInteger(1L, 9L)
+>>> } ! [5L]
+[8L 5L 9L 9L 4L]
 ```
 
 If ⍴ is an integer is is taken to mean _[⍴]_.

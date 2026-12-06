@@ -30,6 +30,13 @@ At `String`:
 'bdace'
 ```
 
+At `ByteArray`:
+
+```
+>>> ByteArray[1 3 5 7 9].atAll([3 4 5])
+ByteArray[5 7 9]
+```
+
 If _c_ is a dictionary,
 answer a new collection that is like the collection _i_:
 

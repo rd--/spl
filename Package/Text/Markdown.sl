@@ -45,7 +45,7 @@ Markdown : [Object, Equal, Cache, Do] {
 		<primitive:
 		const walker = _parseTree_1(_self).walker();
 		let event = null;
-		let id = 1;
+		let id = 1n;
 		const nodeMap = new Map();
 		while ((event = walker.next())) {
 			if (event.entering) {
@@ -53,7 +53,7 @@ Markdown : [Object, Equal, Cache, Do] {
 				const item = Object.create(null);
 				item.id = id;
 				nodeMap.set(node, id)
-				id = id + 1;
+				id = id + 1n;
 				if(node.parent) {
 					item.parent = nodeMap.get(node.parent);
 				}
@@ -196,7 +196,9 @@ Markdown : [Object, Equal, Cache, Do] {
 	}
 
 	isCodeFence { :self :letter |
-		self.beginsWith(letter.repeat(3))
+		self.beginsWith(
+			letter.repeat(3L)
+		)
 	}
 
 	markdownToHtml { :self |

@@ -7,19 +7,21 @@ The answer will be between _min_ (inclusive) and _max_ (inclusive).
 
 ```
 >>> Sfc32(54321)
->>> .nextRandomSmallInteger(1, 9)
-1
+>>> .nextRandomSmallInteger(1L, 9L)
+1L
 
 >>> Sfc32(12345)
->>> .nextRandomSmallInteger(-9, 9)
-6
+>>> .nextRandomSmallInteger(-9L, 9L)
+6L
 ```
 
 Answer the next thirteen random integers between one and nine:
 
 ```
 >>> let r = Sfc32(29315);
->>> { r.nextRandomSmallInteger(1, 9) } ! 13
+>>> {
+>>> 	r.nextRandomSmallInteger(1L, 9L)
+>>> } ! 13L
 [5 2 4 7 3 9 6 2 7 6 3 1 3]
 ```
 
@@ -29,8 +31,8 @@ Plot, uniform distribution:
 let r = Sfc32(901813);
 (
 	{
-		r.nextRandomSmallInteger(1, 99)
-	} ! 99
+		r.nextRandomSmallInteger(1L, 99L)
+	} ! 99L
 ).linePlot
 ~~~
 

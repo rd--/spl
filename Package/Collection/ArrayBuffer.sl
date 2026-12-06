@@ -22,7 +22,7 @@ ArrayBuffer! : [Object] {
 
 	byteSize { :self |
 		<primitive:
-		return _self.byteLength;
+		return sl.toInteger(_self.byteLength);
 		>
 	}
 
@@ -40,7 +40,7 @@ ArrayBuffer! : [Object] {
 
 	maxByteSize { :self |
 		<primitive:
-		return _self.maxByteLength;
+		return sl.toInteger(_self.maxByteLength);
 		>
 	}
 

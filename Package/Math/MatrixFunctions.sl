@@ -130,12 +130,12 @@
 		let k = m.size;
 		let divisor = m.determinant;
 		let numerators = { m.deepCopy } ! k;
-		1.toDo(k) { :i |
-			1.toDo(k) { :j |
+		1L.toDo(k) { :i |
+			1L.toDo(k) { :j |
 				numerators[i][j][i] := d[j]
 			}
 		};
-		1.to(k).collect { :i |
+		1L.to(k).collect { :i |
 			numerators[i].determinant / divisor
 		}
 	}
@@ -195,35 +195,37 @@
 
 	eigenvalues { :m :epsilon :n |
 		let x = m.deepCopy;
-		let i = 0;
+		let i = 0L;
 		{
-			x.isUpperTriangularMatrix.not & { i < n }
+			x.isUpperTriangularMatrix.not & {
+				i < n
+			}
 		}.whileTrue {
 			let [q, r] = x.qrDecomposition;
 			x := r.dot(q);
-			i := i + 1
+			i := i + 1L
 		};
 		x.diagonal
 	}
 
 	eigenvalues { :m |
-		m.eigenvalues(1.0E-15, 100)
+		m.eigenvalues(1.0E-15, 100L)
 	}
 
 	frobeniusCompanionMatrix { :self |
-		let n = self.size - 1;
+		let n = self.size - 1L;
 		let w = self.negate / self.last;
 		{ :i :j |
-			(i = (j + 1)).if {
-				1
+			(i = (j + 1L)).if {
+				1L
 			} {
 				(j = n).if {
 					w[i]
 				} {
-					0
+					0L
 				}
 			}
-		}.table(1.to(n), 1.to(n))
+		}.table(1L.to(n), 1L.to(n))
 	}
 
 	frobeniusInnerProduct { :a :b |
@@ -1418,15 +1420,15 @@
 	}
 
 	upperTriangularize { :self |
-		self.upperTriangularize(0)
+		self.upperTriangularize(0L)
 	}
 
 	vandermondeMatrix { :x :k |
 		let n = x.size;
-		let m = k - 1;
+		let m = k - 1L;
 		{ :i :j |
 			x[i] ^ j
-		}.table(1.to(n), 0.to(m))
+		}.table(1L.to(n), 0L.to(m))
 	}
 
 	vandermondeMatrix { :x |

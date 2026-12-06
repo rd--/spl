@@ -4,18 +4,14 @@
 
 Answer the high bit of the integer _n_ in the range (0, 255).
 
-At `Float`:
-
-```
->>> 32.0.highBitOfByte
-6L
-```
-
 At `Integer`:
 
 ```
->>> 128L.highBitOfByte
-8L
+>>> 32L.highBitOfByte
+6L
+
+>>> 128.highBitOfByte
+8
 ```
 
 Consults a lookup table,

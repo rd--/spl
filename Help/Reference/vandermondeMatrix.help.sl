@@ -3,12 +3,12 @@
 - _vandermondeMatrix(x, k=n)_
 
 Answer the _n×k_ Vandermonde matrix corresponding to the nodes _x_.
-If _k_ is omitted it is set to _n_.
+If _k_ is omitted it is set _n_, the size of _x_.
 
 ```
 >>> [1/2 1 2 4].vandermondeMatrix
 [
-	1 1/2 1/4 1/8;
+	1/1 1/2 1/4 1/8;
 	1 1 1 1;
 	1 2 4 8;
 	1 4 16 64
@@ -21,13 +21,13 @@ If _k_ is omitted it is set to _n_.
 	1 3 9 27 81 243
 ]
 
->>> [1, 1.5 .. 3].vandermondeMatrix
+>>> [1.0, 1.5 .. 3.0].vandermondeMatrix
 [
-	1 1 1 1 1;
-	1 1.5 2.25 3.375 5.0625;
-	1 2 4 8 16;
-	1 2.5 6.25 15.625 39.0625;
-	1 3 9 27 81
+	1.0 1.0 1.00  1.000  1.0000;
+	1.0 1.5 2.25  3.375  5.0625;
+	1.0 2.0 4.00  8.000 16.0000;
+	1.0 2.5 6.25 15.625 39.0625;
+	1.0 3.0 9.00 27.000 81.0000
 ]
 
 >>> [1 .. 5].vandermondeMatrix
@@ -43,7 +43,7 @@ If _k_ is omitted it is set to _n_.
 A rectangular Vandermonde matrix:
 
 ```
->>> [0 1/4 1/3 1/2 2/3 3/4 1]
+>>> [0/1 1/4 1/3 1/2 2/3 3/4 1/1]
 >>> .vandermondeMatrix(11)
 [
 	1 0 0 0 0 0 0 0 0 0 0
@@ -86,6 +86,17 @@ A rectangular Vandermonde matrix:
 	1 1 1 1 1 1 1 1 1 1 1
 ]
 ```
+
+Plot Vandermonde matrix:
+
+~~~spl svg=A
+[-3 -2 -2 1 1 1 2]
+.vandermondeMatrix
+.logScale
+.colourMatrixPlot
+~~~
+
+![](Help/Image/vandermondeMatrix-A.svg)
 
 * * *
 

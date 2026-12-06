@@ -1,41 +1,55 @@
-export function isArray<T>(anObject: unknown): anObject is Array<T> {
-	return Array.isArray(anObject);
+export function isArray<T>(x: unknown): x is Array<T> {
+	return Array.isArray(x);
 }
 
-export function isByteArray(anObject: unknown): anObject is Uint8Array {
-	return anObject instanceof Uint8Array;
+// Signed 32-bit integer? 2^31=2_147_483_648 2^32=4_294_967_296
+export function isBitwise(x: unknown): boolean {
+	return isSmallInteger(x)
+		&& (x >= -2_147_483_648.0)
+		&& (x <= 2_147_483_648.0);
 }
 
-export function isFunction(anObject: unknown): anObject is Function {
-	return anObject instanceof Function;
+export function isByte(x: unknown): boolean {
+	return isSmallInteger(x)
+		&& (x >= 0.0)
+		&& (x < 256.0);
 }
 
-export function isFloat(anObject: unknown): anObject is number {
-	return typeof anObject === 'number';
+export function isByteArray(x: unknown): x is Uint8Array {
+	return x instanceof Uint8Array;
 }
 
-export function isInteger(anObject: unknown): anObject is bigint {
-	return typeof anObject === 'bigint';
+export function isFloat(x: unknown): x is number {
+	return typeof x === 'number';
 }
 
-export function isSet<T>(anObject: unknown): anObject is Set<T> {
-	return anObject instanceof Set;
+export function isFunction(x: unknown): x is Function {
+	return x instanceof Function;
 }
 
-export function isString(anObject: unknown): anObject is string {
-	return typeof anObject === 'string';
+export function isInteger(x: unknown): x is bigint {
+	return typeof x === 'bigint';
 }
 
-export function isSmallInteger(anObject: unknown): anObject is number {
-	return isFloat(anObject) && Number.isSafeInteger(anObject);
+export function isRecord(x: object): boolean {
+	const c = x.constructor;
+	return c === undefined || c.name === 'Object';
 }
 
-export function isByte(anObject: unknown): boolean {
-	return isSmallInteger(anObject) && anObject >= 0 && anObject < 256;
+export function isSet<T>(x: unknown): x is Set<T> {
+	return x instanceof Set;
 }
 
-// Signed 32-bit integer? 2^31=2147483648 2^32=4294967296
-export function isBitwise(anObject: unknown): boolean {
-	return isSmallInteger(anObject) && (anObject >= -2147483648) &&
-		(anObject <= 2147483647);
+export function isSmallInteger(x: unknown): x is number {
+	return isFloat(x)
+		&& Number.isSafeInteger(x);
+}
+
+export function isString(x: unknown): x is string {
+	return typeof x === 'string';
+}
+
+// Trait names being with an ampersand (@T)
+export function isTraitName(x: string): boolean {
+	return x.startsWith('@');
 }

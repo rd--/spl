@@ -14,10 +14,10 @@ are indexable,
 the indices being the ordinal numbers from `one` up to the size of the collection:
 
 ```
->>> ['x' 'y'].at(1.0)
+>>> ['x' 'y'].at(1L)
 'x'
 
->>> ['x' 'y'].at(2L)
+>>> ['x' 'y'].at(2)
 'y'
 ```
 
@@ -68,6 +68,7 @@ At `Map`:
 At `Map`,
 note that `Float` and `Integer` values are distinct keys:
 
+```
 >>> Map[1.0 -> 'x', 2.0 -> 'y'].at(1.0)
 'x'
 
@@ -165,6 +166,13 @@ It is an error if the index is of an invalid type:
 >>> 	[1 2 3].at('1')
 >>> }.hasError
 true
+```
+
+At `ByteArray`:
+
+```
+>>> ByteArray[1 3 5 7 9].at(3)
+5L
 ```
 
 * * *

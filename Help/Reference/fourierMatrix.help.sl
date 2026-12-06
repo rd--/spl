@@ -7,12 +7,12 @@ Answer the _n×n_ square Fourier matrix.
 
 ```
 >>> 2.fourierMatrix
-[1 1; 1 -1] * (1 / 2.sqrt)
+[1 1; 1 -1] * (1.0 / 2.0.sqrt)
 
->>> 2.fourierMatrix / (1 / 2.sqrt)
+>>> 2.fourierMatrix / (1.0 / 2.0.sqrt)
 [1 1; 1 -1]
 
->>> 4.fourierMatrix / (1 / 4.sqrt)
+>>> 4.fourierMatrix / (1.0 / 4.sqrt)
 [
 	1  1    1  1;
 	1  1I -1 -1I;

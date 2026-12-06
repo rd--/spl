@@ -20,15 +20,21 @@ SoundFile! : [Object, Equal] {
 	}
 
 	interleavedData { :self |
-		<primitive: return _self.interleavedData;>
+		<primitive:
+		return _self.interleavedData;
+		>
 	}
 
 	numberOfChannels { :self |
-		<primitive: return _self.numberOfChannels;>
+		<primitive:
+		return _self.numberOfChannels;
+		>
 	}
 
 	numberOfFrames { :self |
-		<primitive: return _self.numberOfFrames;>
+		<primitive:
+		return _self.numberOfFrames;
+		>
 	}
 
 	pseudoSlotNameList { :self |
@@ -36,11 +42,15 @@ SoundFile! : [Object, Equal] {
 	}
 
 	sampleRate { :self |
-		<primitive: return _self.sampleRate;>
+		<primitive:
+		return _self.sampleRate;
+		>
 	}
 
 	url { :self |
-		<primitive: return _self.url;>
+		<primitive:
+		return _self.url;
+		>
 	}
 
 }
@@ -48,7 +58,9 @@ SoundFile! : [Object, Equal] {
 +ArrayBuffer {
 
 	SoundFile { :self :url |
-		<primitive: return sc.arrayBufferToSoundFile(_url, _self);>
+		<primitive:
+		return sc.arrayBufferToSoundFile(_url, _self);
+		>
 	}
 
 }
@@ -56,7 +68,15 @@ SoundFile! : [Object, Equal] {
 +Float32Array {
 
 	SoundFile { :interleavedData :numberOfChannels :numberOfFrames :sampleRate :urlOrNil |
-		<primitive: return new sc.SoundFile(_urlOrNil, _numberOfChannels, _numberOfFrames, _sampleRate, _interleavedData);>
+		<primitive:
+		return new sc.SoundFile(
+			_urlOrNil,
+			_numberOfChannels,
+			_numberOfFrames,
+			_sampleRate,
+			_interleavedData
+		);
+		>
 	}
 
 }
@@ -64,7 +84,9 @@ SoundFile! : [Object, Equal] {
 +@Url {
 
 	SoundFile { :self |
-		<primitive: return sc.fetchSoundFile(_self);>
+		<primitive:
+		return sc.fetchSoundFile(_self);
+		>
 	}
 
 }

@@ -13,7 +13,7 @@ export {
 import { PriorityQueue } from './libraries/scsynth-wasm-builds/lib/ext/PriorityQueue.js';
 
 import * as evaluate from './evaluate.ts';
-import { isFloat, isInteger, isSmallInteger } from './predicates.ts';
+import { isInteger, isFloat,isRecord, isSmallInteger, isTraitName } from './predicates.ts';
 
 export { slGrammar, slParse, slSemantics } from './grammar.ts';
 
@@ -38,11 +38,6 @@ type TypeDictionary = Map<TypeName, Type>;
 type ByTypeMethodDictionary = Map<TypeName, Method>;
 type ByArityMethodDictionary = Map<Arity, ByTypeMethodDictionary>;
 type MethodDictionary = Map<MethodName, ByArityMethodDictionary>;
-
-function isRecord(anObject: SplObject): boolean {
-	const c = anObject.constructor;
-	return c === undefined || c.name === 'Object';
-}
 
 function objectNameByConstructor(anObject: SplObject): TypeName {
 	const name = anObject.constructor.name;
@@ -418,11 +413,6 @@ export function extendTraitWithMethod(
 	return methodList;
 }
 
-// Trait names being with an ampersand (@T)
-function isTraitName(x: string): boolean {
-	return x.startsWith('@');
-}
-
 // CF. rewrite/makeMethodList
 export function extendTypeOrTraitWithMethod(
 	typeOrTraitName: TypeOrTraitName,
@@ -785,23 +775,26 @@ sl.addMethodToExistingType(
 	eval?.(`"use strict"; ${allDef}`);
 }
 
-// Spl is one-indexed. Check index is valid and return zero-index or -1.
-export function arrayCheckIndex(
-	anArray: unknown[],
-	anInteger: number | bigint,
-): number {
-	const typeName = typeof anInteger;
-	if (typeName === 'number' || typeName === 'bigint') {
-		const zeroIndex = Number(anInteger) - 1;
+// Spl is one-indexed, Js is zero-indexed.
+// In Js, untyped array size is limited to 2^32 - 1.
+// In Js, typed array size is limited to 2^53 - 1.
+// Check index is valid and return zero-index as number or -1.0.
+export function arrayCheckIndex(a: unknown[], i: number | bigint): number {
+	// console.debug('arrayCheckIndex', [a, i]);
+	if (/*isFloat(i) || */isInteger(i)) {
+		const zeroIndex = Number(i) - 1.0;
+		const k = a.length;
 		if (
-			Number.isInteger(zeroIndex) &&
-			(zeroIndex > -1) &&
-			(zeroIndex < anArray.length)
+			Number.isInteger(zeroIndex)
+				&& (zeroIndex > -1.0)
+				&& (zeroIndex < k)
 		) {
+			// console.debug('arrayCheckIndex', [zeroIndex, k]);
 			return zeroIndex;
 		}
 	}
-	return -1;
+	// console.debug('arrayCheckIndex: invalid index');
+	return -1.0;
 }
 
 export function initializeLocalPackages(

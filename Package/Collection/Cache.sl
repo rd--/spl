@@ -68,15 +68,21 @@ Cache! : [Object] {
 	}
 
 	uncheckedDelete { :self :key |
-		<primitive: return _self.delete(_key);>
+		<primitive:
+		return _self.delete(_key);
+		>
 	}
 
 	uncheckedMatch { :self :key |
-		<primitive: return _self.match(_key);>
+		<primitive:
+		return _self.match(_key);
+		>
 	}
 
 	uncheckedPut! { :self :key :value |
-		<primitive: return _self.put(_key, _value);>
+		<primitive:
+		return _self.put(_key, _value);
+		>
 	}
 
 	validateKey { :self :key |

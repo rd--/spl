@@ -21,6 +21,15 @@ Make a new collection like _c_ that has _n_ places with `nil` as every element.
 (LinkedList[nil nil nil], false, false)
 ```
 
+At `AsciiString`:
+
+```
+>>> AsciiString'text'
+>>> .newOfSize(5L)
+>>> .codePoints
+[0 0 0 0 0]
+```
+
 _Rationale_:
 This method exists because for some collection types,
 for instance `LinkedList`,

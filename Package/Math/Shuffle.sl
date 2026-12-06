@@ -1,10 +1,10 @@
 +@RandomNumberGenerator {
 
 	fisherYatesShuffle! { :self :aList |
-		aList.size.toByDo(2, -1) { :each |
+		aList.size.toByDo(2L, -1L) { :each |
 			aList.swapWith!(
 				each,
-				self.nextRandomSmallInteger(1.0, each)
+				self.nextRandomSmallInteger(1L, each)
 			)
 		};
 		aList
@@ -15,7 +15,7 @@
 		{
 			i > 1L
 		}.whileTrue {
-			let j = self.nextRandomSmallInteger(1.0, i - 1.0);
+			let j = self.nextRandomSmallInteger(1L, i - 1L);
 			aList.swapWith!(i, j);
 			i := i - 1L
 		};

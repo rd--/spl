@@ -5,7 +5,7 @@
 Answers `true` if the integer _n_ is a power of two, else `false`.
 
 ```
->>> 8.isPowerOfTwo
+>>> 8L.isPowerOfTwo
 true
 
 >>> 1:999.select(isPowerOfTwo/1)

@@ -44,6 +44,16 @@ Convert a list to a fixed size:
 [0 0 0 2 3 5]
 ```
 
+At `String`:
+
+```
+>>> 'Yasunari Kawabata'.last
+'a'
+
+>>> 'Yasunari Kawabata'.last(8)
+'Kawabata'
+```
+
 * * *
 
 See also: drop, first, middle, secondLast, take

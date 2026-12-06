@@ -25,31 +25,31 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	}
 
 	abbreviateTo { :self :anInteger |
-		self.truncateTo(anInteger - 8) ++ '... &etc'
+		self.truncateTo(anInteger - 8L) ++ '... &etc'
 	}
 
 	abbreviatedPrintString { :self |
-		self.contractTo(32).printString
+		self.contractTo(32L).printString
 	}
 
 	allButFirst { :self |
-		self.allButFirst(1)
+		self.allButFirst(1L)
 	}
 
 	allButFirst { :self :n |
-		self.copyFromTo(n + 1, self.size)
+		self.copyFromTo(n + 1L, self.size)
 	}
 
 	allButLast { :self |
-		self.allButLast(1)
+		self.allButLast(1L)
 	}
 
 	allButLast { :self :n |
 		let end = self.size - n;
-		(end = 0).if {
+		(end = 0L).if {
 			''
 		} {
-			self.copyFromTo(1, end)
+			self.copyFromTo(1L, end)
 		}
 	}
 
@@ -89,7 +89,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	}
 
 	asciiValue { :self |
-		(self.size = 1).if {
+		(self.size = 1L).if {
 			self.asciiByteArray.first
 		} {
 			self.error('String>>asciiValue: not single character')
@@ -97,7 +97,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	}
 
 	assertIsCharacter { :self |
-		(self.size = 1).ifFalse {
+		(self.size = 1L).ifFalse {
 			self.error('assertIsCharacter')
 		}
 	}
@@ -148,11 +148,11 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	caesarCipher { :self :n |
 		let c = [];
 		self.asciiByteArray.do { :i |
-			i.isBetween(97, 122).if {
-				c.add!((i + n + 7) % 26 + 97)
+			i.isBetween(97L, 122L).if {
+				c.add!((i + n + 7L) % 26L + 97L)
 			} {
-				i.isBetween(65, 90).if {
-					c.add!((i + n + 13) % 26 + 65)
+				i.isBetween(65L, 90L).if {
+					c.add!((i + n + 13L) % 26L + 65L)
 				} {
 					c.add!(i)
 				}
@@ -163,7 +163,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	capitalize { :self |
 		<primitive:
-		return _self[0].toUpperCase() + _self.slice(1);
+		return _self[0.0].toUpperCase() + _self.slice(1.0);
 		>
 	}
 
@@ -178,7 +178,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	characterCounts { :self :n |
 		self
 		.characters
-		.partition(n, 1)
+		.partition(n, 1L)
 		.collect(stringCatenate/1)
 		.Multiset(==)
 		.associations
@@ -207,7 +207,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	codePointAt { :self :index |
 		<primitive:
-		const zeroIndex = sl.toFloat(_index) - 1;
+		const zeroIndex = sl.toFloat(_index) - 1.0;
 		return sl.toInteger(_self.codePointAt(zeroIndex));
 		>
 	}
@@ -253,13 +253,13 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		(self.size <= smallSize).if {
 			self
 		} {
-			(smallSize < 5).if {
-				self.copyFromTo(1, smallSize)
+			(smallSize < 5L).if {
+				self.copyFromTo(1L, smallSize)
 			} {
-				let leftSize = smallSize - 2 // 2;
+				let leftSize = smallSize - 2L // 2L;
 				self.copyReplaceFromToWith(
-					leftSize + 1,
-					self.size - (smallSize - leftSize - 3),
+					leftSize + 1L,
+					self.size - (smallSize - leftSize - 3L),
 					'...'
 				)
 			}
@@ -282,16 +282,16 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	copyReplaceFromToWith { :self :start :stop :replacement |
 		[
-			self.copyFromTo(1, start - 1),
+			self.copyFromTo(1L, start - 1L),
 			replacement,
-			self.copyFromTo(stop + 1, self.size)
+			self.copyFromTo(stop + 1L, self.size)
 		].stringCatenate
 	}
 
 	countCharacters { :self |
-		let answer = 0;
+		let answer = 0L;
 		self.do { :each |
-			answer := answer + 1
+			answer := answer + 1L
 		};
 		answer
 	}
@@ -304,7 +304,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	decapitalize { :self |
 		<primitive:
-		return _self[0].toLowerCase() + _self.slice(1);
+		return _self[0.0].toLowerCase() + _self.slice(1.0);
 		>
 	}
 
@@ -329,9 +329,9 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 			''
 		} {
 			anInteger.isNegative.if {
-				self.copyFromTo(1, self.size + anInteger)
+				self.copyFromTo(1L, self.size + anInteger)
 			} {
-				self.copyFromTo(anInteger + 1, self.size)
+				self.copyFromTo(anInteger + 1L, self.size)
 			}
 		}
 	}
@@ -362,15 +362,15 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	findLastOccurrenceOfStringStartingAt { :self :subString :start |
 		let last = self.findStringStartingAt(subString, start);
-		(last = 0).if {
-			0
+		(last = 0L).if {
+			0L
 		} {
 			let answer = nil;
 			{
-				last > 0
+				last > 0L
 			}.whileTrue {
 				answer := last;
-				last := self.findStringStartingAt(subString, last + 1)
+				last := self.findStringStartingAt(subString, last + 1L)
 			};
 			answer
 		}
@@ -378,8 +378,8 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	findPreviousOccurrenceOfStringStartingAt { :self :subString :start |
 		<primitive:
-		const zeroIndex = sl.toFloat(_start) - 1;
-		return _self.lastIndexOf(_subString, zeroIndex) + 1;
+		const zeroIndex = sl.toFloat(_start) - 1.0;
+		return sl.toInteger(_self.lastIndexOf(_subString, zeroIndex)) + 1n;
 		>
 	}
 
@@ -392,11 +392,11 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	}
 
 	first { :self |
-		self[1]
+		self[1L]
 	}
 
 	first { :self :anInteger |
-		self.copyFromTo(1, 1 + anInteger - 1)
+		self.copyFromTo(1L, anInteger)
 	}
 
 	firstBracketedComment { :self :open :close |
@@ -408,12 +408,14 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	firstBracketedCommentIfAbsent { :self :open :close :aFunction/0 |
 		let start = self.findString(open);
 		let end = self.findString(close);
-		(start = 0 | {
-			end = 0
-		}).if {
+		(
+			start = 0L | {
+				end = 0L
+			}
+		).if {
 			aFunction()
 		} {
-			self.copyFromTo(start + open.size, end - 1)
+			self.copyFromTo(start + open.size, end - 1L)
 		}
 	}
 
@@ -496,21 +498,21 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	}
 
 	indices { :self |
-		1.to(self.size)
+		1L.to(self.size)
 	}
 
 	indicesOf { :self :aString |
 		aString.isString.if {
 			let answer = [];
-			let index = 1;
+			let index = 1L;
 			let end = self.size;
 			{
-				index.isBetween(1, end)
+				index.isBetween(1L, end)
 			}.whileTrue {
 				index := self.findStringStartingAt(aString, index);
-				(index != 0).ifTrue {
+				(index != 0L).ifTrue {
 					answer.add!(index);
-					index := index + 1
+					index := index + 1L
 				}
 			};
 			answer
@@ -550,15 +552,15 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	}
 
 	isCharacter { :self |
-		self.size = 1 | {
-			self.size = 2 & {
+		self.size = 1L | {
+			self.size = 2L & {
 				self.codePointAt(2).isUtf16SurrogateCodePoint
 			}
 		}
 	}
 
 	isEmpty { :self |
-		self.size = 0
+		self.size = 0L
 	}
 
 	[isEqual, =] { :self :anObject |
@@ -602,7 +604,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	isPrintableAscii { :self |
 		self.utf8ByteArray.allSatisfy { :each |
-			each.isBetween(32, 126)
+			each.isBetween(32L, 126L)
 		}
 	}
 
@@ -647,7 +649,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	}
 
 	last { :self :count |
-		self.copyFromTo(self.size - count + 1, self.size)
+		self.copyFromTo(self.size - count + 1L, self.size)
 	}
 
 	letterCounts { :self |
@@ -663,7 +665,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		self
 		.characters
 		.select(isLetter/1)
-		.partition(n, 1)
+		.partition(n, 1L)
 		.collect(stringCatenate/1)
 		.Multiset(==)
 		.associations
@@ -686,11 +688,11 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	lineCount { :self |
 		self.isEmpty.if {
-			1
+			1L
 		} {
-			let answer = self.lineFeedCount + 1;
+			let answer = self.lineFeedCount + 1L;
 			self.last.isLineFeed.ifTrue {
-				answer := answer - 1
+				answer := answer - 1L
 			};
 			answer
 		}
@@ -764,7 +766,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		(self.size <= anInteger).if {
 			self
 		} {
-			self.copyFromTo(1, anInteger)
+			self.copyFromTo(1L, anInteger)
 		}
 	}
 
@@ -819,24 +821,30 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	padLeft { :self :aList :aString |
 		<primitive:
-		return _self.padStart(sl.toFloat(_aList[0]), _aString);
+		return _self.padStart(
+			sl.toFloat(_aList[0.0]),
+			_aString
+		);
 		>
 	}
 
 	padRight { :self :aList :aString |
 		<primitive:
-		return _self.padEnd(sl.toFloat(_aList[0]), _aString);
+		return _self.padEnd(
+			sl.toFloat(_aList[0.0]),
+			_aString
+		);
 		>
 	}
 
 	paragraphAtIndex { :self :index |
 		self[index].isLineFeed.if {
-			self.paragraphAtIndex(index - 1)
+			self.paragraphAtIndex(index - 1L)
 		} {
-			let beforeIndex = self.findPreviousOccurrenceOfStringStartingAt('\n\n', index - 1);
+			let beforeIndex = self.findPreviousOccurrenceOfStringStartingAt('\n\n', index - 1L);
 			let afterIndex = self.findStringStartingAt('\n\n', index);
-			let start = (beforeIndex < 1).if { 1 } { beforeIndex + 2 };
-			let end = (afterIndex < 1).if { self.size } { afterIndex };
+			let start = (beforeIndex < 1L).if { 1L } { beforeIndex + 2L };
+			let end = (afterIndex < 1L).if { self.size } { afterIndex };
 			self.copyFromTo(start, end)
 		}
 	}
@@ -874,7 +882,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	partition { :self :n :d |
 		let k = self.size;
 		let p = [];
-		let i = 1;
+		let i = 1L;
 		let j = n;
 		{
 			j <= k
@@ -953,10 +961,10 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	rotateLeft { :self :anInteger |
 		let k = self.size;
 		let n = anInteger % k;
-		(n = 0).if {
+		(n = 0L).if {
 			self
 		} {
-			(n > 0).if {
+			(n > 0L).if {
 				self.allButFirst(n) ++ self.first(n)
 			} {
 				self.first(n) ++ self.allButFirst(n)
@@ -1002,7 +1010,10 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	splitOnLimitedTo { :self :aString :count |
 		<primitive:
-		return _self.split(_aString, sl.toFloat(_count));
+		return _self.split(
+			_aString,
+			sl.toFloat(_count)
+		);
 		>
 	}
 
@@ -1014,12 +1025,12 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	stringInsert { :s1 :s2 :n |
 		n.isNegative.ifTrue {
-			n := s1.size + n + 2
+			n := s1.size + n + 2L
 		};
 		[
-			s1.take(n - 1),
+			s1.take(n - 1L),
 			s2,
-			s1.drop(n - 1)
+			s1.drop(n - 1L)
 		].stringCatenate
 	}
 
@@ -1058,7 +1069,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	}
 
 	[take, truncateTo] { :self :anInteger |
-		self.copyFromTo(1, anInteger.min(self.size))
+		self.copyFromTo(1L, anInteger.min(self.size))
 	}
 
 	takeDrop { :self :count |
@@ -1099,7 +1110,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	uncheckedCodePointCompare { :self :operand |
 		<primitive:
-		return (_self === _operand) ? 0 : (_self < _operand) ? -1 : 1;
+		return (_self === _operand) ? 0n : (_self < _operand) ? -1n : 1n;
 		>
 	}
 
@@ -1111,28 +1122,31 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	uncheckedCopyFromTo { :self :start :end |
 		<primitive:
-		return _self.substring(sl.toFloat(_start) - 1, sl.toFloat(_end));
+		return _self.substring(
+			sl.toFloat(_start) - 1.0,
+			sl.toFloat(_end)
+		);
 		>
 	}
 
 	uncheckedLocaleCompare { :self :operand |
 		<primitive:
 		const n = _self.localeCompare(_operand);
-		return (n < 0) ? -1 : (n === 0) ? 0 : 1;
+		return (n < 0.0) ? -1n : (n === 0.0) ? 0n : 1n;
 		>
 	}
 
 	uncheckedLocaleCompare { :self :operand :locale |
 		<primitive:
 		const n = _self.localeCompare(_operand, _locale);
-		return (n < 0) ? -1 : (n === 0) ? 0 : 1;
+		return (n < 0.0) ? -1n : (n === 0.0) ? 0n : 1n;
 		>
 	}
 
 	uncheckedNaturalCompare { :self :operand |
 		<primitive:
 		const n = _self.localeCompare(_operand, undefined, { numeric: true });
-		return (n < 0) ? -1 : (n === 0) ? 0 : 1;
+		return (n < 0.0) ? -1n : (n === 0.0) ? 0n : 1n;
 		>
 	}
 
@@ -1154,14 +1168,14 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	utf16CodePointAt { :self :index |
 		<primitive:
-		const zeroIndex = sl.toFloat(_index) - 1;
+		const zeroIndex = sl.toFloat(_index) - 1.0;
 		return _self.charCodeAt(zeroIndex);
 		>
 	}
 
 	utf16List { :self |
 		let answer = [];
-		1.toDo(self.countUtf16CodeUnits) { :index |
+		1L.toDo(self.countUtf16CodeUnits) { :index |
 			answer.add!(self.utf16CodePointAt(index))
 		};
 		answer
@@ -1173,10 +1187,10 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	whiteSpaceDelimitedWordAtIndex { :self :index |
 		self.includesIndex(index).if {
-			let previousSpaceIndex = self.findPreviousOccurrenceOfStringStartingAt(' ', index - 1);
+			let previousSpaceIndex = self.findPreviousOccurrenceOfStringStartingAt(' ', index - 1L);
 			let nextSpaceIndex = self.findStringStartingAt(' ', index);
-			let begin = (previousSpaceIndex < 1).if { 1 } { previousSpaceIndex + 1 };
-			let end = (nextSpaceIndex < 1).if { self.size } { nextSpaceIndex - 1 };
+			let begin = (previousSpaceIndex < 1L).if { 1L } { previousSpaceIndex + 1L };
+			let end = (nextSpaceIndex < 1L).if { self.size } { nextSpaceIndex - 1L };
 			(begin > end).if {
 				''
 			} {
@@ -1202,16 +1216,16 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	}
 
 	withoutQuoting { :self |
-		(self.size < 2).if {
+		(self.size < 2L).if {
 			self
 		} {
 			let quote = self.first;
 			(
 				quote = self.last & {
-					[34, 39, 96].includes(quote.codePoint)
+					[34L, 39L, 96L].includes(quote.codePoint)
 				}
 			).if {
-				self.copyFromTo(2, self.size - 1)
+				self.copyFromTo(2L, self.size - 1L)
 			} {
 				self
 			}
@@ -1262,7 +1276,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	}
 
 	isAsciiCodePoint { :self |
-		self.isBetween(0, 127)
+		self.isBetween(0L, 127L)
 	}
 
 	isUtf16SurrogateCodePoint { :self |
@@ -1446,7 +1460,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 +List {
 
 	burrowsWheelerMatrix { :self |
-		1.toCollect(self.size) { :each |
+		1L.toCollect(self.size) { :each |
 			self.rotateLeft(each)
 		}.lexicographicSort!
 	}
@@ -1459,14 +1473,14 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		let k = self.size;
 		let table = List(k, []);
 		k.timesRepeat {
-			1.toDo(k) { :i |
+			1L.toDo(k) { :i |
 				table[i] := [self[i]] ++ table[i]
 			};
 			table.lexicographicSort!
 		};
 		table.detect { :each |
 			each.last = eot
-		}.copyFromTo(2, k - 1)
+		}.copyFromTo(2L, k - 1L)
 	}
 
 }

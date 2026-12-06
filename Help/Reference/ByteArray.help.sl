@@ -46,11 +46,12 @@ ByteArray[
 ```
 
 `ByteArray` implements `At`,
-note that the answer is a `Float` value:
+note that the answer is an `Integer` value,
+not a `Float`:
 
 ```
 >>> ByteArray[1L 3L 5L 7L].at(3L)
-5.0
+5L
 ```
 
 `ByteArray` implements `Sequence`:
@@ -71,9 +72,9 @@ ByteArray[5 7 9]
 The inverse of `ByteArray` at `List` is `List`:
 
 ```
->>> ByteArray[1 3 5 7 9]
+>>> ByteArray[1.0 3.0 5.0 7.0 9.0]
 >>> .List
-[1 3 5 7 9]
+[1.0 3.0 5.0 7.0 9.0]
 ```
 
 Get the length of a `ByteArray`:

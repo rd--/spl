@@ -70,7 +70,11 @@ At `AsciiString`:
 AsciiString''
 
 >>> AsciiString''.new(3)
-AsciiString(String(ByteArray[0 0 0]))
+AsciiString(
+	String(
+		ByteArray[0 0 0]
+	)
+)
 ```
 
 At `ByteArray`:

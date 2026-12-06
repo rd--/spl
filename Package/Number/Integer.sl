@@ -176,7 +176,7 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 					0L.return
 				}
 			};
-			Float(lastDigit).highBitOfByte + (8L * (realLength - 1L))
+			lastDigit.highBitOfByte + (8L * (realLength - 1L))
 		}
 	}
 
@@ -283,11 +283,11 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 			return _self;
 		}
 		if (_self < 16n) {
-			return BigInt(Math.sqrt(Number(_self)) | 0);
+			return BigInt(Math.sqrt(Number(_self)) | 0.0);
 		}
 		let x0, x1;
 		if (_self < 4503599627370496n) {
-			x1 = BigInt(Math.sqrt(Number(_self)) | 0) - 3n;
+			x1 = BigInt(Math.sqrt(Number(_self)) | 0.0) - 3n;
 		} else {
 			const vlen = _self.toString().length;
 			if (!(vlen & 1)) {
@@ -498,9 +498,11 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 	}
 
 	raisedToPositiveInteger { :self :operand |
-		self.uncheckedRaisedToPositiveInteger(
-			Integer(operand)
-		)
+		operand.isInteger.if {
+			self.uncheckedRaisedToPositiveInteger(operand)
+		} {
+			self.error('raisedToPositiveInteger: not integer', [operand])
+		}
 	}
 
 	[remainder, \\] { :self :operand |
@@ -558,10 +560,10 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 		self
 	}
 
-	uncheckedGcd { :self :anInteger |
+	uncheckedGcd { :self :operand |
 		<primitive:
 		let a = _self;
-		let b = _anInteger;
+		let b = _operand;
 		while (b !== 0n) {
 			const r = a % b;
 			a = b;
@@ -579,24 +581,21 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 		>
 	}
 
-	uncheckedRaisedToInteger { :self :anInteger |
+	uncheckedRaisedToInteger { :self :operand |
 		<primitive:
-		return _self ** BigInt(_anInteger);
+		return _self ** BigInt(_operand);
 		>
 	}
 
 	uncheckedRaisedToPositiveInteger { :self :operand |
 		<primitive:
-		if (sl.isInteger(_operand) || sl.isSmallInteger(_operand)) {
-			return _self ** BigInt(_operand);
-		}
+		return _self ** BigInt(_operand);
 		>
-		self.error('uncheckedRaisedToPositiveInteger: not integer', [operand])
 	}
 
-	uncheckedRemainder { :self :anInteger |
+	uncheckedRemainder { :self :operand |
 		<primitive:
-		return _self % BigInt(_anInteger);
+		return _self % BigInt(_operand);
 		>
 	}
 

@@ -86,11 +86,11 @@
 
 	fftShift { :self |
 		let n = self.size;
-		let m = n // 2;
+		let m = n // 2L;
 		n.isOdd.ifTrue {
-			m := m + 1
+			m := m + 1L
 		};
-		self.copyFromTo(m + 1, n) ++ self.copyFromTo(1, m)
+		self.copyFromTo(m + 1L, n) ++ self.copyFromTo(1L, m)
 	}
 
 	fourier { :self |
@@ -208,8 +208,8 @@
 
 	fourierMatrix { :n |
 		let m = 1.0 / n.sqrt;
-		let omega = 1.e ^ (2.pi * 0J1 / n);
-		let l = 0.0.to(n - 1.0);
+		let omega = 1.0.e ^ (2.0.pi * 0.0J1.0 / n);
+		let l = 0L.to(n - 1L);
 		{ :i :j |
 			m * (omega ^ (i * j))
 		}.table(l, l)
@@ -218,7 +218,7 @@
 	fourierMatrix { :n :p |
 		let [a, b] = p;
 		let m = 1.0 / (n ^ ((1.0 - a) / 2.0));
-		let v = [0.0 .. n - 1.0] * (2I.pi * b) / n;
+		let v = [0.0 .. n - 1.0] * (2.0I.pi * b) / n;
 		v.exp.vandermondeMatrix * m
 	}
 

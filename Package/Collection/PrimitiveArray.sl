@@ -1,16 +1,46 @@
 /* Requires: ByteArray Float32Array Float64Array List */
 
-+[ByteArray, Float32Array, Float64Array, List] {
++[Float32Array, Float64Array, List] {
 
 	atIfAbsent { :self :index :ifAbsent/0 |
 		<primitive:
 		const zeroIndex = sl.arrayCheckIndex(_self, _index);
-		if(zeroIndex != -1) {
+		if(zeroIndex != -1.0) {
 			return _self[zeroIndex];
 		}
 		>
 		ifAbsent()
 	}
+
+	do { :self :aFunction/1 |
+		<primitive:
+		_self.forEach(
+			function(item, _unusedIndex, _unusedArray) {
+				return _aFunction_1(item)
+			}
+		);
+		>
+		nil
+	}
+
+}
+
++List {
+
+	put! { :self :index :anObject |
+		<primitive:
+		const zeroIndex = sl.arrayCheckIndex(_self, _index);
+		if(zeroIndex != -1.0) {
+			_self[zeroIndex] = _anObject;
+			return _anObject;
+		}
+		>
+		self.errorInvalidIndex('put!: invalid index', [index, anObject])
+	}
+
+}
+
++[ByteArray, Float32Array, Float64Array, List] {
 
 	collect { :self :aFunction/1 |
 		<primitive:
@@ -36,17 +66,6 @@
 		>
 	}
 
-	do { :self :aFunction/1 |
-		<primitive:
-		_self.forEach(
-			function(item, _unusedIndex, _unusedArray) {
-				return _aFunction_1(item)
-			}
-		);
-		>
-		nil
-	}
-
 	findFirst { :self :aFunction/1 |
 		<primitive:
 		const index = _self.findIndex(
@@ -54,7 +73,7 @@
 				return _aFunction_1(element);
 			}
 		);
-		return sl.toInteger(index + 1);
+		return sl.toInteger(index) + 1n;
 		>
 	}
 
@@ -71,8 +90,8 @@
 
 	insertAt! { :self :anObject :index |
 		(
-			index.isIntegerValuedNumber & {
-				index.isBetween(1, self.size + 1)
+			index.isInteger & {
+				index.isBetween(1L, self.size + 1L)
 			}
 		).if {
 			uncheckedInsertAt!(self, anObject, index)
@@ -81,16 +100,27 @@
 		}
 	}
 
+	putByte! { :self :index :anObject |
+		<primitive:
+		const zeroIndex = sl.arrayCheckIndex(_self, _index);
+		const aFloat = sl.toFloat(_anObject);
+		if(zeroIndex != -1.0 && sl.isByte(aFloat)) {
+			_self[zeroIndex] = aFloat;
+			return _anObject;
+		}>
+		self.error('putByte!: invalid index or value not a byte', [index, anObject])
+	}
+
 	putFloat! { :self :index :anObject |
 		<primitive:
 		const zeroIndex = sl.arrayCheckIndex(_self, _index);
 		const aFloat = sl.toFloat(_anObject);
-		if(zeroIndex != -1) {
+		if(zeroIndex != -1.0) {
 			_self[zeroIndex] = aFloat;
 			return _anObject;
 		}
 		>
-		self.errorInvalidIndex('putFloat!', index)
+		self.errorInvalidIndex('putFloat!: invalid index of value not a float', [index, anObject])
 	}
 
 	reverse! { :self |
@@ -156,6 +186,37 @@
 		<primitive:
 		return _self[sl.toFloat(_index) - 1.0];
 		>
+	}
+
+	uncheckedAtIfAbsent { :self :index :ifAbsent/0 |
+		<primitive:
+		let answer = _self[sl.toFloat(index) - 1.0];
+		if (answer !== undefined) {
+			return answer;
+		}
+		>
+		ifAbsent()
+	}
+
+	uncheckedAtIfPresentIfAbsent { :self :index :ifPresent/1 :ifAbsent/0 |
+		<primitive:
+		let answer = _self[sl.toFloat(_index) - 1.0];
+		if (answer !== undefined) {
+			return _ifPresent_1(answer);
+		}
+		>
+		ifAbsent()
+	}
+
+	uncheckedDo { :self :aFunction/1 |
+		<primitive:
+		_self.forEach(
+			function(item, _unusedIndex, _unusedArray) {
+				return _aFunction_1(item)
+			}
+		);
+		>
+		nil
 	}
 
 	uncheckedInsertAt! { :self :anObject :index |

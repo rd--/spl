@@ -20,7 +20,9 @@
 	}
 
 	includesKey { :self :key |
-		<primitive: return _self.has(_key);>
+		<primitive:
+		return _self.has(_key);
+		>
 	}
 
 	removeKeyIfAbsent! { :self :key :aFunction/0 |
@@ -36,7 +38,9 @@
 	}
 
 	uncheckedAt { :self :key |
-		<primitive: return _self.get(_key);>
+		<primitive:
+		return _self.get(_key);
+		>
 	}
 
 }

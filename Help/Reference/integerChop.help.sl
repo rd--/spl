@@ -8,10 +8,10 @@ Round a real number close to seven:
 
 ```
 >>> 7.00000000001.integerChop
-7.0
+7L
 
 >>> 6.99999999999.integerChop
-7.0
+7L
 ```
 
 Retain differences greater than epsilon:
@@ -27,11 +27,11 @@ Retain differences greater than epsilon:
 Specify epsilon:
 
 ```
->>> 7.0001.integerChop(1E-4)
-7.0
+>>> 7.0001.integerChop(1.0E-4)
+7L
 
->>> 6.9999.integerChop(1E-4)
-7.0
+>>> 6.9999.integerChop(1.0E-4)
+7L
 ```
 
 Drop small imaginary parts:
