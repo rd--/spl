@@ -173,6 +173,7 @@ Polygon : [Object, Store, Equal, Geometry] {
 		(self.embeddingDimension = 2L).if {
 			Float(self.vertexCoordinates)
 			.uncheckedPolygonTriangulation
+			.L
 		} {
 			self.error('triangulation')
 		}

@@ -186,7 +186,7 @@ LibraryItem(
 		libraryItem.collect { :each |
 			PolygonMesh(
 				each['vertexCoordinates'],
-				each['faceIndices'] + 1
+				each['faceIndices'].L + 1L
 			)
 		}
 	}
@@ -201,7 +201,7 @@ LibraryItem(
 		libraryItem.collect { :each |
 			PolygonMesh(
 				each['vertexCoordinates'],
-				each['faceIndices'] + 1
+				each['faceIndices'].L + 1L
 			)
 		}
 	}
@@ -216,7 +216,7 @@ LibraryItem(
 		libraryItem.collect { :each |
 			PolygonMesh(
 				each['vertexCoordinates'],
-				each['faceIndices'] + 1
+				each['faceIndices'].L + 1L
 			)
 		}
 	}
@@ -231,7 +231,7 @@ LibraryItem(
 		libraryItem.collect { :each |
 			PolygonMesh(
 				each['vertexCoordinates'],
-				each['faceIndices'] + 1
+				each['faceIndices'].L + 1L
 			)
 		}
 	}

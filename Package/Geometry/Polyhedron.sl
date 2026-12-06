@@ -202,19 +202,19 @@ Polyhedron : [Object, Store, Equal, Geometry, PolygonMesh] {
 
 +[Integer, @SmallInteger] {
 
-	oloid { :nPolygons SmallInteger |
+	oloid { :nPolygons |
 		/* https://www.cs.cmu.edu/~kmcrane/Projects/ModelRepository/#oloid */
 		let n = nPolygons / 4.0 + 1.0;
 		let v = [];
 		let f = [];
 		let index = { :i |
-			(i > 0.0).ifTrue {
-				i := i - 1.0
+			(i > 0L).ifTrue {
+				i := i - 1L
 			};
-			(i = (n * 4.0 - 2.0)).ifTrue {
-				i := i - 1.0
+			(i = (n * 4L - 2L)).ifTrue {
+				i := i - 1L
 			};
-			1.0 + i
+			i + 1L
 		};
 		0.0.toDo(n - 1.0) { :i |
 			let s = i / (n - 1.0);
@@ -238,38 +238,38 @@ Polyhedron : [Object, Store, Equal, Geometry, PolygonMesh] {
 				v.add!(b * [1.0, 1.0, -1.0])
 			}
 		};
-		0.0.toDo(n - 2.0) { :i |
-			let j = i + 1.0;
+		0L.toDo(n - 2L) { :i |
+			let j = i + 1L;
 			f.add!(
 				[
-					index(j * 4.0 + 0.0),
-					index(j * 4.0 + 2.0),
-					index(i * 4.0 + 2.0),
-					index(i * 4.0 + 0.0)
+					index(j * 4L + 0L),
+					index(j * 4L + 2L),
+					index(i * 4L + 2L),
+					index(i * 4L + 0L)
 				]
 			);
 			f.add!(
 				[
-					index(i * 4.0 + 0.0),
-					index(i * 4.0 + 3.0),
-					index(j * 4.0 + 3.0),
-					index(j * 4.0 + 0.0)
+					index(i * 4L + 0L),
+					index(i * 4L + 3L),
+					index(j * 4L + 3L),
+					index(j * 4L + 0L)
 				]
 			);
 			f.add!(
 				[
-					index(i * 4.0 + 1.0),
-					index(i * 4.0 + 2.0),
-					index(j * 4.0 + 2.0),
-					index(j * 4.0 + 1.0)
+					index(i * 4L + 1L),
+					index(i * 4L + 2L),
+					index(j * 4L + 2L),
+					index(j * 4L + 1L)
 				]
 			);
 			f.add!(
 				[
-					index(j * 4.0 + 1.0),
-					index(j * 4.0 + 3.0),
-					index(i * 4.0 + 3.0),
-					index(i * 4.0 + 1.0)
+					index(j * 4L + 1L),
+					index(j * 4L + 3L),
+					index(i * 4L + 3L),
+					index(i * 4L + 1L)
 				]
 			)
 		};

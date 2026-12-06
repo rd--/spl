@@ -247,28 +247,28 @@ Plot : [Object] {
 	}
 
 	autocorrelationPlot { :y :k |
-		y.correlationFunction([0 .. k]).discretePlot
+		y.correlationFunction([0L .. k]).discretePlot
 	}
 
 	autocorrelationPlot { :y |
-		let k = (y.size.log(10) * 10).floor.max(1);
+		let k = (y.size.log(10) * 10.0).floor.max(1L);
 		y.autocorrelationPlot(k)
 	}
 
 	circularMatrixPlot { :self |
 		let [m, n] = self.shape;
-		let theta = 2.pi / m;
+		let theta = 2.0.pi / m;
 		let c = self.greyscaleMatrix;
 		{ :i :j |
 			AnnotatedGeometry(
 				AnnulusSector(
-					[0, 0],
-					[j, j + 1],
-					[theta * (i - 1), theta * i]
+					[0.0, 0.0],
+					[j, j + 1.0],
+					[theta * (i - 1.0), theta * i]
 				),
 				(fillColour: c[i][j])
 			)
-		}.table(1.to(m), 1.to(n)).LineDrawing
+		}.table(1L.to(m), 1L.to(n)).LineDrawing
 	}
 
 	complexListPlot { :self |
@@ -1523,7 +1523,7 @@ Plot : [Object] {
 		let [x, y] = [
 			{ self.isVector } -> {
 				[
-					[1 .. self.size],
+					[1L .. self.size],
 					self
 				]
 			},
@@ -1538,22 +1538,22 @@ Plot : [Object] {
 		let m = [h, w].zeroMatrix;
 		let [xMin, xMax] = x.minMax;
 		let xRange = xMax - xMin;
-		let xScalar = (w - 1) / xRange;
+		let xScalar = (w - 1L) / xRange;
 		let [yMin, yMax] = y.minMax;
 		let yRange = yMax - yMin;
-		let yScalar = (h - 1) / yRange;
+		let yScalar = (h - 1L) / yRange;
 		/*[xMin,xMax,xRange,xScalar,yMin,yMax,yRange,yScalar].printLine;*/
-		1.toDo(k) { :i |
+		1L.toDo(k) { :i |
 			let r = ((y[i] - yMin) * yScalar).round;
 			let c = ((x[i] - xMin) * xScalar).round;
 			/*[i, y[i], r, x[i], c].printLine;*/
-			m[h - SmallInteger(r)][SmallInteger(c) + 1] := 1
+			m[h - r][c + 1] := 1L
 		};
 		m.Bitmap
 	}
 
 	denseScatterPlot { :self |
-		self.denseScatterPlot([250 155])
+		self.denseScatterPlot([250L 155L])
 	}
 
 }
@@ -1564,31 +1564,31 @@ Plot : [Object] {
 		let rowCount = rowData.rowCount;
 		let columnCount = rowData.columnCount;
 		let scaledRowData = rowData.collect { :row |
-			row * (100 / row.sum)
+			row * (100.0 / row.sum)
 		};
 		let rowSums = rowData.collect(sum/1);
 		let rowSumMax = rowSums.max;
-		let rowHeight = 10;
+		let rowHeight = 10.0;
 		let gapSize = 1.5;
 		let rowHeights = rowSums.reverse * (rowHeight / rowSumMax);
 		let yCoordinates = rowHeights.collect { :each |
 			each + gapSize
-		}.scanLeft(+, 0);
+		}.scanLeft(+, 0.0);
 		let xCoordinates = scaledRowData.collect { :row |
 			row.collect { :each |
 				each + gapSize
-			}.scanLeft(+, 0)
+			}.scanLeft(+, 0.0)
 		};
 		{ :i :j |
-			let k = rowCount - i + 1;
+			let k = rowCount - i + 1L;
 			let x1 = xCoordinates[k][j];
 			let x2 = x1 + scaledRowData[k][j];
 			let y1 = yCoordinates[i];
 			let y2 = y1 + rowHeights[i];
 			Rectangle([x1, y1], [x2, y2])
 		}.table(
-			[1 .. rowCount],
-			[1 .. columnCount]
+			[1L .. rowCount],
+			[1L .. columnCount]
 		).GeometryCollection
 	}
 
@@ -1598,12 +1598,12 @@ Plot : [Object] {
 		let scaledColumnData = columnData.withCollect(columnMinMax) { :column :minMax |
 			column.rescale(minMax)
 		};
-		let xCoordinates = (0 -- 1.goldenRatio).discretize(columnData.size);
-		let grey = RgbColour([0.65 0.65 0.65], 1);
+		let xCoordinates = (0.0 -- 1.0.goldenRatio).discretize(columnData.size);
+		let grey = RgbColour([0.65 0.65 0.65], 1.0);
 		let verticalLines = AnnotatedGeometry(
 			GeometryCollection(
 				xCoordinates.collect { :x |
-					Line([x 0; x 1])
+					Line([x 0.0; x 1.0])
 				}
 			),
 			(

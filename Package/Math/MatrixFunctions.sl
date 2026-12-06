@@ -352,7 +352,8 @@
 	}
 
 	heldKarpAlgorithm { :self |
-		uncheckedHeldKarpAlgorithm(Float(self))
+		let [c, t] = uncheckedHeldKarpAlgorithm(Float(self));
+		[c, t.L]
 	}
 
 	hilbertMatrix { :self |

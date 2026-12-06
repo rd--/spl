@@ -38,7 +38,7 @@ DelaunayTriangulation : [Object] {
 	}
 
 	faceIndices { :self |
-		let indicesVector = self.uncheckedFaceIndices;
+		let indicesVector = self.uncheckedFaceIndices.L;
 		let answer = [];
 		let index = 0L;
 		(indicesVector.size // 3L).timesRepeat {

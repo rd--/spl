@@ -466,7 +466,7 @@ let a = [];
 { :break/0 |
 	1.toDo(2) { :t |
 		1.toDo(w) { :i |
-			let [p, q] = z.realImaginary;
+			let [p, q] = z.realImaginary.L;
 			let u = 1 + v[p].bitOr(h[q]);
 			let x = u.integerExponent(2);
 			n := n + 1;
