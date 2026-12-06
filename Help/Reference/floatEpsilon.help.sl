@@ -13,8 +13,8 @@ At `Number`,
 answers _n_ times ε:
 
 ```
->>> let x = 1.floatEpsilon;
->>> (1 + x) > x
+>>> let x = 1.0.floatEpsilon;
+>>> (1.0 + x) > x
 true
 ```
 
@@ -22,14 +22,14 @@ For numbers smaller than this value the answer will equal to `one`:
 
 ```
 >>> let x = 0.5.floatEpsilon;
->>> (1 + x) = 1
+>>> (1.0 + x) = 1.0
 true
 ```
 
 Value is less than _10^-15_:
 
 ```
->>> 1.floatEpsilon < 1E-15
+>>> 1.0.floatEpsilon < 1.0E-15
 true
 ```
 

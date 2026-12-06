@@ -66,5 +66,7 @@ Coding:
 Guides: Boolean Functions, Integer Functions, Logical Operators, Mathematical Functions, Radix Syntax
 
 References:
+_Scheme_
+[1](https://srfi.schemers.org/srfi-151/srfi-151.html),
 _W_
 [1](https://en.wikipedia.org/wiki/Bitwise_operation)

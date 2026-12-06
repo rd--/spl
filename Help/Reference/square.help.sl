@@ -230,7 +230,8 @@ OEIS [A000290](https://oeis.org/A000290):
 
 ![](Help/Image/square-D.svg)
 
-_x²_ plotted on a Cartesian plane:
+_x²_ plotted on a Cartesian plane,
+ther minima is at _x=0_:
 
 ~~~spl svg=E
 (-2.0 -- 2.0).functionPlot(square/1)

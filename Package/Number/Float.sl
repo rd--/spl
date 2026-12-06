@@ -131,14 +131,14 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 		>
 	}
 
-	ceilingDivide { :a :b |
-		(a / b).ceiling
-	}
-
 	ceilingFloat { :self |
 		<primitive:
 		return Math.ceil(_self);
 		>
+	}
+
+	ceilingQuotient { :a :b |
+		(a / b).ceiling
 	}
 
 	checkedBitShiftLeft { :self :operand |
@@ -354,14 +354,14 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 		>
 	}
 
-	floorDivide { :a :b |
-		(a / b).floor
-	}
-
 	floorFloat { :self |
 		<primitive:
 		return Math.floor(_self);
 		>
+	}
+
+	floorQuotient { :a :b |
+		(a / b).floor
 	}
 
 	[fractionExponent, frexp] { :self |

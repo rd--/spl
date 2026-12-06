@@ -31,6 +31,6 @@ true
 
 * * *
 
-See also: Integer, parseDecimal, parseDecimalInteger, parseFraction, parseFloat, parseSmallInteger
+See also: Integer, parseDecimal, parseDecimalInteger, parseFloat, parseFraction, parseSmallInteger
 
 Guides: Integer Functions, Parsing Functions

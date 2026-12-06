@@ -2,7 +2,8 @@
 
 - _decrement(x)_
 
-Answer _x_ minus `one`.
+Answer _x_ minus `one`,
+also called _predecessor_.
 
 At `Float`:
 
@@ -26,6 +27,13 @@ Threads over lists:
 ```
 >>> [-5 1 0 5].decrement
 [-6 0 -1 4]
+```
+
+The inverse is `increment`:
+
+```
+>>> [1 .. 5].decrement.increment
+[1 .. 5]
 ```
 
 * * *

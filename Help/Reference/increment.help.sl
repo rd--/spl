@@ -2,7 +2,8 @@
 
 - _increment(x)_
 
-Answer _x_ plus `one`.
+Answer _x_ plus `one`,
+also called _successor_.
 
 At `Float`:
 

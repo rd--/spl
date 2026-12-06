@@ -3,21 +3,23 @@
 - _midiCps(x)_
 
 Convert midi note number to cycles per second.
-Alias of `midiCps`.
 
 Middle C (_C4_ in scientific pitch notation) is defined to be midi note number 60.
 
 The A above middle C has a nominal frequency of 440 hertz:
 
 ```
->>> 69.midiCps
-440
+>>> 69.0.midiCps
+440.0
+
+>>> 12.0.midiCps
+16.35160
 ```
 
 Threads over lists and fractional values are allowed:
 
 ```
->>> [60 60.5 61].midiCps
+>>> [60.0 60.5 61.0].midiCps
 [261.6255 269.2918 277.1826]
 ```
 
@@ -74,6 +76,8 @@ _Csound_
 _SuperCollider_
 [1](https://doc.sccode.org/Classes/SimpleNumber.html#-midicps),
 _W_
-[1](https://en.wikipedia.org/wiki/Audio_frequency)
+[1](https://en.wikipedia.org/wiki/MIDI)
+[2](https://en.wikipedia.org/wiki/Audio_frequency)
+[3](https://en.wikipedia.org/wiki/Semitone)
 
 Categories: Arithmetic

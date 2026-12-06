@@ -5,17 +5,34 @@
 Answer the sum of the numbers _m_ and _n_.
 The operator form is `+`.
 
+At `Integer`:
+
+```
+>>> 1L + 2L + 3L
+6L
+```
+
+At `Float`:
+
+```
+>>> 3.45 + 6.78 + 0.01
+10.24
+```
+
+At `Float` and `Integer` combined:
+
 ```
 >>> 3.0 + 4L
-7L
+7.0
 
 >>> 158L + 249.0
-407L
+407.0
+```
 
->>> 1 + 2 + 3
-6
+At `Integer` and `Fraction` combined:
 
->>> 1 + 2 + 3/4
+```
+>>> 1L + 2L + 3/4
 15/4
 ```
 
@@ -113,6 +130,20 @@ let q = nil;
 ~~~
 
 ![](Help/Image/plus-A.svg)
+
+Plot the sine and cosine functions alongside their sum:
+
+~~~spl svg=B
+(-2.0.pi -- 2.pi).functionPlot(
+	[
+		{ :x | x.sin },
+		{ :x | x.cos },
+		{ :x | x.sin + x.cos }
+	]
+)
+~~~
+
+![](Help/Image/plus-B.svg)
 
 _Rationale_:
 `plus` is defined as the constructor for the binary addition operator.

@@ -19,11 +19,11 @@ Unit Types:
 
 Converting:
 
-- `asHertz`
-- `asKilograms`
-- `asMetres`
-- `asRadians`
-- `asSeconds`
+- `inHertz`
+- `inKilograms`
+- `inMetres`
+- `inRadians`
+- `inSeconds`
 
 Quantity accessors:
 

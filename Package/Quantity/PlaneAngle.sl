@@ -17,7 +17,7 @@
 	}
 
 	inRadians { :self |
-		self.typeResponsibility('inRadians')
+		self.typeResponsibility('@PlaneAngle>>inRadians')
 	}
 
 	isAcute { :self |

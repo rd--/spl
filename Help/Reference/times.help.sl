@@ -5,9 +5,11 @@
 Answer the number _m_ multiplied by _n_.
 The operator form is `*`.
 
+At `Integer`:
+
 ```
->>> 2 * 3 * 4
-24
+>>> 2L * 3L * 4L
+24L
 
 >>> -5 * 12
 -60

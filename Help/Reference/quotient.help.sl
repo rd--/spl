@@ -4,6 +4,7 @@
 
 Answer the `Integer` quotient of the Euclidean division of _m_ and _n_,
 defined by division with truncation toward zero.
+Alias for `truncateQuotient`.
 
 ```
 >>> quotient(-9.0, 4.0)
@@ -56,10 +57,10 @@ Compare to ceiling and floor division:
 >>> -7L // 3L
 -2L
 
->>> -7L.ceilingDivide(3L)
+>>> -7L.ceilingQuotient(3L)
 -2L
 
->>> -7L.floorDivide(3L)
+>>> -7L.floorQuotient(3L)
 -3L
 
 >>> -7.0 / -3.0
@@ -68,10 +69,10 @@ Compare to ceiling and floor division:
 >>> -7L // -3L
 2L
 
->>> -7L.ceilingDivide(-3L)
+>>> -7L.ceilingQuotient(-3L)
 3L
 
->>> -7L.floorDivide(-3L)
+>>> -7L.floorQuotient(-3L)
 2L
 
 >>> 7.0 / -3.0
@@ -80,10 +81,10 @@ Compare to ceiling and floor division:
 >>> 7L // -3L
 -2L
 
->>> 7L.ceilingDivide(-3L)
+>>> 7L.ceilingQuotient(-3L)
 -2L
 
->>> 7L.floorDivide(-3L)
+>>> 7L.floorQuotient(-3L)
 -3L
 ```
 
@@ -371,6 +372,8 @@ _Mathematica_
 [3](https://reference.wolfram.com/language/ref/Quotient.html),
 _OEIS_
 [1](https://oeis.org/A000601),
+_Scheme_
+[1](https://srfi.schemers.org/srfi-141/srfi-141.html),
 _Smalltalk_
 5.6.2.26,
 _W_
@@ -379,4 +382,4 @@ _W_
 
 Unicode: U+02AFD ⫽ Double Solidus Operator
 
-Categories: Math, Arithmetic
+Further Reading: Boute 1992

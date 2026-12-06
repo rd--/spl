@@ -88,7 +88,7 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 		self
 	}
 
-	ceilingDivide { :a :b |
+	ceilingQuotient { :a :b |
 		(b < 0L).ifTrue {
 			a := -a;
 			b := -b
@@ -114,6 +114,14 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 		0L
 	}
 
+	demoteInteger { :self |
+		self.isSmallIntegerValuedNumber.if {
+			Float(self)
+		} {
+			self
+		}
+	}
+
 	denominator { :self |
 		1L
 	}
@@ -134,7 +142,15 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 		self
 	}
 
-	floorDivide { :a :b |
+	floorLog { :self :radix |
+		(self <= 0L).if {
+			self.error('Integer>>floorLog: is only defined for x > 0', [radix])
+		} {
+			self.numberOfDigitsInBase(radix) - 1L
+		}
+	}
+
+	floorQuotient { :a :b |
 		let q = a // b;
 		let r = a \\ b;
 		(
@@ -145,14 +161,6 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 			q - 1L
 		} {
 			q
-		}
-	}
-
-	floorLog { :self :radix |
-		(self <= 0L).if {
-			self.error('Integer>>floorLog: is only defined for x > 0', [radix])
-		} {
-			self.numberOfDigitsInBase(radix) - 1L
 		}
 	}
 
@@ -426,14 +434,6 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 		self * -1L
 	}
 
-	demoteInteger { :self |
-		self.isSmallIntegerValuedNumber.if {
-			Float(self)
-		} {
-			self
-		}
-	}
-
 	numberOfDigitsInBase { :self :radix |
 		self.integerDigits(radix).size
 	}
@@ -472,7 +472,7 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 		self
 	}
 
-	[quotient, //] { :self :operand |
+	[quotient, truncateQuotient, //] { :self :operand |
 		<primitive:
 		/* Model: SmallInteger | Integer */
 		if (sl.isInteger(_operand)) {
@@ -636,6 +636,20 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 
 +String {
 
+	parseDecimalInteger { :self :elseClause/0 |
+		self.isDecimalIntegerString.if {
+			self.uncheckedParseDecimalInteger
+		} {
+			elseClause()
+		}
+	}
+
+	parseDecimalInteger { :self |
+		self.parseDecimalInteger {
+			self.error('parseDecimalInteger: invalid input')
+		}
+	}
+
 	parseInteger { :self :radix :elseClause/0 |
 		(radix = 10L).if {
 			self.parseDecimalInteger(elseClause/0)
@@ -657,20 +671,6 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 
 	parseInteger { :self |
 		self.parseInteger(10L)
-	}
-
-	parseDecimalInteger { :self :elseClause/0 |
-		self.isDecimalIntegerString.if {
-			self.uncheckedParseDecimalInteger
-		} {
-			elseClause()
-		}
-	}
-
-	parseDecimalInteger { :self |
-		self.parseDecimalInteger {
-			self.error('parseDecimalInteger: invalid input')
-		}
 	}
 
 	parseIntegerLiteral { :self :elseClause/0 |

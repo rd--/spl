@@ -14,10 +14,10 @@ Quantity : [Object, Copy, Store, Equal, Compare, Frequency, Length, Mass, PlaneA
 		self * anObject.reciprocal
 	}
 
-	inHertz { :self |
+	[inHertz, quantityInHertz] { :self |
 		self.unit.caseOf(
 			[
-				'second' -> { 1 / self.magnitude },
+				'second' -> { 1.0 / self.magnitude },
 				'hertz' -> { self.magnitude }
 			]
 		) {
@@ -33,7 +33,7 @@ Quantity : [Object, Copy, Store, Equal, Compare, Frequency, Length, Mass, PlaneA
 		}
 	}
 
-	inMetres { :self |
+	[inMetres, quantityInMetres] { :self |
 		(self.unit = 'metre').if {
 			self.magnitude
 		} {
@@ -41,7 +41,7 @@ Quantity : [Object, Copy, Store, Equal, Compare, Frequency, Length, Mass, PlaneA
 		}
 	}
 
-	inRadians { :self |
+	[inRadians, quantityInRadians] { :self |
 		(self.unit = 'radians').if {
 			self.magnitude
 		} {
@@ -53,7 +53,7 @@ Quantity : [Object, Copy, Store, Equal, Compare, Frequency, Length, Mass, PlaneA
 		self.unit.caseOf(
 			[
 				'second' -> { self.magnitude },
-				'hertz' -> { 1 / self.magnitude }
+				'hertz' -> { 1.0 / self.magnitude }
 			]
 		) {
 			self.error('not time or frequency')

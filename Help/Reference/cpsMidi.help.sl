@@ -8,8 +8,11 @@ Middle C (_C4_ in scientific pitch notation) is defined to be midi note number 6
 The A above middle C has a nominal frequency of 440 hertz:
 
 ```
->>> 440.cpsMidi
-69
+>>> 440.0.cpsMidi
+69.0
+
+>>> 16.35160.cpsMidi
+12.0
 ```
 
 Threads over lists and answers fractional values:
@@ -20,14 +23,14 @@ Threads over lists and answers fractional values:
 >>> 	269.2918
 >>> 	277.1826
 >>> ].cpsMidi
-[60 60.5 61]
+[60.0 60.5 61.0]
 ```
 
 The inverse is `midiCps`:
 
 ```
->>> 440.cpsMidi.midiCps
-440
+>>> 440.0.cpsMidi.midiCps
+440.0
 ```
 
 Quantize continuous frequency signals:
@@ -51,10 +54,10 @@ each twelve steps is an octave:
 
 ```
 >>> [130.8 261.6 523.2].cpsMidi
-[48 60 72]
+[48.0 60.0 72.0]
 
->>> 48 + (12 * [0 1 2])
-[48 60 72]
+>>> 48.0 + (12.0 * [0.0 1.0 2.0])
+[48.0 60.0 72.0]
 ```
 
 Plot over a subset of the reals:

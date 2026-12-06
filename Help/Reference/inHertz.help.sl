@@ -16,6 +16,13 @@ At `Quantity`:
 (Quantity(0.2, 'second'), 5)
 ```
 
+Convert from `mel` to `hertz`:
+
+```
+>>> 549.64.mel.inHertz
+440.0
+```
+
 It is an error if _x_ is not a time value:
 
 ```

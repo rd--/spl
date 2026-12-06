@@ -35,6 +35,9 @@ _Apl_
 [1](https://aplwiki.com/wiki/Identity)
 _Haskell_
 [1](https://hackage.haskell.org/package/base/docs/Prelude.html#v:id),
+_J_
+[1](https://code.jsoftware.com/wiki/Vocabulary/squarelf)
+[2](https://code.jsoftware.com/wiki/Vocabulary/squarert),
 _Mathematica_
 [1](https://mathworld.wolfram.com/Identity.html)
 [2](https://reference.wolfram.com/language/ref/Identity.html),

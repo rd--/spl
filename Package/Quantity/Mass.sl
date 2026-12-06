@@ -1,11 +1,11 @@
 @Mass {
 
 	inGrams { :self |
-		self.inKilograms * 1E3
+		self.inKilograms * 1.0E3
 	}
 
 	inKilograms { :self |
-		self.typeResponsibility('inKilograms')
+		self.typeResponsibility('@Mass>>inKilograms')
 	}
 
 	inOunces { :self |
@@ -29,11 +29,11 @@
 +@Number {
 
 	grams { :self |
-		(self * 1E-3).kilograms
+		(self * 1.0E-3).kilograms
 	}
 
 	milligrams { :self |
-		(self * 1E-6).kilograms
+		(self * 1.0E-6).kilograms
 	}
 
 	ounces { :self |

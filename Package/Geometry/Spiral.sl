@@ -200,7 +200,7 @@
 
 	squareSpiralUnrank { :n |
 		let m = (n - 1L).integerSquareRoot;
-		let k = m.ceilingDivide(2L);
+		let k = m.ceilingQuotient(2L);
 		n := n - 1L - (4L * k.square);
 		(n < 0L).if {
 			(n < -m).if {

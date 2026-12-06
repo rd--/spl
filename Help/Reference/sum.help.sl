@@ -8,6 +8,9 @@ Answer the sum of all the elements in the collection _c_.
 At `List`:
 
 ```
+>>> [4 5 6].sum
+15
+
 >>> [1 2 3 5 7 9].sum
 27
 

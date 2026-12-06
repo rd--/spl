@@ -76,6 +76,6 @@ true
 
 * * *
 
-See also: Decimal, parseDecimalInteger, parseInteger, parseFloat, parseSmallInteger
+See also: Decimal, parseDecimalInteger, parseFloat, parseInteger, parseSmallInteger
 
 Guides: Parsing Functions

@@ -68,6 +68,6 @@ To parse a fraction stored in a `Record` value use `recordToFraction`:
 
 * * *
 
-See also: Fraction, parseDecimal, parseInteger, parseFloat, parseSmallInteger
+See also: Fraction, parseDecimal, parseFloat, parseInteger, parseSmallInteger
 
 Guides: Fraction Functions, Parsing Functions

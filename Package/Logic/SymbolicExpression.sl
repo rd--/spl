@@ -131,6 +131,10 @@
 		false
 	}
 
+	log { :self :base |
+		'log'.symbolicPrimitive([self, base])
+	}
+
 	log { :self |
 		'log'.symbolicPrimitive([self])
 	}

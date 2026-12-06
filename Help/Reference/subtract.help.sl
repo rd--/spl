@@ -81,6 +81,17 @@ At `Symbol`:
 (- m n)
 ```
 
+Plot the position of a falling stone,
+described approximately by an algebraic expression:
+
+~~~spl svg=A
+(0.0, 0.01 .. 1.0).functionPlot { :x |
+	20.0 - (17.0 * x * x)
+}
+~~~
+
+![](Help/Image/subtract-A.svg)
+
 * * *
 
 See also: *, +, -, /, ^, negate

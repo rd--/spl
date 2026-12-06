@@ -29,7 +29,7 @@
 	}
 
 	inMetres { :self |
-		self.typeResponsibility('inMetres')
+		self.typeResponsibility('@Length>>inMetres')
 	}
 
 	inMicrometres { :self |

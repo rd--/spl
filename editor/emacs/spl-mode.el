@@ -462,8 +462,8 @@ If the string begins with a doctest, also delete all non doctest lines."
      ("alpha" . ?α) ; U+03B1 α Greek Small Letter Alpha
      ("and" . ?∧) ; U+2227 ∧ Logical and
      ("beta" . ?β) ; U+03B2 β Greek Small Letter Beta
-     ("cancelFlat" . ?♮) ; U+266E ♮ Music Natural Sign
-     ("cancelSharp" . ?♮) ; U+266E ♮ Music Natural Sign
+     ("cancelFlat" . ?𝄮) ; U+1D12E 𝄮 Musical Symbol Natural Up; U+266E ♮ Music Natural Sign
+     ("cancelSharp" . ?𝄯) ; U+1D12F 𝄯 Musical Symbol Natural Down; U+266E ♮ Music Natural Sign
      ("complement" . ?∁) ; U+2201 ∁ Complement
      ("compose" . ?∘) ;  U+2218 ∘ Ring Operator
      ("catenate" . ?⧺) ; U+29FA ⧺ Double plus, U+29FB ⧻ Triple Plus

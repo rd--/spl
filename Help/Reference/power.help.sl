@@ -5,6 +5,16 @@
 Answers the number _m_ raised to the power of _n_.
 The operator form is `^`.
 
+At `Integer`:
+
+```
+>>> 2L ^ 2L
+4L
+
+>>> 2L ^ 3L
+8L
+```
+
 At `Float`:
 
 ```
@@ -56,12 +66,9 @@ With negative exponent:
 [1/25 1/1000 1/16]
 ```
 
-At `Integer`:
+Answers large `Integer` values for small _m_ and _n_:
 
 ```
->>> 2L ^ 2L
-4L
-
 >>> 2L ^ 100L
 1267650600228229401496703205376L
 

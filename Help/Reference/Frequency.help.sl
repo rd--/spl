@@ -26,17 +26,17 @@ Frequencies can be queried using prefixed unit names:
 ```
 >>> Frequency(3000.0)
 >>> .inKilohertz
-3
+3.0
 ```
 
 The `inHertz` method applied to `Frequency` and `Time` quantities:
 
 ```
 >>> Frequency(440.0).inHertz
-440
+440.0
 
 >>> Time(1.0 / 440.0).inHertz
-440
+440.0
 ```
 
 Frequency is a _derived quantity_ in the _International System of Quantities_,

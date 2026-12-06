@@ -42,8 +42,8 @@ that is _e^x_.
 `exp` threads elementwise over lists and matrices:
 
 ```
->>> [1 2].exp
-[2.71828 7.38906]
+>>> [1 2 3].exp
+[2.71828 7.38906 20.08554]
 
 >>> [0, 1.5, 1I.pi, Infinity].exp
 [1 4.48169 -1J0 Infinity]

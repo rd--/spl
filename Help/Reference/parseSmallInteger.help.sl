@@ -111,6 +111,6 @@ true
 
 * * *
 
-See also: Float, isRadixIntegerString, parseDecimalInteger, parseFraction, parseInteger, parseFloat
+See also: Float, isRadixIntegerString, parseDecimalInteger, parseFloat, parseFraction, parseInteger
 
 Guides: Integer Functions, Parsing Functions

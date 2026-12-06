@@ -1140,6 +1140,7 @@ Reference/deleteStopWords.help.sl
 Reference/deLongchampsPoint.help.sl
 Reference/demandEnvGen.help.sl
 Reference/demand.help.sl
+Reference/demoteInteger.help.sl
 Reference/denominator.help.sl
 Reference/denseScatterPlot.help.sl
 Reference/densityHistogramPlot.help.sl
@@ -1541,6 +1542,7 @@ Reference/Float64Array.help.sl
 Reference/floatEpsilon.help.sl
 Reference/Float.help.sl
 Reference/floatMax.help.sl
+Reference/floatMin.help.sl
 Reference/floatString.help.sl
 Reference/floor.help.sl
 Reference/floorLog.help.sl
@@ -2754,6 +2756,7 @@ Reference/median.help.sl
 Reference/mediant.help.sl
 Reference/meisselMertensConstant.help.sl
 Reference/MeixnerDistribution.help.sl
+Reference/mel.help.sl
 Reference/MemoizationTable.help.sl
 Reference/memoize.help.sl
 Reference/Menu.help.sl

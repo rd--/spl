@@ -69,7 +69,7 @@ Fraction : [Object, Store, Copy, Equal, Compare, Number, ImplicitFloat, Implicit
 	}
 
 	ceiling { :self |
-		self.numerator.ceilingDivide(
+		self.numerator.ceilingQuotient(
 			self.denominator
 		)
 	}
@@ -139,7 +139,7 @@ Fraction : [Object, Store, Copy, Equal, Compare, Number, ImplicitFloat, Implicit
 	}
 
 	floor { :self |
-		self.numerator.floorDivide(
+		self.numerator.floorQuotient(
 			self.denominator
 		)
 	}

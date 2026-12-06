@@ -27,6 +27,8 @@ See also: identity, rightIdentity
 
 References:
 _Apl_
-[1](https://aplwiki.com/wiki/Identity)
+[1](https://aplwiki.com/wiki/Identity),
+_J_
+[1](https://code.jsoftware.com/wiki/Vocabulary/squarelf)
 
 Unicode: U+22A3 ⊣ Left Tack

@@ -1,31 +1,5 @@
 +@Collection {
 
-	ampDb { :self |
-		self.collect(ampDb/1)
-	}
-
-	cpsMidi { :self |
-		self.collect(cpsMidi/1)
-	}
-
-	dbAmp { :self |
-		self.collect(dbAmp/1)
-	}
-
-	linLin { :self :inMin :inMax :outMin :outMax |
-		self.collect { :each |
-			each.linLin(inMin, inMax, outMin, outMax)
-		}
-	}
-
-	midiCps { :self |
-		self.collect(midiCps/1)
-	}
-
-}
-
-+@Collection {
-
 	atExtending { :self :index |
 		self.error('atExtending: not a sequence')
 	}
@@ -304,6 +278,36 @@
 
 }
 
++@Collection {
+
+	ampDb { :self |
+		self.collect(ampDb/1)
+	}
+
+	cpsMidi { :self |
+		self.collect(cpsMidi/1)
+	}
+
+	dbAmp { :self |
+		self.collect(dbAmp/1)
+	}
+
+	linLin { :self :inMin :inMax :outMin :outMax |
+		self.collect { :each |
+			each.linLin(inMin, inMax, outMin, outMax)
+		}
+	}
+
+	midiCps { :self |
+		self.collect(midiCps/1)
+	}
+
+	midiRatio { :self |
+		self.collect(midiRatio/1)
+	}
+
+}
+
 +List {
 
 	atAllBlend { :self :indices |
@@ -440,14 +444,6 @@
 		self.withWithWithWithCollect(
 			inMin.nest, inMax.nest, outMin.nest, outMax.nest, linLin/5
 		)
-	}
-
-	midiCps { :self |
-		self.collect(midiCps/1)
-	}
-
-	midiRatio { :self |
-		self.collect(midiRatio/1)
 	}
 
 	multiChannelExpand { :self |

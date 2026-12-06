@@ -6,6 +6,9 @@
 Answer the product of all the elements in the collection _c_.
 
 ```
+>>> [4 5 6].product
+120
+
 >>> [1 2 3 5 7 9].product
 1890
 

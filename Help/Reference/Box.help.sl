@@ -31,5 +31,7 @@ See also: contents
 References:
 _J_
 [1](https://code.jsoftware.com/wiki/Vocabulary/lt),
+_Scheme_
+[1](https://srfi.schemers.org/srfi-111/srfi-111.html),
 _SuperCollider_
 [1](https://doc.sccode.org/Classes/Ref.html)

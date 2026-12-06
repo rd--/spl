@@ -61,6 +61,6 @@ true
 
 * * *
 
-See also: asInteger, isDecimalIntegerString, parseDecimal, parseInteger, parseFloat, parseSmallInteger
+See also: asInteger, isDecimalIntegerString, parseDecimal, parseFloat, parseInteger, parseSmallInteger
 
 Guides: Parsing Functions

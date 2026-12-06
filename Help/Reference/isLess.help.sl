@@ -48,6 +48,9 @@ Element-wise at `Sequence`:
 ```
 >>> [1 3 5 7 9] < [3 4 5 6 7]
 [true true false false false]
+
+>>> 2 < [3 2 1]
+[true false false]
 ```
 
 `String` and `Number` cannot be compared with each other:
