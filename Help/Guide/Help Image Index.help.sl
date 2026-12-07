@@ -261,8 +261,6 @@
   1. ![](Help/Image/atAllBlend-A.svg)
 - `atBlend`
   1. ![](Help/Image/atBlend-A.svg)
-- `randomElement`
-  1. ![](Help/Image/randomElement-A.svg)
 - `autocorrelationPlot`
   1. ![](Help/Image/autocorrelationPlot-A.svg)
   2. ![](Help/Image/autocorrelationPlot-B.svg)
@@ -546,6 +544,8 @@
   2. ![](Help/Image/bitAt-B.svg)
 - `bitCount`
   1. ![](Help/Image/bitCount-A.svg)
+- `bitCountPerByteTable`
+  1. ![](Help/Image/bitCountPerByteTable-A.svg)
 - `bitIff`
   1. ![](Help/Image/bitIff-A.svg)
   2. ![](Help/Image/bitIff-B.svg)
@@ -644,6 +644,8 @@
   3. ![](Help/Image/blancmangeCurve-C.svg)
 - `blinnWyvillRaisedInvertedCosine`
   1. ![](Help/Image/blinnWyvillRaisedInvertedCosine-A.svg)
+- `blockDiagonalMatrix`
+  1. ![](Help/Image/blockDiagonalMatrix-A.svg)
 - `blue`
   1. ![](Help/Image/blue-A.svg)
 - `bohmanWindow`
@@ -781,6 +783,9 @@
   6. ![](Help/Image/CauchyDistribution-F.svg)
   7. ![](Help/Image/CauchyDistribution-G.svg)
   8. ![](Help/Image/CauchyDistribution-H.svg)
+- `cauchyMatrix`
+  1. ![](Help/Image/cauchyMatrix-A.svg)
+  2. ![](Help/Image/cauchyMatrix-B.svg)
 - `cayleysSextic`
   1. ![](Help/Image/cayleysSextic-A.svg)
 - `cayleyTransform`
@@ -1344,6 +1349,7 @@
   1. ![](Help/Image/decimalPeriod-A.svg)
   2. ![](Help/Image/decimalPeriod-B.svg)
   3. ![](Help/Image/decimalPeriod-C.svg)
+  4. ![](Help/Image/decimalPeriod-D.svg)
 - `decimalSelvageNumber`
   1. ![](Help/Image/decimalSelvageNumber-A.svg)
   2. ![](Help/Image/decimalSelvageNumber-B.svg)
@@ -3350,6 +3356,11 @@
 - `kurenniemiNotation`
   1. ![](Help/Image/kurenniemiNotation-A.svg)
   2. ![](Help/Image/kurenniemiNotation-B.svg)
+  3. ![](Help/Image/kurenniemiNotation-C.svg)
+  4. ![](Help/Image/kurenniemiNotation-D.svg)
+  5. ![](Help/Image/kurenniemiNotation-E.svg)
+  6. ![](Help/Image/kurenniemiNotation-F.svg)
+  7. ![](Help/Image/kurenniemiNotation-G.svg)
 - `labToXyz`
   1. ![](Help/Image/labToXyz-A.svg)
   2. ![](Help/Image/labToXyz-B.png)
@@ -3690,6 +3701,8 @@
   1. ![](Help/Image/lotkaVolterraEquations-A.svg)
   2. ![](Help/Image/lotkaVolterraEquations-B.svg)
   3. ![](Help/Image/lotkaVolterraEquations-C.svg)
+- `lowBitPerByteTable`
+  1. ![](Help/Image/lowBitPerByteTable-A.svg)
 - `lowerChristoffelWord`
   1. ![](Help/Image/lowerChristoffelWord-A.svg)
 - `lowerIncompleteGamma`
@@ -3818,6 +3831,10 @@
 - `MeixnerDistribution`
   1. ![](Help/Image/MeixnerDistribution-A.svg)
   2. ![](Help/Image/MeixnerDistribution-B.svg)
+- `mel`
+  1. ![](Help/Image/mel-A.svg)
+  2. ![](Help/Image/mel-B.svg)
+  3. ![](Help/Image/mel-C.svg)
 - `memoize`
   1. ![](Help/Image/memoize-A.svg)
 - `mercatorProjection`
@@ -4579,6 +4596,7 @@
   1. ![](Help/Image/PlotSet-A.svg)
 - `plus`
   1. ![](Help/Image/plus-A.svg)
+  2. ![](Help/Image/plus-B.svg)
 - `pochhammer`
   1. ![](Help/Image/pochhammer-A.svg)
   2. ![](Help/Image/pochhammer-B.png)
@@ -4991,6 +5009,8 @@
 - `randomConvexHullPolygon`
   1. ![](Help/Image/randomConvexHullPolygon-A.svg)
   2. ![](Help/Image/randomConvexHullPolygon-B.svg)
+- `randomElement`
+  1. ![](Help/Image/randomElement-A.svg)
 - `randomFunction`
   1. ![](Help/Image/randomFunction-A.svg)
 - `randomPoint`
@@ -5632,6 +5652,7 @@
   3. ![](Help/Image/sinh-C.svg)
   4. ![](Help/Image/sinh-D.png)
   5. ![](Help/Image/sinh-E.svg)
+  6. ![](Help/Image/sinh-F.svg)
 - `sinusoidalSpiral`
   1. ![](Help/Image/sinusoidalSpiral-A.svg)
   2. ![](Help/Image/sinusoidalSpiral-B.svg)
@@ -6011,6 +6032,8 @@
   11. ![](Help/Image/substitutionSystem-K.svg)
   12. ![](Help/Image/substitutionSystem-L.svg)
   13. ![](Help/Image/substitutionSystem-M.svg)
+- `subtract`
+  1. ![](Help/Image/subtract-A.svg)
 - `sum`
   1. ![](Help/Image/sum-A.svg)
   2. ![](Help/Image/sum-B.svg)
@@ -6474,6 +6497,8 @@
   1. ![](Help/Image/vanDerCorputsConstant-A.svg)
 - `vanDerLaanSequence`
   1. ![](Help/Image/vanDerLaanSequence-A.svg)
+- `vandermondeMatrix`
+  1. ![](Help/Image/vandermondeMatrix-A.svg)
 - `vanDerPolEquation`
   1. ![](Help/Image/vanDerPolEquation-A.svg)
   2. ![](Help/Image/vanDerPolEquation-B.svg)

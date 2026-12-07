@@ -1,4 +1,4 @@
-/* Requires: List, SortedList */
+/* Requires: List SortedList */
 
 SortedSet : [Object, New, Copy, Store, Equal, Do, Collection, Add, Remove, Set] {
 

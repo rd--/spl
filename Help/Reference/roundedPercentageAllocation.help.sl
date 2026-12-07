@@ -22,10 +22,22 @@ Split 100 into proportions of 1/3 and 2/3 to the nearest 1/100:
 >>> 100.roundedPercentageAllocation(
 >>> 	[1 2] / 3, 1 / 100
 >>> )
+[3333/100 6667/100]
+
+>>> 3333/100 + 6667/100
+100/1
+```
+
+Floating point variant:
+
+```
+>>> 100.0.roundedPercentageAllocation(
+>>> 	[1.0 2.0] / 3.0, 0.01
+>>> )
 [33.33 66.67]
 
 >>> 33.33 + 66.67
-100
+100.0
 ```
 
 Round list of ten random real numbers to nearest integer and also nearest one-hundredth:
@@ -33,9 +45,9 @@ Round list of ten random real numbers to nearest integer and also nearest one-hu
 ```
 >>> let f/3 = roundedPercentageAllocation/3;
 >>> let r = Sfc32(7382914);
->>> let p = r.randomReal([0 1], 10);
->>> let a = f(100, p, 1);
->>> let b = f(100, p, 0.01);
+>>> let p = r.randomReal([0.0 1.0], 10L);
+>>> let a = f(100L, p, 1L);
+>>> let b = f(100L, p, 1/100);
 >>> (a, b)
 (
 	[

@@ -874,11 +874,11 @@ export function initializeLocalPackages(
 
 /* Evaluate already fetched packages in sequence. */
 export async function loadPackageSequence(
-	packageNames: string[],
+	packageNameList: string[],
 ): Promise<void> {
-	// console.debug(`loadPackageSequence: '${packageNames}'`);
+	// console.debug(`loadPackageSequence: '${packageNameList}'`);
 	const packageArray: Package[] = [];
-	packageNames.forEach(
+	packageNameList.forEach(
 		(name) => {
 			const pkg = system.packageDictionary.get(name);
 			if (pkg == undefined) {
@@ -972,7 +972,7 @@ export function addKernelBuiltinMethods(): void {
 		'List',
 		'Kernel',
 		['loadPackageSequence'],
-		['self'],
+		['packageNameList'],
 		loadPackageSequence,
 		'<primitive: package loader>',
 	);

@@ -6,7 +6,7 @@ Run documentation tests:
 { 'Help/Reference'.splFilePath.terseReferenceSummary(['verboseLevel': 0, 'pattern': '.*']) }.timing
 ~~~
 
-Total => 20,231 (200 seconds)
+Total => 20,232 (200 seconds)
 
 Note: Requires LibraryItems be at the interpreter cache, i.e.
 
@@ -34,7 +34,7 @@ Count image files:
 ls ~/sw/spl/Help/Image/* | wc -l
 ~~~
 
-=> 5,125
+=> 5,141
 
 Count reference files:
 
@@ -42,7 +42,7 @@ Count reference files:
 $ (grep '!\[\](' ~/sw/spl/Help/Reference/* | wc -l)
 ~~~
 
-=> 5,114
+=> 5,125
 
 Run SuperCollider programs:
 
@@ -58,4 +58,4 @@ Lint reference files:
 $ (cd ~/sw/spl/Help/Reference; make lint)
 ~~~
 
-Linting: 4,189 file(s)
+Linting: 4,193 file(s)

@@ -33,10 +33,10 @@ export function readLocalBinaryFile(
 
 // Fetch files asynchronously, store at packageIndex
 export async function readLocalPackages(
-	qualifiedPackageNames: string[],
+	qualifiedPackageNameList: string[],
 ): Promise<void> {
 	const packageArray = await kernel.initializeLocalPackages(
-		qualifiedPackageNames,
+		qualifiedPackageNameList,
 	);
 	const resolvedFileNameArray: string[] = [];
 	packageArray.forEach((pkg) => {
@@ -60,7 +60,7 @@ export function addLoadFileBuiltinMethods(): void {
 		'List',
 		'Kernel',
 		['readLocalPackages'],
-		['self'],
+		['qualifiedPackageNameList'],
 		readLocalPackages,
 		'<primitive: package reader>',
 	);
@@ -68,7 +68,7 @@ export function addLoadFileBuiltinMethods(): void {
 		'String',
 		'Kernel',
 		['readLocalBinaryFile'],
-		['self'],
+		['fileName'],
 		readLocalBinaryFile,
 		'<primitive: file reader>',
 	);

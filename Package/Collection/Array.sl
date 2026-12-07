@@ -2,6 +2,18 @@
 
 +List {
 
+	FloatArray { :self |
+		self.isArray.if {
+			Float(self)
+		} {
+			self.error('FloatArray')
+		}
+	}
+
+	FloatIrregularArray { :self |
+		Float(self)
+	}
+
 	FloatMatrix { :self |
 		self.isMatrix.if {
 			Float(self)

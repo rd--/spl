@@ -1,4 +1,4 @@
-/* Requires: Fraction, Float */
+/* Requires: Fraction Float */
 
 +[Fraction, Float] {
 

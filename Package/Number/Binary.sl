@@ -2,42 +2,6 @@
 
 @Binary {
 
-	uncheckedBitAnd { :self :operand |
-		<primitive:
-		return _self & _operand;
-		>
-	}
-
-	uncheckedBitNot { :self |
-		<primitive:
-		return ~_self;
-		>
-	}
-
-	uncheckedBitShiftLeft { :self :operand |
-		<primitive:
-		return _self << _operand;
-		>
-	}
-
-	uncheckedBitShiftRight { :self :operand |
-		<primitive:
-		return _self >> _operand;
-		>
-	}
-
-	uncheckedBitShiftRightUnsigned { :self :operand |
-		<primitive:
-		return _self >>> _operand;
-		>
-	}
-
-	uncheckedBitXor { :self :operand |
-		<primitive:
-		return _self ^ _operand;
-		>
-	}
-
 	bitAnd { :self :operand |
 		self.typeResponsibility('@Binary>>bitAnd')
 	}
@@ -196,6 +160,42 @@
 			};
 			result + system.lowBitPerByteTable[lastByte]
 		}
+	}
+
+	uncheckedBitAnd { :self :operand |
+		<primitive:
+		return _self & _operand;
+		>
+	}
+
+	uncheckedBitNot { :self |
+		<primitive:
+		return ~_self;
+		>
+	}
+
+	uncheckedBitShiftLeft { :self :operand |
+		<primitive:
+		return _self << _operand;
+		>
+	}
+
+	uncheckedBitShiftRight { :self :operand |
+		<primitive:
+		return _self >> _operand;
+		>
+	}
+
+	uncheckedBitShiftRightUnsigned { :self :operand |
+		<primitive:
+		return _self >>> _operand;
+		>
+	}
+
+	uncheckedBitXor { :self :operand |
+		<primitive:
+		return _self ^ _operand;
+		>
 	}
 
 }

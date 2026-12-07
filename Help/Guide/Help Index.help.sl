@@ -56,15 +56,13 @@ Guides (A-Z):
 - `Divisions of the Tetrachord`
 - `Documentation Tests`
 - `Dot Assignment Syntax`
+- `Drawing for Gyrostasis`
 - `Drawing Functions`
 - `Elementwise Functions`
 - `Emacs Editor`
 - `Enumeration Functions`
 - `Error Functions`
 - `Error Handling`
-- `Experimental Property Read Syntax`
-- `Experimental Property Syntax`
-- `Experimental Property Write Syntax`
 - `Experimental Assignment Operator Syntax`
 - `Experimental AtAllPath Syntax`
 - `Experimental AtIfAbsent Syntax`
@@ -76,6 +74,9 @@ Guides (A-Z):
 - `Experimental Infix Method Syntax`
 - `Experimental Initialised Temporaries Syntax`
 - `Experimental MessageSend Syntax`
+- `Experimental Property Read Syntax`
+- `Experimental Property Syntax`
+- `Experimental Property Write Syntax`
 - `Experimental PutDelegateTo Syntax`
 - `Experimental Quoted AtIfAbsent Syntax`
 - `Experimental Quoted AtIfAbsentPut Syntax`
@@ -871,7 +872,6 @@ Reference (a-z):
 - `atPathPut`
 - `atPathWrap`
 - `atPin`
-- `randomElement`
 - `atSymmetrical`
 - `atVectorOrElementwise`
 - `atWrap`
@@ -972,6 +972,7 @@ Reference (a-z):
 - `bitAnd`
 - `bitAt`
 - `bitCount`
+- `bitCountPerByteTable`
 - `bitIff`
 - `bitImplies`
 - `bitLength`
@@ -1389,6 +1390,9 @@ Reference (a-z):
 - `decimalSelvageNumber`
 - `decimalStringToScale`
 - `declareFrom`
+- `declareMethodList`
+- `declareTrait`
+- `declareType`
 - `decodeB2`
 - `decodeInteger`
 - `decodeUri`
@@ -1427,6 +1431,7 @@ Reference (a-z):
 - `deLongchampsPoint`
 - `demand`
 - `demandEnvGen`
+- `demoteInteger`
 - `denominator`
 - `denseScatterPlot`
 - `densityHistogramPlot`
@@ -1796,6 +1801,7 @@ Reference (a-z):
 - `flipLeftRight`
 - `floatEpsilon`
 - `floatMax`
+- `floatMin`
 - `floatString`
 - `floor`
 - `floorLog`
@@ -2260,9 +2266,10 @@ Reference (a-z):
 - `isBinary`
 - `isBinaryMatrix`
 - `isBisymmetricMatrix`
-- `isBitwise`
+- `isBit`
 - `isBitString`
 - `isBitVector`
+- `isBitwise`
 - `isBlank`
 - `isBlankLine`
 - `isBlue`
@@ -2501,6 +2508,7 @@ Reference (a-z):
 - `isSiteswap`
 - `isSiUnit`
 - `isSmallInteger`
+- `isSmallIntegerValuedNumber`
 - `isSmoothNumber`
 - `isSorted`
 - `isSortedBetween`
@@ -2759,6 +2767,7 @@ Reference (a-z):
 - `listConvolve`
 - `listCorrelate`
 - `listInterpolation`
+- `loadPackageSequence`
 - `lobbNumber`
 - `localBuf`
 - `localControls`
@@ -2785,7 +2794,7 @@ Reference (a-z):
 - `logLinearPlot`
 - `logPlot`
 - `logScale`
-- `logspace`
+- `logSpace`
 - `logSumExp`
 - `longestCommonPrefix`
 - `longestCommonSubsequence`
@@ -2930,6 +2939,7 @@ Reference (a-z):
 - `medianFilter`
 - `mediant`
 - `meisselMertensConstant`
+- `mel`
 - `memoize`
 - `mercatorProjection`
 - `mercatorsComma`
@@ -3238,16 +3248,18 @@ Reference (a-z):
 - `parseDecimalNumeral`
 - `parseDocumentationTest`
 - `parseDuration`
+- `parseFloat`
 - `parseFraction`
 - `parseHexColour`
 - `parseHexTriplet`
 - `parseHtml`
 - `parseIni`
 - `parseInteger`
+- `parseIntegerLiteral`
 - `parseJson`
 - `parseMethodSignature`
 - `parseNcs`
-- `parseFloat`
+- `parseQualifiedMethodName`
 - `parseRgbColour`
 - `parseRgbTriplet`
 - `parseSchemaType`
@@ -3455,7 +3467,6 @@ Reference (a-z):
 - `primesList`
 - `primesUpTo`
 - `primesUpToDo`
-- `loadPackageSequence`
 - `primitivePythagoreanTriples`
 - `primitiveRootList`
 - `primorial`
@@ -3548,6 +3559,7 @@ Reference (a-z):
 - `randomComplex`
 - `randomConvexHullPolygon`
 - `randomCycle`
+- `randomElement`
 - `randomFunction`
 - `randomInteger`
 - `randomPermutation`

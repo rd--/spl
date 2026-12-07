@@ -12,11 +12,11 @@ A carpet plot:
 { :a :b |
 	[
 		(a * b).sqrt,
-		(b ^ (3 / 2)) / a
+		(b ^ (3.0 / 2.0)) / a
 	]
 }.carpetPlot(
 	[
-		4 5 6 7 8;
+		 4  5  6  7  8;
 		10 11 12 13 14 15
 	],
 	[25 30]
@@ -29,9 +29,11 @@ The identity function is a rectangular grid,
 here over the same _a_ and _b_ at the same interpolation points:
 
 ~~~spl svg=B
-{ :a :b | [a, b] }.carpetPlot(
+{ :a :b |
+	[a, b]
+}.carpetPlot(
 	[
-		4 5 6 7 8;
+		 4  5  6  7  8;
 		10 11 12 13 14 15
 	],
 	[25 30]

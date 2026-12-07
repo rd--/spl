@@ -17,13 +17,13 @@ Plot : [Object] {
 		) {
 			self.columnCount.caseOf(
 				[
-					1 -> {
+					1L -> {
 						self.lineDrawingY
 					},
-					2 -> {
+					2L -> {
 						self.lineDrawingXy
 					},
-					3 -> {
+					3L -> {
 						self.lineDrawingXyz
 					}
 				]
@@ -50,7 +50,7 @@ Plot : [Object] {
 			let [rowCount, columnCount] = each.shape;
 			columnCount
 		}.nub;
-		(counts.size = 1).if {
+		(counts.size = 1L).if {
 			counts.anyOne
 		} {
 			self.error('columnCount: pages have differing column counts')
@@ -79,7 +79,7 @@ Plot : [Object] {
 
 	height { :self |
 		self.options.atIfAbsent('height') {
-			100
+			100.0
 		}
 	}
 
@@ -96,15 +96,15 @@ Plot : [Object] {
 		let r = segments.catenate.coordinateBoundingBox.Rectangle;
 		let w = r.width;
 		let h = r.height;
-		let dataRatio = (w / h);
-		let aspectRatio = ((dataRatio - 1).abs < 0.075).if {
+		let dataRatio = w / h;
+		let aspectRatio = ((dataRatio - 1.0).abs < 0.075).if {
 			dataRatio
 		} {
-			1.goldenRatio
+			1.0.goldenRatio
 		};
-		let xScalar = aspectRatio / (w / h);
+		let xScalar = aspectRatio / dataRatio;
 		let scaledSegments = segments.collect { :each |
-			each * [[xScalar, 1]]
+			each * [[xScalar, 1.0]]
 		};
 		let items = [];
 		let gen/1 = self.format.caseOf(
@@ -113,7 +113,7 @@ Plot : [Object] {
 					{ :p |
 						p.collect { :each |
 							let [x, y] = each;
-							Line([x 0; x y])
+							Line([x 0.0; x y])
 						}
 					}
 				},
@@ -135,11 +135,11 @@ Plot : [Object] {
 			)
 		);
 		/*
-		r.includesY(0).ifTrue {
-			items.add!(Point([r.left * xScalar, 0]))
+		r.includesY(0.0).ifTrue {
+			items.add!(Point([r.left * xScalar, 0.0]))
 		};
-		r.includesX(0).ifTrue {
-			items.add!(Point([0, r.upper]))
+		r.includesX(0.0).ifTrue {
+			items.add!(Point([0.0, r.upper]))
 		};
 		*/
 		scaledSegments.do { :each |
@@ -154,14 +154,6 @@ Plot : [Object] {
 				1/6.pi, 0.0, 0.0,
 				0.5, 1.0, 1.0
 			).unaryFunction;
-			/*
-			let r = [
-				-1 -1 0;
-				+1 -1 0;
-				+1 +1 0;
-				-1 +1 0
-			];
-			*/
 			let t = { :list |
 				list.collect { :each |
 					let [x, y, z] = each;
@@ -251,7 +243,7 @@ Plot : [Object] {
 	}
 
 	autocorrelationPlot { :y |
-		let k = (y.size.log(10) * 10.0).floor.max(1L);
+		let k = (y.size.log(10L) * 10.0).floor.max(1L);
 		y.autocorrelationPlot(k)
 	}
 
@@ -308,7 +300,7 @@ Plot : [Object] {
 		let [p, q] = d.minMax;
 		let [x1, y1] = p;
 		let [x2, y2] = q;
-		let k = 11;
+		let k = 11.0;
 		let x3 = (x2 - x1) / k;
 		let y3 = (y2 - y1) / k;
 		let b1 = [x1, x2 + x3, x3];
@@ -321,7 +313,7 @@ Plot : [Object] {
 	}
 
 	fftPlot { :x :n :m :s |
-		let a = x.fft(n) / (x.size / 2);
+		let a = x.fft(n) / (x.size / 2.0);
 		let b = (a / a.abs.max).abs;
 		let c = m.caseOf(
 			(
@@ -329,11 +321,11 @@ Plot : [Object] {
 				'Centered': { b.fftShift }
 			)
 		);
-		let d = c.max(1E-6).abs;
+		let d = c.max(1.0E-6).abs;
 		let e = s.caseOf(
 			(
 				'Linear': { d },
-				'Logarithmic': { 20 * d.log(10) }
+				'Logarithmic': { 20.0 * d.log(10) }
 			)
 		);
 		e.linePlot
@@ -350,7 +342,7 @@ Plot : [Object] {
 	histogramListPlot { :self |
 		let [b, y] = self;
 		let x = b.adjacentPairsCollect { :i :j |
-			i + ((j - i) / 2)
+			i + ((j - i) / 2.0)
 		};
 		[x, y].transpose.discretePlot
 	}
@@ -380,8 +372,8 @@ Plot : [Object] {
 	lagPlot { :self :d |
 		let k = self.size;
 		let n = k - d;
-		let y = self.copyFromTo(1, n);
-		let x = self.copyFromTo(1 + d, k);
+		let y = self.copyFromTo(1L, n);
+		let x = self.copyFromTo(1L + d, k);
 		[x, y].transpose.scatterPlot
 	}
 
@@ -403,7 +395,7 @@ Plot : [Object] {
 			}
 		].LineDrawing(
 			(
-				height: 35L
+				height: 35.0
 			)
 		)
 	}
@@ -425,24 +417,24 @@ Plot : [Object] {
 
 	pianoRollPlot { :self |
 		let [m, n] = self.shape;
-		(n >= 3).if {
-			let tMax = self.injectInto(0) { :z :each |
+		(n >= 3L).if {
+			let tMax = self.injectInto(0.0) { :z :each |
 				z.max(each[1] + each[2])
 			};
-			let tScale = 100 / tMax.max(20);
+			let tScale = 100.0 / tMax.max(20.0);
 			let r = self.collect { :each |
 				let [t, d, p] = each;
 				Rectangle(
 					[t * tScale, p],
-					[(t + d) * tScale, (p + 1)]
+					[(t + d) * tScale, p + 1.0]
 				)
 			};
 			[
 				[
-					[0, 32],
-					[0, 60],
-					[0, 84],
-					[tMax * tScale, 60]
+					[0.0, 32.0],
+					[0.0, 60.0],
+					[0.0, 84.0],
+					[tMax * tScale, 60.0]
 				].PointCloud,
 				r
 			].LineDrawing
@@ -453,13 +445,13 @@ Plot : [Object] {
 
 	poincarePlot { :x :n |
 		let m = x.size - n;
-		1.toCollect(m) { :i |
+		1L.toCollect(m) { :i |
 			[x[i], x[i + n]]
 		}.scatterPlot
 	}
 
 	poincarePlot { :x |
-		x.poincarePlot(1)
+		x.poincarePlot(1L)
 	}
 
 	pointLinePlot { :self |
@@ -468,10 +460,10 @@ Plot : [Object] {
 
 	polarPlot { :self |
 		let k = self.rank;
-		(k = 2).if {
+		(k = 2L).if {
 			self.collect(fromPolarCoordinates/1).linePlot
 		} {
-			(k = 3).if {
+			(k = 3L).if {
 				self.collect { :each |
 					each.collect(fromPolarCoordinates/1)
 				}.linePlot
@@ -489,9 +481,9 @@ Plot : [Object] {
 		let k = self.size;
 		let y = self.sort;
 		let q/1 = aProbabilityDistribution.quantileFunction;
-		let x = (0 -- 1).discretize(k, q/1);
+		let x = (0.0 -- 1.0).discretize(k, q/1);
 		let r = y.minMax;
-		let i = (r[1] -- r[2]).discretize(50).List;
+		let i = (r[1] -- r[2]).discretize(50L).List;
 		[
 			[x, y].transpose,
 			[i, i].transpose
@@ -506,9 +498,9 @@ Plot : [Object] {
 		};
 		let data = { :i :j |
 			self[i][j]
-			.rescale([z0, z1], [0, 1])
+			.rescale([z0, z1], [0.0, 1.0])
 			.colourFunction
-		}.table(1.to(m), 1.to(n));
+		}.table(1L.to(m), 1L.to(n));
 		options['dataReversed'].ifFalse {
 			data.reverse
 		};
@@ -565,7 +557,7 @@ Plot : [Object] {
 	}
 
 	signalPlot { :y |
-		y.signalPlot(-1 -- 1)
+		y.signalPlot(-1.0 -- 1.0)
 	}
 
 	spectralPlot { :self |
@@ -574,7 +566,7 @@ Plot : [Object] {
 		let n = k.nextPowerOfTwo;
 		let d = self.padRight([n], 0.0);
 		let p = (d.fft / n.F).take(n // 2).absSquare;
-		p[1] := 0.0;
+		p[1L] := 0.0;
 		(p * 10.0).gaussianFilter(r).linePlot
 	}
 
@@ -597,14 +589,14 @@ Plot : [Object] {
 			let answer = [];
 			self.withIndexDo { :each :index |
 				answer.add!([index, each]);
-				answer.add!([index + 1, each])
+				answer.add!([index + 1L, each])
 			};
 			answer
 		} {
 			self.isMatrix.if {
 				let [m, n] = self.shape;
-				(n = 2).if {
-					let x1 = self[1][1];
+				(n = 2L).if {
+					let x1 = self[1L][1L];
 					let answer = [];
 					self.do { :each |
 						let [x2, y] = each;
@@ -631,7 +623,7 @@ Plot : [Object] {
 	}
 
 	surfacePlot { :self :aFunction/2 |
-		self.surfacePlot([15 15], aFunction/2)
+		self.surfacePlot([15L 15L], aFunction/2)
 	}
 
 	surfacePlot { :self |
@@ -639,16 +631,16 @@ Plot : [Object] {
 			let [m, n] = self.shape;
 			{ :i :j |
 				[i, j, self[i][j]]
-			}.table(1.to(m), 1.to(n)).surfacePlot
+			}.table(1L.to(m), 1L.to(n)).surfacePlot
 		} {
 			let [m, n, _] = self.shape;
-			let p = 1.toCollect(m) { :i |
-				1.toCollect(n) { :j |
+			let p = 1L.toCollect(m) { :i |
+				1L.toCollect(n) { :j |
 					self[i][j]
 				}
 			};
-			let q = 1.toCollect(n) { :j |
-				1.toCollect(m) { :i |
+			let q = 1L.toCollect(n) { :j |
+				1L.toCollect(m) { :i |
 					self[i][j]
 				}
 			};
@@ -663,9 +655,9 @@ Plot : [Object] {
 			let x0 = self.deepMin;
 			let x1 = self.deepMax;
 			let k = self.size;
-			let y0 = ((x1 - x0) / 4).max(k);
-			let p = [[x0, k + 2]];
-			1.toDo(k) { :i |
+			let y0 = ((x1 - x0) / 4.0).max(k);
+			let p = [[x0, k + 2.0]];
+			1L.toDo(k) { :i |
 				self[i].do { :x |
 					p.add!([x, i])
 				}
@@ -674,8 +666,7 @@ Plot : [Object] {
 		}
 	}
 
-	typedPlot { :self :format |
-		self := Float(self);
+	typedPlot { :self FloatIrregularArray :format |
 		self.isVector.if {
 			[self].typedVectorPlot(format)
 		} {
@@ -684,7 +675,7 @@ Plot : [Object] {
 			} {
 				self.isFloatMatrix.if {
 					let [m, n] = self.shape;
-					(n <= 3).if {
+					(n <= 3L).if {
 						[self].Plot(format)
 					} {
 						self.typedVectorPlot(format)
@@ -736,12 +727,15 @@ Plot : [Object] {
 
 +@Collection {
 
-	discreteFunctionPlot { :domain :functionList |
-		domain.functionPlot(functionList, discretePlot/1)
+	discreteFunctionPlot { :domain :functionOrFunctionList |
+		domain.functionPlot(
+			functionOrFunctionList,
+			discretePlot/1
+		)
 	}
 
-	functionPlot { :domain :functionList :plotter/1 |
-		functionList.nest.collect { :aFunction/1 |
+	functionPlot { :domain :functionOrFunctionList :plotter/1 |
+		functionOrFunctionList.nest.collect { :aFunction/1 |
 			domain.collect { :x |
 				let y = aFunction(x);
 				[
@@ -762,8 +756,11 @@ Plot : [Object] {
 		}.plotter
 	}
 
-	functionPlot { :domain :functionList |
-		domain.functionPlot(functionList, linePlot/1)
+	functionPlot { :domain :functionOrFunctionList |
+		domain.functionPlot(
+			functionOrFunctionList,
+			linePlot/1
+		)
 	}
 
 	parametricPlot { :domain :xFunction/1 :yFunction/1 |
@@ -774,8 +771,8 @@ Plot : [Object] {
 		}.linePlot
 	}
 
-	polarPlot { :domain :anObject |
-		let functionList = anObject.nest.collect { :aFunction/1 |
+	polarPlot { :domain :functionOrFunctionList |
+		let functionList = functionOrFunctionList.nest.collect { :aFunction/1 |
 			{ :t |
 				let r = aFunction(t);
 				[r, t].fromPolarCoordinates
@@ -788,34 +785,45 @@ Plot : [Object] {
 
 +Interval {
 
-	functionPlot { :domain :divisions :anObject |
-		domain.subdivide(divisions).functionPlot(anObject)
+	functionPlot { :domain :divisions :functionOrFunctionList |
+		domain
+		.subdivide(divisions)
+		.functionPlot(functionOrFunctionList)
 	}
 
-	functionPlot { :self :anObject |
-		self.functionPlot(100, anObject)
+	functionPlot { :self :functionOrFunctionList |
+		self.functionPlot(
+			100L,
+			functionOrFunctionList
+		)
 	}
 
-	logLinearPlot { :self :operand |
-		let k = 100;
+	logLinearPlot { :self :functionOrFunctionList |
+		let k = 100L;
 		let [a, b] = self.minMax.log;
-		let h = (b - a) / (k - 1);
-		let x = 0.toCollect(k - 1) { :i |
+		let h = (b - a) / (k - 1.0);
+		let x = 0L.toCollect(k - 1L) { :i |
 			(a + (i * h)).exp
 		};
-		operand.nest.collect { :aFunction/1 |
+		functionOrFunctionList.nest.collect { :aFunction/1 |
 			x.collect { :each |
 				aFunction(each)
 			}
 		}.linePlot
 	}
 
-	logPlot { :self :divisions :operand |
-		self.functionPlot(divisions, operand).log
+	logPlot { :self :divisions :functionOrFunctionList |
+		self.functionPlot(
+			divisions,
+			functionOrFunctionList
+		).log
 	}
 
-	logPlot { :self :operand |
-		self.logPlot(100, operand)
+	logPlot { :self :functionOrFunctionList |
+		self.logPlot(
+			100L,
+			functionOrFunctionList
+		)
 	}
 
 	parametricPlot { :self :divisions :xFunction/1 :yFunction/1 |
@@ -823,15 +831,20 @@ Plot : [Object] {
 	}
 
 	parametricPlot { :self :xFunction/1 :yFunction/1 |
-		self.parametricPlot(100, xFunction/1, yFunction/1)
+		self.parametricPlot(100L, xFunction/1, yFunction/1)
 	}
 
-	polarPlot { :domain :divisions :anObject |
-		domain.subdivide(divisions).polarPlot(anObject)
+	polarPlot { :domain :divisions :functionOrFunctionList |
+		domain
+		.subdivide(divisions)
+		.polarPlot(functionOrFunctionList)
 	}
 
-	polarPlot { :self :anObject |
-		self.polarPlot(100, anObject)
+	polarPlot { :self :functionOrFunctionList |
+		self.polarPlot(
+			100L,
+			functionOrFunctionList
+		)
 	}
 
 	surfacePlot { :self :k :aFunction/2 |
@@ -841,7 +854,7 @@ Plot : [Object] {
 	}
 
 	surfacePlot { :self :aFunction/2 |
-		self.surfacePlot(15, aFunction/2)
+		self.surfacePlot(15L, aFunction/2)
 	}
 
 }
@@ -849,11 +862,11 @@ Plot : [Object] {
 +Float {
 
 	matlabPeaksFunction { :x :y |
-		(3 * (1 - x).square * (0 - x.square - (y + 1).square).exp)
+		(3.0 * (1.0 - x).square * (0.0 - x.square - (y + 1.0).square).exp)
 		-
-		(10 * ((x / 5) - x.cube- (y ^ 5)) * (0 - x.square - y.square).exp)
+		(10.0 * ((x / 5.0) - x.cube- (y ^ 5.0)) * (0.0 - x.square - y.square).exp)
 		-
-		((1 / 3) * (0 - (x + 1).square - y.square).exp)
+		((1.0 / 3.0) * (0.0 - (x + 1.0).square - y.square).exp)
 	}
 
 }
@@ -923,7 +936,7 @@ Plot : [Object] {
 	}
 
 	densityPlot { :self/2 :xInterval :yInterval |
-		let k = 100;
+		let k = 100L;
 		self/2.table(
 			xInterval.discretize(k),
 			yInterval.discretize(k)
@@ -937,22 +950,22 @@ Plot : [Object] {
 	vectorPlot { :self :xInterval :yInterval |
 		let [x1, x2] = xInterval.minMax;
 		let [y1, y2] = yInterval.minMax;
-		let n = 16;
+		let n = 16L;
 		let xStep = (x2 - x1) / n;
 		let yStep = (y2 - y1) / n;
 		let minStep = xStep.min(yStep);
 		let coordinateList = { :i :j |
-			let x = (x1 + (i * xStep)) + ((j % 2) * (xStep / 2));
+			let x = (x1 + (i * xStep)) + ((j % 2.0) * (xStep / 2.0));
 			let y = y1 + (j * yStep);
 			[x, y]
-		}.table([0 .. n - 1], [0 .. n - 1]).flatten(1);
+		}.table([0L .. n - 1L], [0L .. n - 1L]).flatten(1);
 		coordinateList.vectorPlot(self, minStep * 0.35)
 	}
 
 	vectorPlot { :self :coordinateList |
 		coordinateList.vectorPlot(
 			self,
-			coordinateList.minMax.range.max * (1/16 * 0.35)
+			coordinateList.minMax.range.max * (1.0 / 16.0 * 0.35)
 		)
 	}
 
@@ -995,14 +1008,14 @@ Plot : [Object] {
 
 	pathPlot { :self :timesList |
 		let [n, m] = self.shape;
-		(m = 2).if {
-			let height = 100;
+		(m = 2L).if {
+			let height = 100.0;
 			let boundingCoordinates = self.coordinateBoundingBox;
 			let distanceList = self.differencesBy(euclideanDistance/2).prefixSum;
 			let keyPoints = [0] ++ (distanceList / distanceList.last);
 			let duration = timesList.last;
 			let keyTimes = timesList / duration;
-			let keyPrecision = 4;
+			let keyPrecision = 4L;
 			{ timesList.size = n }.assert;
 			{ :options |
 				[
@@ -1014,7 +1027,7 @@ Plot : [Object] {
 					),
 					'<circle r="%" fill="none" stroke="black">'.format(
 						[
-							(1 / options['scaleFactor'])
+							(1.0 / options['scaleFactor'])
 							.decimalStringToScale(options['precision'])
 						]
 					),
@@ -1037,7 +1050,7 @@ Plot : [Object] {
 
 	pathPlot { :self |
 		let n = self.size;
-		let keyTimes = [0 .. n - 1];
+		let keyTimes = [0L .. n - 1L];
 		self.pathPlot(keyTimes)
 	}
 
@@ -1053,7 +1066,7 @@ Plot : [Object] {
 	}
 
 	sphericalPlot { :self :aFunction/2 |
-		self.sphericalPlot([15 15], aFunction/2)
+		self.sphericalPlot([15L 15L], aFunction/2)
 	}
 
 }
@@ -1065,14 +1078,14 @@ Plot : [Object] {
 			divisions,
 			aFunction.argumentCount.caseOf(
 				[
-					1 -> {
+					1L -> {
 						let f/1 = aFunction;
 						{ :t :theta |
 							let [x, z] = f(t);
 							[x * theta.sin, x * theta.cos, z]
 						}
 					},
-					2 -> {
+					2L -> {
 						let f/2 = aFunction;
 						{ :rho :theta |
 							let z = f(rho, theta);
@@ -1085,7 +1098,7 @@ Plot : [Object] {
 	}
 
 	revolutionPlot { :self :aFunction |
-		self.revolutionPlot([15 15], aFunction)
+		self.revolutionPlot([15L, 15L], aFunction)
 	}
 
 }
@@ -1093,11 +1106,11 @@ Plot : [Object] {
 +Interval {
 
 	revolutionPlot { :self :divisions :aFunction |
-		[self, 0 -- 2.pi].revolutionPlot(divisions, aFunction)
+		[self, 0.0 -- 2.0.pi].revolutionPlot(divisions, aFunction)
 	}
 
 	revolutionPlot { :self :aFunction |
-		self.revolutionPlot([15, 15], aFunction)
+		self.revolutionPlot([15L, 15L], aFunction)
 	}
 
 }
@@ -1106,7 +1119,7 @@ Plot : [Object] {
 
 	colourCalculatorPlot { :self :colourList |
 		self.deepCollect { :each |
-			colourList[each.Integer + 1]
+			colourList[each + 1L]
 		}.ColourGrid
 
 	}
@@ -1151,11 +1164,11 @@ Plot : [Object] {
 
 	residueSetPlot { :self :modulus |
 		let i = ((modulus - self) % modulus).nub.sort;
-		let p = modulus.circlePoints([0 0], 1, 1/2.pi);
+		let p = modulus.circlePoints([0.0 0.0], 1.0, 0.5.pi);
 		[
-			Circle([0 0], 1),
+			Circle([0.0 0.0], 1.0),
 			PointCloud(p),
-			Polygon(p.atAll(i + 1))
+			Polygon(p.atAll(i + 1L))
 		].LineDrawing
 	}
 
@@ -1164,25 +1177,25 @@ Plot : [Object] {
 +List {
 
 	necklacePlot { :self |
-		let circleR = 16;
-		let dotR = 1;
+		let circleR = 16.0;
+		let dotR = 1.0;
 		let n = self.size;
-		let c = (1 - self.normalizeRange([0 1])).collect(greyLevelOrTransparent/1);
-		let p = n.circlePoints([0 0], circleR, 1/2.pi).reverse.rotateRight;
-		let e = 1.toCollect(n) { :each |
+		let c = (1.0 - self.normalizeRange([0.0, 1.0])).collect(greyLevelOrTransparent/1);
+		let p = n.circlePoints([0.0, 0.0], circleR, 0.5.pi).reverse.rotateRight;
+		let e = 1L.toCollect(n) { :each |
 			AnnotatedGeometry(
 				Circle(p[each], dotR),
 				(fillColour: c[each])
 			)
 		};
 		[
-			Circle([0 0], circleR),
+			Circle([0.0, 0.0], circleR),
 			e
 		].LineDrawing
 	}
 
 	necklacePlot { :self :modulus |
-		0.toCollect(modulus - 1) { :each |
+		0L.toCollect(modulus - 1L) { :each |
 			self.includes(each).boole
 		}.necklacePlot
 	}
@@ -1247,35 +1260,35 @@ Plot : [Object] {
 
 	triangularArrayPlot { :a |
 		let n = a.size;
-		let k = a[1].size;
-		let kStep = 1;
-		let x0 = (n - 1) / 2;
-		let xStep = -1;
+		let k = a[1L].size;
+		let kStep = 1L;
+		let x0 = (n - 1L) / 2.0;
+		let xStep = -1.0;
 		let t = [];
 		let y = n;
-		(k != 1).ifTrue {
-			x0 := 0;
-			xStep := 1;
-			kStep := -1
+		(k != 1L).ifTrue {
+			x0 := 0.0;
+			xStep := 1.0;
+			kStep := -1.0
 		};
-		1.toDo(n) { :i |
-			let x = x0 + ((i - 1) * 0.5);
-			1.toDo(k) { :j |
+		1L.toDo(n) { :i |
+			let x = x0 + ((i - 1.0) * 0.5);
+			1L.toDo(k) { :j |
 				let e = a[i][j];
 				t.add!(
-					(e = 0).if {
+					(e = 0.0).if {
 						AnnotatedGeometry(
-							Circle([x y], 0.4),
+							Circle([x, y], 0.4),
 							(
 								strokeColour:
-								RgbColour([0.5 0.5 0.5], 0.75)
+								RgbColour([0.5, 0.5, 0.5], 0.75)
 							)
 						)
 					} {
 						AnnotatedGeometry(
-							Circle([x y], 0.4),
+							Circle([x, y], 0.4),
 							(
-								fillColour: (1 - e).greyLevel
+								fillColour: (1.0 - e).greyLevel
 							)
 						)
 					}
@@ -1283,7 +1296,7 @@ Plot : [Object] {
 				x := x + xStep
 			};
 			k := k + kStep;
-			y := y - 1
+			y := y - 1.0
 		};
 		GeometryCollection(t)
 	}
@@ -1294,22 +1307,22 @@ Plot : [Object] {
 
 	partitionPlot { :self |
 		let n = self.sum(size/1);
-		let p = circlePoints(n, [0 0], 100, 0);
-		let c = Circle([0 0], 100);
+		let p = circlePoints(n, [0.0, 0.0], 100.0, 0.0);
+		let c = Circle([0.0, 0.0], 100.0);
 		let l = self.collect { :a |
 			let b = p.atAll(a);
 			let k = a.size;
-			(k = 1).if {
-				Disk(b[1], 2)
+			(k = 1L).if {
+				Disk(b[1], 2.0)
 			} {
-				(k = 2).if {
+				(k = 2L).if {
 					Line(b)
 				} {
 					Polygon(b)
 				}
 			}
 		};
-		GeometryCollection([l, p.PointCloud, c])
+		GeometryCollection([l, p.PointSet, c])
 	}
 
 }
@@ -1323,7 +1336,7 @@ Plot : [Object] {
 			let [y, xList] = each;
 			y := y * 3.5;
 			xList.do { :x |
-				g.add!(Line([x 0; x y]))
+				g.add!(Line([x 0.0; x y]))
 			};
 			g.add!(Line([xList.first y; xList.last y]))
 		};
@@ -1337,12 +1350,12 @@ Plot : [Object] {
 		};
 		let validateDiagram = { :d |
 			let n = d.size;
-			n < 2 | {
-				Range(1, n - 1).allSatisfy { :i |
-					Range(i + 1, n).noneSatisfy { :j |
+			n < 2L | {
+				Range(1L, n - 1L).allSatisfy { :i |
+					Range(i + 1L, n).noneSatisfy { :j |
 						let a = d[i];
 						let b = d[j];
-						a[1] = b[1] & {
+						a[1L] = b[1L] & {
 							intervalsOverlap(a[2], b[2])
 						}
 					}
@@ -1354,19 +1367,19 @@ Plot : [Object] {
 		};
 		let bestCost = Infinity;
 		let bestDiagram = nil;
-		let heights = ([0 .. p.size - 1].reverse * 0.2) + 1;
+		let heights = ([0L .. p.size - 1L].reverse * 0.2) + 1.0;
 		heights.tuples(p.size).do { :h |
 			let candidate = [h, p].transpose;
 			candidate.validateDiagram.ifTrue {
-				let cost = 0 - candidate.sum(first/1);
+				let cost = 0.0 - candidate.sum(first/1);
 				candidate.do { :a |
 					candidate.do { :b |
 						(
 							isNestedWithin(a[2], b[2]) & {
-								a[1] > b[1]
+								a[1L] > b[1L]
 							}
 						).ifTrue {
-							cost := cost + 1
+							cost := cost + 1.0
 						}
 					}
 				};
@@ -1476,12 +1489,12 @@ Plot : [Object] {
 +[Integer, @SmallInteger] {
 
 	spokePlot { :n :x |
-		let p = n.circlePoints([0.0 0.0], 1.0, 2/3.pi);
+		let p = n.circlePoints([0.0, 0.0], 1.0, (2.0 / 3.0).pi);
 		[
-			Circle([0.0 0.0], 1.0),
+			Circle([0.0, 0.0], 1.0),
 			PointCloud(p),
 			x.collect { :i |
-				Line([p.atWrap(n - i), [0.0 0.0]])
+				Line([p.atWrap(n - i), [0.0, 0.0]])
 			}
 		].LineDrawing
 	}
@@ -1492,15 +1505,15 @@ Plot : [Object] {
 
 	spokePlot { :self |
 		[
-			Circle([0 0], 1),
-			Circle([0 0], 2),
+			Circle([0.0, 0.0], 1.0),
+			Circle([0.0, 0.0], 2.0),
 			self.transpose.collect { :each |
 				let [p, q] = each;
-				let a = [1 p].fromPolarCoordinates;
-				let b = [2 q].fromPolarCoordinates;
+				let a = [1.0, p].fromPolarCoordinates;
+				let b = [2.0, q].fromPolarCoordinates;
 				[
-					Line([a b]),
-					PointCloud([a b])
+					Line([a, b]),
+					PointCloud([a, b])
 				]
 			}
 		].LineDrawing
@@ -1547,13 +1560,13 @@ Plot : [Object] {
 			let r = ((y[i] - yMin) * yScalar).round;
 			let c = ((x[i] - xMin) * xScalar).round;
 			/*[i, y[i], r, x[i], c].printLine;*/
-			m[h - r][c + 1] := 1L
+			m[h - r][c + 1L] := 1L
 		};
 		m.Bitmap
 	}
 
 	denseScatterPlot { :self |
-		self.denseScatterPlot([250L 155L])
+		self.denseScatterPlot([250L, 155L])
 	}
 
 }
@@ -1599,7 +1612,7 @@ Plot : [Object] {
 			column.rescale(minMax)
 		};
 		let xCoordinates = (0.0 -- 1.0.goldenRatio).discretize(columnData.size);
-		let grey = RgbColour([0.65 0.65 0.65], 1.0);
+		let grey = RgbColour([0.65, 0.65, 0.65], 1.0);
 		let verticalLines = AnnotatedGeometry(
 			GeometryCollection(
 				xCoordinates.collect { :x |
@@ -1626,25 +1639,25 @@ Plot : [Object] {
 			let rowData = self;
 			let columnCount = rowData.anyOne.size;
 			let dataMax = rowData.deepMax;
-			let radius = 100;
+			let radius = 100.0;
 			let scaledRowData = rowData * (radius / dataMax);
-			let thetaCoordinates = (0 -- 2.pi).discretize(columnCount + 1).allButFirst.reverse + 0.5.pi;
+			let thetaCoordinates = (0.0 -- 2.0.pi).discretize(columnCount + 1L).allButFirst.reverse + 0.5.pi;
 			let grey = { :g |
 				AnnotatedGeometry(
 					GeometryCollection(g),
-					(strokeColour: RgbColour([0.65 0.65 0.65], 1))
+					(strokeColour: RgbColour([0.65, 0.65, 0.65], 1.0))
 				)
 			};
 			let axisLines = thetaCoordinates.collect { :theta |
 				Line(
 					[
-						[0, 0],
+						[0.0, 0.0],
 						[radius, theta].fromPolarCoordinates
 					]
 				)
 			}.grey;
-			let circleLines = (0 -- radius).discretize(6).collect { :r |
-				Circle([0 0], r)
+			let circleLines = (0.0 -- radius).discretize(6L).collect { :r |
+				Circle([0.0, 0.0], r)
 			}.grey;
 			let dataLines = scaledRowData.collect { :radii |
 				[radii, thetaCoordinates].transpose.fromPolarCoordinates.closedLine
@@ -1664,10 +1677,10 @@ Plot : [Object] {
 	barChart { :self :options |
 		self.rank.caseOf(
 			[
-				1 -> { [self].barChart(options) },
-				2 -> {
+				1L -> { [self].barChart(options) },
+				2L -> {
 					self.deepCollect { :each |
-						[1, each]
+						[1.0, each]
 					}.rectangleChart(options)
 				}
 			]
@@ -1747,25 +1760,25 @@ Plot : [Object] {
 		let rowData = roundedData.withIndexCollect { :k :i |
 			List(k, i)
 		}.catenate.reshape(shape);
-		2.toByDo(rowCount, 2) { :i |
+		2L.toByDo(rowCount, 2L) { :i |
 			rowData[i].reverse!
 		};
 		rowData.reverse.colourMatrixPlot
 	}
 
 	squareChart { :self |
-		self.squareChart([10, 10])
+		self.squareChart([10L, 10L])
 	}
 
 	uncheckedBubbleChart { :self :options |
 		let k = self.size;
 		let colourGradient = 'Mathematica'.namedColourGradient('Rainbow');
-		let colourList = (k = 1).if { nil } { colourGradient.resample(k).colourList };
+		let colourList = (k = 1L).if { nil } { colourGradient.resample(k).colourList };
 		let zScalar = options.atIfAbsent('zScalar') {
 			let xyz = self.catenate;
 			let xyRange = xyz.collect(allButLast/1).catenate.range;
 			let zMax = xyz.collect(last/1).max;
-			(xyRange / zMax) / 12
+			(xyRange / zMax) / 12.0
 		};
 		self.withIndexCollect { :d :i |
 			d.collect { :p |
@@ -1779,7 +1792,7 @@ Plot : [Object] {
 						(
 							fillColour: RgbColour(
 								colourList.atWrap(i),
-								1
+								1.0
 							)
 						)
 					)
@@ -1789,23 +1802,23 @@ Plot : [Object] {
 	}
 
 	uncheckedRectangleChart { :dataSetList :options |
-		let h = 100;
-		let w = 100.goldenRatio;
+		let h = 100.0;
+		let w = 100.0.goldenRatio;
 		let dataSet = dataSetList.catenate;
 		let k = dataSet.size;
 		let [xData, yData] = dataSet.transpose;
-		let x = xData.foldList(0, +) * (w / xData.sum);
+		let x = xData.foldList(0.0, +) * (w / xData.sum);
 		let y = yData * (h / yData.max);
-		let colourList = (dataSetList.size > 1 | { options.at('colourChart') }).if {
+		let colourList = (dataSetList.size > 1L | { options.at('colourChart') }).if {
 			let colourListSize = dataSetList.collect(size/1).max;
 			let colourGradient = 'Mathematica'.namedColourGradient('Rainbow');
 			colourGradient.resample(colourListSize).colourList
 		} {
 			nil
 		};
-		1.toCollect(k) { :i |
-			let [y1, y2] = [0, y[i]].sort;
-			let r = Rectangle([x[i], y1], [x[i + 1], y2]);
+		1L.toCollect(k) { :i |
+			let [y1, y2] = [0.0, y[i]].sort;
+			let r = Rectangle([x[i], y1], [x[i + 1L], y2]);
 			colourList.ifNil {
 				r
 			} {
@@ -1814,7 +1827,7 @@ Plot : [Object] {
 					(
 						fillColour: RgbColour(
 							colourList.atWrap(i),
-							1
+							1.0
 						)
 					)
 				)
@@ -1860,7 +1873,7 @@ Plot : [Object] {
 		let k = e.size;
 		e.collect { :p |
 			let x = p.key;
-			1.toCollect(p.value) { :y |
+			1L.toCollect(p.value) { :y |
 				Disk([x, y], 0.15)
 			}
 		}.LineDrawing
