@@ -1,4 +1,4 @@
-/* Requires: PolygonMesh */
+/* Requires: LibraryItem PolygonMesh */
 
 Polyhedron : [Object, Store, Equal, Geometry, PolygonMesh] {
 

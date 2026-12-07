@@ -222,3 +222,45 @@ Package! : [Object, Equal, Compare] {
 	}
 
 }
+
+/*
++String {
+
+	declareTrait { :traitName :packageName |
+		<primitive:
+		return sl.declareTrait(
+			traitName,
+			packageName
+		);
+		>
+	}
+
+	declareType { :typeName :isHostType :packageName :traitNameList :slotNameList :uncheckedConstructorTypeOrTraitName |
+		<primitive:
+		return sl.declareType(
+			typeName,
+			isHostType,
+			packageName,
+			traitNameList,
+			slotNameList,
+			uncheckedConstructorTypeOrTraitName
+		);
+		>
+	}
+
+}
+
++List {
+
+	declareMethodList { :typeOrTraitNameList :packageName :methodDefinitionList |
+		<primitive:
+		return sl.declareMethodList(
+			typeOrTraitNameList,
+			packageName,
+			methodDefinitionList
+		)
+		>
+	}
+
+}
+*/

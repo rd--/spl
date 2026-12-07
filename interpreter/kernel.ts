@@ -33,9 +33,9 @@ type ParameterNames = string[];
 type QualifiedMethodName = string; // i.e. MethodName/Arity
 type MethodSourceCode = string;
 type MethodOrigin = Trait | Type;
-
 type SplObject = object & { _splType: TypeName };
 type SplFunction = (...args: never) => unknown;
+type MethodDefinition = [MethodName[], ParameterNames, MethodSourceCode, Function];
 
 type QualifiedMethodDictionary = Map<QualifiedMethodName, Method>;
 type TraitDictionary = Map<TraitName, Trait>;
@@ -238,6 +238,7 @@ export function evaluatePackage(pkg: Package): unknown {
 	// console.debug(`evaluatePackage: ${pkg.name}, ${pkg.url}, ${pkg.preCompiled}`);
 	if (pkg.preCompiled) {
 		try {
+			// console.debug(`evaluatePackage: preCompiled: ${pkg.text}`);
 			// Never use direct eval!
 			return eval?.(`"use strict"; ${pkg.text}`);
 		} catch (err) {
@@ -291,11 +292,14 @@ function getTrait(traitName: TraitName): Trait {
 	return system.traitDictionary.get(traitName)!;
 }
 
-export function addTrait(traitName: TraitName, packageName: PackageName): void {
+export function declareTrait(traitName: TraitName, packageName: PackageName): void {
 	if (traitExists(traitName)) {
-		throw new Error(`addTrait: trait exists: ${traitName}`);
+		throw new Error(`declareTrait: trait exists: ${traitName}`);
 	}
-	system.traitDictionary.set(traitName, new Trait(traitName, packageName));
+	system.traitDictionary.set(
+		traitName,
+		new Trait(traitName, packageName)
+	);
 }
 
 function typeExists(typeName: TypeName): boolean {
@@ -357,6 +361,7 @@ export function copyTraitMethodsToType(
 	traitName: TraitName,
 	typeName: TypeName,
 ): void {
+	// console.debug(`copyTraitMethodsToType: ${traitName}, ${typeName}`);
 	if (!traitExists(traitName)) {
 		throw new Error(
 			`copyTraitMethodsToType: trait does not exist: ${traitName}`,
@@ -370,7 +375,7 @@ export function copyTraitMethodsToType(
 	const trait = getTrait(traitName);
 	const methodDictionary = trait.methodDictionary;
 	for (const [_unusedName, method] of methodDictionary) {
-		// console.debug(`copyTraitMethodsToType: ${traitName}, ${typeName}, ${name}, ${method.information.arity}`);
+		// console.debug(`copyTraitMethodsToType: ${name}, ${method.information.arity}`);
 		addMethodFor(typeName, method, true);
 	}
 }
@@ -400,7 +405,7 @@ export function annotateFunction(
 export function extendTraitWithMethod(
 	traitName: TraitName,
 	packageName: PackageName,
-	nameList: MethodName[],
+	methodNameList: MethodName[],
 	parameterNames: ParameterNames,
 	compiledFunction: Function,
 	sourceCode: MethodSourceCode,
@@ -408,7 +413,7 @@ export function extendTraitWithMethod(
 	const methodList = addMethodToExistingTrait(
 		traitName,
 		packageName,
-		nameList,
+		methodNameList,
 		parameterNames,
 		compiledFunction,
 		sourceCode,
@@ -426,18 +431,19 @@ export function extendTraitWithMethod(
 export function extendTypeOrTraitWithMethod(
 	typeOrTraitName: TypeOrTraitName,
 	packageName: PackageName,
-	nameList: MethodName[],
+	methodNameList: MethodName[],
 	parameterNames: ParameterNames,
 	compiledFunction: Function,
 	sourceCode: MethodSourceCode,
 ): Method[] {
+	// console.debug('extendTypeOrTraitWithMethod', [typeOrTraitName, packageName, methodNameList, parameterNames]);
 	const builderFunction = isTraitName(typeOrTraitName)
 		? extendTraitWithMethod
 		: addMethodToExistingType;
 	return builderFunction(
 		typeOrTraitName,
 		packageName,
-		nameList,
+		methodNameList,
 		parameterNames,
 		compiledFunction,
 		sourceCode,
@@ -566,7 +572,7 @@ export function addMethodFor(
 		);
 	}
 	const name = method.information.name;
-	// console.debug(`addMethodFor: ${typeName}, ${method.qualifiedName()}`);
+	// console.debug(`addMethodFor: ${typeName}, ${method.qualifiedName()}, ${requireTypeExists}`);
 	if (!methodExists(name)) {
 		// console.debug(`addMethodFor: new method name`);
 		system.methodDictionary.set(name, new Map());
@@ -658,17 +664,18 @@ export function addMethodToExistingType(
 // Run for built-in types, which may have traits.
 // Assumes non-kernel types have at least one slot.
 // Define slot methods, type-specific, not over-ridden by subsequent traits.
-export function addType(
-	isHostType: boolean,
+export function declareType(
 	typeName: TypeName,
+	isHostType: boolean,
 	packageName: PackageName,
-	traitList: TraitName[],
+	traitNameList: TraitName[],
 	slotNameList: string[],
-	uncheckedConstructorTypeOrTraitName: string,
+	uncheckedConstructorTypeOrTraitName: TypeOrTraitName | null,
 ): void {
+	// console.debug('declareType', [typeName, isHostType, packageName, traitNameList, slotNameList, uncheckedConstructorTypeOrTraitName]);
 	if (typeExists(typeName) && !preinstalledTypes.includes(typeName)) {
 		throw new Error(
-			`addType: type exists and is not pre-installed: ${typeName}`,
+			`declareType: type exists and is not pre-installed: ${typeName}`,
 		);
 	}
 	const initializeSlots = slotNameList.map(
@@ -700,7 +707,7 @@ sl.addMethodToExistingType(
 	},
 	'<primitive: initializer>'
 )`;
-	const defUncheckedConstructor = (uncheckedConstructorTypeOrTraitName === '')
+	const defUncheckedConstructor = (uncheckedConstructorTypeOrTraitName === null)
 		? ''
 		: `
 sl.extendTypeOrTraitWithMethod(
@@ -734,13 +741,13 @@ sl.addMethodToExistingType(
 	function(anInstance) { return true; },
 	'<primitive: type predicate>'
 )`;
-	// console.debug(`addType: ${typeName}, ${packageName}, ${slotNameList}`);
+	// console.debug(`declareType: ${typeName}, ${packageName}, ${slotNameList}`);
 	const methodDictionary = typeExists(typeName)
 		? system.typeDictionary.get(typeName)!.methodDictionary
 		: new Map();
 	system.typeDictionary.set(
 		typeName,
-		new Type(typeName, packageName, traitList, slotNameList, methodDictionary),
+		new Type(typeName, packageName, traitNameList, slotNameList, methodDictionary),
 	);
 	const defSlotAccess = slotNameList.map(
 		(slotName) => `
@@ -751,7 +758,7 @@ sl.addMethodToExistingType(
 	['self'],
 	function(anInstance) { return anInstance.${slotName} },
 	'<primitive: accessor>'
-);`,
+)`,
 	).join('; ');
 	const defSlotMutate = slotNameList.map(
 		(slotName) => `
@@ -765,7 +772,14 @@ sl.addMethodToExistingType(
 		return anObject;
 	},
 	'<primitive: mutator>'
-);`,
+)`,
+	).join('; ');
+	const defCopyTraits = traitNameList.map(
+		(traitName) => `
+sl.copyTraitMethodsToType(
+	'${traitName}',
+	'${typeName}'
+);`
 	).join('; ');
 	const allDef = [
 		defNewType,
@@ -775,10 +789,37 @@ sl.addMethodToExistingType(
 		defPredicateTrue,
 		defSlotAccess,
 		defSlotMutate,
-	].join(';');
-	// console.debug('addType', allDef);
+		defCopyTraits
+	].filter((x) => x.trim() !== '').join(';');
+	// console.debug('declareType', allDef);
 	// Never use direct eval!
 	eval?.(`"use strict"; ${allDef}`);
+}
+
+export function declareMethodList(
+	typeOrTraitNameList: TypeOrTraitName[],
+	packageName: PackageName,
+	methodDefinitionList: MethodDefinition[]
+): void {
+	// console.debug('declareMethodList', [typeOrTraitNameList, packageName]);
+	typeOrTraitNameList.forEach(
+		function(typeOrTraitName) {
+			// console.debug('declareMethodList: typeOrTraitName', [typeOrTraitName]);
+			methodDefinitionList.forEach(
+				function(methodDefinition) {
+					// console.debug('declareMethodList: methodDefinition', [methodDefinition[0], methodDefinition[1]]);
+					extendTypeOrTraitWithMethod(
+						typeOrTraitName,
+						packageName,
+						methodDefinition[0], // MethodName[]
+						methodDefinition[1], // ParameterNames
+						methodDefinition[3], // Function
+						methodDefinition[2]  // MethodSourceCode
+					)
+				}
+			)
+		}
+	);
 }
 
 // Spl is one-indexed, Js is zero-indexed.

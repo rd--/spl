@@ -1,3 +1,5 @@
+/* Requires: LibraryItem */
+
 @PolygonMesh {
 
 	boundingBox { :self |

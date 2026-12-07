@@ -69,25 +69,33 @@ function genRecordAssignmentSlots(
 	return slots;
 }
 
+function encodeStringBase64(x: string): string {
+	const byteArray = new TextEncoder().encode(x);
+	return byteArray.toBase64();
+}
+
 // nList = names, bList = bodies
 function rewriteMethodListToCore(
 	nList: ohm.Node,
 	bList: ohm.Node,
-): string[] {
+): string {
 	const nArray = nList.children;
 	const bArray = bList.children;
 	const k = nArray.length;
 	const answer: string[] = [];
 	for (let i = 0; i < k; i++) {
 		const n = nArray[i];
-		const nResolved = n.asSl;
+		const nUnresolved = n.asSl;
+		const nResolved = nUnresolved.startsWith('[') ? nUnresolved : `['${nUnresolved}']`;
 		const b = bArray[i];
-		const bInitial = b.sourceString;
+		const bParameters = b.parametersOf.map((x) => `'${x}'`).join(', ');
+		const bInitial = encodeStringBase64(b.sourceString);
 		const bCore = b.asSl;
+		// console.log('rewriteMethodListToCore', [nUnresolved, nResolved]);
 		rewrite.rewriteContext.methodBodyInitialSourceTable.set(bCore, bInitial);
-		answer.push('\t' + nResolved + ' ' + bCore);
+		answer.push(`\t\t[${nResolved}, [${bParameters}], '${bInitial}', ${bCore}]`);
 	}
-	return answer;
+	return `[\n${answer.join(',\n')}\n\t]`;
 }
 
 // t = types/traits, n = names, b = bodies
@@ -96,10 +104,11 @@ function rewriteTypeOrTraitExtensionToCore(
 	n: ohm.Node,
 	b: ohm.Node,
 ): string {
-	const begin = `+[${t.sourceString}] {`;
-	const middle = rewriteMethodListToCore(n, b);
-	const end = '}\n';
-	return [begin, middle, end].flat().join('\n');
+	return `declareMethodList(
+	['${t.sourceString}'],
+	'${rewrite.rewriteContext.packageName}',
+	${rewriteMethodListToCore(n, b)}
+);`
 }
 
 const asSl: ohm.ActionDict<string> = {
@@ -208,8 +217,8 @@ const asSl: ohm.ActionDict<string> = {
 	LetBinding(_let, tmp) {
 		return `let ${tmp.asSl}`;
 	},
-	LibraryItemLiteral(_l, aRecord) {
-		return `LibraryItem ${aRecord.asSl}`;
+	LibraryItemLiteral(_libraryItem, aRecord) {
+		return `addLibraryItem(system, recordToLibraryItem(${aRecord.asSl}));`;
 	},
 	ListAssignment(_leftBracket, lhs, _rightBracket, _colonEquals, rhs) {
 		const namesArray = lhs.asIteration().children.map((c) => c.asSl);
@@ -265,13 +274,22 @@ const asSl: ohm.ActionDict<string> = {
 		return `[${rewrite.commaListSl(items.children)}]`;
 	},
 	MethodNameList(_l, items, _r) {
-		return `[${rewrite.commaListSl(items.asIteration().children)}]`;
+		const quotedItems = rewrite.commaList(
+			items.asIteration().children,
+			(x) => `'${x.asSl}'`
+		);
+		return `[${quotedItems}]`;
 	},
 	MethodDefinitions(_p, _l, n, _r, _lc, mn, mb, _rc) {
-		const begin = `+[${n.sourceString}] {`;
-		const middle = rewriteMethodListToCore(mn, mb);
-		const end = '}\n';
-		return [begin, middle, end].flat().join('\n');
+		const nStr = rewrite.commaList(
+			n.asIteration().children,
+			(x) => `'${x.sourceString}'`
+		);
+		return `declareMethodList(
+	[${nStr}],
+	'${rewrite.rewriteContext.packageName}',
+	${rewriteMethodListToCore(mn, mb)}
+);`
 	},
 	NonEmptyListSyntax(_l, items, _r) {
 		return `[${rewrite.commaListSl(items.asIteration().children)}]`;
@@ -302,7 +320,7 @@ const asSl: ohm.ActionDict<string> = {
 	Primitive(_l, s, _r) {
 		return '<primitive: ' + s.sourceString + '>\n';
 	},
-	Program(tmp, stm) {
+	Program(tmp, stm, _optionalSemicolon) {
 		return tmp.asSl + stm.asSl;
 	},
 	PutSyntax(c, _leftBracket, k, _rightBracket, _colonEquals, v) {
@@ -369,6 +387,16 @@ const asSl: ohm.ActionDict<string> = {
 	ScalarAssignment(lhs, _colonEquals, rhs) {
 		return `${lhs.asSl} := ${rhs.asSl}`;
 	},
+	ConciseSlotDefinitions(_l, slots, _r) {
+		return slots.children.map(
+			(e) => `'${e.sourceString}'`,
+		).join(', ');
+	},
+	VerboseSlotDefinitions(_slot, slots, _semicolon) {
+		return slots.children.map(
+			(e) => `'${e.sourceString}'`,
+		).join(', ');
+	},
 	StringAssociation(lhs, _colon, rhs) {
 		return `[${lhs.sourceString}, ${rhs.asSl}]`;
 	},
@@ -376,13 +404,24 @@ const asSl: ohm.ActionDict<string> = {
 		return `${typ.asSl}(${str.asSl})`;
 	},
 	TraitDefinition(n, _l, mn, mb, _r) {
-		const begin = `${n.sourceString} {`;
-		const middle = rewriteMethodListToCore(mn, mb);
-		const end = '}\n';
-		return [begin, middle, end].flat().join('\n');
+		const nStr = n.sourceString;
+		return `declareTrait(
+	'${nStr}',
+	'${rewrite.rewriteContext.packageName}'
+);
+declareMethodList(
+	['${nStr}'],
+	'${rewrite.rewriteContext.packageName}',
+	${rewriteMethodListToCore(mn, mb)}
+);`
 	},
 	TraitExtension(_p, t, _l, n, b, _r) {
 		return rewriteTypeOrTraitExtensionToCore(t, n, b);
+	},
+	TraitList(_c, _l, names, _r) {
+		return names.asIteration().children.map(
+			(c) => `'@${c.sourceString}'`,
+		).join(', ');
 	},
 	TupleSyntax(_l, items, _r) {
 		return `Tuple([${rewrite.commaListSl(items.asIteration().children)}])`;
@@ -390,13 +429,24 @@ const asSl: ohm.ActionDict<string> = {
 	TypeDefinition(n, h, t, _l, v, u, mn, mb, _r) {
 		const nStr = n.sourceString;
 		const hStr = h.sourceString;
-		const tStr = t.sourceString;
-		const vStr = v.sourceString;
+		const tStr = t.asSl;
+		const vStr = v.asSl;
 		const uStr = u.sourceString;
-		const begin = `${nStr}${hStr} ${tStr} { ${vStr} ${uStr}`;
-		const middle = rewriteMethodListToCore(mn, mb);
-		const end = '}\n';
-		return [begin, middle, end].flat().join('\n');
+		const hBoolStr = hStr === '!' ? 'true' : 'false';
+		const uOptStr = uStr === '' ? 'nil' : `'${rewrite.dropFirstAndLastLetters(uStr)}'`;
+		return `declareType(
+	'${nStr}',
+	${hBoolStr},
+	'${rewrite.rewriteContext.packageName}',
+	[${tStr}],
+	[${vStr}],
+	${uOptStr}
+);
+declareMethodList(
+	['${nStr}'],
+	'${rewrite.rewriteContext.packageName}',
+	${rewriteMethodListToCore(mn, mb)}
+);`
 	},
 	TypeExtension(_p, t, _l, n, b, _r) {
 		return rewriteTypeOrTraitExtensionToCore(t, n, b);

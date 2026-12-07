@@ -1,4 +1,4 @@
-/* Requires: Character List */
+/* Requires: Character Function Integer List */
 
 String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character] {
 

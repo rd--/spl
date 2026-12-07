@@ -1,3 +1,5 @@
+/* Requires: LibraryItem */
+
 ColourGradient : [Object, Store] {
 
 	| colourList positionList | <List>

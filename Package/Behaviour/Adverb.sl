@@ -1,3 +1,5 @@
+/* Requires: Function */
+
 +Function {
 
 	atop { :self/2 :aFunction/1 |

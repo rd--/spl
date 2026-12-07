@@ -2,7 +2,7 @@
 
 LibraryItem : [Object] {
 
-	| name category url mimeType parser unparsedContents parsedContents |
+	| name category url mimeType parser unparsedContents parsedContents | <String>
 
 	cachedFetch { :self |
 		Url(self.url).cachedFetchMimeType(
@@ -75,14 +75,14 @@ LibraryItem : [Object] {
 +String {
 
 	LibraryItem { :name :category :url :mimeType :parser |
-		newLibraryItem().initializeSlots(name, category, url, mimeType, parser, nil, nil)
+		uncheckedLibraryItem(name, category, url, mimeType, parser, nil, nil)
 	}
 
 }
 
 +Record {
 
-	asLibraryItem { :self |
+	[LibraryItem, recordToLibraryItem] { :self |
 		LibraryItem(
 			self['name'],
 			self['category'],

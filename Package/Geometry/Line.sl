@@ -1,3 +1,5 @@
+/* Requires: LibraryItem */
+
 Line : [Object, Store, Equal, Geometry] {
 
 	| vertexCoordinates | <List>

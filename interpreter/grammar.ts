@@ -8,15 +8,15 @@ export const slGrammarDefinition: string = String.raw`
 Sl {
 
 	TopLevel
-		= LibraryExpression+
+		= PackageEntry+
 		| Program
-	LibraryExpression
-		= TypeDefinition
-		| TraitDefinition
-		| MethodDefinitions
-		| LibraryItem
-		| TypeExtension
-		| TraitExtension
+	PackageEntry // S
+		= TypeDefinition // S
+		| TraitDefinition // S
+		| MethodDefinitions // S
+		| LibraryItemLiteral // S
+		| TypeExtension // S
+		| TraitExtension // S
     MethodNameList = "[" NonemptyListOf<methodName, ","> "]"
     MethodNameOrMethodNameList
 		= methodName
@@ -30,12 +30,8 @@ Sl {
 	TraitList = ":" "[" ListOf<unqualifiedTraitName, ","> "]"
 	TraitExtension = "+" qualifiedTraitName "{" (MethodNameOrMethodNameList Function)* "}"
 	TraitDefinition = qualifiedTraitName "{" (MethodNameOrMethodNameList Function)* "}"
-	LibraryItem
-		= LibraryItemLiteral // S
-		| LibraryItemExpression
-	LibraryItemLiteral = "LibraryItem" NonEmptyRecordSyntax
-	LibraryItemExpression = "LibraryItem" ApplySyntax
-	Program = VarDeclaration? ListOf<(LetBinding | Expression), ";"> // VarDeclaration retained for blksc3 only, should be deleted
+	LibraryItemLiteral = "LibraryItem" NonEmptyRecordSyntax // S
+	Program = VarDeclaration? ListOf<(LetBinding | Expression), ";"> ";"? // VarDeclaration retained for blksc3 only, should be deleted
 	Initializer =
 		| FunctionLiteralInitializer // S* (Simplifier adds arity qualifier)
 		| ExpressionInitializer

@@ -1,3 +1,5 @@
+/* Requires: LibraryItem */
+
 +[Integer, @SmallInteger] {
 
 	oeisA001317 { :n |

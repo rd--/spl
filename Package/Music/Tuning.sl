@@ -1,3 +1,5 @@
+/* Requires: LibraryItem */
+
 @Tuning {
 
 	cents { :self |

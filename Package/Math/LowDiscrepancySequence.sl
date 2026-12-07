@@ -1,3 +1,5 @@
+/* Requires: LibraryItem */
+
 +[Integer, @SmallInteger] {
 
 	sobolSequence { :n :d |

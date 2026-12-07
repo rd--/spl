@@ -13,6 +13,9 @@ Answer a `List` of `String` items giving the names of the parameters of the _n_-
 
 >>> sinOsc/2.parameterNames
 ['freq' 'phase']
+
+>>> arcTan/2.parameterNames
+['self' 'operand']
 ```
 
 At a `MethodInformation` value:
@@ -26,7 +29,8 @@ At a `MethodInformation` value:
 ```
 
 Note that literal `Function` values do not store their parameter names,
-see instead `argumentNames`:
+see instead `argumentNames`,
+noting also that literal functions do not store parameter names:
 
 ```
 >>> { :x | x }.parameterNames
@@ -38,6 +42,9 @@ nil
 
 >>> { :x | x }.argumentNames
 ['x']
+
+>>> { :x | x }.parameterNames
+nil
 ```
 
 _Note:_

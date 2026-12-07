@@ -1,3 +1,5 @@
+/* Requires: LibraryItem */
+
 +@Collection {
 
 	arithmeticMean { :self |

@@ -1,3 +1,5 @@
+/* Requires: LibraryItem */
+
 +List {
 
 	gallPetersProjection { :self |

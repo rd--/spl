@@ -24,8 +24,20 @@ function jsArityQualifiedNameParseArity(s: string): number {
 	return Number(m[1]);
 }
 
+// These should probably defined at the interpreter (or the definitions at addLoadFileMethods should be moved here...)
+function isKernelMethod(x: string): boolean {
+	return (x === '_declareMethodList_3')
+		|| (x === '_declareType_6')
+		|| (x === '_declareTrait_2');
+}
+
 function genName(name: string, arity: number): string {
-	return `${name}_${arity}`;
+	const jsName = `${name}_${arity}`;
+	if (isKernelMethod(jsName)) {
+		const kernelName = jsName.slice(1.0, jsName.length - 2.0);
+		return 'sl.' + kernelName;
+	};
+	return jsName;
 }
 
 function genArityChecks(argJs: string, arityCheckContextLabel: string): string {
@@ -55,118 +67,6 @@ function quoteNewLines(input: string): string {
 	return input.replaceAll('\n', '\\n');
 }
 
-function makeMethod(
-	slProc: string,
-	typeOrTraitNameArray: string[],
-	methodName: ohm.Node,
-	methodFunction: ohm.Node,
-): string {
-	const blkCoreSource = methodFunction.sourceString;
-	const blkInitialSource = rewrite.rewriteContext.methodBodyInitialSourceTable
-		.get(
-			blkCoreSource,
-		);
-	const blkParameters = methodFunction.parametersOf;
-	const blkJs = methodFunction.asJs;
-	const blkSrc = JSON.stringify(blkInitialSource);
-	return typeOrTraitNameArray.map(
-		function (typeOrTraitName) {
-			return `
-sl.${slProc}(
-	'${typeOrTraitName}',
-	'${rewrite.rewriteContext.packageName}',
-	['${methodName}'],
-	${JSON.stringify(blkParameters)},
-	${blkJs},
-	${blkSrc}
-);
-`;
-		},
-	).join('\n');
-}
-
-function extractMethodNameList(
-	methodNameOrList: ohm.Node,
-): string[] {
-	if (methodNameOrList.ctorName === 'MethodNameList') {
-		return methodNameOrList.child(1).asIteration().children.map((c) =>
-			c.sourceString
-		);
-	} else {
-		return [methodNameOrList.sourceString];
-	}
-}
-
-function makeMethodList(
-	slProc: string,
-	typeOrTraitNameArray: string[],
-	methodNames: ohm.Node[],
-	methodFunctions: ohm.Node[],
-): string {
-	let methodList = '';
-	while (methodNames.length > 0) {
-		const methodNameList = extractMethodNameList(
-			methodNames.shift()!.child(0),
-		);
-		const methodFunction = methodFunctions.shift()!;
-		for (const methodName of methodNameList) {
-			const methodSource = makeMethod(
-				slProc,
-				typeOrTraitNameArray,
-				methodName,
-				methodFunction,
-			);
-			methodList += methodSource;
-		}
-	}
-	return methodList;
-}
-
-function makeTypeDefinition(
-	isHostType: boolean,
-	typeName: string,
-	traitNames: string,
-	slotNames: string,
-	uncheckedConstructorName: string,
-	methodNames: ohm.Node[],
-	methodFunctions: ohm.Node[],
-): string {
-	const traitNameList = traitNames.split(', ').filter((each) =>
-		each.length > 0
-	);
-	const slotNameList = slotNames.split(' ');
-	console.debug('makeTypeDefinition', [
-		traitNameList,
-		slotNameList,
-		uncheckedConstructorName,
-	]);
-	const addType = `
-sl.addType(
-	${isHostType},
-	'${typeName}',
-	'${rewrite.rewriteContext.packageName}',
-	[${traitNames}],
-	[${slotNameList}],
-	'${uncheckedConstructorName}'
-);`;
-	const copyTraits = traitNameList.map((traitName) => `
-sl.copyTraitMethodsToType(
-	${traitName},
-	'${typeName}'
-);`).join('\n');
-	const addMethods = makeMethodList(
-		'addMethodToExistingType',
-		[typeName],
-		methodNames,
-		methodFunctions,
-	);
-	return `
-${addType}
-${copyTraits}
-${addMethods}
-`;
-}
-
 const asJs: ohm.ActionDict<string> = {
 	ApplySyntax(rcv, arg) {
 		return `${genName(rcv.asJs, arg.arityOf)}(${arg.asJs})`;
@@ -190,16 +90,6 @@ const asJs: ohm.ActionDict<string> = {
 	FunctionLiteralInitializer(name, _equals, blk) {
 		return arityCheckInitializer(name.asJs, blk.asJs);
 	},
-	ConciseSlotDefinitions(_l, slots, _r) {
-		return slots.children.map(
-			(e) => `"${e.sourceString}"`,
-		).join(' ');
-	},
-	VerboseSlotDefinitions(_slot, slots, _semicolon) {
-		return slots.children.map(
-			(e) => `"${e.sourceString}"`,
-		).join(' ');
-	},
 	EmptyListSyntax(_l, _r) {
 		return '[]';
 	},
@@ -211,19 +101,6 @@ const asJs: ohm.ActionDict<string> = {
 	},
 	LetBinding(_let, tmp) {
 		return `let ${tmp.asJs}`;
-	},
-	LibraryItemExpression(_libraryItem, aRecord) {
-		return `_addLibraryItem_2(_system, _asLibraryItem_1(${aRecord.asJs}));\n`;
-	},
-	MethodDefinitions(_p, _l, n, _r, _lc, mn, mb, _rc) {
-		return makeMethodList(
-			'extendTypeOrTraitWithMethod',
-			n.asIteration().children.map(
-				(c) => c.sourceString,
-			),
-			mn.children,
-			mb.children,
-		);
 	},
 	NonEmptyListSyntax(_leftBracket, items, _rightBracket) {
 		return `[${rewrite.commaListJs(items.asIteration().children)}]`;
@@ -243,7 +120,7 @@ const asJs: ohm.ActionDict<string> = {
 	Primitive(_l, s, _r) {
 		return s.sourceString;
 	},
-	Program(tmp, stm) {
+	Program(tmp, stm, _optionalSemicolon) {
 		return tmp.asJs + stm.asJs;
 	},
 	ScalarAssignment(lhs, _ce, rhs) {
@@ -251,36 +128,6 @@ const asJs: ohm.ActionDict<string> = {
 	},
 	Statements(nonFinal, final) {
 		return nonFinal.asJs + final.asJs;
-	},
-	TraitDefinition(nm, _l, mn, mb, _r) {
-		const traitName = nm.sourceString;
-		const trait =
-			`sl.addTrait('${traitName}', '${rewrite.rewriteContext.packageName}');\n`;
-		const mth = makeMethodList(
-			'addMethodToExistingTrait',
-			[traitName],
-			mn.children,
-			mb.children,
-		);
-		return `${trait}\n${mth}\n`;
-	},
-	TraitList(_c, _l, names, _r) {
-		return names.asIteration().children.map(
-			(c) => `'@${c.sourceString}'`,
-		).join(', ');
-	},
-	TypeDefinition(n, h, t, _l, v, u, mn, mb, _r) {
-		const uStr = u.sourceString;
-		// console.debug('TypeDefinition', uStr, uStr === '');
-		return makeTypeDefinition(
-			h.sourceString === '!',
-			n.sourceString,
-			t.asJs,
-			v.asJs,
-			uStr === '' ? '' : rewrite.dropFirstAndLastLetters(uStr),
-			mn.children,
-			mb.children,
-		);
 	},
 	VectorSyntax(_l, items, _r) {
 		const c = items.children;

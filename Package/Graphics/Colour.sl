@@ -1,3 +1,5 @@
+/* Requires: LibraryItem */
+
 @Colour {
 
 	Colour { :self |

@@ -366,14 +366,27 @@ Simplify the `hypotenuse` function:
 { :x :y | sqrt(sum(square([x, y]))) }
 ```
 
-_Type Extension_ and _Trait Extension_ expressions are rewritten as a _Method Definitions_ expressions:
+Package syntax is rewritten,
+for details see `Type Definition Syntax`:
 
 ```
->>> '+X {\n\tx { y }\n}\n'.splSimplify
-'+[X] {\n\tx { y }\n}\n'
-
->>> '+@X {\n\tx { y }\n}\n'.splSimplify
-'+[@X] {\n\tx { y }\n}\n'
+>> 'T : [A] { | p | <Z> f { x } }'
+>> .splSimplify
+declareType(
+	'T',
+	false,
+	'*UnknownPackage*',
+	['@A'],
+	['p'],
+	'Z'
+);
+declareMethodList(
+	['T'],
+	'*UnknownPackage*',
+	[
+		[['f'], [], 'eyB4IH0=', { x }]
+	]
+);
 ```
 
 * * *

@@ -1,3 +1,5 @@
+/* Requires: LibraryItem */
+
 HelpIndex : [Object] {
 
 	| helpFileList | <List>

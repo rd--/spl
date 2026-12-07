@@ -1,4 +1,4 @@
-/* Requires: Tuning */
+/* Requires: LibraryItem Tuning */
 
 ScalaTuning : [Object, Tuning] {
 

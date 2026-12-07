@@ -61,7 +61,7 @@ The name of this operator is `plusSignPlusSignPlusSign`.
 
 * * *
 
-See also: ++, catenate, flatten, join
+See also: ++, catenate, concatenation, flatten, join
 
 Guides: Matrix Functions
 
