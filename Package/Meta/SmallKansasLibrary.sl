@@ -56,6 +56,6 @@
 	'WindowMenu'
 	'Workspace'
 	'WorldMenu'
-].primitiveLoadPackageSequence.then { :unused |
+].loadPackageSequence.then { :unused |
 	system.smallKansas
 }

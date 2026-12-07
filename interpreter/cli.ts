@@ -183,14 +183,15 @@ async function loadSpl(opt: Args, lib: string[]): Promise<void> {
 		`getSplDirectory=${getSplDirectory()}`,
 		`splDir=${splDir}`,
 	);
-	fileio.addLoadFileMethods();
+	fileio.addLoadFileBuiltinMethods();
+	kernel.addKernelBuiltinMethods();
 	sl.assignGlobals();
 	load.setSplDir(splDir);
 	await fileio.evaluateFile(
 		splDir + '/Package/Meta/PackageIndex.sl',
 		'LoadSpl',
 	);
-	await kernel.primitiveLoadPackageSequence(['Kernel'].concat(lib));
+	await kernel.loadPackageSequence(['Kernel'].concat(lib));
 	if (lib.includes('SuperColliderLibrary')) {
 		globalThis.sc = sc;
 		const cliScSynth = await scSynthFromPreferences(cliPreferences);

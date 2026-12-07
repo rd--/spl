@@ -3455,7 +3455,7 @@ Reference (a-z):
 - `primesList`
 - `primesUpTo`
 - `primesUpToDo`
-- `primitiveLoadPackageSequence`
+- `loadPackageSequence`
 - `primitivePythagoreanTriples`
 - `primitiveRootList`
 - `primorial`

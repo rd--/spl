@@ -873,17 +873,17 @@ export function initializeLocalPackages(
 }
 
 /* Evaluate already fetched packages in sequence. */
-export async function primitiveLoadPackageSequence(
+export async function loadPackageSequence(
 	packageNames: string[],
 ): Promise<void> {
-	// console.debug(`primitiveLoadPackageSequence: '${packageNames}'`);
+	// console.debug(`loadPackageSequence: '${packageNames}'`);
 	const packageArray: Package[] = [];
 	packageNames.forEach(
 		(name) => {
 			const pkg = system.packageDictionary.get(name);
 			if (pkg == undefined) {
 				throw new Error(
-					`primitiveLoadPackageSequence: no such package: ${name}, ${pkg}, ${packageNames.length}, [${packageNames}]`,
+					`loadPackageSequence: no such package: ${name}, ${pkg}, ${packageNames.length}, [${packageNames}]`,
 				);
 			}
 			pkg.isLoaded = true;
@@ -965,4 +965,39 @@ export function toInteger(x: number | bigint): bigint {
 		return x;
 	}
 	throw new Error(`toInteger: not Float or Integer: ${x}`);
+}
+
+export function addKernelBuiltinMethods(): void {
+	addMethodToExistingType(
+		'List',
+		'Kernel',
+		['loadPackageSequence'],
+		['self'],
+		loadPackageSequence,
+		'<primitive: package loader>',
+	);
+	addMethodToExistingType(
+		'String',
+		'Kernel',
+		['declareType'],
+		['typeName', 'isHostType', 'packageName', 'traitNameList', 'slotNameList', 'uncheckedConstructorTypeOrTraitName'],
+		declareType,
+		'<primitive: declare type>',
+	);
+	addMethodToExistingType(
+		'String',
+		'Kernel',
+		['declareTrait'],
+		['traitName', 'packageName'],
+		declareTrait,
+		'<primitive: declare trait>',
+	);
+	addMethodToExistingType(
+		'List',
+		'Kernel',
+		['declareMethodList'],
+		['typeOrTraitNameList', 'packageName', 'methodDefinitionList'],
+		declareMethodList,
+		'<primitive: declare method list>',
+	);
 }

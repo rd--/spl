@@ -25,7 +25,7 @@ export function packageFileName(pkg: kernel.Package): string {
 		: ('Package/' + pkg.url);
 }
 
-export function primitiveReadLocalBinaryFile(
+export function readLocalBinaryFile(
 	fileName: string,
 ): Promise<Uint8Array> {
 	const resolvedFileName = resolveFileName(fileName);
@@ -40,7 +40,7 @@ export function primitiveReadLocalBinaryFile(
 	);
 }
 
-export function primitiveReadLocalTextFileArray(
+export function readLocalTextFileArray(
 	fileNameArray: string[],
 ): Promise<string[]> {
 	const resolvedFileNameArray: string[] = [];
@@ -57,7 +57,7 @@ export function primitiveReadLocalTextFileArray(
 }
 
 // Fetch files asynchronously, store at packageIndex
-export async function primitiveReadLocalPackages(
+export async function readLocalPackages(
 	qualifiedPackageNames: string[],
 ): Promise<void> {
 	const packageArray = await kernel.initializeLocalPackages(
@@ -65,39 +65,31 @@ export async function primitiveReadLocalPackages(
 	);
 	const fileNameArray: string[] = [];
 	packageArray.forEach(function (pkg: kernel.Package) {
-		// console.debug('primitiveReadLocalPackages', pkg.url);
+		// console.debug('readLocalPackages', pkg.url);
 		return fileNameArray.push(packageFileName(pkg));
 	});
-	const fetchedTextArray = await primitiveReadLocalTextFileArray(fileNameArray);
+	const fetchedTextArray = await readLocalTextFileArray(fileNameArray);
 	fetchedTextArray.map(function (text, index) {
 		packageArray[index].text = text;
 		packageArray[index].requires = kernel.parsePackageRequires(text);
 	});
 }
 
-export function addLoadUrlMethods(): void {
+export function addLoadUrlBuiltinMethods(): void {
 	kernel.addMethodToExistingType(
 		'List',
 		'Kernel',
-		'primitiveReadLocalPackages',
+		['readLocalPackages'],
 		['self'],
-		primitiveReadLocalPackages,
+		readLocalPackages,
 		'<primitive: package reader>',
-	);
-	kernel.addMethodToExistingType(
-		'List',
-		'Kernel',
-		'primitiveLoadPackageSequence',
-		['self'],
-		kernel.primitiveLoadPackageSequence,
-		'<primitive: package loader>',
 	);
 	kernel.addMethodToExistingType(
 		'String',
 		'Kernel',
-		'primitiveReadLocalBinaryFile',
+		['readLocalBinaryFile'],
 		['self'],
-		primitiveReadLocalBinaryFile,
+		readLocalBinaryFile,
 		'<primitive: file reader>',
 	);
 }

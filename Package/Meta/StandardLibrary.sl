@@ -349,8 +349,8 @@
 
 	'Apl'
 
-].primitiveLoadPackageSequence.thenElse { :unused |
-	'data/config/preferences.json'.primitiveReadLocalBinaryFile
+].loadPackageSequence.thenElse { :unused |
+	'data/config/preferences.json'.readLocalBinaryFile
 } { :reason |
 	system.error('Failed to load package sequence?: ', [reason])
 }.thenElse { :byteArray |

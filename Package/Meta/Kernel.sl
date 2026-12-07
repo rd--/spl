@@ -69,4 +69,4 @@
 
 	'Response'
 
-].primitiveLoadPackageSequence
+].loadPackageSequence

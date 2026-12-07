@@ -7,5 +7,20 @@
 			"deno.ns",
 			"deno.unstable"
 		]
+	},
+	"permissions": {
+		"default": {
+			"read": true,
+			"sys": ["cpus"],
+			"write": true
+		}
+	},
+	"imports": {
+		"ohm-js": "npm:ohm-js@^17.1.0",
+		"ohm-js/cli": "npm:ohm-js/cli@^17.1.0"
+	},
+	"tasks": {
+		"generate-grammar":
+			"deno run --permission-set npm:@ohm-js/cli generateBundles --esm --withTypes 'spl-grammar.ohm'"
 	}
 }

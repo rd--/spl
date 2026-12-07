@@ -15,4 +15,4 @@
 	'SqueakBenchmark'
 	'StorageBenchmark'
 	'TowersBenchmark'
-].primitiveLoadPackageSequence
+].loadPackageSequence

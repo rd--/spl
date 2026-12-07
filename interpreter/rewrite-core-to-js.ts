@@ -24,19 +24,8 @@ function jsArityQualifiedNameParseArity(s: string): number {
 	return Number(m[1]);
 }
 
-// These should probably defined at the interpreter (or the definitions at addLoadFileMethods should be moved here...)
-function isKernelMethod(x: string): boolean {
-	return (x === '_declareMethodList_3')
-		|| (x === '_declareType_6')
-		|| (x === '_declareTrait_2');
-}
-
 function genName(name: string, arity: number): string {
 	const jsName = `${name}_${arity}`;
-	if (isKernelMethod(jsName)) {
-		const kernelName = jsName.slice(1.0, jsName.length - 2.0);
-		return 'sl.' + kernelName;
-	};
 	return jsName;
 }
 

@@ -66,7 +66,7 @@ Package! : [Object, Equal, Compare] {
 	require { :self |
 		self.isLoaded.ifFalse {
 			let requirements = self.dependencies.reject(isLoaded/1).collect(name/1);
-			(requirements ++ [self.name]).primitiveLoadPackageSequence
+			(requirements ++ [self.name]).loadPackageSequence
 		}
 	}
 
@@ -164,7 +164,7 @@ Package! : [Object, Equal, Compare] {
 				self.error('loadPackages: package loaded', [each.name])
 			}
 		};
-		self.collect(name/1).primitiveLoadPackageSequence
+		self.collect(name/1).loadPackageSequence
 	}
 
 }

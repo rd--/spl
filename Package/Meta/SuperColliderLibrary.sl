@@ -38,4 +38,4 @@
 	'Texture' /* < Ugen */
 	'UgenBindings' /* < Ugen */
 	'UgenGraph'
-].primitiveLoadPackageSequence
+].loadPackageSequence

@@ -1101,6 +1101,9 @@ Reference/decimalPeriod.help.sl
 Reference/decimalSelvageNumber.help.sl
 Reference/decimalStringToScale.help.sl
 Reference/declareFrom.help.sl
+Reference/declareMethodList.help.sl
+Reference/declareTrait.help.sl
+Reference/declareType.help.sl
 Reference/decodeB2.help.sl
 Reference/decodeInteger.help.sl
 Reference/decodeUri.help.sl
@@ -2578,6 +2581,7 @@ Reference/listCorrelate.help.sl
 Reference/List.help.sl
 Reference/listInterpolation.help.sl
 Reference/ListView.help.sl
+Reference/loadPackageSequence.help.sl
 Reference/lobbNumber.help.sl
 Reference/localBuf.help.sl
 Reference/LocalControl.help.sl
@@ -3342,7 +3346,6 @@ Reference/primeSignature.help.sl
 Reference/primesList.help.sl
 Reference/primesUpToDo.help.sl
 Reference/primesUpTo.help.sl
-Reference/primitiveLoadPackageSequence.help.sl
 Reference/primitivePythagoreanTriples.help.sl
 Reference/primitiveRootList.help.sl
 Reference/primorial.help.sl

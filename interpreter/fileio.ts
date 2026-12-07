@@ -23,16 +23,16 @@ export function rewriteFile(fileName: string): Promise<string> {
 	);
 }
 
-export function primitiveReadLocalBinaryFile(
+export function readLocalBinaryFile(
 	fileName: string,
 ): Promise<Uint8Array> {
 	const resolvedFileName = load.resolveFileName(fileName);
-	// console.debug('primitiveReadLocalBinaryFile', fileName, resolvedFileName);
+	// console.debug('readLocalBinaryFile', fileName, resolvedFileName);
 	return host.readBinaryFileAsync(resolvedFileName);
 }
 
 // Fetch files asynchronously, store at packageIndex
-export async function primitiveReadLocalPackages(
+export async function readLocalPackages(
 	qualifiedPackageNames: string[],
 ): Promise<void> {
 	const packageArray = await kernel.initializeLocalPackages(
@@ -55,29 +55,21 @@ export async function primitiveReadLocalPackages(
 	});
 }
 
-export function addLoadFileMethods(): void {
+export function addLoadFileBuiltinMethods(): void {
 	kernel.addMethodToExistingType(
 		'List',
 		'Kernel',
-		['primitiveReadLocalPackages'],
+		['readLocalPackages'],
 		['self'],
-		primitiveReadLocalPackages,
+		readLocalPackages,
 		'<primitive: package reader>',
-	);
-	kernel.addMethodToExistingType(
-		'List',
-		'Kernel',
-		['primitiveLoadPackageSequence'],
-		['self'],
-		kernel.primitiveLoadPackageSequence,
-		'<primitive: package loader>',
 	);
 	kernel.addMethodToExistingType(
 		'String',
 		'Kernel',
-		['primitiveReadLocalBinaryFile'],
+		['readLocalBinaryFile'],
 		['self'],
-		primitiveReadLocalBinaryFile,
+		readLocalBinaryFile,
 		'<primitive: file reader>',
 	);
 }

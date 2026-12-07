@@ -1,6 +1,6 @@
-# primitiveLoadPackageSequence
+# loadPackageSequence
 
-- _primitiveLoadPackageSequence([p₁ p₂ …])_
+- _loadPackageSequence([p₁ p₂ …])_
 
 Initiates loading the sequence of packages specified in the `List` _p_.
 Answers a `Promise` that will resolve when the operation is complete.
@@ -11,6 +11,6 @@ It is defined by the interpreter core.
 
 * * *
 
-See also: Package, Promise, primitiveReadLocalPackages
+See also: Package, Promise, readLocalPackages
 
-Categories: Kernel
+Guides: Loading Libraries

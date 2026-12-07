@@ -451,4 +451,4 @@
 	'Time-Duration'
 	'Time-TimeInterval'
 	'Time-TimeStamp'
-].primitiveReadLocalPackages
+].readLocalPackages

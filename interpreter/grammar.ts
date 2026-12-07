@@ -4,34 +4,37 @@ import { extras } from 'https://unpkg.com/ohm-js@17.1.0/dist/ohm.esm.js';
 // There is no separate "core" grammar.
 // Entries that are re-written (erased) by the simplifier are marked 'S'.
 // The core grammar is a strict subset of the Spl grammar.
+// Note: VarDeclaration is retained for blksc3 only and should be deleted.
 export const slGrammarDefinition: string = String.raw`
 Sl {
 
 	TopLevel
-		= PackageEntry+
+		= PackageSyntax+ // S
 		| Program
-	PackageEntry // S
+	PackageSyntax // S
 		= TypeDefinition // S
 		| TraitDefinition // S
 		| MethodDefinitions // S
 		| LibraryItemLiteral // S
 		| TypeExtension // S
 		| TraitExtension // S
-    MethodNameList = "[" NonemptyListOf<methodName, ","> "]"
-    MethodNameOrMethodNameList
-		= methodName
-		| MethodNameList
-	TypeDefinition = typeName "!"? TraitList "{" SlotDefinitions? angleBracketedTraitOrTypeName? (MethodNameOrMethodNameList Function)* "}"
-	TypeExtension = "+" typeName "{" (MethodNameOrMethodNameList Function)* "}"
-	MethodDefinitions = "+" "[" NonemptyListOf<typeOrTraitName, ","> "]" "{" (MethodNameOrMethodNameList Function)* "}"
-	SlotDefinitions = ConciseSlotDefinitions | VerboseSlotDefinitions
-	ConciseSlotDefinitions = "|" slotName+ "|"
-	VerboseSlotDefinitions = ("slot" slotName ";")+
-	TraitList = ":" "[" ListOf<unqualifiedTraitName, ","> "]"
-	TraitExtension = "+" qualifiedTraitName "{" (MethodNameOrMethodNameList Function)* "}"
-	TraitDefinition = qualifiedTraitName "{" (MethodNameOrMethodNameList Function)* "}"
+    MethodNameList = "[" NonemptyListOf<methodName, ","> "]" // S
+    MethodNameOrMethodNameList // S
+		= methodName // S
+		| MethodNameList // S
+	TypeDefinition = typeName "!"? TraitList "{" SlotDefinitions? angleBracketedTraitOrTypeName? (MethodNameOrMethodNameList Function)* "}" // S
+	TypeExtension = "+" typeName "{" (MethodNameOrMethodNameList Function)* "}" // S
+	MethodDefinitions = "+" "[" NonemptyListOf<typeOrTraitName, ","> "]" "{" (MethodNameOrMethodNameList Function)* "}" // S
+	SlotDefinitions
+        = ConciseSlotDefinitions
+        | VerboseSlotDefinitions // S
+	ConciseSlotDefinitions = "|" slotName+ "|" // S
+	VerboseSlotDefinitions = ("slot" slotName ";")+ // S
+	TraitList = ":" "[" ListOf<unqualifiedTraitName, ","> "]" // S
+	TraitExtension = "+" qualifiedTraitName "{" (MethodNameOrMethodNameList Function)* "}" // S
+	TraitDefinition = qualifiedTraitName "{" (MethodNameOrMethodNameList Function)* "}" // S
 	LibraryItemLiteral = "LibraryItem" NonEmptyRecordSyntax // S
-	Program = VarDeclaration? ListOf<(LetBinding | Expression), ";"> ";"? // VarDeclaration retained for blksc3 only, should be deleted
+	Program = VarDeclaration? ListOf<(LetBinding | Expression), ";"> ";"?
 	Initializer =
 		| FunctionLiteralInitializer // S* (Simplifier adds arity qualifier)
 		| ExpressionInitializer
@@ -105,7 +108,9 @@ Sl {
 	DotExpressionWithAssignmentSyntax = Primary "." selectorName ":=" Expression
 	DotExpression = Primary ("." (selectorName | operatorBound) ~("{" | ":=") NonEmptyParameterList? ~("{" | "("))+
 
-    Function = FunctionWithoutAnnotations | FunctionWithAnnotations
+    Function
+        = FunctionWithoutAnnotations
+        | FunctionWithAnnotations // S
 	FunctionWithoutAnnotations = "{" ArgumentsWithoutAnnotations? Primitive? Statements? "}"
 	ArgumentsWithoutAnnotations = argumentName+ "|"
 	FunctionWithAnnotations = "{" ArgumentsWithAnnotations? Primitive? Statements? "}" // S
@@ -126,24 +131,37 @@ Sl {
 	MapSyntaxItem = Expression ":" Expression
 	NonEmptyRecordSyntax = "(" NonemptyListOf<RecordSyntaxItem, ","> ")"
 	EmptyRecordSyntax = "(" ":" ")"
-	RecordSyntaxItem = RecordKeyAssociation | StringAssociation
+	RecordSyntaxItem
+        = RecordKeyAssociation
+        | StringAssociation
 	RecordKeyAssociation = recordKeyToken Expression
 	StringAssociation = singleQuotedStringLiteral ":" Expression
 	RecordInitializerItem = recordKeyToken varName
 	TupleSyntax = "(" NonemptyListOf<Expression, ","> ")"
 	NonEmptyListSyntax = "[" ListOf<Expression, ","> "]"
 	NonScalarListSyntax = "[" Expression "," ListOf<Expression, ","> "]"
-	RangeSyntax = RangeFromToSyntax | RangeFromThenToSyntax | RangeFromToBySyntax
+	RangeSyntax
+        = RangeFromToSyntax
+        | RangeFromThenToSyntax
+        | RangeFromToBySyntax
     RangeFromToSyntax = "(" Expression ".." Expression ")"
 	RangeFromThenToSyntax = "(" Expression "," Expression ".." Expression ")"
 	RangeFromToBySyntax = "(" Expression ".." Expression ";" Expression ")"
-	ListRangeSyntax = ListRangeFromToSyntax | ListRangeFromThenToSyntax | ListRangeFromToBySyntax
+	ListRangeSyntax
+        = ListRangeFromToSyntax
+        | ListRangeFromThenToSyntax
+        | ListRangeFromToBySyntax
     ListRangeFromToSyntax = "[" Expression ".." Expression "]"
 	ListRangeFromThenToSyntax = "[" Expression "," Expression ".." Expression "]"
 	ListRangeFromToBySyntax = "[" Expression ".." Expression ";" Expression "]"
 	EmptyListSyntax = "[" "]"
 	VectorSyntax = "[" VectorSyntaxItem+ "]"
-	VectorSyntaxItem = VectorSyntaxUnarySend | literal | reservedIdentifier | lowercaseIdentifier | negatedIdentifier
+	VectorSyntaxItem
+        = VectorSyntaxUnarySend
+        | literal
+        | reservedIdentifier
+        | lowercaseIdentifier
+        | negatedIdentifier
 	VectorSyntaxUnarySend = (literal | identifier) ("." (selectorName | operatorBound))+
 	MatrixSyntax = "[" NonemptyListOf<MatrixSyntaxItems, ";"> "]"
 	MatrixSyntaxItems = VectorSyntaxItem*
