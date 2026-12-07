@@ -3,15 +3,15 @@ Scale : [Object, Store] {
 	| intervals description startIndex | <List>
 
 	LineDrawing { :self |
-		let i = [0] ++ self.intervals.prefixSum * 3;
+		let i = [0L] ++ self.intervals.prefixSum * 3L;
 		[
 			i.collect { :x |
-				Line([x -1; x 1])
+				Line([x -1L; x 1L])
 			},
-			Line([[i.min, 0], [i.max, 0]])
+			Line([i.min 0L; i.max 0L])
 		].LineDrawing(
 			(
-				height: 50
+				height: 50L
 			)
 		)
 	}
@@ -78,8 +78,8 @@ Scale : [Object, Store] {
 		}
 	}
 
-	isBinary { :self |
-		self.stepArity = 2
+	[isBinaryScale, isBinary] { :self |
+		self.stepArity = 2L
 	}
 
 	isImproper { :self |
@@ -87,10 +87,10 @@ Scale : [Object, Store] {
 	}
 
 	isMomentOfSymmetry { :self |
-		1.toCollect(self.size - 1) { :each |
+		1L.toCollect(self.size - 1L) { :each |
 			self.intervalClass(each)
 		}.allSatisfy { :each |
-			each.size = 2
+			each.size = 2L
 		}
 	}
 

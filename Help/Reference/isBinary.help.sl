@@ -2,52 +2,8 @@
 
 - _isBinary(x)_
 
-Predicate to test if a value implements the `Binary` trait.
-
-At `Float`:
-
-```
->>> 23.0.isBinary
-true
-
->>> 3.141.isBinary
-false
-```
-
-At `Fraction`:
-
-```
->>> 3/4.isBinary
-false
-```
-
-At `Float` only 31-bit integer values answer `true`:
-
-```
->>> 2.0 ^ 31.0 - 1.0
-2_147_483_647.0
-
->>> (2.0 ^ 31.0 - 1.0).isBinary
-true
-
->>> -2.0 ^ 31.0
--2_147_483_648.0
-
->>> (-2.0 ^ 31.0).isBinary
-true
-```
-
-At `Integer`:
-
-```
->>> 2_166_136_261.0.isBinary
-false
-
->>> 2_166_136_261L.isBinary
-true
-```
-
-At `Tree` answers if the tree is a binary tree:
+At `Tree`,
+answers if the tree is a binary tree:
 
 ```
 >>> { :x | [x x] }
@@ -57,8 +13,17 @@ At `Tree` answers if the tree is a binary tree:
 true
 ```
 
+At `Scale`,
+answers `true` if the scale has two step sizes:
+
+```
+>>> let a = 'Major'.namedScale;
+>>> (a.isBinary, a.intervals, a.stepArity)
+(true, [2 2 1 2 2 2 1], 2)
+```
+
 * * *
 
-See also: Binary, Tree
+See also: Tree
 
-Guides: Bitwise Functions, Tree Functions
+Guides: Tree Functions

@@ -32,6 +32,13 @@ At `Fraction`:
 1.16462J1.65869
 ```
 
+Find the inverse sine of the elements of a vector:
+
+```
+>>> [0.0J0.5 1.0J3.0 -2.2J1.0].arcSin
+[0.0000J0.4812 0.3076J1.8642 -1.1091J1.5480]
+```
+
 Compare accuracy of method to the direct evaluation of the logarithmic formula:
 
 ```

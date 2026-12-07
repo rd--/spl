@@ -57,7 +57,7 @@ Written out remainder:
 >>> let [a, b] = [3.0, 2.0];
 >>> (
 >>> 	abs(a)
->>> 	 - (abs(b) * floor(abs(a) / abs(b)))
+>>> 	- (abs(b) * floor(abs(a) / abs(b)))
 >>> ) * sign(a)
 1.0
 ```

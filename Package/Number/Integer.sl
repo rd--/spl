@@ -27,13 +27,11 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 
 	bitAnd { :self :operand |
 		<primitive:
-		if(sl.isInteger(_operand)) {
+		if (sl.isInteger(_operand)) {
 			return _self & _operand;
-		} else if(sl.isFloat(_operand)) {
-			return _self & BigInt(_operand);
-		}
+		};
 		>
-		self.error('bitAnd: operand not a Integer or Float', [operand])
+		operand.adaptToIntegerAndApply(self, bitAnd/2)
 	}
 
 	bitNot { :self |
@@ -46,11 +44,9 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 		<primitive:
 		if(sl.isInteger(_operand)) {
 			return _self | _operand;
-		} else if(sl.isFloat(_operand)) {
-			return _self | BigInt(_operand);
 		}
 		>
-		self.error('bitOr: operand not a Integer or Float', [operand])
+		operand.adaptToIntegerAndApply(self, bitOr/2)
 	}
 
 	[bitShiftLeft, <<] { :self :operand |
@@ -77,11 +73,9 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 		<primitive:
 		if(sl.isInteger(_operand)) {
 			return _self ^ _operand;
-		} else if(sl.isFloat(_operand)) {
-			return _self ^ BigInt(_operand);
 		}
 		>
-		self.error('bitXor: operand not a Integer or Float', [operand])
+		operand.adaptToIntegerAndApply(self, bitXor/2)
 	}
 
 	ceiling { :self |
@@ -316,6 +310,10 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 		self.integerString(10L)
 	}
 
+	isBitwise { :unused |
+		true
+	}
+
 	isByte { :self |
 		self.isBetween(0L, 255L)
 	}
@@ -466,10 +464,6 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 
 	printString { :self |
 		self.storeString
-	}
-
-	promoteBinary { :self |
-		self
 	}
 
 	[quotient, truncateQuotient, //] { :self :operand |

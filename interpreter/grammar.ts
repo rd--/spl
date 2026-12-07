@@ -35,7 +35,7 @@ Sl {
 		| LibraryItemExpression
 	LibraryItemLiteral = "LibraryItem" NonEmptyRecordSyntax
 	LibraryItemExpression = "LibraryItem" ApplySyntax
-	Program = VarDeclaration? ListOf<(LetBinding | Expression), ";"> // VarDeclaration retained for blksc3 only
+	Program = VarDeclaration? ListOf<(LetBinding | Expression), ";"> // VarDeclaration retained for blksc3 only, should be deleted
 	Initializer =
 		| FunctionLiteralInitializer // S* (Simplifier adds arity qualifier)
 		| ExpressionInitializer

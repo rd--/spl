@@ -120,7 +120,8 @@ The numerators of this tree are the terms of the Stern-Brocot sequence:
 The Stern-Brocot tree is a binary tree:
 
 ```
->>> 4.sternBrocotTree.isBinary
+>>> 4.sternBrocotTree
+>>> .isBinaryTree
 true
 ```
 

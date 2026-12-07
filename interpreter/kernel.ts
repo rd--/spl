@@ -13,7 +13,13 @@ export {
 import { PriorityQueue } from './libraries/scsynth-wasm-builds/lib/ext/PriorityQueue.js';
 
 import * as evaluate from './evaluate.ts';
-import { isInteger, isFloat,isRecord, isSmallInteger, isTraitName } from './predicates.ts';
+import {
+	isFloat,
+	isInteger,
+	isRecord,
+	isSmallInteger,
+	isTraitName,
+} from './predicates.ts';
 
 export { slGrammar, slParse, slSemantics } from './grammar.ts';
 
@@ -324,22 +330,24 @@ export function addMethodToExistingTrait(
 	}
 	const trait = getTrait(traitName);
 	const methodList = methodNameList.map(
-		(methodName) => new Method(
-			compiledFunction,
-			new MethodInformation(
-				methodName,
-				packageName,
-				parameterNames,
-				sourceCode,
-				trait,
+		(methodName) =>
+			new Method(
+				compiledFunction,
+				new MethodInformation(
+					methodName,
+					packageName,
+					parameterNames,
+					sourceCode,
+					trait,
+				),
 			),
-		)
 	);
 	methodList.forEach(
-		(method) => trait.methodDictionary.set(
-			method.qualifiedName(),
-			method
-		)
+		(method) =>
+			trait.methodDictionary.set(
+				method.qualifiedName(),
+				method,
+			),
 	);
 	return methodList;
 }
@@ -406,9 +414,10 @@ export function extendTraitWithMethod(
 		sourceCode,
 	);
 	typesImplementingTrait(traitName).forEach(
-		(typeName) => methodList.forEach(
-			(method) => addMethodFor(typeName, method, true)
-		)
+		(typeName) =>
+			methodList.forEach(
+				(method) => addMethodFor(typeName, method, true),
+			),
 	);
 	return methodList;
 }
@@ -626,19 +635,20 @@ export function addMethodToExistingType(
 	}
 	const typeValue = system.typeDictionary.get(typeName)!;
 	const methodList = methodNameList.map(
-		(methodName) => new Method(
-			compiledFunction,
-			new MethodInformation(
-				methodName,
-				packageName,
-				parameterNames,
-				sourceCode,
-				typeValue,
+		(methodName) =>
+			new Method(
+				compiledFunction,
+				new MethodInformation(
+					methodName,
+					packageName,
+					parameterNames,
+					sourceCode,
+					typeValue,
+				),
 			),
-		)
 	);
 	return methodList.map(
-		(method) => addMethodFor(typeName, method, true)
+		(method) => addMethodFor(typeName, method, true),
 	);
 }
 
@@ -654,7 +664,7 @@ export function addType(
 	packageName: PackageName,
 	traitList: TraitName[],
 	slotNameList: string[],
-    uncheckedConstructorTypeOrTraitName: string,
+	uncheckedConstructorTypeOrTraitName: string,
 ): void {
 	if (typeExists(typeName) && !preinstalledTypes.includes(typeName)) {
 		throw new Error(
@@ -667,9 +677,7 @@ export function addType(
 	const nilSlots = slotNameList.map(
 		(slotName) => `${slotName}: null`,
 	).join(', ');
-	const defNewType = isHostType
-		? ''
-		: `
+	const defNewType = isHostType ? '' : `
 sl.addMethodToExistingType(
 	'Void',
 	'${packageName}',
@@ -680,9 +688,7 @@ sl.addMethodToExistingType(
 	},
 	'<primitive: constructor>'
 )`;
-	const defInitializeSlots = isHostType
-		? ''
-		: `
+	const defInitializeSlots = isHostType ? '' : `
 sl.addMethodToExistingType(
 	'${typeName}',
 	'${packageName}',
@@ -781,13 +787,13 @@ sl.addMethodToExistingType(
 // Check index is valid and return zero-index as number or -1.0.
 export function arrayCheckIndex(a: unknown[], i: number | bigint): number {
 	// console.debug('arrayCheckIndex', [a, i]);
-	if (/*isFloat(i) || */isInteger(i)) {
+	if (/*isFloat(i) || */ isInteger(i)) {
 		const zeroIndex = Number(i) - 1.0;
 		const k = a.length;
 		if (
-			Number.isInteger(zeroIndex)
-				&& (zeroIndex > -1.0)
-				&& (zeroIndex < k)
+			Number.isInteger(zeroIndex) &&
+			(zeroIndex > -1.0) &&
+			(zeroIndex < k)
 		) {
 			// console.debug('arrayCheckIndex', [zeroIndex, k]);
 			return zeroIndex;
@@ -820,7 +826,7 @@ export function initializeLocalPackages(
 			/* Add to dictionary (initialized & fetched, not loaded) */
 			system.packageDictionary.set(name, pkg);
 			packageArray.push(pkg);
-		}
+		},
 	);
 	return packageArray;
 }

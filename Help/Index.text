@@ -2061,6 +2061,7 @@ Reference/isBisymmetricMatrix.help.sl
 Reference/isBit.help.sl
 Reference/isBitString.help.sl
 Reference/isBitVector.help.sl
+Reference/isBitwise.help.sl
 Reference/isBlank.help.sl
 Reference/isBlankLine.help.sl
 Reference/isBlue.help.sl

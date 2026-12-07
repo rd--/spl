@@ -6,8 +6,11 @@
 Answers the bitwise or of the integers _i_ and _j_.
 
 ```
->>> 61.bitOr(15)
-63
+>>> 61L.bitOr(15L)
+63L
+
+>>> 61.0.bitOr(15.0)
+63.0
 
 >>> 2b0011.bitOr(2b0101)
 2b0111
@@ -19,7 +22,7 @@ Answers the bitwise or of the integers _i_ and _j_.
 [1 1 1 1 0 1; 0 0 1 1 1 1; 1 1 1 1 1 1]
 ```
 
-At `Integer`:
+At large `Integer`:
 
 ```
 >>> (3L ^ 40L).bitOr(5L ^ 40L)
@@ -29,8 +32,11 @@ At `Integer`:
 Use negative numbers:
 
 ```
->>> -2.bitOr(-3)
--1
+>>> -2L.bitOr(-3L)
+-1L
+
+>>> -2.0.bitOr(-3.0)
+-1.0
 ```
 
 The unary form reduces over a collection:

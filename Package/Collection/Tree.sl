@@ -122,10 +122,10 @@ Tree : [Object, Store, Equal, Do, At, Indices] {
 		1.to(self.size)
 	}
 
-	isBinary { :self |
+	[isBinaryTree, isBinary] { :self |
 		self.subTrees.isEmpty | {
-			self.subTrees.size = 2 & {
-				self.subTrees.allSatisfy(isBinary/1)
+			self.subTrees.size = 2L & {
+				self.subTrees.allSatisfy(isBinaryTree/1)
 			}
 		}
 	}

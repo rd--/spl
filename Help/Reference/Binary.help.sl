@@ -13,7 +13,7 @@ Methods include:
 - `bitShiftLeft`
 - `bitShiftRight`
 - `bitXor`
-- `isBinary`
+- `isBitwise`
 
 `Binary` is a `Trait`:
 

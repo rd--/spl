@@ -6,54 +6,57 @@
 Answers _x_ for _⌊ ≤ x ≤ ⌈_, _v⌊_ for _x < ⌊_ and _v⌈_ for _x > ⌈_.
 Also called `clamp`.
 
-clip number to (-1, 1):
+Clip number to _-1,1_:
 
 ```
 >>> 8.5.clip
-1
+1.0
 
 >>> Infinity.clip
-1
+1.0
 
 >>> -Infinity.clip
--1
+-1.0
 ```
 
-clip number to indicated range:
+Clip number to indicated range:
 
 ```
->>> -5/2.clip(-2, 2)
--2
+>>> -5/2.clip(-2/1, 2/1)
+-2/1
 
->>> -5/2.clip(-2, 2)
--2
+>>> -5/2.clip(-2L, 2L)
+-2L
 
 >>> -5/2.clip(-2.0 -- 2.0)
--2
+-2.0
 ```
 
-clip number that is already in range:
+Clip number that is already in range:
 
 ```
->>> 0.clip(-1, 1)
+>>> 0L.clip(-1L, 1L)
 0
+
+>>> 0.0.clip(-1.0, 1.0)
+0.0
 ```
 
 Specify replacement values for clipping:
 
 ```
->>> -1.pi.clip(-1, 1, 0, 0)
-0
+>>> -1.0.pi.clip(-1.0, 1.0, 0.0, 0.0)
+0.0
 ```
 
 Collect using unary form:
 
 ```
->>> -2:2.collect(clip/1)
-[-1 -1 0 1 1]
+>>> [-2.0 .. 2.0].collect(clip/1)
+[-1.0 -1.0 0.0 1.0 1.0]
 ```
 
-clip threads over lists and arrays:
+Clip threads over lists and arrays:
 
 ```
 >>> -3:3.clip(-2, 2)
@@ -77,7 +80,7 @@ Boundaries are includes:
 [-1 1]
 ```
 
-clip sine:
+Clip sine:
 
 ~~~spl syn=A
 let o = sinOsc(440, 0) * 0.2;
@@ -110,6 +113,8 @@ the unary `clip` defaults to _0,1_.
 
 See also: clamp, max, min, noralizeSignal, normalizeRange, piecewise, rescale, round, tanh, threshold, unitize
 
+Guides: Mathematical Functions, Signal Processing Functions
+
 References:
 _Mathematica_
 [1](https://reference.wolfram.com/language/ref/Clip.html),
@@ -125,5 +130,3 @@ _SuperCollider_
 [1](https://doc.sccode.org/Classes/Clip.html),
 _W_
 [1](https://en.wikipedia.org/wiki/Clamp_(function))
-
-Categories: Arithmetic

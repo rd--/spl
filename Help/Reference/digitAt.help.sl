@@ -7,10 +7,12 @@ Answer the value of an apparent byte-indexable field in the integer _n_.
 At `Integer`:
 
 ```
->>> let n = 1L
+>>> let n = (
+>>> 	1L
 >>> 	+ (2L << 8L)
 >>> 	+ (3L << 16L)
->>> 	+ (4L << 24L);
+>>> 	+ (4L << 24L)
+>>> );
 >>> (
 >>> 	n,
 >>> 	[1L .. 4L].collect { :i |

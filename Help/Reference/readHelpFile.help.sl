@@ -60,7 +60,7 @@ Run the documentation tests at the `bitXor` help file:
 >>> .terseReferenceEntry(
 >>> 	['verboseLevel': 0]
 >>> )
-[15 15 0]
+[16 16 0]
 ```
 
 Write the image files at the `kroneckerSymbol` help file:

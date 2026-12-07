@@ -2260,7 +2260,7 @@ Reference (a-z):
 - `isBinary`
 - `isBinaryMatrix`
 - `isBisymmetricMatrix`
-- `isBit`
+- `isBitwise`
 - `isBitString`
 - `isBitVector`
 - `isBlank`

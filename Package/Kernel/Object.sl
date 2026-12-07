@@ -122,10 +122,6 @@
 		].catenate
 	}
 
-	isBinary { :self |
-		false
-	}
-
 	[isIdentical, ==] { :self :anObject |
 		<primitive:
 		return _self === _anObject;

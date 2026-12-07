@@ -8,8 +8,11 @@ dropping bits that are shifted past the unit position on the right.
 Right shift, towards least significant:
 
 ```
->>> 16.bitShiftRight(3)
-2
+>>> 16L.bitShiftRight(3L)
+2L
+
+>>> 16.0.bitShiftRight(3.0)
+2.0
 
 >>> 16 // (2 ^ 3)
 2
@@ -42,11 +45,11 @@ At negative integer:
 -2
 ```
 
-At `Float` _n_ must answer `true` to `isBinary`:
+At `Float` _n_ must answer `true` to `isBitwise`:
 
 ```
 >>> Float(13.!)
->>> .isBinary
+>>> .isBitwise
 false
 
 >>> {
@@ -55,8 +58,7 @@ false
 >>> }.hasError
 true
 
->>> Integer(13.!)
->>> .isBinary
+>>> 13L.!.isBitwise
 true
 
 >>> Integer(13.!)

@@ -2,17 +2,21 @@ export function isArray<T>(x: unknown): x is Array<T> {
 	return Array.isArray(x);
 }
 
-// Signed 32-bit integer? 2^31=2_147_483_648 2^32=4_294_967_296
-export function isBitwise(x: unknown): boolean {
-	return isSmallInteger(x)
-		&& (x >= -2_147_483_648.0)
-		&& (x <= 2_147_483_648.0);
+export function isBitwise(x: number | bigint): boolean {
+	return isInteger(x) || isBitwiseFloat(x);
 }
 
-export function isByte(x: unknown): boolean {
-	return isSmallInteger(x)
-		&& (x >= 0.0)
-		&& (x < 256.0);
+// Signed 32-bit integer? 2^31=2_147_483_648 2^32=4_294_967_296
+export function isBitwiseFloat(x: number): boolean {
+	return isSmallInteger(x) &&
+		(x >= -2_147_483_648.0) &&
+		(x <= 2_147_483_648.0);
+}
+
+export function isByte(x: number | bigint): boolean {
+	return (isInteger(x) || isSmallInteger(x)) &&
+		(x >= 0.0) &&
+		(x < 256.0);
 }
 
 export function isByteArray(x: unknown): x is Uint8Array {
@@ -41,8 +45,8 @@ export function isSet<T>(x: unknown): x is Set<T> {
 }
 
 export function isSmallInteger(x: unknown): x is number {
-	return isFloat(x)
-		&& Number.isSafeInteger(x);
+	return isFloat(x) &&
+		Number.isSafeInteger(x);
 }
 
 export function isString(x: unknown): x is string {

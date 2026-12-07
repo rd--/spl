@@ -6,8 +6,8 @@
 Answers the bitwise and of the integers _i_ and _j_.
 
 ```
->>> 61.bitAnd(15)
-13
+>>> 61L.bitAnd(15L)
+13L
 
 >>> 2b0011.bitAnd(2b0101)
 2b0001
@@ -16,29 +16,29 @@ Answers the bitwise and of the integers _i_ and _j_.
 16b42062806
 ```
 
-It is an `error` if _i_ answers `false` to `isBinary`:
+It is an `error` if _i_ answers `false` to `isBitwise`:
 
 ```
->>> Float(13.factorial).isBinary
+>>> Float(13.factorial).isBitwise
 false
 
->>> 13.factorial.bitLength
-33
+>>> 13L.factorial.bitLength
+33L
 
 >>> {
->>> 	Float(13.factorial).bitAnd(127)
+>>> 	Float(13.factorial).bitAnd(127.0)
 >>> }.hasError
 true
 
->>> 13L.factorial.bitAnd(127)
-0
+>>> 13L.factorial.bitAnd(127L)
+0L
 ```
 
 At `Integer`:
 
 ```
 >>> let n = 13L.factorial;
->>> n.bitAnd(n - 1)
+>>> n.bitAnd(n - 1L)
 6227019776L
 ```
 

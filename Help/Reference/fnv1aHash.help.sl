@@ -23,7 +23,7 @@ Answer the 32-Bit Fowler-Noll-Vo hash function of the byte array _b_.
 
 * * *
 
-See also: *, bitXor, crc16, hash, isBinary
+See also: *, bitXor, crc16, hash, isBitwise
 
 Guides: String Functions
 

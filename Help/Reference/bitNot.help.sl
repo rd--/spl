@@ -6,8 +6,11 @@
 Answer bitwise not, i.e. invert bits of _n_.
 
 ```
->>> 3.bitNot
--4
+>>> 3L.bitNot
+-4L
+
+>>> 3.0.bitNot
+-4.0
 ```
 
 -1 corresponds to having all bits on:
@@ -27,11 +30,11 @@ Threads over lists:
 [-2, -3 .. -11]
 ```
 
-At `Integer`:
+At list of `Float`:
 
 ```
->>> 1L:10.bitNot
-[-2L, -3L .. -11L]
+>>> [1.0 .. 10.0].bitNot
+[-2.0, -3.0 .. -11.0]
 ```
 
 The binary form truncates to _k_ bits:

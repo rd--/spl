@@ -11,15 +11,35 @@ Decimal expansion of π,
 OEIS [A000796](https://oeis.org/A000796):
 
 ```
->>> 1.pi
+>>> 1.0.pi
 3.141592653589793
+```
+
+Calculate the area of a circle with radius seven:
+
+```
+>>> let r = 7.0;
+>>> r.square.pi
+153.9380
+```
+
+Calculate the surface area and volume of a sphere with radius five:
+
+```
+>>> let r = 5.0;
+>>> 4.0.pi * r.square
+314.1593
+
+>>> let r = 5.0;
+>>> 4/3.pi * r.cube
+523.5988
 ```
 
 Relation to `arcSin`:
 
 ```
->>> 2 * 1.arcSin
-1.pi
+>>> 2.0 * 1.0.arcSin
+1.0.pi
 ```
 
 Decimal expansion of 2π,
@@ -27,14 +47,14 @@ called `tau` (τ),
 OEIS [A019692](https://oeis.org/A019692):
 
 ```
->>> 2.pi
+>>> 2.0.pi
 6.283185307179586
 ```
 
 `pi` threads over collections:
 
 ```
->>> [0.5 1.5 2].pi
+>>> [0.5 1.5 2.0].pi
 [1.5708 4.71239 6.283185]
 ```
 
@@ -62,18 +82,18 @@ Fractions approximating π:
 22/7
 
 >>> let x = 22/7;
->>> (x, (x - 1.pi) / 1.pi * 100)
+>>> (x, (x - 1.0.pi) / 1.0.pi * 100.0)
 (3.14286, 0.040250)
 
 >>> 3 + (1 / (7 + (1 / (15 + 1/1))))
 355/113
 
 >>> let x = 355/113;
->>> (x, (x - 1.pi) / 1.pi * 100)
+>>> (x, (x - 1.0.pi) / 1.0.pi * 100.0)
 (3.141593, 0.000009)
 
 >>> let x = 3 + 8/60 + 30/3600;
->>> (x, (x - 1.pi) / 1.pi * 100)
+>>> (x, (x - 1.0.pi) / 1.0.pi * 100.0)
 (377/120, 0.002356)
 ```
 
@@ -81,9 +101,9 @@ Square and cube root approximations:
 
 ```
 >>> [
->>> 	10.sqrt,
->>> 	31.nthRoot(3),
->>> 	3 + (2.sqrt / 10)
+>>> 	10.0.sqrt,
+>>> 	31.0.nthRoot(3.0),
+>>> 	3.0 + (2.0.sqrt / 10.0)
 >>> ]
 [3.1623, 3.1414, 3.1414]
 ```
@@ -91,50 +111,50 @@ Square and cube root approximations:
 Approximation accurate to fifteen decimal places:
 
 ```
->>> 3 / 163.sqrt * 640320.log
+>>> 3.0 / 163.0.sqrt * 640320.0.log
 3.141592653589793
 ```
 
 Approximation by Kochański, 1685:
 
 ```
->>> (40/3 - (2 * 3.sqrt)).sqrt
+>>> (40/3 - (2.0 * 3.0.sqrt)).sqrt
 3.14154
 ```
 
 Approximation by Ramanujan, 1910:
 
 ```
->>> let x = 9801 / (2206 * 2.sqrt);
->>> (x, (x - 1.pi) / 1.pi * 100)
+>>> let x = 9801.0 / (2206.0 * 2.0.sqrt);
+>>> (x, (x - 1.0.pi) / 1.0.pi * 100.0)
 (3.1415927, 0.000002)
 ```
 
 Approximation by Hobson, 1913:
 
 ```
->>> 6/5 * (1 + 1.goldenRatio)
+>>> 6/5 * (1.0 + 1.0.goldenRatio)
 3.1416
 ```
 
 Approximation by Ramanujan, 1914:
 
 ```
->>> (2143 / 22).nthRoot(4)
+>>> 2143/22.nthRoot(4.0)
 3.14159265
 ```
 
 Arc tangent:
 
 ```
->>> (4 * (1 / 5).arcTan)
+>>> (4.0 * 1/5.arcTan)
 >>> -
->>> (1 / 239).arcTan
+>>> 1/239.arcTan
 1/4.pi
 
->>> (5 * (1 / 7).arcTan)
+>>> (5.0 * 1/7.arcTan)
 >>> +
->>> (2 * (3 / 79).arcTan)
+>>> (2.0 * 3/79.arcTan)
 1/4.pi
 ```
 
@@ -397,6 +417,8 @@ Guides: Mathematical Constants
 References:
 _Mathematica_
 [1](https://mathworld.wolfram.com/Pi.html),
+_Mathworks_
+[1](https://mathworks.com/help/matlab/ref/pi.html),
 _OEIS_
 [1](https://oeis.org/A000796)
 [2](https://oeis.org/A001203)

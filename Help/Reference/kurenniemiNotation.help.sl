@@ -60,7 +60,7 @@ The divisor lattices of all five-smooth numbers from 30 to 60:
 
 ~~~spl svg=E
 30:60.select { :n |
- 	n.isSmoothNumber(5)
+	n.isSmoothNumber(5)
 }.divisors
 .kurenniemiNotation
 ~~~

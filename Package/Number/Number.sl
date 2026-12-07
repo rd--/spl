@@ -154,7 +154,7 @@
 	}
 
 	clamp { :self :low :high |
-		self.min(high).max(low)
+		max(min(self, high), low)
 	}
 
 	clampHigh { :self :high |
@@ -969,8 +969,8 @@
 		}
 	}
 
-	round { :self :aNumber |
-		(self / aNumber).round * aNumber
+	round { :self :operand |
+		(self / operand).round * operand
 	}
 
 	round { :self |

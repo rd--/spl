@@ -42,69 +42,65 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 
 	bitAnd { :self :operand |
 		<primitive:
-		const aFloat = sl.toFloat(_operand);
-		if(sl.isBitwise(_self) && sl.isBitwise(aFloat)) {
-			return _self & aFloat;
+		if(!sl.isBitwiseFloat(_self)) {
+			throw new Error('Float>>bitAnd: not bitwise')
+		};
+		if(sl.isBitwiseFloat(_operand)) {
+			return _self & _operand;
 		}
 		>
-		self.isBinary.if {
-			operand.adaptToNumberAndApply(self, bitAnd/2)
-		} {
-			self.error('Float>>bitAnd', [operand])
-		}
+		operand.adaptToNumberAndApply(self, bitAnd/2)
 	}
 
 	bitNot { :self |
 		<primitive:
-		if(sl.isBitwise(_self)) {
+		if(sl.isBitwiseFloat(_self)) {
 			return ~_self;
 		}
 		>
-		self.error('Float>>bitNot: not binary')
+		self.error('bitNot: not bitwise')
 	}
 
 	bitOr { :self :operand |
 		<primitive:
-		const aFloat = sl.toFloat(_operand);
-		if(sl.isBitwise(_self) && sl.isBitwise(aFloat)) {
-			return _self | aFloat;
+		if(sl.isBitwiseFloat(_self) && sl.isBitwiseFloat(_operand)) {
+			return _self | _operand;
 		}
 		>
-		self.isBinary.if {
-			operand.adaptToNumberAndApply(self, bitOr/2)
-		} {
-			self.error('Float>>bitOr', [operand])
-		}
+		operand.adaptToNumberAndApply(self, bitOr/2)
 	}
 
 	[bitShiftLeft, <<] { :self :operand |
-		operand.isIntegerValuedNumber.if {
-			checkedBitShiftLeft(self, operand)
-		} {
-			operand.adaptToNumberAndApply(self, bitShiftLeft/2)
+		<primitive:
+		if(sl.isBitwiseFloat(_self) && sl.isBitwiseFloat(_operand)) {
+			return _self << _operand;
 		}
+		>
+		operand.adaptToNumberAndApply(self, bitShiftLeft/2)
 	}
 
 	[bitShiftRight, >>] { :self :operand |
-		operand.isIntegerValuedNumber.if {
-			checkedBitShiftRight(self, operand)
-		} {
-			operand.adaptToNumberAndApply(self, bitShiftRight/2)
+		<primitive:
+		if(!sl.isBitwiseFloat(_self)) {
+			throw new Error('Float>>bitShiftRight: not bitwise')
+		};
+		if(sl.isBitwiseFloat(_operand)) {
+			return _self >> _operand;
 		}
+		>
+		operand.adaptToNumberAndApply(self, bitShiftLeft/2)
 	}
 
 	[bitShiftRightUnsigned, >>>] { :self :operand |
 		<primitive:
-		const aFloat = sl.toFloat(_operand);
-		if(sl.isBitwise(_self) && sl.isBitwise(aFloat)) {
-			return _self >>> aFloat;
+		if(!sl.isBitwiseFloat(_self)) {
+			throw new Error('Float>>bitShiftRightUnsigned: not bitwise')
+		};
+		if(sl.isBitwiseFloat(_operand)) {
+			return _self >>> _operand;
 		}
 		>
-		self.isBinary.if {
-			operand.adaptToNumberAndApply(self, bitShiftRightUnsigned/2)
-		} {
-			self.error('Float>>bitShiftRightUnsigned')
-		}
+		operand.adaptToNumberAndApply(self, bitShiftRightUnsigned/2)
 	}
 
 	bitTest { :self :anInteger |
@@ -113,16 +109,14 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 
 	bitXor { :self :operand |
 		<primitive:
-		const aFloat = sl.toFloat(_operand);
-		if(sl.isBitwise(_self) && sl.isBitwise(aFloat)) {
-			return _self ^ aFloat;
+		if(!sl.isBitwiseFloat(_self)) {
+			throw new Error('Float>>bitXor: not bitwise')
+		};
+		if(sl.isBitwiseFloat(_operand)) {
+			return _self ^ _operand;
 		}
 		>
-		self.isBinary.if {
-			operand.adaptToNumberAndApply(self, bitXor/2)
-		}{
-			self.error('Float>>bitXor')
-		}
+		operand.adaptToNumberAndApply(self, bitXor/2)
 	}
 
 	ceiling { :self |
@@ -139,26 +133,6 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 
 	ceilingQuotient { :a :b |
 		(a / b).ceiling
-	}
-
-	checkedBitShiftLeft { :self :operand |
-		<primitive:
-		const aFloat = sl.toFloat(_operand);
-		if(sl.isBitwise(_self) && sl.isBitwise(aFloat)) {
-			return _self << aFloat;
-		}
-		>
-		self.error('bitShiftLeft', [operand])
-	}
-
-	checkedBitShiftRight { :self :operand |
-		<primitive:
-		const aFloat = sl.toFloat(_operand);
-		if(sl.isBitwise(_self) && sl.isBitwise(aFloat)) {
-			return _self >> aFloat;
-		}
-		>
-		self.error('bitShiftRight')
 	}
 
 	chop { :self :epsilon |
@@ -386,7 +360,7 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 
 	fractionalPart { :self |
 		<primitive:
-		return _self % 1;
+		return _self % 1.0;
 		>
 	}
 
@@ -469,7 +443,7 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 		self.sqrt.floor
 	}
 
-	isBinary { :self |
+	isBitwise { :self |
 		<primitive:
 		return sl.isBitwise(_self);
 		>
@@ -521,7 +495,7 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 			if(!Number.isSafeInteger(_self)) {
 				throw new Error('isEven: unsafe');
 			};
-			return (_self % 2) === 0;
+			return (_self % 2.0) === 0.0;
 		};
 		return false;
 		>
@@ -806,14 +780,6 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 		>
 	}
 
-	promoteBinary { :self |
-		self.isBinary.if {
-			self
-		} {
-			Integer(self)
-		}
-	}
-
 	quotientFloat { :self :operand |
 		self.quotientBy(operand, truncateFloat/1)
 	}
@@ -1006,42 +972,6 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 	truncateFloat { :self |
 		<primitive:
 		return Math.trunc(_self);
-		>
-	}
-
-	uncheckedBitAnd { :self :anObject |
-		<primitive:
-		return _self & sl.toFloat(_anObject);
-		>
-	}
-
-	uncheckedBitNot { :self |
-		<primitive:
-		return ~_self;
-		>
-	}
-
-	uncheckedBitShiftLeft { :self :operand |
-		<primitive:
-		return _self << sl.toFloat(_operand);
-		>
-	}
-
-	uncheckedBitShiftRight { :self :operand |
-		<primitive:
-		return _self >> sl.toFloat(_operand);
-		>
-	}
-
-	uncheckedBitShiftRightUnsigned { :self :operand |
-		<primitive:
-		return _self >>> sl.toFloat(_operand);
-		>
-	}
-
-	uncheckedBitXor { :self :operand |
-		<primitive:
-		return _self ^ sl.toFloat(_operand);
 		>
 	}
 

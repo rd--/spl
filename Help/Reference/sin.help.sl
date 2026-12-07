@@ -48,6 +48,13 @@ Prefix notation:
 2.5J1.sin
 ```
 
+Calculate the sine of the complex angles in a vector:
+
+```
+>>> [-1I, 1.pi.J(0.5.pi), -1J4].sin
+[0.0000J-1.1752 0.0000J-2.3013 -22.9791J14.7448]
+```
+
 Threads elementwise over lists and matrices:
 
 ```
@@ -330,6 +337,8 @@ _Csound_
 _Mathematica_
 [1](https://mathworld.wolfram.com/Sine.html)
 [2](https://reference.wolfram.com/language/ref/Sin.html),
+_Mathworks_
+[1](https://mathworks.com/help/matlab/ref/double.sin.html),
 _OEIS_
 [1](https://oeis.org/A174344),
 _Smalltalk_

@@ -165,33 +165,33 @@ Real numbers,
 for positive _n_ answer the floating-point remainder of dividing _m_ by _n_:
 
 ```
->>> 28.sqrt % 3
-(-3 + (2 * 7.sqrt))
+>>> 28.0.sqrt % 3.0
+-3.0 + (2.0 * 7.0.sqrt)
 
->>> 1.pi % 2
-(-2 + 1.pi)
+>>> 1.0.pi % 2.0
+-2.0 + 1.0.pi
 
->>> (1.pi % 2, 1.pi % -2)
+>>> (1.0.pi % 2.0, 1.0.pi % -2.0)
 (1.1416, -0.8584)
 
->>> 1.5 % 1
+>>> 1.5 % 1.0
 0.5
 
->>> -0.5 % 1
+>>> -0.5 % 1.0
 0.5
 ```
 
 For a positive real number _x_, _x%1_ answers the fractional part of _x_:
 
 ```
->>> 3.14 % 1
+>>> 3.14 % 1.0
 0.14
 
 >>> 3.14.fractionalPart
 0.14
 ```
 
-At `Float`:
+At `Float` and `List`:
 
 ```
 >>> 2.5 % [2.0 3.0]

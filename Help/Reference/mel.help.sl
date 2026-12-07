@@ -26,7 +26,7 @@ The inverse is `inMel`:
 The direct conversion methods are:
 
 ```
->>>  549.64.melToHertz
+>>> 549.64.melToHertz
 440.0
 
 >>> 440.0.hertzToMel

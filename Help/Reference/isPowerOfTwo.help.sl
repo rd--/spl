@@ -36,25 +36,18 @@ false
 true
 ```
 
-Answers correctly for `Float` values that answer `false` for `isBinary`,
-but `true` for `isSmallInteger`:
+`Float` values must answer `true` for `isBitwise`:
 
 ```
->>> (2.0 ^ 35.0).isBinary
+>>> let x = (2.0 ^ 13.0);
+>>> (x.isBitwise, x.isPowerOfTwo)
+(true, true)
+
+>>> (2.0 ^ 32.0).isBitwise
 false
 
->>> (2 ^ 35).isPowerOfTwo
-true
-
->>> (2 ^ 35 - 1).isPowerOfTwo
-false
-```
-
-It is an error if the `Float` is not a `SmallInteger`:
-
-```
 >>> {
->>> 	Float(2L ^ 672L).isPowerOfTwo
+>>> 	(2.0 ^ 32.0).isPowerOfTwo
 >>> }.hasError
 true
 ```

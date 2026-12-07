@@ -5,17 +5,20 @@
 Answer the number of leading zero bits in the _w_-bit base-_b_ representation of the number _n_.
 
 ```
->>> 1.countLeadingZeroes(2, 32)
-31
+>>> 1.0.countLeadingZeroes(2.0, 32.0)
+31.0
 
->>> 1.countLeadingZeroes(2, 64)
-63
+>>> 1L.countLeadingZeroes(2L, 32L)
+31L
 
->>> 4.countLeadingZeroes(2, 32)
-29
+>>> 1L.countLeadingZeroes(2L, 64L)
+63L
 
->>> 1000.countLeadingZeroes(2, 32)
-22
+>>> 4L.countLeadingZeroes(2L, 32L)
+29L
+
+>>> 1000L.countLeadingZeroes(2L, 32L)
+22L
 ```
 
 * * *

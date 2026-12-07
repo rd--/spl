@@ -2,12 +2,48 @@
 
 @Binary {
 
-	bitAnd { :self :anInteger |
+	uncheckedBitAnd { :self :operand |
+		<primitive:
+		return _self & _operand;
+		>
+	}
+
+	uncheckedBitNot { :self |
+		<primitive:
+		return ~_self;
+		>
+	}
+
+	uncheckedBitShiftLeft { :self :operand |
+		<primitive:
+		return _self << _operand;
+		>
+	}
+
+	uncheckedBitShiftRight { :self :operand |
+		<primitive:
+		return _self >> _operand;
+		>
+	}
+
+	uncheckedBitShiftRightUnsigned { :self :operand |
+		<primitive:
+		return _self >>> _operand;
+		>
+	}
+
+	uncheckedBitXor { :self :operand |
+		<primitive:
+		return _self ^ _operand;
+		>
+	}
+
+	bitAnd { :self :operand |
 		self.typeResponsibility('@Binary>>bitAnd')
 	}
 
-	bitAt { :self :anInteger |
-		self.bitShift(1L - anInteger).bitAnd(1L)
+	bitAt { :self :operand |
+		self.bitShift(1L - operand).bitAnd(1L)
 	}
 
 	bitCount { :self |
@@ -31,7 +67,7 @@
 		system.bitCountPerByteTable[self + 1L]
 	}
 
-	bitNot { :self |
+	bitNot { :self :anInteger |
 		self.typeResponsibility('@Binary>>bitNot')
 	}
 
@@ -102,11 +138,6 @@
 
 	[bitShiftRightUnsigned, >>>] { :self :anInteger |
 		self.typeResponsibility('@Binary>>bitShiftRightUnsigned')
-		/*
-		Float(self).bitShiftRightUnsigned(
-			anInteger
-		)
-		*/
 	}
 
 	bitXor { :self :anInteger |
@@ -117,7 +148,7 @@
 		(self < 0L).if {
 			self.error('@Binary>>highBit is not defined for negative integers')
 		} {
-			self.promoteBinary.highBitOfPositiveInteger
+			self.highBitOfPositiveInteger
 		}
 	}
 
@@ -147,10 +178,6 @@
 			bitNo := bitNo + 8L
 		};
 		bitNo + shifted.highBitOfByte
-	}
-
-	isBinary { :self |
-		true
 	}
 
 	lowBit { :self |
@@ -240,7 +267,7 @@
 
 	isPowerOfTwo { :self |
 		self != 0L & {
-			self.promoteBinary.bitAnd(self - 1L) = 0L
+			self.bitAnd(self - 1L) = 0L
 		}
 	}
 

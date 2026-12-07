@@ -11,7 +11,11 @@ function isSplArityQualifiedName(s: string): boolean {
 	return s.includes('/');
 }
 
-function rewriteInPlaceUnqualified(c0: ohm.Node, c: ohm.Node, ip: ohm.Node): string {
+function rewriteInPlaceUnqualified(
+	c0: ohm.Node,
+	c: ohm.Node,
+	ip: ohm.Node,
+): string {
 	const c0Str = c0.sourceString;
 	const cStr = c.sourceString;
 	const ipStr = ip.sourceString;
@@ -19,7 +23,12 @@ function rewriteInPlaceUnqualified(c0: ohm.Node, c: ohm.Node, ip: ohm.Node): str
 	return rewrite.rewriteInPlaceName(c0Str, cStr, ipStr);
 }
 
-function rewriteInPlaceQualified(c0: ohm.Node, c: ohm.Node, ip: ohm.Node, a: ohm.Node): string {
+function rewriteInPlaceQualified(
+	c0: ohm.Node,
+	c: ohm.Node,
+	ip: ohm.Node,
+	a: ohm.Node,
+): string {
 	const aStr = a.sourceString;
 	return `${rewriteInPlaceUnqualified(c0, c, ip)}/${aStr}`;
 }
@@ -484,7 +493,9 @@ const asSl: ohm.ActionDict<string> = {
 			/* SmallInteger: Integer | Float */
 			return `${sStr + iStr}L`;
 		} else {
-			throw new Error('unqualifiedIntegerLiteral: not small integer: ' + iValue);
+			throw new Error(
+				'unqualifiedIntegerLiteral: not small integer: ' + iValue,
+			);
 		}
 	},
 	recordKeyToken(n, _c) {
@@ -522,7 +533,14 @@ const asSl: ohm.ActionDict<string> = {
 		const qualifiedOpName = `${opName}/2`;
 		return `${adverb.sourceString}(${qualifiedOpName})`;
 	},
-	operatorWithBinaryAdverb(op, _fullStop, adverb, _leftParen, parameter, _rightParen) {
+	operatorWithBinaryAdverb(
+		op,
+		_fullStop,
+		adverb,
+		_leftParen,
+		parameter,
+		_rightParen,
+	) {
 		const opName = resolveMethodName(op.sourceString);
 		const qualifiedOpName = `${opName}/2`;
 		return `${adverb.sourceString}(${qualifiedOpName}, ${parameter.asSl})`;

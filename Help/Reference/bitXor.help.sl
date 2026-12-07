@@ -29,8 +29,11 @@ The `bitXor` of nine and fifteen is six:
 >>> 2b1001.bitXor(2b1111)
 2b0110
 
->>> 9.bitXor(15)
-6
+>>> 9L.bitXor(15L)
+6L
+
+>>> 9.0.bitXor(15.0)
+6.0
 ```
 
 The `bitXor` of sixty-one and fifteen is fifty:

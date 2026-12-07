@@ -38,7 +38,7 @@ export function rewriteInPlaceName(c0: string, c: string, ip: string): string {
 	const preInPlace = c0 + c;
 	if (ip === '!') {
 		return preInPlace + 'InPlace';
-	};
+	}
 	return preInPlace;
 }
 
@@ -54,13 +54,17 @@ export function commaList<T>(nodeArray: T[], fn: (x: T) => string): string {
 	return procList(nodeArray, fn, ', ');
 }
 
-interface AsJs { asJs: string }
+interface AsJs {
+	asJs: string;
+}
 
 export function commaListJs<T extends AsJs>(nodeArray: T[]): string {
 	return commaList(nodeArray, (e) => e.asJs);
 }
 
-interface AsSl { asSl: string }
+interface AsSl {
+	asSl: string;
+}
 
 export function commaListSl<T extends AsSl>(nodeArray: T[]): string {
 	return commaList(nodeArray, (e) => e.asSl);

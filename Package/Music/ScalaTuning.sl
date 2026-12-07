@@ -190,9 +190,9 @@ LibraryItem(
 		libraryItem.collect { :each |
 			let [zeroIndexedStartIndex, intervals, description] = each;
 			Scale(
-				intervals,
+				intervals.L,
 				description,
-				zeroIndexedStartIndex + 1
+				zeroIndexedStartIndex.L + 1L
 			)
 		}
 	}

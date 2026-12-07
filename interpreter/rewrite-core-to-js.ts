@@ -76,14 +76,12 @@ sl.${slProc}(
 	'${typeOrTraitName}',
 	'${rewrite.rewriteContext.packageName}',
 	['${methodName}'],
-	${
-		JSON.stringify(blkParameters)
-	},
+	${JSON.stringify(blkParameters)},
 	${blkJs},
 	${blkSrc}
 );
 `;
-		}
+		},
 	).join('\n');
 }
 
@@ -129,13 +127,19 @@ function makeTypeDefinition(
 	typeName: string,
 	traitNames: string,
 	slotNames: string,
-    uncheckedConstructorName: string,
+	uncheckedConstructorName: string,
 	methodNames: ohm.Node[],
 	methodFunctions: ohm.Node[],
 ): string {
-	const traitNameList = traitNames.split(', ').filter((each) => each.length > 0);
+	const traitNameList = traitNames.split(', ').filter((each) =>
+		each.length > 0
+	);
 	const slotNameList = slotNames.split(' ');
-	// console.debug('makeTypeDefinition', traitNameList, slotNameList, uncheckedConstructorName)
+	console.debug('makeTypeDefinition', [
+		traitNameList,
+		slotNameList,
+		uncheckedConstructorName,
+	]);
 	const addType = `
 sl.addType(
 	${isHostType},

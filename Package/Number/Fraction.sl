@@ -910,7 +910,7 @@ Fraction : [Object, Store, Copy, Equal, Compare, Number, ImplicitFloat, Implicit
 					parts[2].parseDecimalInteger(elseClause/0)
 				)
 			} {
-					elseClause()
+				elseClause()
 			}
 		} {
 			elseClause()

@@ -425,7 +425,7 @@ A `Tree` is a binary tree if it, and every subtree, is of `size` two:
 >>> 	b(8, l(7), l(9))
 >>> );
 >>> (
->>> 	t.isBinary,
+>>> 	t.isBinaryTree,
 >>> 	t.items.collect(value/1)
 >>> )
 (true, [6 2 1 3 nil 4 nil 5 8 7 9])

@@ -31,7 +31,7 @@ Threads elementwise over lists and matrices:
 [1.50946 2.12928 2.94217]
 
 >>> [0 1 2 3].pi.sinh
-[0 11.549 267.745 6195.824]
+[0.0 11.549 267.745 6195.824]
 ```
 
 Integral of product of _(1-x^k)dx_,
@@ -97,10 +97,12 @@ Draw a hyperbola:
 Plot `sinh` alongside a Padé approximation:
 
 ~~~spl svg=C
-(-1.pi -- 1.pi).functionPlot([
-	sinh/1,
-	sinhApproximation/1
-])
+(-1.pi -- 1.pi).functionPlot(
+	[
+		sinh/1,
+		sinhApproximation/1
+	]
+)
 ~~~
 
 ![](Help/Image/sinh-C.svg)
@@ -124,6 +126,20 @@ the limit at _x=∞_ is one half:
 ~~~
 
 ![](Help/Image/sinh-E.svg)
+
+`sinh` of _x_ is half the difference of the functions `exp` of _x_ and _-x_:
+
+~~~spl svg=F
+(-3.0 -- 3.0).functionPlot(
+	[
+		sinh/1,
+		exp/1,
+		{ :x | -x.exp }
+	]
+)
+~~~
+
+![](Help/Image/sinh-F.svg)
 
 * * *
 

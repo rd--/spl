@@ -6,10 +6,10 @@ Answer a `ByteArray` that holds the 16-bit encoding of the integer _n_,
 in _littleEndian_ format if the flag is `true`.
 
 ```
->>> 1.encodeInt16(true)
+>>> 1L.encodeInt16(true)
 ByteArray[1 0]
 
->>> 1.encodeInt16(false)
+>>> 1.0.encodeInt16(false)
 ByteArray[0 1]
 ```
 
