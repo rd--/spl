@@ -28,6 +28,9 @@ There are 1200 cents in an octave.
 
 >>> 2.0 ^ (702.0 / 1200.0)
 3/2
+
+>>> 300.0.centsToRatio
+1.189
 ```
 
 The ratio of one cent:
@@ -83,5 +86,3 @@ _Xenharmonic_
 [2](https://en.xen.wiki/w/Ratio)
 
 Unicode: U+000A2 ¢ Cent Sign
-
-Categories: Converting, Tuning

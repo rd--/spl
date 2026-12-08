@@ -6,21 +6,31 @@ Convert decibels to linear amplitude.
 Alias for `dbAmp`.
 
 ```
->>> dbAmp(-20)
+>>> dbAmp(-20.0)
 0.1
 
 >>> dbAmp(12.0412)
-4
+4.0
 ```
 
 Threads over lists:
 
 ```
->>> [-120 -60 -40 -20 0 20].dbAmp
-[0.000001 0.001 0.01 0.1 1 10]
+>>> [-120.0 -60.0 -40.0 -20.0 0.0 20.0].dbAmp
+[0.000001 0.001 0.01 0.1 1.0 10.0]
 
->>> [-12.041 -6.02 0 6.02 12.041].dbAmp
-[0.25 0.5 1 2 4]
+>>> [-12.041 -6.02 0.0 6.02 12.041].dbAmp
+[0.25 0.5 1.0 2.0 4.0]
+
+>>> [60.0, 66.0 .. 90.0].dbAmp
+[
+	 1000.000
+	 1995.262
+	 3981.072
+	 7943.262
+	15848.932
+	31622.777
+]
 ```
 
 Plot curve:
@@ -53,9 +63,9 @@ Evaluate symbolically:
 
 * * *
 
-See also: AmpDb
+See also: ampDb
 
-Guides: Unit Generators
+Guides: Signal Processing Functions, Unit Generators
 
 References:
 _Csound_
@@ -64,5 +74,3 @@ _Max_
 [1](https://docs.cycling74.com/reference/dbtoa/),
 _W_
 [1](https://en.wikipedia.org/wiki/Decibel)
-
-Categories: Math, Ugen

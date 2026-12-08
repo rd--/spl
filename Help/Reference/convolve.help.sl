@@ -248,6 +248,31 @@ OEIS [A062234](https://oeis.org/A062234):
 
 ![](Help/Image/convolve-G.svg)
 
+A set of small kernels and some convolutions:
+
+~~~spl svg=H
+let a = [0 0 0 0 3 2 1 0 0];
+let b = [0 1 0 0 0 0 0 1 0];
+let c = [0 0 1 0 0 0 0 2 0];
+let d = [0 0 0 1 1 1 0 0 0];
+let e = [0 1 1 1 1 1 1 1 0];
+let f = [0 0 0 0 1 0 0 0 0];
+[
+	[a b c d e f]
+	.collect { :x |
+		x.padLeftAndRight(17, 0)
+		.stepPlot
+	},
+	[a b; a c; c a; a e; d e; a f]
+	.collect { :x |
+		convolve(x[1], x[2])
+		.stepPlot
+	}
+].catenate.PlotSet([4 3])
+~~~
+
+![](Help/Image/convolve-H.svg)
+
 * * *
 
 See also: accumulate, differences, fft, fftConvolve, ifft, inner, linearRecurrence, movingAverage, partition

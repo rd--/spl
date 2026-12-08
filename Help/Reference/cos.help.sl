@@ -195,6 +195,20 @@ OEIS [A000480](https://oeis.org/A000480):
 
 ![](Help/Image/cos-I.svg)
 
+Calculate 41 samples
+(approximately 1/200 seconds or 5 milliseconds)
+of an _f=400Hz_ cosine wave, sampled at _fs=8kHz_:
+
+~~~spl svg=J
+let x = [0.0 .. 40.0];
+let fs = 8000.0;
+let f = 400.0;
+let y = (2.0.pi * f * x / fs).cos;
+y.discretePlot
+~~~
+
+![](Help/Image/cos-J.svg)
+
 * * *
 
 See also: arcCos, arcCosh, cosh, sec, sin, tan

@@ -106,3 +106,5 @@ _Xenharmonic_
 [2](https://en.xen.wiki/w/Subharmonic_series)
 
 Further Reading: Hero 1999
+
+Unicode: U+03BB λ Greek Small Letter Lamda

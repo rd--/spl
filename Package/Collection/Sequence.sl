@@ -953,14 +953,26 @@
 		self.withCollect(other, ||)
 	}
 
-	exponentialMovingAverage { :self :alpha |
-		let answer = List(self.size, nil);
-		answer[1] := self[1];
-		2.toDo(self.size) { :i |
-			let y = answer[i - 1];
-			answer[i] := y + (alpha * (self[i] - y))
+	exponentialMovingAverage { :xList :lambda :y0 |
+		let oneMinusLambda = 1.0 - lambda;
+		let yList = [y0];
+		xList.do { :x |
+			y0 := (lambda * x) + (oneMinusLambda * y0);
+			yList.add!(y0)
 		};
-		answer
+		yList
+	}
+
+	exponentialMovingAverage { :xList :alpha |
+		let n = xList.size;
+		let y = xList[1L];
+		let yList = List(n, nil);
+		yList[1L] := y;
+		2L.toDo(n) { :i |
+			y := y + (alpha * (xList[i] - y));
+			yList[i] := y
+		};
+		yList
 	}
 
 	extract { :self :positionList |

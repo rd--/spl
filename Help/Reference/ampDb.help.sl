@@ -5,19 +5,18 @@
 Convert linear amplitude to decibels.
 Equal to `log10` of _x_ `times` twenty.
 Inverse of `dbAmp`.
-Alias of `ampDb`.
 
 ```
 >>> ampDb(0.1)
--20
+-20.0
 
->>> 0.1.log10 * 20
--20
+>>> 0.1.log10 * 20.0
+-20.0
 
->>> ampDb(4)
+>>> ampDb(4.0)
 12.0412
 
->>> 4.log10 * 20
+>>> 4.0.log10 * 20.0
 12.0412
 ```
 
@@ -25,17 +24,27 @@ Threads over lists,
 powers to ten and powers of two:
 
 ```
->>> [0.000001 0.001 0.01 0.1 1 10].ampDb
-[-120 -60 -40 -20 0 20]
+>>> [0.000001 0.001 0.01 0.1 1.0 10.0].ampDb
+[-120.0 -60.0 -40.0 -20.0 0.0 20.0]
 
->>> [0.25 0.5 1 2 4].ampDb
-[-12.04 -6.02 0 6.02 12.04]
+>>> [0.25 0.5 1.0 2.0 4.0].ampDb
+[-12.04 -6.02 0.0 6.02 12.04]
+
+>>> [
+>>> 	 1000.000
+>>> 	 1995.262
+>>> 	 3981.072
+>>> 	 7943.262
+>>> 	15848.932
+>>> 	31622.777
+>>> ].ampDb
+[60.0, 66.0 .. 90.0]
 ```
 
 Plot curve:
 
 ~~~spl svg=A
-(0.001 -- 1).functionPlot(ampDb/1)
+(0.001 -- 1.0).functionPlot(ampDb/1)
 ~~~
 
 ![](Help/Image/ampDb-A.svg)
@@ -63,7 +72,7 @@ Evaluate symbolically:
 
 See also: dbAmp
 
-Guides: Unit Generators
+Guides: Signal Processing Functions, Unit Generators
 
 References:
 _Csound_

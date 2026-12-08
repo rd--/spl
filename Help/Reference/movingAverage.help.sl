@@ -1,7 +1,7 @@
 # movingAverage
 
-- _movingAverage(x, r)_
-- _movingAverage(x, w)_
+- _movingAverage([x₁ x₂ …], r)_
+- _movingAverage([x₁ x₂ …], [w₁ w₂ …])_
 
 Answer the moving average of the `List` _x_,
 computed by averaging runs of _r_ elements.

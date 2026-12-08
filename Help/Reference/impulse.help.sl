@@ -2,7 +2,7 @@
 
 - _impulse(freq=440, phase=0)_
 
-impulse oscillator.
+Impulse oscillator.
 
 Outputs non band limited single sample impulses.
 
