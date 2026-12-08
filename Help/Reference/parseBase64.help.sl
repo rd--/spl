@@ -3,6 +3,7 @@
 - _parseBase64(s)_
 
 Answer the `ByteArray` encoded in Base-64 at the string _s_.
+Alias for `base64Decode`.
 
 ```
 >>> 'AQIDBAUGBwgJCgsMDQ4PEB'
@@ -10,12 +11,8 @@ Answer the `ByteArray` encoded in Base-64 at the string _s_.
 ByteArray[1 .. 16]
 ```
 
-This is another name for `base64Decode`.
-
 * * *
 
 See also: base64Decode, base64Encode, parseBase16
 
 Guides: Parsing Functions
-
-Categories: Converting

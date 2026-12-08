@@ -69,6 +69,7 @@ function genRecordAssignmentSlots(
 	return slots;
 }
 
+// Base64 encode the Utf-8 byte array of a string.
 function encodeStringBase64(x: string): string {
 	const byteArray = new TextEncoder().encode(x);
 	return byteArray.toBase64();

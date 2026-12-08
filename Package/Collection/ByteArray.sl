@@ -34,13 +34,12 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 
 	base64Encode { :self |
 		<primitive:
-		const binaryString = Array.from(
-			_self,
-			function(x) {
-				return String.fromCodePoint(x)
+		return _self.toBase64(
+			{
+				alphabet: "base64",
+				omitPadding: false
 			}
-		).join('');
-		return btoa(binaryString);
+		);
 		>
 	}
 
@@ -251,10 +250,13 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 
 	[base64Decode, parseBase64] { :self |
 		<primitive:
-		const binaryString = atob(_self);
-		return Uint8Array.from(binaryString, function(m) {
-			return m.codePointAt(0)
-		});
+		return Uint8Array.fromBase64(
+			_self,
+			{
+				alphabet: "base64",
+				lastChunkHandling: "strict"
+			}
+		);
 		>
 	}
 

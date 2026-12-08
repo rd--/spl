@@ -7,7 +7,7 @@ Answer the `ByteArray` encoded in Base-64 notation at the string _s_.
 Decode an encode `ByteArray`:
 
 ```
->>> 'AQIDBAUGBwgJCgsMDQ4PEB'
+>>> 'AQIDBAUGBwgJCgsMDQ4PEA=='
 >>> .base64Decode
 ByteArray[1 .. 16]
 ```
@@ -40,9 +40,9 @@ Decode `ByteArray` and Ascii `String`:
 ```
 >>> let e = 'ezEsIDIsIDMsIDQsIDV9';
 >>> let d = e.base64Decode;
->>> (d.List, d.asciiString)
+>>> (d, d.asciiString)
 (
-	[
+	ByteArray[
 		123  49  44  32  50
 		 44  32  51  44  32
 		 52  44  32  53 125
@@ -54,16 +54,18 @@ Decode `ByteArray` and Ascii `String`:
 The inverse is `base64Encode`:
 
 ```
->>> let b = 1:9.ByteArray;
+>>> let b = ByteArray[1 .. 9];
 >>> let e = b.base64Encode;
 >>> (e, e.base64Decode)
 (
 	'AQIDBAUGBwgJ',
-	1:9.ByteArray
+	b
 )
 ```
 
-Out of range values raise an error:
+Out of range values,
+here the unciode character _α_,
+raise an error:
 
 ```
 >>> {
@@ -76,6 +78,8 @@ true
 
 See also: base64Encode, parseBase64
 
+Guides: Parsing Functions
+
 References:
 _Ietf_
 [1](https://www.rfc-editor.org/rfc/rfc4648),
@@ -83,5 +87,3 @@ _Mathematica_
 [1](https://reference.wolfram.com/language/ref/BaseDecode.html),
 _W_
 [1](https://en.wikipedia.org/wiki/Base64)
-
-Categories: Converting
