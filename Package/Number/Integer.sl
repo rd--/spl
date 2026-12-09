@@ -2,10 +2,6 @@
 
 Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] {
 
-	isDyadicRational { :unused |
-		true
-	}
-
 	[Float, F, integerToFloat] { :self |
 		<primitive:
 		return Number(_self);
@@ -320,6 +316,10 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 
 	isByte { :self |
 		self.isBetween(0L, 255L)
+	}
+
+	isDyadicRational { :unused |
+		true
 	}
 
 	[isEqual, =] { :self :operand |

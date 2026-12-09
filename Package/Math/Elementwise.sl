@@ -2,10 +2,6 @@
 
 +@Collection {
 
-	isPerfectSquare { :self |
-		self.collect(isPerfectSquare/1)
-	}
-
 	Boolean { :self |
 		self.collect(Boolean/1)
 	}
@@ -508,6 +504,10 @@
 
 	isOdd { :self |
 		self.collect(isOdd/1)
+	}
+
+	isPerfectSquare { :self |
+		self.collect(isPerfectSquare/1)
 	}
 
 	isPositive { :self |
