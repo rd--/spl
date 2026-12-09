@@ -120,14 +120,10 @@ Show that the expression _f_ below answers non-square numbers:
 >>> let f = { :n |
 >>> 	n + ((1 / 2) + n.sqrt).floor
 >>> };
->>> let isSquare = { :n |
->>> 	let r = n.integerSquareRoot;
->>> 	r.square = n
->>> };
 >>> (
 >>> 	1:22.collect(f/1),
 >>> 	1:1000.anySatisfy { :n |
->>> 		f(n).isSquare
+>>> 		f(n).isPerfectSquare
 >>> 	}
 >>> )
 (

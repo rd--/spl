@@ -2371,7 +2371,6 @@ Reference (a-z):
 - `isIntegerMatrix`
 - `isIntegerPartition`
 - `isIntegerRange`
-- `isIntegerSquare`
 - `isIntegerValuedNumber`
 - `isIntersecting`
 - `isInvolution`

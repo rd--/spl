@@ -4,7 +4,15 @@
 
 Answer `true` if the integer _n_ is a perfect square.
 
-A perfect square is an `Integer` that is the square of an integer.
+A perfect square is an `Integer` that is the square of an integer:
+
+```
+>>> 3L * 3L
+9L
+
+>>> 9L.isPerfectSquare
+true
+```
 
 The first few perfect squares,
 OEIS [A000290](https://oeis.org/A000290):
@@ -15,6 +23,25 @@ OEIS [A000290](https://oeis.org/A000290):
 	0 1 4 9 16 25 36 49 64 81
 	100 121 144 169 196
 ]
+```
+
+Threads over lists,
+the characteristic function of the square numbers,
+OEIS [A010052](https://oeis.org/A010052):
+
+```
+>>> 0:19.isPerfectSquare.boole
+[1 1 0 0 1 0 0 0 0 1 0 0 0 0 0 0 1 0 0 0]
+```
+
+`one` if _n_ is of the form _m(m+3)/2_,
+OEIS [A023531](https://oeis.org/A023531):
+
+```
+>>> 0:20.collect { :n |
+>>> 	(8 * n + 9).isSquare.boole
+>>> }
+[1 0 1 0 0 1 0 0 0 1 0 0 0 0 1 0 0 0 0 0 1]
 ```
 
 `max` of `min` of all summands of _n_,
@@ -58,7 +85,7 @@ The characteristic function of the square numbers,
 OEIS [A010052](https://oeis.org/A010052):
 
 ~~~spl svg=B oeis=A010052
-0:81.collect(isPerfectSquare/1)
+0:81.isPerfectSquare
 .boole
 .discretePlot
 ~~~
@@ -177,18 +204,30 @@ a.discretePlot
 
 ![](Help/Image/isPerfectSquare-G.svg)
 
+The turn sequence of the triangle spiral,
+OEIS [A023531](https://oeis.org/A023531):
+
+~~~spl svg=H oeis=A023531
+0:103.collect { :n |
+	(8 * n + 9).isPerfectSquare.boole * 120.degree
+}.anglePath.Line
+~~~
+
+![](Help/Image/isPerfectSquare-H.svg)
+
 * * *
 
-See also: isIntegerSquare, isPerfectCube, isSquare, sqrt, square
+See also: integerSquareRoot, isInteger, isPerfectCube, sqrt, square
 
 Guides: Integer Functions, Integer Sequence Functions
 
 References:
 _Mathematica_
-[1](https://mathworld.wolfram.com/PerfectSquare.html),
+[1](https://mathworld.wolfram.com/PerfectSquare.html)
+[2](https://mathworld.wolfram.com/SquareNumber.html),
 _OEIS_
 [1](https://oeis.org/A000290),
 _W_
 [1](https://en.wikipedia.org/wiki/Square_number)
-
-Categories: Testing, Math
+[2](https://en.wikipedia.org/wiki/Square_(algebra))
+[3](https://en.wikipedia.org/wiki/Square_root)

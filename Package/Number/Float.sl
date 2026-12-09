@@ -34,7 +34,7 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 		}
 	}
 
-	assertIsSmallInteger { :self :message |
+	[assertIsInteger, assertIsSmallInteger] { :self :message |
 		self.assert(message) {
 			self.isSmallInteger
 		}
@@ -582,14 +582,6 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 		<primitive:
 		return Number.isSafeInteger(_self);
 		>
-	}
-
-	isSquare { :n |
-		n.isSmallInteger.if {
-			Integer(n).isSquare
-		} {
-			false
-		}
 	}
 
 	[loadExponent, ldexp] { :self :operand |

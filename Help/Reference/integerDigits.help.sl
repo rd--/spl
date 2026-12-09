@@ -614,7 +614,7 @@ OEIS [A399489](https://oeis.org/A399489):
 ```
 >>> 1:100.prime.select { :n |
 >>> 	let t = n.integerDigits;
->>> 	(n - (t.sum - t.product)).isSquare
+>>> 	(n - (t.sum - t.product)).isPerfectSquare
 >>> }
 [17 29 47 89 97 179 349 383 419 449]
 ```

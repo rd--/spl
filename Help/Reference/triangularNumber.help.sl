@@ -11,7 +11,7 @@ Answer the _n_-th triangular number.
 >>> 276L.inverseTriangularNumber
 23
 
->>> (276L * 8L + 1L).isSquare
+>>> (276L * 8L + 1L).isPerfectSquare
 true
 ```
 

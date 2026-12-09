@@ -2,6 +2,10 @@
 
 Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] {
 
+	isDyadicRational { :unused |
+		true
+	}
+
 	[Float, F, integerToFloat] { :self |
 		<primitive:
 		return Number(_self);
@@ -402,11 +406,6 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 
 	isSmallIntegerValuedNumber { :self |
 		self.abs <= (2L ^ 53L - 1L)
-	}
-
-	isSquare { :n |
-		let m = n.integerSquareRoot;
-		(m * m) = n
 	}
 
 	isTerminatingDecimal { :unused |

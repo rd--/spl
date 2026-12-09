@@ -36,5 +36,3 @@ _Smalltalk_
 5.6.8.5
 
 Unicode: U+03B5 ε Greek Small Letter Epsilon
-
-Categories: Math, Constant

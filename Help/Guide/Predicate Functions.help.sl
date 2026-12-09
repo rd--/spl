@@ -26,7 +26,6 @@ Number Predicates:
 - `isExact`
 - `isFinite`
 - `isGaussianInteger`
-- `isIntegerSquare`
 - `isIntegerValuedNumber`
 - `isNegative`
 - `isNonNegativeInteger`

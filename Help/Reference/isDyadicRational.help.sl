@@ -14,7 +14,8 @@ true
 false
 ```
 
-At `Integer`:
+At `Integer`,
+always `true`:
 
 ```
 >>> 3L.isDyadicRational

@@ -45,14 +45,6 @@
 		}
 	}
 
-	assertIsInteger { :self :origin |
-		self.isIntegerValuedNumber.if {
-			self
-		} {
-			self.error('Not an integer', [origin])
-		}
-	}
-
 	assertIsNonNegativeInteger { :self :origin |
 		self.isNonNegativeInteger.if {
 			self
@@ -284,11 +276,6 @@
 		n.integerDigits(10L)
 	}
 
-	decimalPeriod { :self |
-		self.assertIsInteger('decimalPeriod');
-		0L
-	}
-
 	dedekindPsi { :n |
 		let m = n.divisorSum { :d |
 			d.moebiusMu ^ 2L / d
@@ -501,10 +488,10 @@
 		self.fold(1L, size)
 	}
 
-	gcd { :self :anInteger |
-		anInteger.isIntegerValuedNumber.if {
+	gcd { :self :operand |
+		operand.isInteger.if {
 			let a = self.abs;
-			let b = anInteger.abs;
+			let b = operand.abs;
 			{
 				b = 0L
 			}.whileFalse {
@@ -514,7 +501,7 @@
 			};
 			a
 		} {
-			anInteger.adaptToIntegerAndApply(self, gcd/2)
+			operand.adaptToIntegerAndApply(self, gcd/2)
 		}
 	}
 
@@ -770,10 +757,6 @@
 		n.divisors.sum < (2L * n)
 	}
 
-	isDyadicRational { :self |
-		self.isIntegerValuedNumber
-	}
-
 	isFundamentalDiscriminant { :n |
 		n != 1L & {
 			n % 4L = 1L | {
@@ -796,7 +779,7 @@
 			n * divisorSigma(0L, n)
 			/
 			divisorSigma(1L, n)
-		).isIntegerValuedNumber
+		).isInteger
 	}
 
 	isHighlyAbundantNumber { :n |
@@ -810,12 +793,6 @@
 		let n = 0L.divisorSigma(self);
 		1L.to(self - 1L).allSatisfy { :each |
 			n > 0L.divisorSigma(each)
-		}
-	}
-
-	isIntegerSquare { :self |
-		self.isIntegerValuedNumber & {
-			self.sqrt.isIntegerValuedNumber
 		}
 	}
 
@@ -885,7 +862,8 @@
 	}
 
 	isPerfectSquare { :self |
-		self.sqrt.isNearInteger(1.0E-14)
+		let n = n.integerSquareRoot;
+		self = (n * n)
 	}
 
 	isPositiveOddInteger { :self |
@@ -930,9 +908,7 @@
 	}
 
 	isPythagoreanTriple { :a :b :c |
-		[a, b, c].allSatisfy(isIntegerValuedNumber/1) & {
-			(a.square + b.square) = c.square
-		}
+		(a.square + b.square) = c.square
 	}
 
 	isPythagoreanTriple { :a :b |
@@ -1038,7 +1014,7 @@
 	}
 
 	isTriangularNumber { :self |
-		(self * 8L + 1L).isSquare
+		(self * 8L + 1L).isPerfectSquare
 	}
 
 	isUnhappyNumber { :self |

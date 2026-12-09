@@ -296,7 +296,6 @@
 - `isHighlyAbundantNumber`: A005101
 - `isHighlyCompositeNumber`: A002182 A002183
 - `isInteger`: A010057 A022003 A053589 A076934 A079978 A111701 A121262 A133388 A153151
-- `isIntegerSquare`: A000290
 - `isKaprekarNumber`: A006886
 - `isKeithNumber`: A007629 A048970 A162724 A188195
 - `isLesserCousinPrime`: A023200 A046132

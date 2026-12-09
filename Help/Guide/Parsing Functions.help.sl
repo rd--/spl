@@ -14,8 +14,12 @@ Parse Numbers:
 
 Parse Binary Data:
 
-- `parseBase16`, `base16Decode`
-- `parseBase64`, `base64Decode`
+- `base16Decode`
+- `base16Encode`
+- `base64Decode`
+- `base64Encode`
+- `parseBase16`
+- `parseBase64`
 
 Parse Logic:
 

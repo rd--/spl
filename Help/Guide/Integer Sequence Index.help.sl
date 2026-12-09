@@ -86,7 +86,7 @@
 - A000267: `integerSquareRoot`
 - A000272: `circumflexAccent`, `power`
 - A000285: `linearRecurrence`, `lucasNumber`
-- A000290: `connellSequence`, `isIntegerSquare`, `isPerfectSquare`, `isSquare`, `polygonalNumber`, `square`, `table`
+- A000290: `connellSequence`, `isPerfectSquare`, `isSquare`, `polygonalNumber`, `square`, `table`
 - A000292: `figurateNumber`, `pyramidalNumber`, `tetrahedralNumber`
 - A000295: `linearRecurrence`
 - A000301: `fibonacci`

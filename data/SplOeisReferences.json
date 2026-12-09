@@ -1557,7 +1557,6 @@
 		"A133388",
 		"A153151"
 	],
-	"isIntegerSquare": ["A000290"],
 	"isKaprekarNumber": ["A006886"],
 	"isKeithNumber": ["A007629", "A048970", "A162724", "A188195"],
 	"isLesserCousinPrime": ["A023200", "A046132"],
@@ -1701,7 +1700,6 @@
 	],
 	"isSorted": ["A037016"],
 	"isSphenicNumber": ["A007304", "A165936"],
-	"isSquare": ["A000290", "A023531"],
 	"isSquareFree": [
 		"A005117",
 		"A008966",
