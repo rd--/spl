@@ -2,7 +2,7 @@
 
 BounceBall : [Object] {
 
-	| x y xVel yVel |
+	| x y xVel yVel | <Integer>
 
 	bounce { :self |
 		let xLimit = 500;
@@ -38,7 +38,7 @@ BounceBall : [Object] {
 +SomRandom {
 
 	BounceBall { :self |
-		newBounceBall().initializeSlots(
+		uncheckedBounceBall(
 			self.next % 500,
 			self.next % 500,
 			(self.next % 300) - 150,

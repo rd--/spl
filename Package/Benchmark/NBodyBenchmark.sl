@@ -1,11 +1,11 @@
-/* Requires: Benchmark */
+/* Requires: Benchmark Float Void */
 
 Body : [Object] {
 
-	| x y z vx vy vz mass |
+	| x y z vx vy vz mass | <Float>
 
 	offsetMomentumXyz { :self :px :py :pz |
-		let solarMass = 4.pi.pi;
+		let solarMass = 4.0.pi.pi;
 		self.vx := 0.0 - (px / solarMass);
 		self.vy := 0.0 - (py / solarMass);
 		self.vz := 0.0 - (pz / solarMass)
@@ -17,8 +17,8 @@ Body : [Object] {
 
 	Body { :x :y :z :vx :vy :vz :mass |
 		let daysPerYear = 365.24;
-		let solarMass = 4.pi.pi;
-		newBody().initializeSlots(
+		let solarMass = 4.0.pi.pi;
+		uncheckedBody(
 			x, y, z,
 			vx * daysPerYear, vy * daysPerYear, vz * daysPerYear,
 			mass * solarMass
@@ -66,7 +66,7 @@ Body : [Object] {
 	}
 
 	Sun {
-		Body(0, 0, 0, 0, 0, 0, 1)
+		Body(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0)
 	}
 
 	Uranus {
@@ -88,9 +88,9 @@ NBodySystem : [Object] {
 	| bodies |
 
 	advance { :self :dt |
-		1.toDo(self.bodies.size) { :i |
+		1L.toDo(self.bodies.size) { :i |
 			let iBody = self.bodies[i];
-			(i + 1).toDo(self.bodies.size) { :j |
+			(i + 1L).toDo(self.bodies.size) { :j |
 				let jBody = self.bodies[j];
 				let dx = iBody.x - jBody.x;
 				let dy = iBody.y - jBody.y;
@@ -115,9 +115,10 @@ NBodySystem : [Object] {
 
 	energy { :self |
 		let e = 0.0;
-		1.toDo(self.bodies.size) { :i |
+		1L.toDo(self.bodies.size) { :i |
 			let iBody = self.bodies[i];
-			e := e + (0.5 *
+			e := e + (
+				0.5 *
 				iBody.mass *
 				(
 					(iBody.vx * iBody.vx) +
@@ -125,7 +126,7 @@ NBodySystem : [Object] {
 					(iBody.vz * iBody.vz)
 				)
 			);
-			(i + 1).toDo(self.bodies.size) { :j |
+			(i + 1L).toDo(self.bodies.size) { :j |
 				let jBody = self.bodies[j];
 				let dx = iBody.x - jBody.x;
 				let dy = iBody.y - jBody.y;
@@ -145,8 +146,8 @@ NBodySystem : [Object] {
 		Benchmark(
 			'NBody',
 			Map[
-				1 -0.16907495402506745;
-				250000 -0.1690859889909308
+				1L -0.16907495402506745;
+				250000L -0.1690859889909308
 			]
 		) { :iterations |
 			let system = NBodySystem();
@@ -158,9 +159,9 @@ NBodySystem : [Object] {
 	}
 
 	NBodySystem {
-		let px = 0;
-		let py = 0;
-		let pz = 0;
+		let px = 0.0;
+		let py = 0.0;
+		let pz = 0.0;
 		let bodies = [Sun(), Jupiter(), Saturn(), Uranus(), Neptune()];
 		bodies.do { :b |
 			px := px + (b.vx * b.mass);

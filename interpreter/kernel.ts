@@ -242,7 +242,7 @@ export function evaluatePackage(pkg: Package): unknown {
 			// Never use direct eval!
 			return eval?.(`"use strict"; ${pkg.text}`);
 		} catch (err) {
-			throw new Error(`Error loading package: ${pkg} ${err}`);
+			throw new Error(`Error loading package: ${pkg.name} ${err}`);
 		}
 	}
 	return evaluate.evaluateFor(pkg.name, pkg.text);

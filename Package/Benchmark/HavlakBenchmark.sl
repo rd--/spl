@@ -48,7 +48,7 @@ BasicBlock : [Object] {
 
 }
 
-+Float {
++Integer {
 
 	BasicBlock { :self |
 		newBasicBlock().initialize!(self)

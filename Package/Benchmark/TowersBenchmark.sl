@@ -1,13 +1,13 @@
 TowersDisk : [Object] {
 
-	| size next |
+	| size next | <Integer>
 
 }
 
-+Float {
++Integer {
 
 	TowersDisk { :self |
-		newTowersDisk().initializeSlots(self, nil)
+		uncheckedTowersDisk(self, nil)
 	}
 
 }

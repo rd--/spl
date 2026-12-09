@@ -21,9 +21,9 @@ ListElement : [Object] {
 
 	length { :self |
 		self.next.isNil.if {
-			1
+			1L
 		} {
-			1 + self.next.length
+			1L + self.next.length
 		}
 	}
 
@@ -41,18 +41,18 @@ ListElement : [Object] {
 
 }
 
-+Float {
++Integer {
 
 	ListElement { :self |
 		newListElement().initializeSlots(self, nil)
 	}
 
 	makeList { :self |
-		(self = 0).if {
+		(self = 0L).if {
 			nil
 		} {
 			let e = ListElement(self);
-			e.next := makeList(self - 1);
+			e.next := makeList(self - 1L);
 			e
 		}
 	}
@@ -63,9 +63,9 @@ ListElement : [Object] {
 
 	listBenchmark {
 		talkWith(
-			makeList(15),
-			makeList(10),
-			makeList(6)
+			makeList(15L),
+			makeList(10L),
+			makeList(6L)
 		)
 	}
 

@@ -1,8 +1,10 @@
 /* Meta: BenchmarkLibrary */
 
 [
+	'SomRandom'
+
 	'Benchmark'
-	'BounceBenchmark'
+	'BounceBenchmark' /* SomRandom */
 	'HavlakBenchmark'
 	'JsonBenchmark'
 	'ListBenchmark'
@@ -11,7 +13,6 @@
 	'PermuteBenchmark'
 	'QueensBenchmark'
 	'SieveBenchmark'
-	'SomRandom'
 	'SqueakBenchmark'
 	'StorageBenchmark'
 	'TowersBenchmark'
