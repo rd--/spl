@@ -894,6 +894,10 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		p
 	}
 
+	partition { :self :n |
+		self.partition(n, n)
+	}
+
 	prefixes { :self |
 		self.List.prefixes.collect(String/1)
 	}

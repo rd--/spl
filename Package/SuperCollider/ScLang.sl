@@ -1,13 +1,5 @@
 +@Collection {
 
-	atExtending { :self :index |
-		self.error('atExtending: not a sequence')
-	}
-
-	extendTo { :self :size |
-		self.error('extendTo: not a sequence')
-	}
-
 	powersetBitwise { :self |
 		let k = 1L.bitShift(self.size) - 1L;
 		0L.toCollect(k) { :each |
@@ -17,10 +9,6 @@
 				each.bitAt(index) = 1L
 			}
 		}
-	}
-
-	sizeForExtending { :self |
-		self.error('sizeForExtending: not a sequence')
 	}
 
 }
@@ -256,24 +244,12 @@
 
 +@Object {
 
-	atExtending { :self :index |
-		self
-	}
-
-	extendTo { :self :size |
-		List(size, self)
-	}
-
 	obtain { :self :index :default |
 		(index = 1L).if {
 			self
 		} {
 			default
 		}
-	}
-
-	sizeForExtending { :self |
-		1L
 	}
 
 }
@@ -324,10 +300,6 @@
 		)
 	}
 
-	atExtending { :self :index |
-		self.atWrap(index)
-	}
-
 	clump { :self :groupSize |
 		let answer = [];
 		let segment = [];
@@ -352,21 +324,12 @@
 		([0L] ++ self).differences
 	}
 
-	extendTo { :self :size |
-		1L.toAsCollect(size, self) { :index |
-			self.atWrap(index)
-		}
-	}
-
 	extendToBeOfEqualSize { :self |
-		let size = self.collect(sizeForExtending/1).max;
-		self.collect { :each |
-			each.extendTo(size)
+		let listOfLists = self.collect(nest/1);
+		let size = listOfLists.collect(size/1).max;
+		listOfLists.collect { :each |
+			each.extendWrap(size)
 		}
-	}
-
-	flop { :self |
-		self.multiChannelExpand
 	}
 
 	indexOfInBetween { :self :aNumber |
@@ -446,11 +409,16 @@
 		)
 	}
 
-	multiChannelExpand { :self |
-		let k = self.collect(sizeForExtending/1).max;
-		1L.toCollect(k) { :index |
-			self.collect { :each |
-				each.atExtending(index)
+	multipleChannelExpand { :self |
+		self.isEmpty.if {
+			[[]]
+		} {
+			let listOfLists = self.collect(nest/1);
+			let k = listOfLists.collect(size/1).max;
+			1L.toCollect(k) { :index |
+				listOfLists.collect { :each |
+					each.atWrap(index)
+				}
 			}
 		}
 	}
@@ -577,10 +545,6 @@
 		}
 	}
 
-	sizeForExtending { :self |
-		self.size
-	}
-
 	slide { :self :windowSize :stepSize |
 		self.partition(windowSize, stepSize).catenate
 	}
@@ -632,14 +596,6 @@
 		answer
 	}
 
-	wrapExtend { :self :size |
-		let answer = [];
-		1.toDo(size) { :index |
-			answer.add!(self.atWrap(index))
-		};
-		answer
-	}
-
 }
 
 +Record {
@@ -648,11 +604,11 @@
 		self.collect(kr/1)
 	}
 
-	multiChannelExpand { :self |
+	multipleChannelExpand { :self |
 		let keys = self.keys;
-		let values = self.values;
-		let size = values.collect(sizeForExtending/1).max;
-		let places = values.multiChannelExpand.collect { :each |
+		let listOfLists = self.values.collect(nest/1);
+		let size = listOfLists.collect(size/1).max;
+		let places = listOfLists.multipleChannelExpand.collect { :each |
 			each.withIndexCollect { :item :index |
 				keys[index] -> item
 			}

@@ -1437,7 +1437,8 @@ Reference/exradii.help.sl
 Reference/extangentsTriangle.help.sl
 Reference/extendedEuclideanAlgorithm.help.sl
 Reference/extendedGcd.help.sl
-Reference/extendToSize.help.sl
+Reference/extend.help.sl
+Reference/extendWrap.help.sl
 Reference/exteriorAngles.help.sl
 Reference/extouchTriangle.help.sl
 Reference/extractDocumentationTests.help.sl
@@ -2864,6 +2865,7 @@ Reference/muLawEncode.help.sl
 Reference/multichoose.help.sl
 Reference/multinomial.help.sl
 Reference/MultinormalDistribution.help.sl
+Reference/multipleChannelExpand.help.sl
 Reference/multipleRootGraph.help.sl
 Reference/multiplicativeDigitalRoot.help.sl
 Reference/multiplicativeOrder.help.sl

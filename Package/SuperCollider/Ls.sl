@@ -378,7 +378,7 @@
 				nil
 			} {
 				let dur = nextEvent['dur'];
-				let events = nextEvent.multiChannelExpand;
+				let events = nextEvent.multipleChannelExpand;
 				let packets = events.collectCatenate { :each |
 					each.asPatternEventMessages(currentTime + timeDifference)
 				};

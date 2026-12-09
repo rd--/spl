@@ -19,7 +19,7 @@
 	newOfSize { :self :aNumber |
 		let answer = self.new(aNumber);
 		(answer.size != aNumber).ifTrue {
-			answer.extendToSize!(aNumber)
+			answer.extend!(aNumber, nil)
 		};
 		answer
 	}

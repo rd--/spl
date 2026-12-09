@@ -779,7 +779,7 @@
 			n * divisorSigma(0L, n)
 			/
 			divisorSigma(1L, n)
-		).isInteger
+		).isIntegerValuedNumber
 	}
 
 	isHighlyAbundantNumber { :n |
@@ -862,7 +862,7 @@
 	}
 
 	isPerfectSquare { :self |
-		let n = n.integerSquareRoot;
+		let n = self.integerSquareRoot;
 		self = (n * n)
 	}
 
@@ -1086,11 +1086,11 @@
 		}
 	}
 
-	lcm { :self :anInteger |
-		anInteger.isIntegerValuedNumber.if {
-			self.uncheckedLcm(anInteger)
+	lcm { :self :operand |
+		operand.isInteger.if {
+			self.uncheckedLcm(operand)
 		} {
-			anInteger.adaptToIntegerAndApply(self, lcm/2)
+			operand.adaptToIntegerAndApply(self, lcm/2)
 		}
 	}
 
@@ -1205,14 +1205,10 @@
 				x.numberDigit(m, b)
 			}
 		} {
-			x.isIntegerValuedNumber.if {
-				n.timesRepeat {
-					x := x // b
-				};
-				x % b
-			} {
-				x.error('numberDigit: not integer')
-			}
+			n.timesRepeat {
+				x := x // b
+			};
+			x % b
 		}
 	}
 

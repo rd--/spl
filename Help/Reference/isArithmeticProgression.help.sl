@@ -17,6 +17,16 @@ true
 false
 ```
 
+At empty and one element lists:
+
+```
+>>> [].isArithmeticProgression(1, ==)
+true
+
+>>> [1].isArithmeticProgression(1, ==)
+true
+```
+
 At `Range`:
 
 ```
@@ -74,4 +84,6 @@ See also: Range, arithmeticProgression, deriveRange, isGeometricProgression
 
 Guides: List Functions, Range Functions
 
-Categories: Testing
+References:
+_SuperCollider_
+[1](https://doc.sccode.org/Classes/SequenceableCollection.html#-isSeries)

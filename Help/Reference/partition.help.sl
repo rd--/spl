@@ -117,6 +117,9 @@ At `String`:
 >>> 'differ'.partition(2, 2)
 ['di' 'ff' 'er']
 
+>>> 'differ'.partition(2)
+['di' 'ff' 'er']
+
 >>> 'differ'.partition(3, 1)
 ['dif' 'iff' 'ffe' 'fer']
 
@@ -162,6 +165,25 @@ OEIS [A049456](https://oeis.org/A049456):
 	1 4 3 5 2 5 3 4 1;
 	1 5 4 7 3 8 5 7 2 7 5 8 3 7 4 5 1
 ]
+```
+
+When the answer is catenated, equal to _slide_ in SuperCollider:
+
+```
+>>> [1 2 3 4 5 6]
+>>> .partition(3, 1)
+>>> .catenate
+[1 2 3 2 3 4 3 4 5 4 5 6]
+
+>>> [1 2 3 4 5 6]
+>>> .partition(3, 2)
+>>> .catenate
+[1 2 3 3 4 5]
+
+>>> [1 2 3 4 5 6]
+>>> .partition(4, 1)
+>>> .catenate
+[1 2 3 4 2 3 4 5 3 4 5 6]
 ```
 
 Least string of digits that,
@@ -222,6 +244,8 @@ Guided: List Functions, String Functions
 
 References:
 _Haskell_
-[1](https://hackage.haskell.org/package/split/docs/Data-List-Split.html#v:divvy)
+[1](https://hackage.haskell.org/package/split/docs/Data-List-Split.html#v:divvy),
 _Mathematica_
-[1](https://reference.wolfram.com/language/ref/Partition.html)
+[1](https://reference.wolfram.com/language/ref/Partition.html),
+_SuperCollider_
+[1](https://doc.sccode.org/Classes/Array.html#-slide)

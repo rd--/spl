@@ -39,7 +39,7 @@ OEIS [A023531](https://oeis.org/A023531):
 
 ```
 >>> 0:20.collect { :n |
->>> 	(8 * n + 9).isSquare.boole
+>>> 	(8 * n + 9).isPerfectSquare.boole
 >>> }
 [1 0 1 0 0 1 0 0 0 1 0 0 0 0 1 0 0 0 0 0 1]
 ```

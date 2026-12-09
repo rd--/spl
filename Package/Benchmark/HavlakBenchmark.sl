@@ -74,7 +74,7 @@ ControlFlowGraph : [Object] {
 			node := self.basicBlockMap[name]
 		} {
 			node := BasicBlock(name);
-			self.basicBlockMap.extendToSize!(name); /* grow array */
+			self.basicBlockMap.extend!(name, nil); /* grow array */
 			self.basicBlockMap[name] := node
 		};
 		(self.numNodes == 1).ifTrue {

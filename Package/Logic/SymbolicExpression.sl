@@ -400,7 +400,7 @@ SymbolicExpression : [Object, Store, Number, SymbolicObject, SymbolicBoolean, Sy
 
 	symbolicPrimitive { :self :operands |
 		operands.anySatisfy(isList/1).if {
-			operands.multiChannelExpand.collect { :each |
+			operands.multipleChannelExpand.collect { :each |
 				SymbolicExpression(self, each)
 			}
 		} {

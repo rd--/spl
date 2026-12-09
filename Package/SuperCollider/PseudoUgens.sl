@@ -266,7 +266,10 @@
 			Note that deleting .sqrt can dramatically alter feedback paths. */
 			level := level * n.reciprocal.sqrt
 		};
-		panAz(numChannels, inList, pos, level, width, orientation).flop.collect(sum/1)
+		panAz(
+			numChannels, inList, pos, level, width, orientation
+		).multipleChannelExpand
+		.collect(sum/1)
 	}
 
 	tBufChoose { :tr :buf |

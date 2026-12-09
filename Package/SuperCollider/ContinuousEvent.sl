@@ -73,7 +73,7 @@ ContinuousEvent : [Object] {
 	}
 
 	voicer { :self :aFunction/1 |
-		self.multiChannelExpand.collect { :x |
+		self.multipleChannelExpand.collect { :x |
 			aFunction(ContinuousEvent(x))
 		}
 	}

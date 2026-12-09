@@ -1701,7 +1701,7 @@ Reference (a-z):
 - `extangentsTriangle`
 - `extendedEuclideanAlgorithm`
 - `extendedGcd`
-- `extendToSize`
+- `extend`
 - `exteriorAngles`
 - `extouchTriangle`
 - `extract`

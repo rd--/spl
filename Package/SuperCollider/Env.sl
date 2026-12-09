@@ -4,12 +4,12 @@ Env! : [Object] {
 		let first0Then1 = latch(dc(1), impulse(0, 0));
 		self.releaseNode.isNil.if {
 			self.levels := [0] ++ self.levels ++ [0];
-			self.curves := [curve] ++ self.curves.List.wrapExtend(self.times.size) ++ ['lin'];
+			self.curves := [curve] ++ self.curves.List.extendWrap(self.times.size) ++ ['lin'];
 			self.times  := [first0Then1 * timeFromLastToFirst] ++ self.times ++ [Infinity];
 			self.releaseNode := self.levels.size - 2
 		} {
 			self.levels := [0] ++ self.levels;
-			self.curves := [curve] ++ self.curves.List.wrapExtend(self.times.size);
+			self.curves := [curve] ++ self.curves.List.extendWrap(self.times.size);
 			self.times  := [first0Then1 * timeFromLastToFirst] ++ self.times;
 			self.releaseNode := self.releaseNode + 1
 		};

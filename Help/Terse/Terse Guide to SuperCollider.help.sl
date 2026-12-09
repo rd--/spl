@@ -1,13 +1,5 @@
 # Terse Guide to SuperCollider
 
-## Dictionary -- extensions
-```
-(x: 1, y: 2, z: 3).multiChannelExpand = [(x: 1, y: 2, z: 3)]
-(x: 1, y: [2 3]).multiChannelExpand = [(x: 1, y: 2), (x: 1, y: 3)]
-(x: 1, y: [2 3], z: [4 5 6]).multiChannelExpand = [(x: 1, y: 2, z: 4), (x: 1, y: 3, z: 5), (x: 1, y: 2, z: 6)]
-(w: [1 2], x: [3 4 5], y: 6).multiChannelExpand = [(w: 1, x: 3, y: 6), (w: 2, x: 4, y: 6), (w: 1, x: 5, y: 6)]
-```
-
 ## Number -- extensions
 ```
 [0 2 4 5 7 9 11].degreeToKey(0:14, 12) = [0, 2, 4, 5, 7, 9, 11, 12, 14, 16, 17, 19, 21, 23, 24]
@@ -41,13 +33,8 @@ system.coin(1/3).isBoolean /* probability may be a fraction */
 1.to(9).collect(square/1) / 2 = [0.5, 2, 4.5, 8, 12.5, 18,24.5, 32, 40.5]
 2 * 1.to(9).collect(square/1) / 2 = [1, 4, 9, 16, 25,36, 49, 64, 81]
 2 * 1.to(9).collect(square/1) / 2 * 9 / 9 = [1, 4, 9, 16, 25,36, 49, 64, 81]
-[1, 2].extendTo(5) = [1, 2, 1, 2, 1]
 [[1, 2], [3, 4, 5]].extendToBeOfEqualSize = [[1, 2, 1], [3, 4, 5]]
 [[1, 2], [3, 4, 5], 6].extendToBeOfEqualSize = [[1, 2, 1], [3, 4, 5], [6, 6, 6]]
-[[1, 2], [3, 4, 5]].flop = [[1, 3], [2, 4], [1, 5]]
-[0, [1, 2], [3, 4, 5]].flop = [[0, 1, 3], [0, 2, 4], [0, 1, 5]]
-[1 2; 3 4 5].flop = [1 3; 2 4; 1 5]
-[1 2; 3 4 5; 6].flop = [1 3 6; 2 4 6; 1 5 6]
 [[1, 2], [3, 4]].tuples = [[1, 3], [1, 4], [2, 3], [2, 4]]
 [[1, 2], [3, 4], [4, 5], [6, 7, 8, 9]].tuples.size = 32
 [10 20 30 40 50].withCollectCrossed([1 2 3], +) = [11 12 13 21 22 23 31 32 33 41 42 43 51 52 53]
@@ -55,10 +42,6 @@ let x = [4 4.5]; let y = [2 3 5 6]; let z = [x, y]; z.withCollectTable(z, *) = [
 let x = [4 4.5]; let y = [2 3 5 6]; [x * [x, y], y * [x, y]] = [[[16, 18], [9, 13.5, 22.5, 27]], [[8, 9], [6, 9, 15, 18], [20, 22.5], [12, 18, 30, 36]]]
 [10, 20, 30, 40, 50].crossedMultiply([1, 2, 3]) = [10, 20, 30, 20, 40, 60, 30, 60, 90, 40, 80, 120, 50, 100, 150]
 [10, 20, 30, 40, 50].crossedMultiply([1, 2, 3]) = [10, 20, 30, 40, 50].withCollectCrossed([1, 2, 3], *)
-1.atExtending(-1) = 1 /* atWrap but answering self for scalar values */
-[1].atExtending(-1) = 1 /* atWrap but answering self for scalar values */
-1.sizeForExtending = 1 /* size but answering one for scalar values */
-[1].sizeForExtending = 1 /* size but answering one for scalar values */
 [1 .. 9].atBlend(4.5) = 4.5 /* linear interpolating indexing */
 [1 .. 9].atAllBlend([3, 4.5, 5]) = [3, 4.5, 5] /* linear interpolating indexing */
 [1 .. 3].atAllBlend([1, 1.5 .. 3]) = [1, 1.5 .. 3]

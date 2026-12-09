@@ -116,8 +116,8 @@ let l = []; [1 .. 9].adjacentPairsDo { :a :b | l.add!(a -> b) }; l.size = 8
 [1 .. 4].similarity([1 3 2 4]) = 0.5 /* similarity based on Levenshtein distance */
 [1 .. 9].normalizeSum.sum = 1 /* self / self.sum */
 [1 .. 9].normalizeRange([10 90]) = [10, 20 .. 90] /* normalise between minima and maxima */
-[1 .. 5].wrapExtend(9) = ([1 .. 5] ++ [1 .. 4]) /* extend list cyclically */
-[1 .. 5].wrapExtend(3) = [1 .. 3] /* truncate is required */
+[1 .. 5].extendWrap(9) = ([1 .. 5] ++ [1 .. 4]) /* extend list cyclically */
+[1 .. 5].extendWrap(3) = [1 .. 3] /* truncate is required */
 [1 .. 9].clump(3) = [[1 .. 3], [4 .. 6], [7 .. 9]] /* chunks of n places */
 [1 .. 7].clump(3) = [[1 .. 3], [4 .. 6], [7]] /* chunks of n places, last segment may have less places */
 List'string'.clump(2).String = ['st' 'ri' 'ng']

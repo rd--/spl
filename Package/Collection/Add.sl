@@ -54,9 +54,9 @@
 		answer
 	}
 
-	extendToSize! { :self :aNumber |
+	extend! { :self :aNumber :anObject |
 		(aNumber - self.size).timesRepeat {
-			self.add!(nil)
+			self.add!(anObject)
 		};
 		self
 	}

@@ -9,18 +9,24 @@ Any triggers which arrive in the time between an input trigger and its delayed o
 - trigger: input trigger signal.
 - delayTime: delay time in seconds.
 
-impulse runs faster than flip flop:
+`impulse` runs faster than flip flop:
 
 ~~~spl syn=A
 let z = impulse(2, 0);
-[z, toggleFf(tDelay(z, 0.5)) * sinOsc(440, 0)] * 0.1
+[
+	z,
+	toggleFf(tDelay(z, 0.5)) * sinOsc(440, 0)
+] * 0.1
 ~~~
 
-dust runs faster than flip flop:
+`dust` runs faster than flip flop:
 
 ~~~spl syn=B
 let z = dust(5);
-[z, toggleFf(tDelay(z, 0.5)) * sinOsc(440, 0)] * 0.1
+[
+	z,
+	toggleFf(tDelay(z, 0.5)) * sinOsc(440, 0)
+] * 0.1
 ~~~
 
 * * *

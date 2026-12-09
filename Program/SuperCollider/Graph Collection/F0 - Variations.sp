@@ -52,7 +52,7 @@ rhpf(
 )
 
 /* https://sccode.org/1-4S6 ; f0 ; 't' */
-let p = saw([3, 4]) * (saw(1) * 32 + 128) + duty(1, 0, (dseq(1, [0, 8, 1, 5]) * [1, 4, 8]).flop);
+let p = saw([3, 4]) * (saw(1) * 32 + 128) + duty(1, 0, (dseq(1, [0, 8, 1, 5]) * [1, 4, 8]).multipleChannelExpand);
 let o = sinOsc(saw(3) * 64 + 99, p) / 9;
 combN(o, 1 / 4, 1 / 2.125, sinOsc(0.005, 1.5.pi).linLin(-1, 1, 0, 6)).transpose.sum
 

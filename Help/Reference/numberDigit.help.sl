@@ -1,6 +1,6 @@
 # numberDigit
 
-- _numberDigit(x, n, b)_
+- _numberDigit(x, n, b=10)_
 
 Answer the digit corresponding to _b^n_ in the real-valued number _x_.
 

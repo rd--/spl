@@ -552,6 +552,28 @@
 		t
 	}
 
+	extendFold { :self :size |
+		extendUsing(self, size, atFold/2)
+	}
+
+	extendPin { :self :size |
+		extendUsing(self, size, atPin/2)
+	}
+
+	extendUsing { :self :size :aFunction/2 |
+		let answer = [];
+		1L.toDo(size) { :index |
+			answer.add!(
+				aFunction(self, index)
+			)
+		};
+		answer
+	}
+
+	extendWrap { :self :size |
+		extendUsing(self, size, atWrap/2)
+	}
+
 	iota { :shape :start :step |
 		let count = shape.product;
 		let end = start + (count - 1L * step);
@@ -575,7 +597,7 @@
 		} {
 			self
 			.flatten
-			.wrapExtend(shape.product)
+			.extendWrap(shape.product)
 			.reshapeList(shape)
 		}
 	}

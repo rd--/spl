@@ -30,7 +30,7 @@ There are 1200 cents in an octave.
 3/2
 
 >>> 300.0.centsToRatio
-1.189
+1.1892
 ```
 
 The ratio of one cent:

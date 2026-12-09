@@ -69,6 +69,9 @@ recycle elements are required:
 ```
 >>> 4.iota ! [12]
 [1 2 3 4 1 2 3 4 1 2 3 4]
+
+>>> 4.iota.extendWrap(12)
+[1 2 3 4 1 2 3 4 1 2 3 4]
 ```
 
 `reshape` can decrease the rank or bound of a list.

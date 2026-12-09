@@ -6,7 +6,7 @@ Answer the `ByteArray` encoded in Base-64 at the string _s_.
 Alias for `base64Decode`.
 
 ```
->>> 'AQIDBAUGBwgJCgsMDQ4PEB'
+>>> 'AQIDBAUGBwgJCgsMDQ4PEA=='
 >>> .parseBase64
 ByteArray[1 .. 16]
 ```

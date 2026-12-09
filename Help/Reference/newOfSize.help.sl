@@ -42,6 +42,6 @@ cannot have duplicate elements.
 
 * * *
 
-See also: New, extendToSize!, new, newFrom, species
+See also: New, extend!, new, newFrom, species
 
 Guides: Collection Functions, Dictionary Functions, List Functions, Reflection Functions
