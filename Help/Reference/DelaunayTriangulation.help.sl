@@ -9,21 +9,21 @@ Calculate the `vertexCount`, `faceCount` and `edgeCount` of the `DelaunayTriangu
 
 ```
 >>> let d = DelaunayTriangulation(
->>> 	6.circlePoints([0 0], 1)
+>>> 	6.circlePoints([0.0 0.0], 1.0)
 >>> );
 >>> (
 >>> 	d.vertexCount,
 >>> 	d.faceCount,
 >>> 	d.edgeCount
 >>> )
-(6, 4, 9)
+(6L, 4L, 9L)
 ```
 
 Draw the `polygonMesh` of the Delaunay triangulation of a hexagon:
 
 ~~~spl svg=A
 DelaunayTriangulation(
-	6.circlePoints([0 0], 1)
+	6.circlePoints([0.0 0.0], 1.0)
 ).polygonMesh
 ~~~
 

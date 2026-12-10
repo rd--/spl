@@ -12,7 +12,7 @@ and then immediately cancel it:
 
 ```
 >>> let f = { 'x'.printLine };
->>> let c = f/0.scheduleAfter(5);
+>>> let c = f/0.scheduleAfter(5.0);
 >>> c.cancel
 nil
 ```

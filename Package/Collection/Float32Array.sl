@@ -52,11 +52,12 @@ Float32Array! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put,
 
 	put! { :self :index :anObject |
 		<primitive:
-		const zeroIndex = sl.arrayCheckIndex(_self, _index);
-		const aFloat = sl.toFloat(_anObject);
-		if(zeroIndex != -1.0) {
-			_self[zeroIndex] = aFloat;
-			return _anObject;
+		if (sl.isJsFloat(_anObject)) {
+			const zeroIndex = sl.arrayCheckIndex(_self, _index);
+			if(zeroIndex != -1.0) {
+				_self[zeroIndex] = _anObject;
+				return _anObject;
+			}
 		}
 		>
 		self.errorInvalidIndex('put!: invalid index or value not a float', [index, anObject])
@@ -89,9 +90,9 @@ Float32Array! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put,
 	[Float32Array, constantFloat64Array] { :n :x |
 		<primitive:
 		return new Float32Array(
-			sl.toFloat(_n)
+			sl.jsIntegerToFloat(_n)
 		).fill(
-			sl.toFloat(_x)
+			sl.jsAssertIsFloat(_x)
 		);
 		>
 	}
@@ -108,8 +109,8 @@ Float32Array! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put,
 		<primitive:
 		return new Float32Array(
 			_self,
-			sl.toFloat(_byteOffset),
-			sl.toFloat(_size)
+			sl.jsIntegerToFloat(_byteOffset),
+			sl.jsIntegerToFloat(_size)
 		);
 		>
 	}

@@ -14,7 +14,7 @@ SoundFile! : [Object, Equal] {
 
 	channelData { :self :index |
 		<primitive:
-		const zeroIndex = sl.toFloat(_index) - 1;
+		const zeroIndex = sl.jsIntegerToFloat(_index) - 1;
 		return _self.channelData(zeroIndex);
 		>
 	}

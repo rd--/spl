@@ -18,15 +18,17 @@
 
 	size { :self |
 		<primitive:
-		return sl.toInteger(_self.size);
+		return sl.jsFloatToInteger(
+			_self.size
+		);
 		>
 	}
 
 	slice { :self :start :end :contentType |
 		<primitive:
 		return _self.slice(
-			sl.toFloat(_start),
-			sl.toFloat(_end),
+			sl.jsIntegerToFloat(_start),
+			sl.jsIntegerToFloat(_end),
 			_contentType
 		);
 		>

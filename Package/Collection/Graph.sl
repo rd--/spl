@@ -104,7 +104,9 @@
 		d[s] := 0;
 		p[s] := nil;
 		q.pushWithPriority!(s, 0);
-		{ q.isEmpty }.whileFalse {
+		{
+			q.isEmpty
+		}.whileFalse {
 			let u = q.pop!;
 			(u = t).if {
 				q.removeAll!

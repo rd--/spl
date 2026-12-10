@@ -33,7 +33,9 @@
 
 	exit { :unused :exitCode |
 		<primitive:
-		host.exit(sl.toFloat(_exitCode));
+		host.exit(
+			sl.jsIntegerToFloat(_exitCode)
+		);
 		>
 	}
 

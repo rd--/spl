@@ -103,7 +103,9 @@ URLSearchParams! : [Object, Do, UrlQueryParameters] {
 
 	size { :self :name |
 		<primitive:
-		return sl.toInteger(_self.size);
+		return sl.jsFloatToInteger(
+			_self.size
+		);
 		>
 	}
 

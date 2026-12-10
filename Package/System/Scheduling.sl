@@ -2,15 +2,25 @@
 
 	scheduleAfter { :self/0 :delay |
 		<primitive:
-		const floatDelay = sl.toFloat(_delay);
-		return setTimeout(_self_0, floatDelay * 1000);
+		return setTimeout(
+			_self_0,
+			sl.jsIntegerOrFloatToFloat(
+				_delay
+			) * 1000.0
+		);
 		>
 	}
 
 	scheduleAfterWith { :self/1 :delay :anObject |
 		<primitive:
-		const floatDelay = sl.toFloat(_delay);
-		return setTimeout(_self_1, floatDelay * 1000, _anObject);
+		sl.assertIsNumber(_delay);
+		return setTimeout(
+			_self_1,
+			sl.jsIntegerOrFloatToFloat(
+				_delay
+			) * 1000.0,
+			_anObject
+		);
 		>
 	}
 
@@ -21,13 +31,20 @@
 
 	scheduleAtWith { :self :time :anObject |
 		let t0 = system.absoluteTime;
-		self.scheduleAfterWith(time - t0, anObject)
+		self.scheduleAfterWith(
+			time - t0,
+			anObject
+		)
 	}
 
 	scheduleEvery { :self/0 :delay |
 		<primitive:
-		const floatDelay = sl.toFloat(_delay);
-		return setInterval(_self_0, floatDelay * 1000);
+		return setInterval(
+			_self_0,
+			sl.jsIntegerOrFloatToFloat(
+				_delay
+			) * 1000.0
+		);
 		>
 	}
 

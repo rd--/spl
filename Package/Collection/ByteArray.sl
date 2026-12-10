@@ -147,12 +147,15 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 
 	put! { :self :index :anObject |
 		<primitive:
-		const zeroIndex = sl.arrayCheckIndex(_self, _index);
-		const aFloat = sl.toFloat(_anObject);
-		if(zeroIndex != -1.0 && sl.isByte(aFloat)) {
-			_self[zeroIndex] = aFloat;
-			return _anObject;
-		}>
+		if (sl.isJsInteger(_anObject)) {
+			const zeroIndex = sl.arrayCheckIndex(_self, _index);
+			const aFloat = sl.jsIntegerToFloat(_anObject);
+			if(zeroIndex != -1.0 && sl.isByte(aFloat)) {
+				_self[zeroIndex] = aFloat;
+				return _anObject;
+			};
+		}
+		>
 		self.error('put!: invalid index or value not a byte', [index, anObject])
 	}
 
@@ -224,9 +227,9 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 	uncheckedByteArray { :self :aByte |
 		<primitive:
 		return new Uint8Array(
-			sl.toFloat(_self)
+			sl.jsIntegerToFloat(_self)
 		).fill(
-			sl.toFloat(_aByte)
+			sl.jsIntegerToFloat(_aByte)
 		);
 		>
 	}

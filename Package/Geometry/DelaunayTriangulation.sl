@@ -13,7 +13,9 @@ DelaunayTriangulation : [Object] {
 	}
 
 	convexHull { :self |
-		self.vertexCoordinates.atAll(self.convexHullIndices)
+		self.vertexCoordinates.atAll(
+			self.convexHullIndices
+		)
 	}
 
 	convexHullIndices { :self |
@@ -33,7 +35,9 @@ DelaunayTriangulation : [Object] {
 
 	faceCount { :self |
 		<primitive:
-		return sl.toInteger(_self.triangulation.triangles.length / 3.0);
+		return sl.jsFloatToInteger(
+			_self.triangulation.triangles.length / 3.0
+		);
 		>
 	}
 
@@ -165,7 +169,7 @@ DelaunayTriangulation : [Object] {
 
 +List {
 
-	DelaunayTriangulation { :self |
+	DelaunayTriangulation { :self FloatMatrix |
 		let [m, n] = self.shape;
 		(n = 2).if {
 			let coordinateVector = Float64Array(self.size * 2, 0);
@@ -192,12 +196,12 @@ DelaunayTriangulation : [Object] {
 	}
 
 	convexHullIndices { :self |
-		self.DelaunayTriangulation.convexHullIndices
+		DelaunayTriangulation(self)
+		.convexHullIndices
 	}
 
 	delaunayMesh { :self |
-		self
-		.DelaunayTriangulation
+		DelaunayTriangulation(self)
 		.polygonMesh
 	}
 

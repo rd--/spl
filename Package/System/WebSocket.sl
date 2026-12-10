@@ -29,7 +29,10 @@ WebSocket! : [Object, EventTarget] {
 
 	close { :self :code :reason |
 		<primitive:
-		return _self.close(sl.toFloat(_code), _reason);
+		return _self.close(
+			sl.jsIntegerToFloat(_code),
+			_reason
+		);
 		>
 	}
 

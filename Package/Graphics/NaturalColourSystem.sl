@@ -7,16 +7,19 @@
 	}
 
 	ncsToRgb { :self |
-		self.assertIsOfSize(5).uncheckedNcsToRgb
+		let [s, c, h1, h2, _] = self;
+		uncheckedNcsToRgb(
+			[Float(s), Float(c), String(h1), Float(h2), nil]
+		)
 	}
 
 	uncheckedNcsToRgb { :self |
 		/* https://github.com/m90/ncs-color/ */
 		<primitive:
-		let Sn = sl.toFloat(_self[0]);
-		let Cn = sl.toFloat(_self[1]);
+		let Sn = _self[0];
+		let Cn = _self[1];
 		let C1 = _self[2];
-		let N = sl.toFloat(_self[3]);
+		let N = _self[3];
 		if (C1 !== 'N') {
 			const S = (1.05 * Sn - 5.25);
 			const C = Cn;

@@ -112,7 +112,7 @@ Record! : [Object, New, Copy, Store, Equal, Json, Do, At, Indices, Put, Collecti
 
 	size { :self |
 		<primitive:
-		return sl.toInteger(
+		return sl.jsFloatToInteger(
 			Object.keys(_self).length
 		);
 		>

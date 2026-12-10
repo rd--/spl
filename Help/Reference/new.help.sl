@@ -83,22 +83,22 @@ At `ByteArray`:
 >>> ByteArray(0, 0).new
 ByteArray(0, 0)
 
->>> ByteArray(0, 0).new(3)
+>>> ByteArray(0, 0).new(3L)
 ByteArray[0 0 0]
 ```
 
 At `Float32Array`:
 
 ```
->>> Float32Array[1 2 3].new(3)
+>>> Float32Array[1.0 2.0 3.0].new(3L)
 Float32Array[0 0 0]
 ```
 
 At `Float64Array`:
 
 ```
->>> Float64Array[1 2 3].new(3)
-Float64Array[0 0 0]
+>>> Float64Array[1.0 2.0 3.0].new(3L)
+Float64Array[0.0 0.0 0.0]
 ```
 
 At `Multiset`:

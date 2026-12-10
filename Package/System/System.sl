@@ -218,7 +218,9 @@ System! : [Object, Cache, RandomNumberGenerator] {
 
 	randomByteArray { :unused :anInteger |
 		<primitive:
-		let bytes = new Uint8Array(sl.toFloat(_anInteger));
+		let bytes = new Uint8Array(
+			sl.jsIntegerToFloat(_anInteger)
+		);
 		crypto.getRandomValues(bytes);
 		return bytes;
 		>

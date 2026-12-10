@@ -9,7 +9,7 @@ in _littleEndian_ format if the flag is `true`.
 >>> 1L.encodeInt16(true)
 ByteArray[1 0]
 
->>> 1.0.encodeInt16(false)
+>>> 1L.encodeInt16(false)
 ByteArray[0 1]
 ```
 

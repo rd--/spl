@@ -140,8 +140,8 @@
 	braceletsDo { :n :k :receive/1 |
 		/* https://www.jasondavies.com/necklaces/necklaces.js */
 		<primitive:
-		let n = sl.toFloat(_n);
-		let k = sl.toFloat(_k);
+		let n = sl.jsIntegerToFloat(_n);
+		let k = sl.jsIntegerToFloat(_k);
 		let a = [];
 		let i = -1;
 		function checkRev(t, i) {

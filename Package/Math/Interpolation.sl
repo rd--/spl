@@ -460,7 +460,10 @@
 
 	uncheckedDownsampleSteinarsson { :self :threshold |
 		<primitive:
-		return sc.downsampleSteinarsson(_self, sl.toFloat(_threshold));
+		return sc.downsampleSteinarsson(
+			_self,
+			sl.jsIntegerToFloat(_threshold)
+		);
 		>
 	}
 

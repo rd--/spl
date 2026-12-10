@@ -53,7 +53,9 @@ Storage! : [Object, Collection, Dictionary] {
 
 	size { :self |
 		<primitive:
-		return sl.toInteger(_self.length);
+		return sl.jsFloatToInteger(
+			_self.length
+		);
 		>
 	}
 

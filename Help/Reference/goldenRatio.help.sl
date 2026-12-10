@@ -8,80 +8,80 @@ _(√5+1)/2_,
 usually written as ϕ (Phi) or φ(phi), also as τ (tau).
 
 ```
->>> 1.goldenRatio
+>>> 1.0.goldenRatio
 1.61803
 
->>> (5.sqrt + 1) / 2
+>>> (5.0.sqrt + 1.0) / 2.0
 1.61803
 ```
 
 φ is half of the square root of five plus one:
 
 ```
->>> 2.goldenRatio
-5.sqrt + 1
+>>> 2.0.goldenRatio
+5.0.sqrt + 1.0
 ```
 
 The golden ratio is the `metallicMean` of `one`:
 
 ```
->>> 1.metallicMean
+>>> 1.0.metallicMean
 1.61803
 
->>> [1 5.sqrt].mean
+>>> [1.0 5.0.sqrt].mean
 1.goldenRatio
 ```
 
 φ is the number whose inversion is itself minus `one`:
 
 ```
->>> let phi = 1.goldenRatio;
->>> 1 / phi
-phi - 1
+>>> let phi = 1.0.goldenRatio;
+>>> 1.0 / phi
+phi - 1.0
 ```
 
 and therefore phi and its inverse have equal fraction parts:
 
 ```
->>> let phi = 1.goldenRatio;
->>> (phi, 1 / phi)
+>>> let phi = 1.0.goldenRatio;
+>>> (phi, 1.0 / phi)
 (1.61803, 0.61803)
 ```
 
 φ has minimal polynomial:
 
 ```
->>> let phi = 1.goldenRatio;
->>> (phi ^ 2) - phi - 1
-0
+>>> let phi = 1.0.goldenRatio;
+>>> (phi ^ 2.0) - phi - 1.0
+0.0
 ```
 
 φ squared, or φ plus one,
 OEIS [A104457](https://oeis.org/A104457):
 
 ```
->>> let phi = 1.goldenRatio;
->>> (phi, phi + 1, phi.square)
+>>> let phi = 1.0.goldenRatio;
+>>> (phi, phi + 1.0, phi.square)
 (1.61803, 2.61803, 2.61803)
 ```
 
 The family of constants given by this family of polynomials is called the harmonious numbers:
 
 ```
->>> let k = 2.harmoniousNumber;
->>> (k ^ 3) - k - 1
+>>> let k = 2L.harmoniousNumber;
+>>> (k ^ 3.0) - k - 1.0
 0
 
->>> let k = 3.harmoniousNumber;
->>> (k ^ 4) - k - 1
+>>> let k = 3L.harmoniousNumber;
+>>> (k ^ 4.0) - k - 1.0
 0
 ```
 
 Equivalently:
 
 ```
->>> let phi = 1.goldenRatio;
->>> (1 + phi - phi.square, 1 + phi)
+>>> let phi = 1.0.goldenRatio;
+>>> (1.0 + phi - phi.square, 1.0 + phi)
 (1.8E-15, 2.618034)
 ```
 
@@ -89,7 +89,7 @@ Compute the Fibonacci numbers:
 
 ```
 >>> 1:20.collect { :n |
->>> 	(1.goldenRatio ^ n / 5.sqrt)
+>>> 	(1.0.goldenRatio ^ n / 5.0.sqrt)
 >>> 	.round
 >>> }
 [
@@ -136,8 +136,8 @@ Compute the effective "inverse" of the Fibonacci numbers:
 
 ```
 >>> 1:25.collect { :n |
->>> 	(n * 5.sqrt)
->>> 	.log(1.goldenRatio)
+>>> 	(n * 5.0.sqrt)
+>>> 	.log(1.0.goldenRatio)
 >>> 	.round
 >>> }
 [

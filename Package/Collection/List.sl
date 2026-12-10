@@ -163,7 +163,9 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 				return _aFunction_1(element);
 			}
 		);
-		return sl.toInteger(index) + 1n;
+		return sl.jsFloatToInteger(
+			index
+		) + 1n;
 		>
 	}
 
@@ -382,8 +384,10 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 	removeFirst! { :self :count |
 		<primitive:
 		return _self.splice(
-			0,
-			sl.toFloat(_count)
+			0.0,
+			sl.jsIntegerToFloat(
+				_count
+			)
 		);
 		>
 	}
@@ -396,7 +400,9 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 
 	removeLast! { :self :count |
 		<primitive:
-		const k = sl.toFloat(_count);
+		const k = sl.jsIntegerToFloat(
+			_count
+		);
 		return _self.splice(
 			_self.length - k,
 			k
@@ -435,7 +441,9 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 
 	size { :self |
 		<primitive:
-		return sl.toInteger(_self.length);
+		return sl.jsFloatToInteger(
+			_self.length
+		);
 		>
 	}
 
@@ -492,15 +500,28 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 
 	uncheckedAt { :self :index |
 		<primitive:
-		return _self[sl.toFloat(_index) - 1.0];
+		if (sl.isJsInteger(_index)) {
+			return _self[
+				sl.jsIntegerToFloat(
+					_index
+				) - 1.0
+			];
+		};
 		>
+		nil
 	}
 
 	uncheckedAtIfAbsent { :self :index :ifAbsent/0 |
 		<primitive:
-		let answer = _self[sl.toFloat(index) - 1.0];
-		if (answer !== undefined) {
-			return answer;
+		if (sl.isJsInteger(_index)) {
+			let answer = _self[
+				sl.jsIntegerToFloat(
+					index
+				) - 1.0
+			];
+			if (answer !== undefined) {
+				return answer;
+			}
 		}
 		>
 		ifAbsent()
@@ -508,9 +529,15 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 
 	uncheckedAtIfPresentIfAbsent { :self :index :ifPresent/1 :ifAbsent/0 |
 		<primitive:
-		let answer = _self[sl.toFloat(_index) - 1.0];
-		if (answer !== undefined) {
-			return _ifPresent_1(answer);
+		if (sl.isJsInteger(_index)) {
+			let answer = _self[
+				sl.jsIntegerToFloat(
+					_index
+				) - 1.0
+			];
+			if (answer !== undefined) {
+				return _ifPresent_1(answer);
+			}
 		}
 		>
 		ifAbsent()
@@ -529,21 +556,31 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 
 	uncheckedInsertAt! { :self :anObject :index |
 		<primitive:
-		_self.splice(sl.toFloat(_index) - 1, 0, _anObject);
+		_self.splice(
+			sl.jsIntegerToFloat(
+				_index
+			) - 1.0
+			, 0.0
+			, _anObject
+		);
 		>
 		anObject
 	}
 
 	uncheckedPut! { :self :index :value |
 		<primitive:
-		_self[sl.toFloat(_index) - 1.0] = _value;
+		_self[
+			sl.jsIntegerToFloat(
+				_index
+			) - 1.0
+		] = _value;
 		>
 		value
 	}
 
 	uncheckedRemoveAt { :self :index |
 		<primitive:
-		return _self.splice(sl.toFloat(_index) - 1.0, 1.0)[0.0];
+		return _self.splice(sl.jsIntegerToFloat(_index) - 1.0, 1.0)[0.0];
 		>
 	}
 
@@ -591,7 +628,7 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 	[List, constantList] { :size :anObject |
 		<primitive:
 		return Array(
-			sl.toFloat(_size)
+			sl.jsIntegerToFloat(_size)
 		).fill(
 			_anObject
 		);

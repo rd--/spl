@@ -263,13 +263,13 @@
 
 }
 
-+@Binary {
++Float {
 
 	encodeFloat32 { :self :littleEndian |
 		<primitive:
 		return sl.byteArray(
 			sc.encodeFloat32(
-			sl.toFloat(_self),
+				_self,
 				_littleEndian
 			)
 		);
@@ -280,18 +280,22 @@
 		<primitive:
 		return sl.byteArray(
 			sc.encodeFloat64(
-				sl.toFloat(_self),
+				_self,
 				_littleEndian
 			)
 		);
 		>
 	}
 
+}
+
++Integer {
+
 	encodeInt16 { :self :littleEndian |
 		<primitive:
 		return sl.byteArray(
 			sc.encodeInt16(
-				sl.toFloat(_self),
+				sl.jsIntegerToFloat(_self),
 				_littleEndian
 			)
 		);
@@ -302,7 +306,7 @@
 		<primitive:
 		return sl.byteArray(
 			sc.encodeInt32(
-				sl.toFloat(_self),
+				sl.jsIntegerToFloat(_self),
 				_littleEndian
 			)
 		);
@@ -313,7 +317,7 @@
 		<primitive:
 		return sl.byteArray(
 			sc.encodeInt8(
-				sl.toFloat(_self)
+				sl.jsIntegerToFloat(_self)
 			)
 		);
 		>

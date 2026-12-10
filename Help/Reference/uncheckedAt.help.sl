@@ -10,7 +10,7 @@ Lookup and existing index:
 
 ```
 >>> [1.0 3.0 5.0 7.0 9.0]
->>> .uncheckedAt(3.0)
+>>> .uncheckedAt(3L)
 5.0
 
 >>> (x: 1.0, y: 2.0, z: 3.0)
@@ -26,7 +26,7 @@ Out of bounds indices answer `nil`:
 
 ```
 >>> [1.0 3.0 5.0 7.0 9.0]
->>> .uncheckedAt(13.0)
+>>> .uncheckedAt(13L)
 nil
 
 >>> (x: 1.0, y: 2.0, z: 3.0)

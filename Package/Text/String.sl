@@ -214,7 +214,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	codePointAt { :self :index |
 		<primitive:
-		const zeroIndex = sl.toFloat(_index) - 1.0;
+		const zeroIndex = sl.jsIntegerToFloat(_index) - 1.0;
 		return sl.integer(
 			_self.codePointAt(zeroIndex)
 		);
@@ -393,7 +393,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	findPreviousOccurrenceOfStringStartingAt { :self :subString :start |
 		<primitive:
-		const zeroIndex = sl.toFloat(_start) - 1.0;
+		const zeroIndex = sl.jsIntegerToFloat(_start) - 1.0;
 		return sl.integer(
 			_self.lastIndexOf(_subString, zeroIndex) + 1.0
 		);
@@ -852,7 +852,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		<primitive:
 		return sl.string(
 			_self.padStart(
-				sl.toFloat(_aList[0.0]),
+				sl.jsIntegerToFloat(_aList[0.0]),
 				_aString
 			)
 		);
@@ -863,7 +863,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		<primitive:
 		return sl.string(
 			_self.padEnd(
-				sl.toFloat(_aList[0.0]),
+				sl.jsIntegerToFloat(_aList[0.0]),
 				_aString
 			)
 		);
@@ -1070,7 +1070,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		return sl.stringList(
 			_self.split(
 				_aString,
-				sl.toFloat(_count)
+				sl.jsIntegerToFloat(_count)
 			)
 		);
 		>
@@ -1111,7 +1111,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	[stringRepeat, repeat] { :s :n |
 		<primitive:
 		return sl.string(
-			_s.repeat(sl.toFloat(_n))
+			_s.repeat(sl.jsIntegerToFloat(_n))
 		);
 		>
 		/* List(n, self).stringCatenate */
@@ -1205,8 +1205,8 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		<primitive:
 		return sl.string(
 			_self.substring(
-				sl.toFloat(_start) - 1.0,
-				sl.toFloat(_end)
+				sl.jsIntegerToFloat(_start) - 1.0,
+				sl.jsIntegerToFloat(_end)
 			)
 		);
 		>
@@ -1279,7 +1279,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	utf16CodePointAt { :self :index |
 		<primitive:
-		const zeroIndex = sl.toFloat(_index) - 1.0;
+		const zeroIndex = sl.jsIntegerToFloat(_index) - 1.0;
 		return sl.integer(
 			_self.charCodeAt(zeroIndex)
 		);
@@ -1388,7 +1388,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		<primitive:
 		return sl.string(
 			String.fromCodePoint(
-				sl.toFloat(_self)
+				sl.jsIntegerToFloat(_self)
 			)
 		);
 		>

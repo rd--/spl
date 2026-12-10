@@ -79,7 +79,9 @@ Map! : [Object, New, Copy, Store, Equal, Do, At, Indices, Put, Collection, Add, 
 
 	size { :self |
 		<primitive:
-		return sl.toInteger(_self.size);
+		return sl.jsFloatToInteger(
+			_self.size
+		);
 		>
 	}
 

@@ -541,7 +541,7 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 		<primitive:
 		return sl.integer(
 			BigInt.asIntN(
-				sl.toFloat(_bitCount),
+				sl.jsIntegerToFloat(_bitCount),
 				_self
 			)
 		);
@@ -601,7 +601,7 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 		<primitive:
 		return sl.string(
 			_self.toString(
-				sl.toFloat(_radix)
+				sl.jsIntegerToFloat(_radix)
 			).toUpperCase()
 		);
 		>
@@ -635,7 +635,7 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 		<primitive:
 		return sl.integer(
 			BigInt.asUintN(
-				sl.toFloat(_bitCount),
+				sl.jsIntegerToFloat(_bitCount),
 				_self
 			)
 		);

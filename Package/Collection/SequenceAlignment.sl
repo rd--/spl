@@ -385,26 +385,40 @@
 
 	includesSubstring { :self :aString |
 		<primitive:
-		return _self.includes(_aString);
+		return sl.boolean(
+			_self.includes(_aString)
+		);
 		>
 	}
 
 	indexOfSubstring { :self :aString |
 		<primitive:
-		return _self.indexOf(_aString) + 1;
+		return sl.integer(
+			sl.jsFloatToInteger(
+				_self.indexOf(_aString) + 1.0
+			)
+		);
 		>
 	}
 
 	indexOfSubstringStartingAt { :self :aString :anInteger |
 		<primitive:
-		const zeroIndex = sl.toFloat(_anInteger) - 1;
-		return _self.indexOf(_aString, zeroIndex) + 1;
+		const zeroIndex = sl.jsIntegerToFloat(_anInteger) - 1.0;
+		return sl.integer(
+			sl.jsFloatToInteger(
+				_self.indexOf(_aString, zeroIndex) + 1.0
+			)
+		);
 		>
 	}
 
 	lastIndexOfSubstring { :self :subString |
 		<primitive:
-		return _self.lastIndexOf(_subString) + 1;
+		return sl.integer(
+			sl.jsFloatToInteger(
+				_self.lastIndexOf(_subString) + 1.0
+			)
+		);
 		>
 	}
 

@@ -109,7 +109,7 @@ The `encodeFloat32` method encodes the number as a 32-bit IEEE floating point va
 the boolean parameter indicates if the encoding is in little (`true`) or big (`false`) endian form:
 
 ```
->>> [1 2 3 4 5].collect { :x |
+>>> [1.0 2.0 3.0 4.0 5.0].collect { :x |
 >>> 	x.encodeFloat32(true).List
 >>> }
 [

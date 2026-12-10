@@ -7,16 +7,16 @@ Answer the `floor` of the `log` base _b_ of the number _n_.
 At `Float`:
 
 ```
->>> 100.0.floorLog(10.0)
+>>> 100.0.floorLog(10L)
 2L
 
->>> 100.0.log(10.0).floor
+>>> 100.0.log(10L).floor
 2L
 
->>> (1.0 / 100.0).floorLog(10.0)
+>>> (1.0 / 100.0).floorLog(10L)
 -2L
 
->>> (1.0 / 100.0).log(10.0).floor
+>>> (1.0 / 100.0).log(10L).floor
 -2L
 ```
 

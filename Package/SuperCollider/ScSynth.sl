@@ -4,7 +4,10 @@ ScSynth! : [Object] {
 
 	addOscListener { :self :address :onMessage |
 		<primitive:
-		_self.addOscListener(_address, _onMessage);
+		_self.addOscListener(
+			_address,
+			_onMessage
+		);
 		>
 		onMessage
 	}

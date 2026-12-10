@@ -15,14 +15,13 @@ import { PriorityQueue } from './libraries/scsynth-wasm-builds/lib/ext/PriorityQ
 import * as evaluate from './evaluate.ts';
 import {
 	isFloat,
-	isInteger,
 	isRecord,
 	isSmallInteger,
 	isTraitName,
 	isJsFloat,
 	isJsInteger,
 	isJsSmallInteger,
-	isJsNilOrUndefined,
+	isJsNil,
 	isJsList,
 	isJsRecord,
 	isJsString,
@@ -857,7 +856,7 @@ export function declareMethodList(
 // Check index is valid and return zero-index as number or -1.0.
 export function arrayCheckIndex(a: unknown[], i: number | bigint): number {
 	// console.debug('arrayCheckIndex', [a, i]);
-	if (/*isFloat(i) || */ isInteger(i)) {
+	if (/*isJsFloat(i) || */ isJsInteger(i)) {
 		const zeroIndex = Number(i) - 1.0;
 		const k = a.length;
 		if (
@@ -976,24 +975,42 @@ export function splArityCheck(f: Function, n: number, c: string): void {
 	}
 }
 
-export function toFloat(x: number | bigint): number {
-	if (isFloat(x)) {
+export function jsAssertIsFloat(x: unknown): number {
+	if (isJsFloat(x)) {
 		return x;
 	}
-	if (isInteger(x)) {
-		return Number(x);
-	}
-	throw new Error(`toFloat: not Float or Integer: ${x}`);
+	throw new Error(`jsAssertIsFloat: not Float: ${x}`);
 }
 
-export function toInteger(x: number | bigint): bigint {
+export function jsAssertIsInteger(x: unknown): bigint {
+	if (isJsInteger(x)) {
+		return x;
+	}
+	throw new Error(`jsAssertIsInteger: not Float: ${x}`);
+}
+
+export function jsIntegerOrFloatToFloat(x: bigint): number {
+	if (isJsFloat(x)) {
+		return x;
+	}
+	if (isJsInteger(x)) {
+		return Number(x);
+	}
+	throw new Error(`jsIntegerOrFloatToFloat: not Integer or Float: ${x}`);
+}
+
+export function jsIntegerToFloat(x: bigint): number {
+	if (isJsInteger(x)) {
+		return Number(x);
+	}
+	throw new Error(`jsIntegerToFloat: not Integer: ${x}`);
+}
+
+export function jsFloatToInteger(x: number): bigint {
 	if (isFloat(x)) {
 		return BigInt(x);
 	}
-	if (isInteger(x)) {
-		return x;
-	}
-	throw new Error(`toInteger: not Float or Integer: ${x}`);
+	throw new Error(`jsFloatToInteger: not Float: ${x}`);
 }
 
 export function addKernelBuiltinMethods(): void {
@@ -1030,6 +1047,8 @@ export function addKernelBuiltinMethods(): void {
 		'<primitive: declare method list>',
 	);
 }
+
+/***** Js to Sl value (Identity in dispatch table model) ******/
 
 export function boolean(x: boolean): boolean {
 	if (isJsBoolean(x)) {
@@ -1085,7 +1104,7 @@ export function list<T>(x: Array<T>): Array<T> {
 }
 
 export function nil(x: null): null {
-	if(isJsNilOrUndefined(x)) {
+	if(isJsNil(x)) {
 		return null; // nilSingleton;
 	}
 	throw new Error(`nil: ${x}`);
@@ -1161,7 +1180,7 @@ export function fromJsonType(x: JsonValue, origin: string): JsonValue {
 	if(isJsBoolean(x)) {
 		return boolean(x);
 	};
-	if(isJsNilOrUndefined(x)) {
+	if(isJsNil(x)) {
 		return nil(null);
 	};
 	if(isJsList(x)) {

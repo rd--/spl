@@ -624,7 +624,7 @@
 		<primitive:
 		return sc.clump(
 			_self,
-			sl.toFloat(_groupSize)
+			sl.jsIntegerToFloat(_groupSize)
 		);
 		>
 	}

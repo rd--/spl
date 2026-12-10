@@ -240,7 +240,7 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 
 	decimalStringToPrecision { :self :anInteger |
 		<primitive:
-		const aFloat = sl.toFloat(_anInteger);
+		const aFloat = sl.jsIntegerToFloat(_anInteger);
 		if(sl.isSmallInteger(aFloat)) {
 			return sl.string(
 				_self.toPrecision(aFloat)
@@ -252,7 +252,7 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 
 	decimalStringToScale { :self :anInteger |
 		<primitive:
-		const aFloat = sl.toFloat(_anInteger);
+		const aFloat = sl.jsIntegerToFloat(_anInteger);
 		if(sl.isSmallInteger(aFloat)) {
 			return sl.string(
 				_self.toFixed(aFloat)
@@ -426,7 +426,7 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 
 	i32BitRotateLeft { :self :operand |
 		<primitive:
-		const aFloat = sl.toFloat(_operand);
+		const aFloat = sl.jsIntegerToFloat(_operand);
 		if(sl.isBitwise(_self) && sl.isBitwise(aFloat)) {
 			return sl.float(
 				(_self << aFloat) | (_self >>> (32 - aFloat))
@@ -438,7 +438,7 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 
 	i32BitRotateRight { :self :operand |
 		<primitive:
-		const aFloat = sl.toFloat(_operand);
+		const aFloat = sl.jsIntegerToFloat(_operand);
 		if(sl.isBitwise(_self) && sl.isBitwise(aFloat)) {
 			return sl.float(
 				(_self >> aFloat) | (_self << (32 - aFloat))
@@ -672,7 +672,7 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 		/* https://blog.codefrau.net/2014/08/deconstructing-floats-frexp-and-ldexp.html */
 		<primitive:
 		let mantissa = _self;
-		let exponent = sl.toFloat(_operand);
+		let exponent = sl.jsIntegerOrFloatToFloat(_operand);
 		let steps = Math.min(3.0, Math.ceil(Math.abs(exponent) / 1023.0));
 		let result = mantissa;
 		for (let i = 0; i < steps; i++) {
@@ -696,7 +696,9 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 	log { :self :base |
 		<primitive:
 		return sl.float(
-			Math.log(_self) / Math.log(sl.toFloat(_base))
+			Math.log(_self)
+			/
+			Math.log(sl.jsIntegerOrFloatToFloat(_base))
 		);
 		>
 	}
@@ -1124,7 +1126,7 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 		if(Number.isFinite(_self)) {
 			return sl.string(
 				_self.toString(
-					sl.toFloat(_radix)
+					sl.jsIntegerToFloat(_radix)
 				).toUpperCase()
 			);
 		};
@@ -1333,7 +1335,10 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 	uncheckedParseSmallInteger { :self :radix |
 		<primitive:
 		return sl.float(
-			Number.parseInt(_self, sl.toFloat(_radix))
+			Number.parseInt(
+				_self,
+				sl.jsIntegerToFloat(_radix)
+			)
 		);
 		>
 	}

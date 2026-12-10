@@ -36,7 +36,7 @@ PriorityQueue! : [Object] {
 		<primitive:
 		return _self.push(
 			_item,
-			sl.toFloat(_priority)
+			sl.jsIntegerOrFloatToFloat(_priority)
 		);
 		>
 	}
@@ -61,7 +61,9 @@ PriorityQueue! : [Object] {
 
 	size { :self |
 		<primitive:
-		return sl.toInteger(_self.length);
+		return sl.jsFloatToInteger(
+			_self.length
+		);
 		>
 	}
 

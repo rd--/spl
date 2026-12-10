@@ -22,7 +22,9 @@ ArrayBuffer! : [Object] {
 
 	byteSize { :self |
 		<primitive:
-		return sl.toInteger(_self.byteLength);
+		return sl.jsFloatToInteger(
+			_self.byteLength
+		);
 		>
 	}
 
@@ -40,7 +42,9 @@ ArrayBuffer! : [Object] {
 
 	maxByteSize { :self |
 		<primitive:
-		return sl.toInteger(_self.maxByteLength);
+		return sl.jsFloatToInteger(
+			_self.maxByteLength
+		);
 		>
 	}
 
@@ -54,7 +58,9 @@ ArrayBuffer! : [Object] {
 
 	ArrayBuffer { :self |
 		<primitive:
-		return new ArrayBuffer(sl.toFloat(_self));
+		return new ArrayBuffer(
+			sl.jsIntegerToFloat(_self)
+		);
 		>
 	}
 

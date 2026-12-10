@@ -1490,7 +1490,7 @@
 		<primitive:
 		/* https://github.com/Yaffle/PollardsRho/blob/main/PollardsRho.js */
 		const n = _self;
-		const maxSteps = sl.toFloat(_limit);
+		const maxSteps = sl.jsIntegerToFloat(_limit);
 		function gcd(a, b) {
 			while (b !== 0n) {
 				const r = a % b;

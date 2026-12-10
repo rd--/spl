@@ -33,20 +33,24 @@ Date! : [Object, Store, Equal, Compare] {
 	dateString { :self |
 		[
 			self.year.concisePrintString,
-			self.month.concisePrintString.padLeft([2], '0'),
-			self.dayOfMonth.concisePrintString.padLeft([2], '0')
+			self.month.concisePrintString.padLeft([2L], '0'),
+			self.dayOfMonth.concisePrintString.padLeft([2L], '0')
 		].stringJoin('-')
 	}
 
 	dayOfMonth { :self |
 		<primitive:
-		return sl.toInteger(_self.getUTCDate());
+		return sl.jsFloatToInteger(
+			_self.getUTCDate()
+		);
 		>
 	}
 
 	dayOfWeek { :self |
 		<primitive:
-		return sl.toInteger(_self.getUTCDay()) + 1n;
+		return sl.jsFloatToInteger(
+			_self.getUTCDay()
+		) + 1n;
 		>
 	}
 
@@ -83,7 +87,9 @@ Date! : [Object, Store, Equal, Compare] {
 
 	month { :self |
 		<primitive:
-		return sl.toInteger(_self.getUTCMonth()) + 1n;
+		return sl.jsFloatToInteger(
+			_self.getUTCMonth()
+		) + 1n;
 		>
 	}
 
@@ -106,7 +112,9 @@ Date! : [Object, Store, Equal, Compare] {
 
 	year { :self |
 		<primitive:
-		return sl.toInteger(_self.getUTCFullYear());
+		return sl.jsFloatToInteger(
+			_self.getUTCFullYear()
+		);
 		>
 	}
 
@@ -143,7 +151,7 @@ Date! : [Object, Store, Equal, Compare] {
 
 	uncheckedDate { :secondsFromEpoch |
 		<primitive:
-		return new Date(sl.toFloat(_secondsFromEpoch) * 1000.0);
+		return new Date(_secondsFromEpoch * 1000.0);
 		>
 	}
 
@@ -185,7 +193,11 @@ Date! : [Object, Store, Equal, Compare] {
 	}
 
 	parseDate { :self :elseClause/0 |
-		(self.size = 10 & { self.isDateString }).if {
+		(
+			self.size = 10L & {
+				self.isDateString
+			}
+		).if {
 			self.uncheckedParseDate
 		} {
 			elseClause()
@@ -296,29 +308,31 @@ Date! : [Object, Store, Equal, Compare] {
 		/* https://www.fourmilab.ch/documents/calendar/calendar.js */
 		<primitive:
 		let jd = _self;
-		function mod(a, b) { return a - (b * Math.floor(a / b)); }
+		function mod(a, b) {
+			return a - (b * Math.floor(a / b));
+		}
 		let wjd = Math.floor(jd - 0.5) + 0.5;
 		let gregorianEpoch = 1721425.5;
 		let depoch = wjd - gregorianEpoch;
-		let quadricent = Math.floor(depoch / 146097);
-		let dqc = mod(depoch, 146097);
-		let cent = Math.floor(dqc / 36524);
-		let dcent = mod(dqc, 36524);
-		let quad = Math.floor(dcent / 1461);
-		let dquad = mod(dcent, 1461);
-		let yindex = Math.floor(dquad / 365);
-		let year = (quadricent * 400) + (cent * 100) + (quad * 4) + yindex;
-		if (!((cent == 4) || (yindex == 4))) {
+		let quadricent = Math.floor(depoch / 146097.0);
+		let dqc = mod(depoch, 146097.0);
+		let cent = Math.floor(dqc / 36524.0);
+		let dcent = mod(dqc, 36524.0);
+		let quad = Math.floor(dcent / 1461.0);
+		let dquad = mod(dcent, 1461.0);
+		let yindex = Math.floor(dquad / 365.0);
+		let year = (quadricent * 400.0) + (cent * 100.0) + (quad * 4.0) + yindex;
+		if (!((cent == 4.0) || (yindex == 4.0))) {
 			year++;
 		}
-		let yearday = wjd - sl.toFloat(_gregorianToJulianDay_3(year, 1.0, 1.0));
+		let yearday = wjd - Number(_gregorianToJulianDay_3(year, 1.0, 1.0));
 		let leapadj = (
-			(wjd < sl.toFloat(_gregorianToJulianDay_3(year, 3, 1)))
-			? 0
-			: (_isGregorianLeapYear_1(year) ? 1 : 2)
+			(wjd < Number(_gregorianToJulianDay_3(year, 3.0, 1.0)))
+			? 0.0
+			: (_isGregorianLeapYear_1(year) ? 1.0 : 2.0)
 		);
-		let month = Math.floor((((yearday + leapadj) * 12) + 373) / 367);
-		let day = (wjd - sl.toFloat(_gregorianToJulianDay_3(year, month, 1.0))) + 1;
+		let month = Math.floor((((yearday + leapadj) * 12.0) + 373.0) / 367.0);
+		let day = (wjd - Number(_gregorianToJulianDay_3(year, month, 1.0))) + 1;
 		return [year, month, day];
 		>
 	}
