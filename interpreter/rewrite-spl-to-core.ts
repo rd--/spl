@@ -69,12 +69,6 @@ function genRecordAssignmentSlots(
 	return slots;
 }
 
-// Base64 encode the Utf-8 byte array of a string.
-function encodeStringBase64(x: string): string {
-	const byteArray = new TextEncoder().encode(x);
-	return byteArray.toBase64();
-}
-
 // nList = names, bList = bodies
 function rewriteMethodListToCore(
 	nList: ohm.Node,
@@ -90,7 +84,7 @@ function rewriteMethodListToCore(
 		const nResolved = nUnresolved.startsWith('[') ? nUnresolved : `['${nUnresolved}']`;
 		const b = bArray[i];
 		const bParameters = b.parametersOf.map((x) => `'${x}'`).join(', ');
-		const bInitial = encodeStringBase64(b.sourceString);
+		const bInitial = rewrite.encodeStringBase64(b.sourceString);
 		const bCore = b.asSl;
 		// console.log('rewriteMethodListToCore', [nUnresolved, nResolved]);
 		rewrite.rewriteContext.methodBodyInitialSourceTable.set(bCore, bInitial);

@@ -22,7 +22,7 @@ import {
 	isJsFloat,
 	isJsInteger,
 	isJsSmallInteger,
-	isJsNil,
+	isJsNilOrUndefined,
 	isJsList,
 	isJsRecord,
 	isJsString,
@@ -31,6 +31,7 @@ import {
 	isJsPromise,
 	isJsFunction,
 } from './predicates.ts';
+import * as rewrite from './rewrite-shared.ts';
 
 export { slGrammar, slParse, slSemantics } from './grammar.ts';
 
@@ -43,11 +44,12 @@ type MethodName = string;
 type ParameterNames = string[];
 type QualifiedMethodName = string; // i.e. MethodName/Arity
 type MethodSourceCode = string;
+type Base64EncodedMethodSourceCode = string;
 type MethodOrigin = Trait | Type;
 type SplObject = object & { _splType: TypeName };
 type SplFunction = (...args: never) => unknown;
 type ArbitraryFunction = (...args: any[]) => any;
-type MethodDefinition = [MethodName[], ParameterNames, MethodSourceCode, Function];
+type MethodDefinition = [MethodName[], ParameterNames, Base64EncodedMethodSourceCode, Function];
 
 type QualifiedMethodDictionary = Map<QualifiedMethodName, Method>;
 type TraitDictionary = Map<TraitName, Trait>;
@@ -610,18 +612,28 @@ export function addMethodFor(
 				return dispatchByType(name, typeTable, args);
 			};
 			const dispatchFunction = (arity === 0) ? voidFunction : typeFunction;
-			globalFunctionWithArity =
-				globalThis[prefixedNameWithArity] =
-					dispatchFunction;
-			Object.defineProperty(globalFunctionWithArity, 'name', {
-				value: method.qualifiedName(),
-			});
-			Object.defineProperty(globalFunctionWithArity, 'length', {
-				value: arity,
-			}); // CF. makeCheckedAritySpecificFunction
-			Object.defineProperty(globalFunctionWithArity, 'parameterNames', {
-				value: method.information.parameterNames,
-			});
+			globalFunctionWithArity = dispatchFunction;
+			globalThis[prefixedNameWithArity] = dispatchFunction;
+			Object.defineProperty(
+				globalFunctionWithArity,
+				'name', {
+					value: method.qualifiedName(),
+				}
+			);
+			Object.defineProperty(
+				globalFunctionWithArity,
+				'length',
+				{
+					value: arity,
+				}
+			);
+			Object.defineProperty(
+				globalFunctionWithArity,
+				'parameterNames',
+				{
+					value: method.information.parameterNames,
+				}
+			);
 		}
 	}
 	const existingEntry = arityTable.get(arity)!.get(typeName);
@@ -829,7 +841,9 @@ export function declareMethodList(
 						methodDefinition[0], // MethodName[]
 						methodDefinition[1], // ParameterNames
 						methodDefinition[3], // Function
-						methodDefinition[2]  // MethodSourceCode
+						rewrite.decodeStringBase64(
+							methodDefinition[2] // Base64MethodSourceCode
+						)
 					)
 				}
 			)
@@ -1017,113 +1031,100 @@ export function addKernelBuiltinMethods(): void {
 	);
 }
 
-// Construct an Spl integer from a Js integer or integer valued float
-export function integer(x: number | bigint): bigint {
-	// console.debug(`integer: ${x} (${typeof x})`);
-	if (isJsSmallInteger(x)) {
-		return BigInt(x);
-	}
-	if (isJsInteger(x)) {
-		return x;
-	}
-	throw new Error(`integer: ${x} (${typeof x})`);
-}
-
-// Construct an Spl integer from a Js integer or integer valued float
-export function float(x: number): number {
-	if (isJsFloat(x)) {
-		return x;
-	}
-	throw new Error(`float: ${x}`);
-}
-
-// Construct an Spl boolean from a Js boolean
 export function boolean(x: boolean): boolean {
-	if(isJsBoolean(x)) {
-		return x;
+	if (isJsBoolean(x)) {
+		return x; // new _Boolean(x);
 	}
 	throw new Error(`boolean: ${x}`);
 }
 
-// Construct an Spl string from a Js string
-export function string(x: string): string {
-	if(isJsString(x)) {
-		return x;
-	}
-	throw new Error(`string: ${typeof x}, ${x}`);
-}
-
-// Construct an Spl record from a Js record
-export function record(x: object): object {
-	if(isJsRecord(x)) {
-		return x;
-	}
-	throw new Error(`record: ${x}`);
-}
-
-// Construct an Spl list from a Js list
-export function list<T>(x: Array<T>): Array<T> {
-	if(isJsList(x)) {
-		return x;
-	}
-	throw new Error(`list: ${x}`);
-}
-
-// Construct an Spl list from a Js list
-export function floatList(x: number[]): number[] {
-	if(isJsList(x)) {
-		return x.map(float);
-	}
-	throw new Error(`floatList: ${x}`);
-}
-
-// Construct an Spl list from a Js list
-export function integerList(x: bigint[]): bigint[] {
-	if(isJsList(x)) {
-		return x.map(integer);
-	}
-	throw new Error(`integerList: ${x}`);
-}
-
-// Construct an Spl list from a Js list
-export function stringList(x: string[]): string[] {
-	if(isJsList(x)) {
-		return x.map(string);
-	}
-	throw new Error(`stringList: ${x}`);
-}
-
-// Construct an Spl nil from a Js null
-export function nil(x: null): null {
-	if(isJsNil(x)) {
-		return x;
-	}
-	throw new Error(`nil: ${x}`);
-}
-
-// Construct an Spl ByteArray from a Js Uint8Array
 export function byteArray(x: Uint8Array): Uint8Array {
 	if(isJsByteArray(x)) {
-		return x;
+		return x; // new _ByteArray(x);
 	}
 	throw new Error(`byteArray: ${x}`);
 }
 
-// Construct an Spl promise from a Js promise
+export function float(x: number): number {
+	if (isJsFloat(x)) {
+		return x; // new _Float(x);
+	}
+	throw new Error(`float: ${x}`);
+}
+
+export function floatList(x: number[]): number[] {
+	if(isJsList(x)) {
+		return x.map(float); // new _List(x.map(float));
+	}
+	throw new Error(`floatList: ${x}`);
+}
+
+export function integer(x: number | bigint): bigint {
+	// console.debug(`integer: ${x} (${typeof x})`);
+	if (isJsSmallInteger(x)) {
+		return BigInt(x); // new _Integer(BigInt(x));
+	}
+	if (isJsInteger(x)) {
+		return x; // new _Integer(x);
+	}
+	throw new Error(`integer: ${x} (${typeof x})`);
+}
+
+export function integerList(x: bigint[]): bigint[] {
+	if(isJsList(x)) {
+		return x.map(integer); // new _List(x.map(integer));
+	}
+	throw new Error(`integerList: ${x}`);
+}
+
+export function list<T>(x: Array<T>): Array<T> {
+	if(isJsList(x)) {
+		return x; // new _List(x);
+	}
+	throw new Error(`list: ${x}`);
+}
+
+export function nil(x: null): null {
+	if(isJsNilOrUndefined(x)) {
+		return null; // nilSingleton;
+	}
+	throw new Error(`nil: ${x}`);
+}
+
 export function promise(x: Uint8Array): Uint8Array {
 	if(isJsPromise(x)) {
-		return x;
+		return x; // new _Promise(x);
 	}
 	throw new Error(`promise: ${x}`);
 }
 
-// Construct an Spl function from a Js function
-// (Cannot be called function because function is a reserved word)
+// Cannot be called function because function is a reserved word.
 export function procedure(x: ArbitraryFunction): ArbitraryFunction {
 	if(isJsFunction(x)) {
-		return x;
+		return x; // new _Function(x);
 	}
 	throw new Error(`procedure: ${x}`);
+}
+
+export function record(x: object): object {
+	if(isJsRecord(x)) {
+		return x; // new _Record(x);
+	}
+	throw new Error(`record: ${x}`);
+}
+
+export function string(x: string): string {
+	if(isJsString(x)) {
+		return x; // new _String(x);
+	}
+	throw new Error(`string: ${typeof x}, ${x}`);
+}
+
+export function stringList(x: string[]): string[] {
+	if(isJsList(x)) {
+		return x.map(string); // new _List(x.map(string));
+	}
+	throw new Error(`stringList: ${x}`);
 }
 
 export type JsonValue =
@@ -1133,7 +1134,7 @@ export type JsonValue =
   | null // Nil
   | JsonObject
   | JsonArray;
-export type JsonObject = { [key: string]: JsonValue }; // Record
+export type JsonRecord = Record<string, JsonValue>; // Record
 export type JsonArray = JsonValue[]; // List
 
 function recordMap<K extends PropertyKey, V, R>(
@@ -1152,24 +1153,33 @@ export function fromJsonType(x: JsonValue, origin: string): JsonValue {
 	// console.log(`fromJsonType: ${origin} => ${x}`);
 	// console.log(`fromJsonType: ${JSON.stringify(x)}`);
 	if(isJsString(x)) {
-		return x;
+		return string(x);
 	};
 	if(isJsFloat(x)) {
-		return x;
+		return float(x);
 	};
 	if(isJsBoolean(x)) {
-		return x;
+		return boolean(x);
 	};
-	if(isJsNil(x)) {
-		return null;
+	if(isJsNilOrUndefined(x)) {
+		return nil(null);
 	};
 	if(isJsList(x)) {
 		// console.log(`fromJsonType: list ${JSON.stringify(x)}`);
-		return x.map((y) => fromJsonType(y, origin));
+		return list(
+			x.map(
+				(y) => fromJsonType(y, origin)
+			)
+		);
 	};
 	if(isJsRecord(x)) {
 		// console.log(`fromJsonType: record ${JSON.stringify(x)}`);
-		return recordMap(x, (y) => fromJsonType(y, origin));
+		return record(
+			recordMap(
+				x,
+				(y) => fromJsonType(y, origin)
+			)
+		);
 	};
 	throw new Error(`fromJsonType: ${origin} => ${x} (${typeof x})`);
 }

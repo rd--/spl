@@ -58,7 +58,7 @@ export function isTraitName(x: string): boolean {
 	return x.startsWith('@');
 }
 
-export function isJsNil(x: unknown): x is null {
+export function isJsNilOrUndefined(x: unknown): x is null {
 	return x === null || x === undefined;
 }
 
