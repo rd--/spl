@@ -2900,7 +2900,7 @@ Reference (a-z):
 - `martinMap`
 - `masinaConsonanceData`
 - `match`
-- `matches`
+- `matchesString`
 - `matchesEdge`
 - `matchesRegularExpression`
 - `matchingDissimilarity`

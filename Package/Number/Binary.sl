@@ -162,42 +162,6 @@
 		}
 	}
 
-	uncheckedBitAnd { :self :operand |
-		<primitive:
-		return _self & _operand;
-		>
-	}
-
-	uncheckedBitNot { :self |
-		<primitive:
-		return ~_self;
-		>
-	}
-
-	uncheckedBitShiftLeft { :self :operand |
-		<primitive:
-		return _self << _operand;
-		>
-	}
-
-	uncheckedBitShiftRight { :self :operand |
-		<primitive:
-		return _self >> _operand;
-		>
-	}
-
-	uncheckedBitShiftRightUnsigned { :self :operand |
-		<primitive:
-		return _self >>> _operand;
-		>
-	}
-
-	uncheckedBitXor { :self :operand |
-		<primitive:
-		return _self ^ _operand;
-		>
-	}
-
 }
 
 +@Cache {
@@ -303,44 +267,54 @@
 
 	encodeFloat32 { :self :littleEndian |
 		<primitive:
-		return sc.encodeFloat32(
+		return sl.byteArray(
+			sc.encodeFloat32(
 			sl.toFloat(_self),
-			_littleEndian
+				_littleEndian
+			)
 		);
 		>
 	}
 
 	encodeFloat64 { :self :littleEndian |
 		<primitive:
-		return sc.encodeFloat64(
-			sl.toFloat(_self),
-			_littleEndian
+		return sl.byteArray(
+			sc.encodeFloat64(
+				sl.toFloat(_self),
+				_littleEndian
+			)
 		);
 		>
 	}
 
 	encodeInt16 { :self :littleEndian |
 		<primitive:
-		return sc.encodeInt16(
-			sl.toFloat(_self),
-			_littleEndian
+		return sl.byteArray(
+			sc.encodeInt16(
+				sl.toFloat(_self),
+				_littleEndian
+			)
 		);
 		>
 	}
 
 	encodeInt32 { :self :littleEndian |
 		<primitive:
-		return sc.encodeInt32(
-			sl.toFloat(_self),
-			_littleEndian
+		return sl.byteArray(
+			sc.encodeInt32(
+				sl.toFloat(_self),
+				_littleEndian
+			)
 		);
 		>
 	}
 
 	encodeInt8 { :self |
 		<primitive:
-		return sc.encodeInt8(
-			sl.toFloat(_self)
+		return sl.byteArray(
+			sc.encodeInt8(
+				sl.toFloat(_self)
+			)
 		);
 		>
 	}

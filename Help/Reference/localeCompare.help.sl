@@ -9,13 +9,13 @@ Compare two strings using the locale _l_.
 >>> let a = 'reserve';
 >>> let b = 'réservé';
 >>> localeCompare(a, b, 'fr')
--1
+-1L
 
 >>> 'check'.localeCompare(
 >>> 	'against',
 >>> 	'en'
 >>> )
-1
+1L
 ```
 
 The unary form answers a comparison function for the indicated locale,

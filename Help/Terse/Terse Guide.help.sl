@@ -2733,12 +2733,8 @@ RegularExpression('x.x', 'g').isGlobal = true /* is global flag set */
 RegularExpression('x.x', 'g').stringLiteral = '/x.x/g' /* a string indicating both source and flags */
 RegularExpression('ab*c').search('abc') = true /* predicate to determine if a string contains a match for a regular expression */
 RegularExpression('ab*c').search('-abc-') = true /* the entire string is not required to match */
-RegularExpression('ab*c').matches('abc') = true /* predicate to determine if a string exactly matches a regular expression */
-RegularExpression('ab*c').matches('-abc-') = false /* predicate to determine if a string exactly matches a regular expression */
 RegularExpression('^ab*c$').search('abc') = true /* ^ matches the start of the string and $ the end */
 RegularExpression('^ab*c$').search('-abc-') = false /* searching for a regular expression with ^ and $ requires an exact match */
-RegularExpression('c(a|d)+r').matches('caddar') = true /* test if a string exactly matches a regular expression */
-RegularExpression('c(a|d)+r').matches('-caddar-') = false /* test if a string exactly matches a regular expression */
 RegularExpression('c(a|d)+r').search('caddar') = true /* test if a string contains a match for a regular expression */
 RegularExpression('c(a|d)+r').search('-caddar-') = true /* test if a string constains a match for a regular expression */
 RegularExpression('c(a|d)+r').match('car') = 'car' /* get match for regular expression */
@@ -2748,9 +2744,6 @@ RegularExpression('c(a|d)+r').match('-cdr-') = 'cdr' /* get match for regular ex
 RegularExpression('c(a|d)+r').match('xyz') = nil /* if there is no match answer nil */
 let r = RegularExpression('ab*c'); ['ac', 'abc', 'abbc'].collect { :each | r.matches(each) } = [true, true, true] /* test input string against regexp */
 { RegularExpression('ab*c').matches(1.pi) }.hasError /* test parameter must be a string */
-RegularExpression('c(a|d)+r', 'g').matchAll('car cdr cadr') = ['car', 'cdr', 'cadr']
-RegularExpression('c(a|d)+r', 'g').matchAll('does not') = []
-RegularExpression('ab*c', 'g').matchAll('ab abc ac') = ['abc', 'ac']
 RegularExpression('-|:').split('a-b:c') = ['a', 'b', 'c'] /* split string at matching tokens */
 RegularExpression('x|z').replaceWith('x y z', '-') = '- y z'
 RegularExpression('x|z', 'g').replaceAllWith('x y z', '-') = '- y -'

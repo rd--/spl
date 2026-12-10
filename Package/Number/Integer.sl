@@ -4,7 +4,9 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 
 	[Float, F, integerToFloat] { :self |
 		<primitive:
-		return Number(_self);
+		return sl.float(
+			Number(_self)
+		);
 		>
 	}
 
@@ -28,7 +30,9 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 	bitAnd { :self :operand |
 		<primitive:
 		if (sl.isInteger(_operand)) {
-			return _self & _operand;
+			return sl.integer(
+				_self & _operand
+			);
 		};
 		>
 		operand.adaptToIntegerAndApply(self, bitAnd/2)
@@ -36,14 +40,18 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 
 	bitNot { :self |
 		<primitive:
-		return ~_self;
+		return sl.integer(
+			~_self
+		);
 		>
 	}
 
 	bitOr { :self :operand |
 		<primitive:
 		if(sl.isInteger(_operand)) {
-			return _self | _operand;
+			return sl.integer(
+				_self | _operand
+			);
 		}
 		>
 		operand.adaptToIntegerAndApply(self, bitOr/2)
@@ -52,8 +60,10 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 	[bitShiftLeft, <<] { :self :operand |
 		/* Model: SmallInteger | Integer */
 		<primitive:
-		if(sl.isInteger(_operand) || sl.isSmallInteger(_operand)) {
-			return _self << BigInt(_operand);
+		if(sl.isInteger(_operand)) {
+			return sl.integer(
+				_self << _operand
+			);
 		}
 		>
 		operand.adaptToIntegerAndApply(self, bitShiftLeft/2)
@@ -62,8 +72,10 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 	[bitShiftRight, >>] { :self :operand |
 		/* Model: SmallInteger | Integer */
 		<primitive:
-		if(sl.isInteger(_operand) || sl.isSmallInteger(_operand)) {
-			return _self >> BigInt(_operand);
+		if(sl.isInteger(_operand)) {
+			return sl.integer(
+				_self >> _operand
+			);
 		}
 		>
 		operand.adaptToIntegerAndApply(self, bitShiftRight/2)
@@ -72,7 +84,9 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 	bitXor { :self :operand |
 		<primitive:
 		if(sl.isInteger(_operand)) {
-			return _self ^ _operand;
+			return sl.integer(
+				_self ^ _operand
+			);
 		}
 		>
 		operand.adaptToIntegerAndApply(self, bitXor/2)
@@ -274,10 +288,10 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 		<primitive:
 		/* https://github.com/Aisse-258/bigint-isqrt */
 		if (_self < 2n) {
-			return _self;
+			return sl.integer(_self);
 		}
 		if (_self < 16n) {
-			return BigInt(Math.sqrt(Number(_self)) | 0.0);
+			return sl.integer(Math.sqrt(Number(_self)) | 0.0);
 		}
 		let x0, x1;
 		if (_self < 4503599627370496n) {
@@ -294,7 +308,7 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 			x0 = x1;
 			x1 = ((_self / x0) + x0) >> 1n;
 		} while ((x0 !== x1 && x0 !== (x1 - 1n)));
-		return x0;
+		return sl.integer(x0);
 		>
 	}
 
@@ -324,8 +338,10 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 
 	[isEqual, =] { :self :operand |
 		<primitive:
-		if (sl.isInteger(_operand) || sl.isSmallInteger(_operand)) {
-			return _self === BigInt(_operand);
+		if (sl.isInteger(_operand)) {
+			return sl.boolean(
+				_self === _operand
+			);
 		};
 		>
 		operand.isNumber & {
@@ -354,13 +370,15 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 		true
 	}
 
-	[isLess, <] { :self :anObject |
+	[isLess, <] { :self :operand |
 		<primitive:
-		if (sl.isInteger(_anObject) || sl.isSmallInteger(_anObject)) {
-			return _self < BigInt(_anObject);
+		if (sl.isInteger(_operand)) {
+			return sl.boolean(
+				_self < _operand
+			);
 		}
 		>
-		anObject.adaptToIntegerAndApply(self, isLess/2)
+		operand.adaptToIntegerAndApply(self, isLess/2)
 	}
 
 	[isLessOrEqual, <=] { :self :operand |
@@ -400,8 +418,8 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 		false
 	}
 
-	[isSimilar, ~] { :self :anObject |
-		Float(self) ~ anObject
+	[isSimilar, ~] { :self :operand |
+		Float(self) ~ operand
 	}
 
 	isSmallIntegerValuedNumber { :self |
@@ -416,15 +434,16 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 		self = aNumber
 	}
 
-	[mod, %] { :self :anObject |
+	[mod, %] { :self :operand |
 		<primitive:
 		/* Model: SmallInteger | Integer */
-		if (sl.isInteger(_anObject)) {
-			const i = BigInt(_anObject);
-			return ((_self % i) + i) % i;
+		if (sl.isInteger(_operand)) {
+			return sl.integer(
+				((_self % _operand) + _operand) % _operand
+			);
 		}
 		>
-		anObject.adaptToIntegerAndApply(self, mod/2)
+		operand.adaptToIntegerAndApply(self, mod/2)
 	}
 
 	[negate, -] { :self |
@@ -443,21 +462,23 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 		1L
 	}
 
-	[plus, +] { :self :anObject |
+	[plus, +] { :self :operand |
 		<primitive:
 		/* Model: SmallInteger | Integer */
-		if (sl.isInteger(_anObject)) {
-			return _self + BigInt(_anObject);
+		if (sl.isInteger(_operand)) {
+			return sl.integer(
+				_self + _operand
+			);
 		}
 		>
-		anObject.adaptToIntegerAndApply(self, plus/2)
+		operand.adaptToIntegerAndApply(self, plus/2)
 	}
 
-	[power, ^] { :self :anObject |
-		anObject.isInteger.if {
-			self.raisedToInteger(anObject)
+	[power, ^] { :self :operand |
+		operand.isInteger.if {
+			self.raisedToInteger(operand)
 		} {
-			anObject.adaptToIntegerAndApply(self, power/2)
+			operand.adaptToIntegerAndApply(self, power/2)
 		}
 	}
 
@@ -469,7 +490,9 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 		<primitive:
 		/* Model: SmallInteger | Integer */
 		if (sl.isInteger(_operand)) {
-			return _self / BigInt(_operand);
+			return sl.integer(
+				_self / _operand
+			);
 		};
 		>
 		operand.adaptToIntegerAndApply(self, quotient/2)
@@ -502,7 +525,9 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 		<primitive:
 		/* Model: SmallInteger | Integer */
 		if (sl.isInteger(_operand)) {
-			return _self % BigInt(_operand);
+			return sl.integer(
+				_self % _operand
+			);
 		}
 		>
 		operand.adaptToIntegerAndApply(self, remainder/2)
@@ -514,9 +539,11 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 
 	signedInteger { :self :bitCount |
 		<primitive:
-		return BigInt.asIntN(
-			sl.toFloat(_bitCount),
-			_self
+		return sl.integer(
+			BigInt.asIntN(
+				sl.toFloat(_bitCount),
+				_self
+			)
 		);
 		>
 	}
@@ -529,24 +556,28 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 		self.integerString(10) ++ 'L'
 	}
 
-	[subtract, -] { :self :anObject |
+	[subtract, -] { :self :operand |
 		<primitive:
 		/* Model: SmallInteger | Integer */
-		if (sl.isInteger(_anObject)) {
-			return _self - BigInt(_anObject);
+		if (sl.isInteger(_operand)) {
+			return sl.integer(
+				_self - _operand
+			);
 		}
 		>
-		anObject.adaptToIntegerAndApply(self, subtract/2)
+		operand.adaptToIntegerAndApply(self, subtract/2)
 	}
 
-	[times, *] { :self :anObject |
+	[times, *] { :self :operand |
 		<primitive:
 		/* Model: SmallInteger | Integer */
-		if (sl.isInteger(_anObject)) {
-			return _self * BigInt(_anObject);
+		if (sl.isInteger(_operand)) {
+			return sl.integer(
+				_self * _operand
+			);
 		}
 		>
-		anObject.adaptToIntegerAndApply(self, times/2)
+		operand.adaptToIntegerAndApply(self, times/2)
 	}
 
 	[truncate, integerPart] { :self |
@@ -562,39 +593,52 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 			a = b;
 			b = r;
 		}
-		return a;
+		return sl.integer(a);
 		>
 	}
 
 	uncheckedIntegerString { :self :radix |
 		<primitive:
-		return _self.toString(
-			sl.toFloat(_radix)
-		).toUpperCase();
+		return sl.string(
+			_self.toString(
+				sl.toFloat(_radix)
+			).toUpperCase()
+		);
 		>
 	}
 
 	uncheckedRaisedToInteger { :self :operand |
 		<primitive:
-		return _self ** BigInt(_operand);
+		return sl.integer(
+			_self ** _operand
+		);
 		>
 	}
 
 	uncheckedRaisedToPositiveInteger { :self :operand |
 		<primitive:
-		return _self ** BigInt(_operand);
+		return sl.integer(
+			_self ** _operand
+		);
 		>
 	}
 
 	uncheckedRemainder { :self :operand |
 		<primitive:
-		return _self % BigInt(_operand);
+		return sl.integer(
+			_self % _operand
+		);
 		>
 	}
 
 	unsignedInteger { :self :bitCount |
 		<primitive:
-		return BigInt.asUintN(sl.toFloat(_bitCount), _self);
+		return sl.integer(
+			BigInt.asUintN(
+				sl.toFloat(_bitCount),
+				_self
+			)
+		);
 		>
 	}
 
@@ -620,7 +664,9 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 
 	uncheckedFloatToInteger { :self |
 		<primitive:
-		return BigInt(_self);
+		return sl.integer(
+			_self
+		);
 		>
 	}
 
@@ -686,7 +732,9 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 
 	uncheckedParseDecimalInteger { :self |
 		<primitive:
-		return BigInt(_self);
+		return sl.integer(
+			BigInt(_self)
+		);
 		>
 	}
 

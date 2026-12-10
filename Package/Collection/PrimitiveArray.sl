@@ -163,9 +163,10 @@
 	[sort!, sortByOn!] { :self :sortFunction/2 :keyFunction/1 |
 		<primitive:
 		return _self.sort(
-			function(p, q) {
-				return _sortFunction_2(_keyFunction_1(p), _keyFunction_1(q)) ? -1 : 1
-			}
+			(p, q) => _sortFunction_2(
+				_keyFunction_1(p),
+				_keyFunction_1(q)
+			) ? -1.0 : 1.0
 		);
 		>
 	}
@@ -241,13 +242,17 @@
 
 	uncheckedSortComparing { :self :compareFunction/2 |
 		<primitive:
-		return _self.toSorted(_compareFunction_2);
+		return _self.toSorted(
+			(p, q) => Number(_compareFunction_2(p, q))
+		);
 		>
 	}
 
 	uncheckedSortComparing! { :self :compareFunction/2 |
 		<primitive:
-		return _self.sort(_compareFunction_2);
+		return _self.sort(
+			(p, q) => Number(_compareFunction_2(p, q))
+		);
 		>
 	}
 

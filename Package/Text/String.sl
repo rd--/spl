@@ -4,7 +4,10 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	[ByteArray, stringToByteArray, utf8ByteArray] { :self |
 		<primitive:
-		return new TextEncoder().encode(_self.normalize('NFC'));
+		return sl.byteArray(
+			new TextEncoder()
+			.encode(_self.normalize('NFC'))
+		);
 		>
 	}
 
@@ -133,7 +136,9 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	beginsWith { :self :aString |
 		<primitive:
 		if (sl.isString(_aString)) {
-			return _self.startsWith(_aString);
+			return sl.boolean(
+				_self.startsWith(_aString)
+			);
 		}
 		>
 		self.error('String>>beginsWith: non string operand', [aString])
@@ -163,7 +168,9 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	capitalize { :self |
 		<primitive:
-		return _self[0.0].toUpperCase() + _self.slice(1.0);
+		return sl.string(
+			_self[0.0].toUpperCase() + _self.slice(1.0)
+		);
 		>
 	}
 
@@ -208,7 +215,9 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	codePointAt { :self :index |
 		<primitive:
 		const zeroIndex = sl.toFloat(_index) - 1.0;
-		return sl.toInteger(_self.codePointAt(zeroIndex));
+		return sl.integer(
+			_self.codePointAt(zeroIndex)
+		);
 		>
 	}
 
@@ -237,15 +246,15 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		operand.isString.if {
 			self.uncheckedLocaleCompare(operand)
 		} {
-			self.error('compare: non string operand', [operand])
+			self.error('compare: operand not string', [operand])
 		}
 	}
 
-	[concatenation, ++] { :self :anObject |
-		anObject.isString.if {
-			self.uncheckedConcatenation(anObject)
+	[concatenation, ++] { :self :operand |
+		operand.isString.if {
+			self.uncheckedConcatenation(operand)
 		} {
-			self.error('concatenation: operand not string')
+			self.error('concatenation: operand not string', [operand])
 		}
 	}
 
@@ -298,13 +307,17 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	countUtf16CodeUnits { :self |
 		<primitive:
-		return sl.toInteger(_self.length);
+		return sl.integer(
+			_self.length
+		);
 		>
 	}
 
 	decapitalize { :self |
 		<primitive:
-		return _self[0.0].toLowerCase() + _self.slice(1.0);
+		return sl.string(
+			_self[0.0].toLowerCase() + _self.slice(1.0)
+		);
 		>
 	}
 
@@ -347,7 +360,9 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	endsWith { :self :aString |
 		<primitive:
 		if (sl.isString(_aString)) {
-			return _self.endsWith(_aString);
+			return sl.boolean(
+				_self.endsWith(_aString)
+			);
 		}
 		>
 		self.error('String>>endsWith: non string operand', [aString])
@@ -379,7 +394,9 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	findPreviousOccurrenceOfStringStartingAt { :self :subString :start |
 		<primitive:
 		const zeroIndex = sl.toFloat(_start) - 1.0;
-		return sl.toInteger(_self.lastIndexOf(_subString, zeroIndex)) + 1n;
+		return sl.integer(
+			_self.lastIndexOf(_subString, zeroIndex) + 1.0
+		);
 		>
 	}
 
@@ -523,7 +540,9 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	isAllWhiteSpace { :self |
 		<primitive:
-		return !/[^\t\n\r ]/.test(_self);
+		return sl.boolean(
+			!/[^\t\n\r ]/.test(_self)
+		);
 		>
 	}
 
@@ -586,7 +605,9 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	isLowerCase { :self |
 		<primitive:
-		return /^[a-z]+$/.test(_self);
+		return sl.boolean(
+			/^[a-z]+$/.test(_self)
+		);
 		>
 	}
 
@@ -610,7 +631,9 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	isPunctuation { :self |
 		<primitive:
-		return /\p{Punctuation}/u.test(_self);
+		return sl.boolean(
+			/\p{Punctuation}/u.test(_self)
+		);
 		>
 	}
 
@@ -634,13 +657,17 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	isUpperCase { :self |
 		<primitive:
-		return /^[A-Z]+$/.test(_self);
+		return sl.boolean(
+			/^[A-Z]+$/.test(_self)
+		);
 		>
 	}
 
 	isWellFormed { :self |
 		<primitive:
-		return _self.isWellFormed();
+		return sl.boolean(
+			_self.isWellFormed()
+		);
 		>
 	}
 
@@ -772,7 +799,9 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	normalizeWhitespace { :self |
 		<primitive:
-		return _self.replace(/\s+/g, ' ').trim();
+		return sl.string(
+			_self.replace(/\s+/g, ' ').trim()
+		);
 		>
 	}
 
@@ -821,18 +850,22 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	padLeft { :self :aList :aString |
 		<primitive:
-		return _self.padStart(
-			sl.toFloat(_aList[0.0]),
-			_aString
+		return sl.string(
+			_self.padStart(
+				sl.toFloat(_aList[0.0]),
+				_aString
+			)
 		);
 		>
 	}
 
 	padRight { :self :aList :aString |
 		<primitive:
-		return _self.padEnd(
-			sl.toFloat(_aList[0.0]),
-			_aString
+		return sl.string(
+			_self.padEnd(
+				sl.toFloat(_aList[0.0]),
+				_aString
+			)
 		);
 		>
 	}
@@ -851,13 +884,17 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	paragraphs { :self |
 		<primitive:
-		return _self.split('\n\n');
+		return sl.stringList(
+			_self.split('\n\n')
+		);
 		>
 	}
 
 	parseIni { :self |
 		<primitive:
-		return sl.parseIni(_self);
+		return sl.fromJsonType(
+			sl.parseIni(_self, 'String>>parseIni')
+		);
 		>
 	}
 
@@ -869,13 +906,19 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		} catch (_unused) {
 			return _elseClause();
 		};
-		return answer;
+		return sl.fromJsonType(
+			answer,
+			'String>>parseJson'
+		);
 		>
 	}
 
 	parseJson { :self |
 		<primitive:
-		return JSON.parse(_self);
+		return sl.fromJsonType(
+			JSON.parse(_self),
+			'String>>parseJson'
+		);
 		>
 	}
 
@@ -928,25 +971,33 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	removeDiacritics { :self |
 		<primitive:
-		return _self.normalize("NFKD").replace(/[\u0300-\u036f]/g, '');
+		return sl.string(
+			_self.normalize("NFKD").replace(/[\u0300-\u036f]/g, '')
+		);
 		>
 	}
 
 	removePunctuation { :self |
 		<primitive:
-		return _self.replace(/\p{Punctuation}/gu, '');
+		return sl.string(
+			_self.replace(/\p{Punctuation}/gu, '')
+		);
 		>
 	}
 
 	removeQuotationMarks { :self |
 		<primitive:
-		return _self.replace(/[\u0022\u0027]/gu, '');
+		return sl.string(
+			_self.replace(/[\u0022\u0027]/gu, '')
+		);
 		>
 	}
 
 	replaceApostropheWithRightSingleQuotationMark { :self |
 		<primitive:
-		return _self.replace("\u{27}", "\u{2019}");
+		return sl.string(
+			_self.replace("\u{27}", "\u{2019}")
+		);
 		>
 	}
 
@@ -992,7 +1043,9 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	sentences { :self |
 		<primitive:
-		return sl.stringToSentences(_self);
+		return sl.stringList(
+			sl.stringToSentences(_self)
+		);
 		>
 	}
 
@@ -1014,16 +1067,20 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	splitOnLimitedTo { :self :aString :count |
 		<primitive:
-		return _self.split(
-			_aString,
-			sl.toFloat(_count)
+		return sl.stringList(
+			_self.split(
+				_aString,
+				sl.toFloat(_count)
+			)
 		);
 		>
 	}
 
 	storeString { :self |
 		<primitive:
-		return `'${_self}'`;
+		return sl.string(
+			`'${_self}'`
+		);
 		>
 	}
 
@@ -1053,7 +1110,9 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	[stringRepeat, repeat] { :s :n |
 		<primitive:
-		return _s.repeat(sl.toFloat(_n));
+		return sl.string(
+			_s.repeat(sl.toFloat(_n))
+		);
 		>
 		/* List(n, self).stringCatenate */
 	}
@@ -1064,7 +1123,9 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	[stringSplit, splitOn] { :self :aString |
 		<primitive:
-		return _self.split(_aString);
+		return sl.stringList(
+			_self.split(_aString)
+		);
 		>
 	}
 
@@ -1092,19 +1153,25 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	toLowerCase { :self |
 		<primitive:
-		return _self.toLowerCase();
+		return sl.string(
+			_self.toLowerCase()
+		);
 		>
 	}
 
 	toUpperCase { :self |
 		<primitive:
-		return _self.toUpperCase();
+		return sl.string(
+			_self.toUpperCase()
+		);
 		>
 	}
 
 	trim { :self |
 		<primitive:
-		return _self.trim();
+		return sl.string(
+			_self.trim()
+		);
 		>
 	}
 
@@ -1114,21 +1181,33 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	uncheckedCodePointCompare { :self :operand |
 		<primitive:
-		return (_self === _operand) ? 0n : (_self < _operand) ? -1n : 1n;
+		return sl.integer(
+			(_self === _operand)
+			? 0n
+			: (
+				(_self < _operand)
+				? -1n
+				: 1n
+			)
+		);
 		>
 	}
 
 	uncheckedConcatenation { :self :aString |
 		<primitive:
-		return _self + _aString;
+		return sl.string(
+			_self + _aString
+		);
 		>
 	}
 
 	uncheckedCopyFromTo { :self :start :end |
 		<primitive:
-		return _self.substring(
-			sl.toFloat(_start) - 1.0,
-			sl.toFloat(_end)
+		return sl.string(
+			_self.substring(
+				sl.toFloat(_start) - 1.0,
+				sl.toFloat(_end)
+			)
 		);
 		>
 	}
@@ -1136,33 +1215,61 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	uncheckedLocaleCompare { :self :operand |
 		<primitive:
 		const n = _self.localeCompare(_operand);
-		return (n < 0.0) ? -1n : (n === 0.0) ? 0n : 1n;
+		return sl.integer(
+			(n < 0.0)
+			? -1n
+			: (
+				(n === 0.0)
+				? 0n :
+				1n
+			)
+		);
 		>
 	}
 
 	uncheckedLocaleCompare { :self :operand :locale |
 		<primitive:
 		const n = _self.localeCompare(_operand, _locale);
-		return (n < 0.0) ? -1n : (n === 0.0) ? 0n : 1n;
+		return sl.integer(
+			(n < 0.0)
+			? -1n
+			: (
+				(n === 0.0)
+				? 0n
+				: 1n
+			)
+		);
 		>
 	}
 
 	uncheckedNaturalCompare { :self :operand |
 		<primitive:
 		const n = _self.localeCompare(_operand, undefined, { numeric: true });
-		return (n < 0.0) ? -1n : (n === 0.0) ? 0n : 1n;
+		return sl.integer(
+			(n < 0.0)
+			? -1n
+			: (
+				(n === 0.0)
+				? 0n
+				: 1n
+			)
+		);
 		>
 	}
 
 	uncheckedReplaceString { :self :stringToFind :stringToReplaceWith |
 		<primitive:
-		return _self.replace(_stringToFind, _stringToReplaceWith);
+		return sl.string(
+			_self.replace(_stringToFind, _stringToReplaceWith)
+		);
 		>
 	}
 
 	uncheckedReplaceStringAll { :self :stringToFind :stringToReplaceWith |
 		<primitive:
-		return _self.replaceAll(_stringToFind, _stringToReplaceWith);
+		return sl.string(
+			_self.replaceAll(_stringToFind, _stringToReplaceWith)
+		);
 		>
 	}
 
@@ -1173,7 +1280,9 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	utf16CodePointAt { :self :index |
 		<primitive:
 		const zeroIndex = sl.toFloat(_index) - 1.0;
-		return _self.charCodeAt(zeroIndex);
+		return sl.integer(
+			_self.charCodeAt(zeroIndex)
+		);
 		>
 	}
 
@@ -1215,7 +1324,9 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	withoutLeadingBlanks { :self |
 		<primitive:
-		return _self.trimStart();
+		return sl.string(
+			_self.trimStart()
+		);
 		>
 	}
 
@@ -1238,7 +1349,9 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	withoutTrailingBlanks { :self |
 		<primitive:
-		return _self.trimEnd();
+		return sl.string(
+			_self.trimEnd()
+		);
 		>
 	}
 
@@ -1273,8 +1386,10 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	fromCodePoint { :self |
 		<primitive:
-		return String.fromCodePoint(
-			sl.toFloat(_self)
+		return sl.string(
+			String.fromCodePoint(
+				sl.toFloat(_self)
+			)
 		);
 		>
 	}
@@ -1425,7 +1540,9 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	uncheckedStringIntercalate { :self :aString |
 		<primitive:
-		return _self.join(_aString);
+		return sl.string(
+			_self.join(_aString)
+		);
 		>
 	}
 
@@ -1626,7 +1743,9 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		if (firstCharacterWasLowerCaseY) {
 			result = 'y' + result.slice(1)
 		}
-		return result;
+		return sl.string(
+			result
+		);
 		>
 	}
 

@@ -122,9 +122,11 @@
 		].catenate
 	}
 
-	[isIdentical, ==] { :self :anObject |
+	[isIdentical, ==] { :self :operand |
 		<primitive:
-		return _self === _anObject;
+		return sl.boolean(
+			_self === _operand
+		);
 		>
 	}
 
@@ -140,9 +142,11 @@
 		false
 	}
 
-	[isNonidentical, !==] { :self :anObject |
+	[isNonidentical, !==] { :self :operand |
 		<primitive:
-		return _self !== _anObject;
+		return sl.boolean(
+			_self !== _operand
+		);
 		>
 	}
 
@@ -173,12 +177,6 @@
 	perform { :self :aString :aValue |
 		let f/2 = system.methodLookupAtType(aString, 2, self.typeName).compiledFunction;
 		f(self, aValue)
-	}
-
-	primitiveIdentity { :self :anObject |
-		<primitive:
-		return _self === _anObject;
-		>
 	}
 
 	primitiveObjectDeepCopy { :self |
@@ -249,7 +247,9 @@
 
 	typeName { :self |
 		<primitive:
-		return sl.splTypeName(_self);
+		return sl.string(
+			sl.splTypeName(_self)
+		);
 		>
 	}
 
@@ -261,9 +261,11 @@
 
 	uncheckedSlotReadList { :self :keyList |
 		<primitive:
-		return _keyList.map(function (key) {
-			return _self[key];
-		});
+		return _keyList.map(
+			function (key) {
+				return _self[key];
+			}
+		);
 		>
 	}
 

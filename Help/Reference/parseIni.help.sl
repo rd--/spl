@@ -20,7 +20,7 @@ Integer and floating point values:
 ```
 >>> '[P]\na=1\nb=2\n[Q]\nc=3.141'
 >>> .parseIni
-(P: (a: 1, b: 2), Q: (c: 3.141))
+(P: (a: 1.0, b: 2.0), Q: (c: 3.141))
 ```
 
 Boolean and nil values:
@@ -36,7 +36,7 @@ Missing value:
 ```
 >>> '[P]\na=\nb=1'
 >>> .parseIni
-(P: (a: 0, b: 1))
+(P: (a: 0.0, b: 1.0))
 ```
 
 * * *

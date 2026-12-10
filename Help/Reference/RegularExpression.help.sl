@@ -45,7 +45,7 @@ RegularExpression('x.x', 'g')
 
 * * *
 
-See also: String, flags, hasIndices, isGlobal, matches, matchesRegularExpression, source
+See also: String, flags, hasIndices, isGlobal, matchesRegularExpression, matchesString, source
 
 Guides: Regular Expression Functions
 

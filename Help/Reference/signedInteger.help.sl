@@ -7,10 +7,10 @@ represented using two’s-complement notation.
 
 ```
 >>> 25L.signedInteger(4L)
--7
+-7L
 
->>> (2b11001, 2b0110 + 1 * -1)
-(25, -7)
+>>> (2b11001, 2b0110 + 1L * -1L)
+(25L, -7L)
 
 >>> 2L ^ 63L - 1L
 9223372036854775807L

@@ -2721,9 +2721,10 @@ Reference/markovNumberTree.help.sl
 Reference/martinMap.help.sl
 Reference/masinaConsonanceData.help.sl
 Reference/Mass.help.sl
+Reference/matchAll.help.sl
 Reference/matchesEdge.help.sl
-Reference/matches.help.sl
 Reference/matchesRegularExpression.help.sl
+Reference/matchesString.help.sl
 Reference/match.help.sl
 Reference/matchingDissimilarity.help.sl
 Reference/matchPairs.help.sl

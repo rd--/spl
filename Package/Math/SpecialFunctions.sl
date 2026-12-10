@@ -119,7 +119,7 @@
 			u0 = u0 * 0.5;
 		}
 		if (!broke) {
-			console.log("jacobianEllipticFunctions: too large input argument: u=", u)
+			console.warning("jacobianEllipticFunctions: too large input argument: u=", u)
 		};
 		const v = u0 * u0;
 		let a = 1.0, b = v * 0.5, y, z, my, goto2 = false, j;
@@ -235,7 +235,7 @@
 			};
 			const xE = x * Math.E;
 			if (Number.isNaN(x) || xE < -1) {
-				console.log('x',x, xE);
+				console.warning('x',x, xE);
 				return NaN;
 			};
 			const y = (1 + xE) ** 0.5;

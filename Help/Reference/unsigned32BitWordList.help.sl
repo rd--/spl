@@ -7,13 +7,16 @@ The words are in machine order.
 
 ```
 >>> 0.0.unsigned32BitWordList
-[0 0]
+[0.0 0.0]
 
 >>> 1.0.unsigned32BitWordList
-[0 16b3FF00000]
+[0.0 1072693248.0]
+
+>>> 16b3FF00000
+1072693248L
 
 >>> 2.0.pi.unsigned32BitWordList
-[1413754136 1075388923]
+[1413754136.0 1075388923.0]
 ```
 
 * * *

@@ -41,13 +41,17 @@ Function! : [Object, Equal] {
 
 	[argumentCount, arity] { :self |
 		<primitive:
-		return sl.toInteger(_self.length);
+		return sl.integer(
+			_self.length
+		);
 		>
 	}
 
 	argumentNames { :self |
 		<primitive:
-		return _self.argumentNames;
+		return sl.stringList(
+			_self.argumentNames
+		);
 		>
 	}
 
@@ -517,7 +521,9 @@ Function! : [Object, Equal] {
 
 	name { :self |
 		<primitive:
-		return _self.name;
+		return sl.string(
+			_self.name
+		);
 		>
 	}
 
@@ -549,7 +555,8 @@ Function! : [Object, Equal] {
 
 	parameterNames { :self |
 		<primitive:
-		return _self.parameterNames;
+		let x = _self.parameterNames;
+		return x ? sl.stringList(x) : sl.nil(null);
 		>
 	}
 
@@ -580,7 +587,7 @@ Function! : [Object, Equal] {
 		return function(p, q) {
 			const c = _sortFunction_2(p, q);
 			if (typeof c === 'boolean') {
-				return c ? -1 : 1;
+				return sl.integer(c ? -1n : 1n);
 			} {
 				throw new Error('Non-boolean sort function');
 			}
@@ -589,7 +596,11 @@ Function! : [Object, Equal] {
 	}
 
 	sourceCode { :self |
-		<primitive: return _self.sourceCode;>
+		<primitive:
+		return sl.string(
+			_self.sourceCode
+		);
+		>
 	}
 
 	table { :self/2 |
@@ -631,9 +642,9 @@ Function! : [Object, Equal] {
 	typeCheckedCompareFunction { :compareFunction/2 |
 		<primitive:
 		return function(p, q) {
-			const c = sl.toFloat(_compareFunction_2(p, q));
-			if (c === -1 || c === 0 || c === 1) {
-				return c;
+			const c = _compareFunction_2(p, q);
+			if (c === -1n || c === 0n || c === 1n) {
+				return sl.integer(c);
 			} {
 				throw new Error('Non-ternary compare function', [p, q, c]);
 			}
@@ -657,7 +668,9 @@ Function! : [Object, Equal] {
 
 	unqualifiedName { :self |
 		<primitive:
-		return _self.name.split('/')[0];
+		return sl.string(
+			_self.name.split('/')[0]
+		);
 		>
 	}
 

@@ -24,9 +24,9 @@ Matching:
 
 - `allRegularExpressionMatches`
 - `matchAll`
-- `match`: partial match
+- `match`
 - `matchesRegularExpression`
-- `matches`: exact match
+- `matchesString`
 
 Querying:
 

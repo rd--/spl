@@ -2,13 +2,17 @@ MethodInformation! : [Object] {
 
 	arity { :self |
 		<primitive:
-		return _self.arity;
+		return sl.integer(
+			_self.arity
+		);
 		>
 	}
 
 	name { :self |
 		<primitive:
-		return _self.name;
+		return sl.string(
+			_self.name
+		);
 		>
 	}
 
@@ -20,13 +24,17 @@ MethodInformation! : [Object] {
 
 	packageName { :self |
 		<primitive:
-		return _self.packageName;
+		return sl.string(
+			_self.packageName
+		);
 		>
 	}
 
 	parameterNames { :self |
 		<primitive:
-		return _self.parameterNames;
+		return sl.stringList(
+			_self.parameterNames
+		);
 		>
 	}
 
@@ -36,7 +44,9 @@ MethodInformation! : [Object] {
 
 	sourceCode { :self |
 		<primitive:
-		return _self.sourceCode;
+		return sl.string(
+			_self.sourceCode
+		);
 		>
 	}
 
@@ -50,7 +60,9 @@ Method! : [Object, Equal] {
 
 	compiledFunction { :self |
 		<primitive:
-		return _self.compiledFunction;
+		return sl.procedure(
+			_self.compiledFunction
+		);
 		>
 	}
 
@@ -85,7 +97,7 @@ Method! : [Object, Equal] {
 	}
 
 	operatorTokenOrQualifiedName { :self |
-		(self.arity = 2).if {
+		(self.arity = 2L).if {
 			self.name.splOperatorNameToken.ifNil {
 				self.qualifiedName
 			}
@@ -159,7 +171,10 @@ Method! : [Object, Equal] {
 	parseQualifiedMethodName { :self |
 		let parts = self.splitOn('/');
 		(parts.size = 2L).if {
-			[parts[1L], parts[2L].parseDecimalInteger]
+			[
+				parts[1L],
+				parts[2L].parseDecimalInteger
+			]
 		} {
 			self.error('parseQualifiedMethodName')
 		}

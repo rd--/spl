@@ -1,7 +1,11 @@
 +ByteArray {
 
 	basicDigest { :self :algorithm |
-		<primitive: return crypto.subtle.digest(_algorithm, _self);>
+		<primitive:
+		return sl.promise(
+			crypto.subtle.digest(_algorithm, _self)
+		);
+		>
 	}
 
 	digest { :self :algorithm |
@@ -52,10 +56,12 @@
 			h = mix(h, key[i]) | 0;
 		}
 		h ^= len & 0xffffffff; /* 0xffffffff === 4294967295 */
-		return function () {
-			h = fmix(h) >>> 0;
-			return h;
-		};
+		return sl.procedure(
+			function () {
+				h = fmix(h) >>> 0;
+				return h;
+			}
+		);
 		>
 	}
 

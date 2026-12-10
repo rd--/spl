@@ -57,3 +57,49 @@ export function isString(x: unknown): x is string {
 export function isTraitName(x: string): boolean {
 	return x.startsWith('@');
 }
+
+export function isJsNil(x: unknown): x is null {
+	return x === null || x === undefined;
+}
+
+export function isJsString(x: unknown): x is string {
+	return typeof x === 'string';
+}
+
+export function isJsBoolean(x: unknown): x is boolean {
+	return typeof x === 'boolean';
+}
+
+export function isJsFloat(x: unknown): x is number {
+	return typeof x === 'number';
+}
+
+export function isJsInteger(x: unknown): x is bigint {
+	return typeof x === 'bigint';
+}
+
+export function isJsSmallInteger(x: unknown): x is number {
+	return isJsFloat(x) &&
+		Number.isSafeInteger(x);
+}
+
+export function isJsRecord(x: object): x is object {
+	const c = x.constructor;
+	return c === undefined || c.name === 'Object';
+}
+
+export function isJsList<T>(x: unknown): x is Array<T> {
+	return Array.isArray(x);
+}
+
+export function isJsByteArray(x: unknown): x is Uint8Array {
+	return x instanceof Uint8Array;
+}
+
+export function isJsPromise<T>(x: unknown): x is Promise<T> {
+	return x instanceof Promise;
+}
+
+export function isJsFunction(x: unknown): x is Function {
+	return x instanceof Function;
+}

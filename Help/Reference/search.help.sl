@@ -10,6 +10,10 @@ else `false`.
 >>> .search('abcd')
 true
 
+>>> RegularExpression('abcd')
+>>> .search('abcd')
+true
+
 >>> RegularExpression('c.*t')
 >>> .search('bcde')
 false
@@ -29,7 +33,7 @@ true
 
 * * *
 
-See also: RegularExpression, searchRegularExpression
+See also: RegularExpression, matchesString, searchRegularExpression
 
 Guides: Regular Expression Functions
 

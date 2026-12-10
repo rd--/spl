@@ -16,13 +16,17 @@ RegExp! : [Object, Store, Equal] {
 
 	flags { :self |
 		<primitive:
-		return _self.flags;
+		return sl.string(
+			_self.flags
+		);
 		>
 	}
 
 	hasIndices { :self |
 		<primitive:
-		return _self.hasIndices;
+		return sl.boolean(
+			_self.hasIndices
+		);
 		>
 	}
 
@@ -36,7 +40,9 @@ RegExp! : [Object, Store, Equal] {
 
 	isGlobal { :self |
 		<primitive:
-		return _self.global;
+		return sl.boolean(
+			_self.global
+		);
 		>
 	}
 
@@ -46,7 +52,9 @@ RegExp! : [Object, Store, Equal] {
 
 	lastIndex { :self |
 		<primitive:
-		return _self.lastIndex;
+		return sl.integer(
+			_self.lastIndex
+		);
 		>
 	}
 
@@ -59,7 +67,7 @@ RegExp! : [Object, Store, Equal] {
 		self.uncheckedMatchAll(aString)
 	}
 
-	matches { :self :aString |
+	matchesString { :self :aString |
 		self.match(aString) = aString
 	}
 
@@ -100,7 +108,9 @@ RegExp! : [Object, Store, Equal] {
 
 	source { :self |
 		<primitive:
-		return _self.source;
+		return sl.string(
+			_self.source
+		);
 		>
 	}
 
@@ -111,63 +121,97 @@ RegExp! : [Object, Store, Equal] {
 
 	storeString { :self |
 		<primitive:
-		return `RegularExpression('${_self.source}', '${_self.flags}')`;
+		return sl.string(
+			`RegularExpression('${_self.source}', '${_self.flags}')`
+		);
 		>
 	}
 
 	stringLiteral { :self |
 		<primitive:
-		return _self.toString();
+		return sl.string(
+			_self.toString()
+		);
 		>
 	}
 
 	uncheckedExec { :self :aString |
 		<primitive:
 		const result = _self.exec(_aString);
-		return {
-			match: result ? result[0] : null
-		};
+		return sl.record(
+			{
+				match: result ? sl.string(result[0]) : sl.nil(null)
+			}
+		);
 		>
 	}
 
 	uncheckedExecIndices { :self :aString |
 		<primitive:
 		const result = _self.exec(_aString);
-		return {
-			match: result ? result[0] : null,
-			indices: result ? [result.indices[0][0] + 1, result.indices[0][1]] : null
-		};
+		return sl.record(
+			{
+				match: (
+					result
+					? sl.string(result[0])
+					: sl.nil(null)
+				),
+				indices: (
+					result
+					? sl.integerList(
+						[
+							result.indices[0.0][0.0] + 1.0,
+							result.indices[0.0][1.0]
+						]
+					)
+					: sl.nil(null)
+				)
+			}
+		);
 		>
 	}
 
 	uncheckedMatchAll { :self :aString |
 		<primitive:
-		return [..._aString.matchAll(_self)].map(function(each) {
-			return each[0]
-		});>
+		return sl.stringList(
+			[..._aString.matchAll(_self)].map(
+				function(each) {
+					return each[0]
+				}
+			)
+		);
+		>
 	}
 
 	uncheckedReplaceAllWith { :self :aString :replacementString |
 		<primitive:
-		return _aString.replaceAll(_self, _replacementString);
+		return sl.string(
+			_aString.replaceAll(_self, _replacementString)
+		);
 		>
 	}
 
 	uncheckedReplaceWith { :self :aString :replacementString |
 		<primitive:
-		return _aString.replace(_self, _replacementString);
+		return sl.string(
+			_aString.replace(_self, _replacementString)
+		);
 		>
 	}
 
 	uncheckedSearch { :self :aString |
 		<primitive:
-		return _self.test(_aString);
+		return sl.boolean(
+			_self.test(_aString)
+		);
 		>
 	}
 
 	uncheckedSplit { :self :aString |
 		<primitive:
-		return _aString.split(_self);
+		return sl.stringList(
+			_aString.split(_self)
+		);
 		>
 	}
 
@@ -247,7 +291,7 @@ RegExp! : [Object, Store, Equal] {
 	}
 
 	matchesRegularExpression { :self :regexp |
-		RegularExpression(regexp).matches(self)
+		RegularExpression(regexp).matchesString(self)
 	}
 
 	pascalCaseToWords { :self |
@@ -262,9 +306,14 @@ RegExp! : [Object, Store, Equal] {
 		<primitive:
 		let k = Object.keys(_aRecord).map(x => RegExp.escape(x));
 		let r = new RegExp(k.join('|'), 'g');
-		return _aString.replace(r, function(matched) {
-			return _aRecord[matched];
-		});
+		return sl.string(
+			_aString.replace(
+				r,
+				function(matched) {
+					return _aRecord[matched];
+				}
+			)
+		);
 		>
 	}
 

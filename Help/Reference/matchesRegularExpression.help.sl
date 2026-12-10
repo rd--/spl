@@ -36,7 +36,7 @@ true
 
 * * *
 
-See also: RegularExpression, matches
+See also: RegularExpression, matchesString
 
 Guides: Predicate Functions, Regular Expression Functions
 

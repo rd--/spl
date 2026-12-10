@@ -12,14 +12,15 @@ Markdown : [Object, Equal, Cache, Do] {
 		items.withIndexDo { :each :index |
 			let value = each.value;
 			{
-				value['id'] = index
+				value['id'] = Float(index)
 			}.assert;
 			value.includesKey('parent').ifTrue {
-				items[value['parent']].addChild(each)
+				let parentId = Integer(value['parent']);
+				items[parentId].addChild(each)
 			}
 		};
 		items.first.do { :each |
-			each.value.removeAllKeys!(['id' 'parent'])
+			each.value.removeAllKeys!(['id', 'parent'])
 		};
 		items.first
 	}
@@ -45,7 +46,7 @@ Markdown : [Object, Equal, Cache, Do] {
 		<primitive:
 		const walker = _parseTree_1(_self).walker();
 		let event = null;
-		let id = 1n;
+		let id = 1.0;
 		const nodeMap = new Map();
 		while ((event = walker.next())) {
 			if (event.entering) {
@@ -53,7 +54,7 @@ Markdown : [Object, Equal, Cache, Do] {
 				const item = Object.create(null);
 				item.id = id;
 				nodeMap.set(node, id)
-				id = id + 1n;
+				id = id + 1.0;
 				if(node.parent) {
 					item.parent = nodeMap.get(node.parent);
 				}
@@ -88,7 +89,9 @@ Markdown : [Object, Equal, Cache, Do] {
 					case 'softbreak': item.type = 'softBreak'; break;
 					case 'thematic_break': item.type = 'thematicBreak'; break;
 				}
-				_aFunction_1(item);
+				_aFunction_1(
+					sl.fromJsonType(item, 'Markdown>>do')
+				);
 			}
 		}
 		>
@@ -103,7 +106,7 @@ Markdown : [Object, Equal, Cache, Do] {
 
 	htmlString { :self |
 		self.cached('htmlString') {
-			self.uncheckedAsHtml
+			self.uncheckedHtmlString
 		}
 	}
 
@@ -167,17 +170,22 @@ Markdown : [Object, Equal, Cache, Do] {
 		'<Markdown>'
 	}
 
-	uncheckedAsHtml { :self |
+	uncheckedHtmlString { :self |
 		<primitive:
 		const writer = new commonmark.HtmlRenderer();
-		return writer.render(_parseTree_1(_self));
+		return sl.string(
+			writer.render(_parseTree_1(_self))
+		);
 		>
 	}
 
 	uncheckedParseTree { :self |
 		<primitive:
 		const reader = new commonmark.Parser({smart: true});
-		return reader.parse(_self.source);
+		return sl.opaqueObject(
+			reader.parse(_self.source),
+			'Markdown>>uncheckedParseTree'
+		);
 		>
 	}
 
