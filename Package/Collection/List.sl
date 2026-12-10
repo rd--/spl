@@ -47,6 +47,16 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 		>
 	}
 
+	atIfAbsent { :self :index :ifAbsent/0 |
+		<primitive:
+		const zeroIndex = sl.arrayCheckIndex(_self, _index);
+		if(zeroIndex != -1.0) {
+			return _self[zeroIndex];
+		}
+		>
+		ifAbsent()
+	}
+
 	centerList { :self :anInteger :anObject |
 		let n = self.size;
 		let m = anInteger;
@@ -58,6 +68,19 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 			let prefixSize = (m - n - suffixSize).max(0);
 			List(prefixSize, x) ++ self ++ List(suffixSize, x)
 		}
+	}
+
+	collect { :self :aFunction/1 |
+		<primitive:
+		if(_aFunction_1 instanceof Function) {
+			return _self.map(
+				function(element, _unusedIndex, _unusedArray) {
+					return _aFunction_1(element);
+				}
+			);
+		}
+		>
+		self.error('collect: not a function', [aFunction/1])
 	}
 
 	concisePrintString { :self |
@@ -103,12 +126,56 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 		self.partition(n, n).transpose
 	}
 
+	detectIfFoundIfNone { :self :aFunction/1 :whenFound/1 :whenNone/0 |
+		<primitive:
+		const item = _self.find(
+			function(element) {
+				return _aFunction_1(element);
+			}
+		);
+		return (item !== undefined) ? _whenFound_1(item) : _whenNone_0();
+		>
+	}
+
+	do { :self :aFunction/1 |
+		<primitive:
+		_self.forEach(
+			function(item, _unusedIndex, _unusedArray) {
+				return _aFunction_1(item)
+			}
+		);
+		>
+		nil
+	}
+
 	[encodeJson, listToJson] { :self |
 		self.deepAllSatisfy(isJson/1).if {
 			self.uncheckedEncodeJson
 		} {
 			self.error('encodeJson: invalid items')
 		}
+	}
+
+	findFirst { :self :aFunction/1 |
+		<primitive:
+		const index = _self.findIndex(
+			function(element) {
+				return _aFunction_1(element);
+			}
+		);
+		return sl.toInteger(index) + 1n;
+		>
+	}
+
+	findFirstElement { :self :aFunction/1 |
+		<primitive:
+		const item = _self.find(
+			function(element) {
+				return _aFunction_1(element);
+			}
+		);
+		return (item === undefined) ? null : item;
+		>
 	}
 
 	gather { :self :aFunction/2 |
@@ -140,6 +207,18 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 			}
 		};
 		a.collect(value/1)
+	}
+
+	insertAt! { :self :anObject :index |
+		(
+			index.isInteger & {
+				index.isBetween(1L, self.size + 1L)
+			}
+		).if {
+			uncheckedInsertAt!(self, anObject, index)
+		} {
+			self.error('insertAt!', [anObject, index])
+		}
 	}
 
 	interleave { :self |
@@ -184,6 +263,17 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 
 	printString { :self |
 		self.storeStringUsing(printString/1)
+	}
+
+	put! { :self :index :anObject |
+		<primitive:
+		const zeroIndex = sl.arrayCheckIndex(_self, _index);
+		if(zeroIndex != -1.0) {
+			_self[zeroIndex] = _anObject;
+			return _anObject;
+		}
+		>
+		self.errorInvalidIndex('put!: invalid index', [index, anObject])
 	}
 
 	recordPositions { :self :aFunction/2 |
@@ -314,14 +404,74 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 		>
 	}
 
+	reverse! { :self |
+		<primitive:
+		return _self.reverse();
+		>
+	}
+
 	scalingMatrix { :self |
 		self.diagonalMatrix
+	}
+
+	select { :self :aFunction/1 |
+		<primitive:
+		if(_aFunction_1 instanceof Function) {
+			return _self.filter(
+				function(element, _unusedIndex, _unusedArray) {
+					return _aFunction_1(element);
+				}
+			);
+		}
+		>
+		self.error('select: not a function')
 	}
 
 	shallowCopy { :self |
 		<primitive:
 		return Array.from(_self);
 		>
+	}
+
+	size { :self |
+		<primitive:
+		return sl.toInteger(_self.length);
+		>
+	}
+
+	[sort, sortBy] { :self :sortFunction/2 |
+		self.uncheckedSortComparing(
+			sortFunctionToTypeCheckedCompareFunction(sortFunction/2)
+		)
+	}
+
+	[sort!, sortBy!] { :self :sortFunction/2 |
+		self.uncheckedSortComparing!(
+			sortFunctionToTypeCheckedCompareFunction(sortFunction/2)
+		)
+	}
+
+	[sort!, sortByOn!] { :self :sortFunction/2 :keyFunction/1 |
+		<primitive:
+		return _self.sort(
+			(p, q) => _sortFunction_2(
+				_keyFunction_1(p),
+				_keyFunction_1(q)
+			) ? -1.0 : 1.0
+		);
+		>
+	}
+
+	sortComparing { :self :compareFunction/2 |
+		self.uncheckedSortComparing(
+			typeCheckedCompareFunction(compareFunction/2)
+		)
+	}
+
+	sortComparing! { :self :compareFunction/2 |
+		self.uncheckedSortComparing!(
+			typeCheckedCompareFunction(compareFunction/2)
+		)
 	}
 
 	species { :unused |
@@ -338,6 +488,79 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 				self.collect(toString/1).commaSeparated
 			]
 		)
+	}
+
+	uncheckedAt { :self :index |
+		<primitive:
+		return _self[sl.toFloat(_index) - 1.0];
+		>
+	}
+
+	uncheckedAtIfAbsent { :self :index :ifAbsent/0 |
+		<primitive:
+		let answer = _self[sl.toFloat(index) - 1.0];
+		if (answer !== undefined) {
+			return answer;
+		}
+		>
+		ifAbsent()
+	}
+
+	uncheckedAtIfPresentIfAbsent { :self :index :ifPresent/1 :ifAbsent/0 |
+		<primitive:
+		let answer = _self[sl.toFloat(_index) - 1.0];
+		if (answer !== undefined) {
+			return _ifPresent_1(answer);
+		}
+		>
+		ifAbsent()
+	}
+
+	uncheckedDo { :self :aFunction/1 |
+		<primitive:
+		_self.forEach(
+			function(item, _unusedIndex, _unusedArray) {
+				return _aFunction_1(item)
+			}
+		);
+		>
+		nil
+	}
+
+	uncheckedInsertAt! { :self :anObject :index |
+		<primitive:
+		_self.splice(sl.toFloat(_index) - 1, 0, _anObject);
+		>
+		anObject
+	}
+
+	uncheckedPut! { :self :index :value |
+		<primitive:
+		_self[sl.toFloat(_index) - 1.0] = _value;
+		>
+		value
+	}
+
+	uncheckedRemoveAt { :self :index |
+		<primitive:
+		return _self.splice(sl.toFloat(_index) - 1.0, 1.0)[0.0];
+		>
+	}
+
+	uncheckedSortComparing { :self :compareFunction/2 |
+		<primitive:
+		return _self.toSorted(
+			(p, q) => Number(_compareFunction_2(p, q))
+		);
+		>
+	}
+
+	uncheckedSortComparing! { :self :compareFunction/2 |
+		<primitive:
+		return _self.sort(
+			(p, q) => Number(_compareFunction_2(p, q))
+		);
+		>
 	}
 
 	unenclose { :self |
@@ -437,7 +660,7 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 
 	[List, emptyList] {
 		<primitive:
-		return [];
+		return sl.list([]);
 		>
 	}
 

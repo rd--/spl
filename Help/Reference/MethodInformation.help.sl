@@ -18,11 +18,11 @@ Lookup method in the `System` method dictionary and collate information:
 >>> 	i.parameterNames
 >>> )
 (
-	2,
+	2L,
 	'collect',
 	false,
 	'List',
-	'PrimitiveArray',
+	'List',
 	['self', 'aFunction/1']
 )
 ```

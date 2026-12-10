@@ -1,30 +1,50 @@
 # Float64Array
 
-- _Float64Array(n, x=0)_
+- _Float64Array(n, x=0.0)_
 - _Float64Array([x₁ x₂ …])_
 
-A `Float64Array` is an array whose elements are IEEE 64-bit floating point values.
+A `Float64Array` is an array whose elements are Ieee 64-bit floating point values.
 Unlike a `List`, a `Float64Array` is of fixed size.
 
 In the `List` case,
 answer a `Float64Array` initialized to _[x, …]_:
 
 ```
->>> Float64Array[1 2 3 4 5]
->>> .List
-[1 2 3 4 5]
+>>> let l = [1.0 2.0 3.0 4.0 5.0];
+>>> let a = Float64Array(l);
+>>> (
+>>> 	l.elementType,
+>>> 	a.isFloat64Array,
+>>> 	a.size,
+>>> 	List(a)
+>>> )
+(
+	'Float',
+	true,
+	5,
+	[1.0 2.0 3.0 4.0 5.0]
+)
 ```
 
 At matrices and arrays:
 
 ```
 >>> Float64Array[1 2 3; 4 5 6]
-[Float64Array[1 2 3], Float64Array[4 5 6]]
+[
+	Float64Array[1 2 3],
+	Float64Array[4 5 6]
+]
 
 >>> Float64Array[1 2; 3 4:; 5 6; 7 8]
 [
-	[Float64Array[1 2], Float64Array[3 4]],
-	[Float64Array[5 6], Float64Array[7 8]]
+	[
+		Float64Array[1 2],
+		Float64Array[3 4]
+	],
+	[
+		Float64Array[5 6],
+		Float64Array[7 8]
+	]
 ]
 ```
 
@@ -45,14 +65,26 @@ ByteArray[
 Zero `Float64Array` of _n_ places:
 
 ```
->>> 5.zeroFloat64Array
-Float64Array[0 0 0 0 0]
+>>> 5L.zeroFloat64Array
+Float64Array[0.0 0.0 0.0 0.0 0.0]
+```
+
+Mutate array:
+
+```
+>>> let a = 5L.zeroFloat64Array;
+>>> let b = a.put!(3L, -3.0);
+>>> (a, b)
+(
+	Float64Array[0.0 0.0 -3.0 0.0 0.0],
+	-3.0
+)
 ```
 
 Species:
 
 ```
->>> Float64Array[1 2 3].species
+>>> Float64Array[1.0 2.0 3.0].species
 zeroFloat64Array/1
 ```
 

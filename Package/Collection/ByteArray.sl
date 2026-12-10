@@ -12,12 +12,16 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 		>
 	}
 
-	atIfAbsent { :self :index :aFunction/0 |
-		self.uncheckedAtIfPresentIfAbsent(
-			index,
-			floatToInteger/1,
-			aFunction/0
-		)
+	atIfAbsent { :self :index :ifAbsent/0 |
+		<primitive:
+		const zeroIndex = sl.arrayCheckIndex(_self, _index);
+		if(zeroIndex != -1.0) {
+			return sl.integer(
+				_self[zeroIndex]
+			);
+		}
+		>
+		ifAbsent()
 	}
 
 	base16Encode { :self |
@@ -49,6 +53,23 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 			answer := answer + each.bitCount
 		};
 		answer
+	}
+
+	collect { :self :aFunction/1 |
+		<primitive:
+		if(_aFunction_1 instanceof Function) {
+			return _self.map(
+				function(element, _unusedIndex, _unusedArray) {
+					return Number(
+						_aFunction_1(
+							sl.integer(element)
+						)
+					);
+				}
+			);
+		}
+		>
+		self.error('collect: not a function')
 	}
 
 	concisePrintString { :self |
@@ -99,10 +120,18 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 		crc
 	}
 
+
 	do { :self :aFunction/1 |
-		self.uncheckedDo { :each |
-			aFunction(Integer(each))
-		}
+		<primitive:
+		_self.forEach(
+			function(item, _unusedIndex, _unusedArray) {
+				return _aFunction_1(
+					sl.integer(item)
+				)
+			}
+		);
+		>
+		nil
 	}
 
 	fnv1aHash { :self |
@@ -117,7 +146,20 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 	}
 
 	put! { :self :index :anObject |
-		self.putByte!(index, anObject)
+		<primitive:
+		const zeroIndex = sl.arrayCheckIndex(_self, _index);
+		const aFloat = sl.toFloat(_anObject);
+		if(zeroIndex != -1.0 && sl.isByte(aFloat)) {
+			_self[zeroIndex] = aFloat;
+			return _anObject;
+		}>
+		self.error('put!: invalid index or value not a byte', [index, anObject])
+	}
+
+	reverse! { :self |
+		<primitive:
+		return _self.reverse();
+		>
 	}
 
 	shallowCopy { :self |

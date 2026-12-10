@@ -1,5 +1,43 @@
 Float64Array! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Collection, Sequence] {
 
+	atIfAbsent { :self :index :ifAbsent/0 |
+		<primitive:
+		const zeroIndex = sl.arrayCheckIndex(_self, _index);
+		if(zeroIndex != -1.0) {
+			return sl.float(_self[zeroIndex]);
+		}
+		>
+		ifAbsent()
+	}
+
+	collect { :self :aFunction/1 |
+		<primitive:
+		if(_aFunction_1 instanceof Function) {
+			return _self.map(
+				function(element, _unusedIndex, _unusedArray) {
+					return _aFunction_1(
+						sl.float(element)
+					);
+				}
+			);
+		}
+		>
+		self.error('collect: not a function')
+	}
+
+	do { :self :aFunction/1 |
+		<primitive:
+		_self.forEach(
+			function(item, _unusedIndex, _unusedArray) {
+				return _aFunction_1(
+					sl.float(item)
+				)
+			}
+		);
+		>
+		nil
+	}
+
 	encode { :self :littleEndian |
 		<primitive:
 		return sc.encodeFloat64Array(_self, _littleEndian);
@@ -7,7 +45,21 @@ Float64Array! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put,
 	}
 
 	put! { :self :index :anObject |
-		self.putFloat!(index, anObject)
+		<primitive:
+		const zeroIndex = sl.arrayCheckIndex(_self, _index);
+		const aFloat = sl.toFloat(_anObject);
+		if(zeroIndex != -1.0) {
+			_self[zeroIndex] = aFloat;
+			return _anObject;
+		}
+		>
+		self.errorInvalidIndex('put!: invalid index or value not a float', [index, anObject])
+	}
+
+	reverse! { :self |
+		<primitive:
+		return _self.reverse();
+		>
 	}
 
 	shallowCopy { :self |

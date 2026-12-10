@@ -30,6 +30,14 @@ At `AsciiString`:
 [0 0 0 0 0]
 ```
 
+At `ByteArray`:
+
+```
+>>> ByteArray[1 2 3 4 5]
+>>> .newOfSize(5L)
+ByteArray[0 0 0 0 0]
+```
+
 _Rationale_:
 This method exists because for some collection types,
 for instance `LinkedList`,

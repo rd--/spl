@@ -4,7 +4,7 @@
 - _Float32Array([x₁ x₂ …])_
 
 A `Float32Array` is a `Type`,
-representing an array whose elements are IEEE 32-bit floating point values.
+representing an array whose elements are Ieee 32-bit floating point values.
 Unlike `List`, a `Float32Array` is of fixed size.
 
 At `List`,
@@ -24,7 +24,7 @@ which must have element type `Float`:
 	'Float',
 	true,
 	5,
-	[1 2 3 4 5]
+	[1.0 2.0 3.0 4.0 5.0]
 )
 ```
 
@@ -54,7 +54,7 @@ The `encode` method answers a `ByteArray`,
 the boolean parameter indicates if the encoding is in little (`true`) or big (`false`) endian form.
 
 ```
->>> Float32Array[1 2 3 4 5]
+>>> Float32Array[1.0 2.0 3.0 4.0 5.0]
 >>> .encode(true)
 ByteArray[
 	0 0 128 63
@@ -69,22 +69,25 @@ Zero array of _n_ places:
 
 ```
 >>> 5.zeroFloat32Array
-Float32Array[0 0 0 0 0]
+Float32Array[0.0 0.0 0.0 0.0 0.0]
 ```
 
 Mutate array:
 
 ```
->>> let a = 5.zeroFloat32Array;
->>> let b = a.put!(3, -3);
+>>> let a = 5L.zeroFloat32Array;
+>>> let b = a.put!(3L, -3.0);
 >>> (a, b)
-(Float32Array[0 0 -3 0 0], -3)
+(
+	Float32Array[0.0 0.0 -3.0 0.0 0.0],
+	-3.0
+)
 ```
 
 Species:
 
 ```
->>> Float32Array[1 2 3].species
+>>> Float32Array[1.0 2.0 3.0].species
 zeroFloat32Array/1
 ```
 

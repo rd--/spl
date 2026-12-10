@@ -1,7 +1,7 @@
 # Writing Primitives
 
 The primitive for accessing an item in a collection is `atIfAbsent`.
-For an example implementation see `PrimitiveArray`.
+For an example implementation see `List`.
 
 The primitive checks that the index is a valid integer for the collection,
 and if it is returns the appropriate element.

@@ -50,14 +50,27 @@ note that the answer is an `Integer` value,
 not a `Float`:
 
 ```
->>> ByteArray[1L 3L 5L 7L].at(3L)
-5L
+>>> let a = ByteArray[1L 3L 5L 7L];
+>>> (a.at(3L), a.atWrap(15L), 15L % 4L)
+(5L, 5L, 3L)
+```
+
+`ByteArray` implements `Collection`:
+
+```
+>>> ByteArray[1 3 5 7].collect(square/1)
+ByteArray[1 9 25 49]
 ```
 
 `ByteArray` implements `Sequence`:
 
 ```
 >>> ByteArray[1 3 5 7] ^ 2
+ByteArray[1 9 25 49]
+
+>>> let a = ByteArray[1 3 5 7];
+>>> let b = ByteArray[2 2 2 2];
+>>> a ^ b
 ByteArray[1 9 25 49]
 ```
 

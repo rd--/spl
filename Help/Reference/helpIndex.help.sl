@@ -15,7 +15,7 @@ Count entries:
 ```
 >>> system.helpIndex
 >>> .size.round(25)
-4500
+4525
 ```
 
 Lookup a reference entry:

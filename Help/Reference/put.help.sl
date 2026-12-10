@@ -55,7 +55,7 @@ At `ByteArray`:
 ```
 >>> let a = ByteArray[1 2 3 4 5 6];
 >>> let b = a.put!(3, 0);
->>> let c = a.putByte!(6, 0);
+>>> let c = a.put!(6, 0);
 >>> (a, b, c)
 (ByteArray[1 2 0 4 5 0], 0, 0)
 ```
