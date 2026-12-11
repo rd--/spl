@@ -9,7 +9,7 @@ from initial condition _i_ for _n_ steps.
 Five steps of a `String` substitution system:
 
 ```
->>> ['A' -> 'AB', 'B' -> 'A']
+>>> Map['A' -> 'AB', 'B' -> 'A']
 >>> .substitutionSystem('A', 5)
 [
 	'A'
@@ -25,7 +25,7 @@ Five steps of a substitution system that generates the infinite Fibonacci word,
 OEIS [A003849](https://oeis.org/A003849):
 
 ```
->>> [0 -> [0 1], 1 -> 0]
+>>> IntegerMap[0 -> [0 1], 1 -> 0]
 >>> .substitutionSystem([0], 5)
 [
 	0;
@@ -48,7 +48,7 @@ Generate five steps in a Thue–Morse substitution system,
 OEIS [A010060](https://oeis.org/A010060):
 
 ```
->>> [0 -> [0 1], 1 -> [1 0]]
+>>> IntegerMap[0 -> [0 1], 1 -> [1 0]]
 >>> .substitutionSystem([0], 5)
 [
 	0;
@@ -74,7 +74,7 @@ C.f. `thueMorse`:
 The initial condition can be of any length:
 
 ```
->>> [0 -> [0 1], 1 -> [1 0]]
+>>> IntegerMap[0 -> [0 1], 1 -> [1 0]]
 >>> .substitutionSystem([0 1 0], 3)
 [
 	0 1 0;

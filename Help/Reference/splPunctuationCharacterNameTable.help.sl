@@ -7,7 +7,8 @@ answer a `Dictionary` where the `keys` are punctuation characters and the values
 
 ```
 >>> let t = system
->>> .splPunctuationCharacterNameTable;
+>>> .splPunctuationCharacterNameTable; t
+
 >>> (t.size, t['>'], t[':'], t['('], t['_'])
 (
 	32,

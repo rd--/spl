@@ -4,9 +4,7 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 
 	[Float, F, integerToFloat] { :self |
 		<primitive:
-		return sl.float(
-			Number(_self)
-		);
+		return sl.float(Number(_self));
 		>
 	}
 
@@ -22,6 +20,13 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 		}
 	}
 
+	[absoluteValue, abs] { :self |
+		<primitive:
+		const a = sl.primitiveValue(_self);
+		return sl.integer(a < 0n ? -a : a);
+		>
+	}
+
 	adaptToNumberAndApply { :self :aNumber :aFunction/2 |
 		/* Model: SmallInteger | Integer */
 		aFunction(aNumber, Float(self))
@@ -30,9 +35,9 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 	bitAnd { :self :operand |
 		<primitive:
 		if (sl.isInteger(_operand)) {
-			return sl.integer(
-				_self & _operand
-			);
+			const a = sl.primitiveValue(_self);
+			const b = sl.primitiveValue(_operand);
+			return sl.integer(a & b);
 		};
 		>
 		operand.adaptToIntegerAndApply(self, bitAnd/2)
@@ -40,18 +45,17 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 
 	bitNot { :self |
 		<primitive:
-		return sl.integer(
-			~_self
-		);
+		const a = sl.primitiveValue(_self);
+		return sl.integer(~a);
 		>
 	}
 
 	bitOr { :self :operand |
 		<primitive:
 		if(sl.isInteger(_operand)) {
-			return sl.integer(
-				_self | _operand
-			);
+			const a = sl.primitiveValue(_self);
+			const b = sl.primitiveValue(_operand);
+			return sl.integer(a | b);
 		}
 		>
 		operand.adaptToIntegerAndApply(self, bitOr/2)
@@ -61,9 +65,9 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 		/* Model: SmallInteger | Integer */
 		<primitive:
 		if(sl.isInteger(_operand)) {
-			return sl.integer(
-				_self << _operand
-			);
+			const a = sl.primitiveValue(_self);
+			const b = sl.primitiveValue(_operand);
+			return sl.integer(a << b);
 		}
 		>
 		operand.adaptToIntegerAndApply(self, bitShiftLeft/2)
@@ -73,9 +77,9 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 		/* Model: SmallInteger | Integer */
 		<primitive:
 		if(sl.isInteger(_operand)) {
-			return sl.integer(
-				_self >> _operand
-			);
+			const a = sl.primitiveValue(_self);
+			const b = sl.primitiveValue(_operand);
+			return sl.integer(a >> b);
 		}
 		>
 		operand.adaptToIntegerAndApply(self, bitShiftRight/2)
@@ -84,9 +88,9 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 	bitXor { :self :operand |
 		<primitive:
 		if(sl.isInteger(_operand)) {
-			return sl.integer(
-				_self ^ _operand
-			);
+			const a = sl.primitiveValue(_self);
+			const b = sl.primitiveValue(_operand);
+			return sl.integer(a ^ b);
 		}
 		>
 		operand.adaptToIntegerAndApply(self, bitXor/2)
@@ -287,17 +291,18 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 	[integerSquareRoot, isqrt] { :self |
 		<primitive:
 		/* https://github.com/Aisse-258/bigint-isqrt */
-		if (_self < 2n) {
-			return sl.integer(_self);
+		const a = sl.primitiveValue(_self);
+		if (a < 2n) {
+			return sl.integer(a);
 		}
-		if (_self < 16n) {
-			return sl.integer(Math.sqrt(Number(_self)) | 0.0);
+		if (a < 16n) {
+			return sl.integer(Math.sqrt(Number(a)) | 0.0);
 		}
 		let x0, x1;
-		if (_self < 4503599627370496n) {
-			x1 = BigInt(Math.sqrt(Number(_self)) | 0.0) - 3n;
+		if (a < 4503599627370496n) {
+			x1 = BigInt(Math.sqrt(Number(a)) | 0.0) - 3n;
 		} else {
-			const vlen = _self.toString().length;
+			const vlen = a.toString().length;
 			if (!(vlen & 1)) {
 				x1 = 10n ** (BigInt(vlen / 2));
 			} else {
@@ -306,18 +311,21 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 		}
 		do {
 			x0 = x1;
-			x1 = ((_self / x0) + x0) >> 1n;
+			x1 = ((a / x0) + x0) >> 1n;
 		} while ((x0 !== x1 && x0 !== (x1 - 1n)));
 		return sl.integer(x0);
 		>
 	}
 
-	integerString { :self :radix |
-		radix.isIntegerValuedNumber.if {
-			self.uncheckedIntegerString(radix)
-		} {
-			radix.adaptToIntegerAndApply(self, integerString/2)
+	integerString { :self :operand |
+		<primitive:
+		if (sl.isInteger(_operand)) {
+			const a = sl.primitiveValue(_self);
+			const b = sl.primitiveValue(_operand);
+			return sl.string(a.toString(Number(b)).toUpperCase());
 		}
+		>
+		operand.adaptToIntegerAndApply(self, integerString/2)
 	}
 
 	integerString { :self |
@@ -339,9 +347,9 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 	[isEqual, =] { :self :operand |
 		<primitive:
 		if (sl.isInteger(_operand)) {
-			return sl.boolean(
-				_self === _operand
-			);
+			const a = sl.primitiveValue(_self);
+			const b = sl.primitiveValue(_operand);
+			return sl.boolean(a === b);
 		};
 		>
 		operand.isNumber & {
@@ -373,9 +381,9 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 	[isLess, <] { :self :operand |
 		<primitive:
 		if (sl.isInteger(_operand)) {
-			return sl.boolean(
-				_self < _operand
-			);
+			const a = sl.primitiveValue(_self);
+			const b = sl.primitiveValue(_operand);
+			return sl.boolean(a < b);
 		}
 		>
 		operand.adaptToIntegerAndApply(self, isLess/2)
@@ -384,7 +392,9 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 	[isLessOrEqual, <=] { :self :operand |
 		<primitive:
 		if(sl.isInteger(_operand)) {
-			return _self <= _operand;
+			const a = sl.primitiveValue(_self);
+			const b = sl.primitiveValue(_operand);
+			return sl.boolean(a <= b);
 		}
 		>
 		operand.adaptToIntegerAndApply(self, isLessOrEqual/2)
@@ -438,9 +448,9 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 		<primitive:
 		/* Model: SmallInteger | Integer */
 		if (sl.isInteger(_operand)) {
-			return sl.integer(
-				((_self % _operand) + _operand) % _operand
-			);
+			const a = sl.primitiveValue(_self);
+			const b = sl.primitiveValue(_operand);
+			return sl.integer(((a % b) + b) % b);
 		}
 		>
 		operand.adaptToIntegerAndApply(self, mod/2)
@@ -466,9 +476,9 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 		<primitive:
 		/* Model: SmallInteger | Integer */
 		if (sl.isInteger(_operand)) {
-			return sl.integer(
-				_self + _operand
-			);
+			const a = sl.primitiveValue(_self);
+			const b = sl.primitiveValue(_operand);
+			return sl.integer(a + b);
 		}
 		>
 		operand.adaptToIntegerAndApply(self, plus/2)
@@ -490,9 +500,9 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 		<primitive:
 		/* Model: SmallInteger | Integer */
 		if (sl.isInteger(_operand)) {
-			return sl.integer(
-				_self / _operand
-			);
+			const a = sl.primitiveValue(_self);
+			const b = sl.primitiveValue(_operand);
+			return sl.integer(a / b);
 		};
 		>
 		operand.adaptToIntegerAndApply(self, quotient/2)
@@ -514,20 +524,23 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 	}
 
 	raisedToPositiveInteger { :self :operand |
-		operand.isInteger.if {
-			self.uncheckedRaisedToPositiveInteger(operand)
-		} {
-			self.error('raisedToPositiveInteger: not integer', [operand])
-		}
+		<primitive:
+		if (sl.isInteger(_operand)) {
+			const a = sl.primitiveValue(_self);
+			const b = sl.primitiveValue(_operand);
+			return sl.integer(a ** b);
+		};
+		>
+		self.error('raisedToPositiveInteger: not integer', [operand])
 	}
 
 	[remainder, \\] { :self :operand |
 		<primitive:
 		/* Model: SmallInteger | Integer */
 		if (sl.isInteger(_operand)) {
-			return sl.integer(
-				_self % _operand
-			);
+			const a = sl.primitiveValue(_self);
+			const b = sl.primitiveValue(_operand);
+			return sl.integer(a % b);
 		}
 		>
 		operand.adaptToIntegerAndApply(self, remainder/2)
@@ -537,15 +550,15 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 		self
 	}
 
-	signedInteger { :self :bitCount |
+	signedInteger { :self :operand |
 		<primitive:
-		return sl.integer(
-			BigInt.asIntN(
-				sl.jsIntegerToFloat(_bitCount),
-				_self
-			)
-		);
+		if (sl.isInteger(_operand)) {
+			const a = sl.primitiveValue(_self);
+			const b = sl.primitiveValue(_operand);
+			return sl.integer(BigInt.asIntN(Number(b), a));
+		}
 		>
+		operand.adaptToIntegerAndApply(self, signedInteger/1)
 	}
 
 	storeString { :self |
@@ -560,9 +573,9 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 		<primitive:
 		/* Model: SmallInteger | Integer */
 		if (sl.isInteger(_operand)) {
-			return sl.integer(
-				_self - _operand
-			);
+			const a = sl.primitiveValue(_self);
+			const b = sl.primitiveValue(_operand);
+			return sl.integer(a - b);
 		}
 		>
 		operand.adaptToIntegerAndApply(self, subtract/2)
@@ -572,9 +585,9 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 		<primitive:
 		/* Model: SmallInteger | Integer */
 		if (sl.isInteger(_operand)) {
-			return sl.integer(
-				_self * _operand
-			);
+			const a = sl.primitiveValue(_self);
+			const b = sl.primitiveValue(_operand);
+			return sl.integer(a * b);
 		}
 		>
 		operand.adaptToIntegerAndApply(self, times/2)
@@ -584,62 +597,15 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 		self
 	}
 
-	uncheckedGcd { :self :operand |
+	unsignedInteger { :self :operand |
 		<primitive:
-		let a = _self;
-		let b = _operand;
-		while (b !== 0n) {
-			const r = a % b;
-			a = b;
-			b = r;
+		if (sl.isInteger(_operand)) {
+			const a = sl.primitiveValue(_self);
+			const b = sl.primitiveValue(_operand);
+			return sl.integer(BigInt.asUintN(Number(b), a));
 		}
-		return sl.integer(a);
 		>
-	}
-
-	uncheckedIntegerString { :self :radix |
-		<primitive:
-		return sl.string(
-			_self.toString(
-				sl.jsIntegerToFloat(_radix)
-			).toUpperCase()
-		);
-		>
-	}
-
-	uncheckedRaisedToInteger { :self :operand |
-		<primitive:
-		return sl.integer(
-			_self ** _operand
-		);
-		>
-	}
-
-	uncheckedRaisedToPositiveInteger { :self :operand |
-		<primitive:
-		return sl.integer(
-			_self ** _operand
-		);
-		>
-	}
-
-	uncheckedRemainder { :self :operand |
-		<primitive:
-		return sl.integer(
-			_self % _operand
-		);
-		>
-	}
-
-	unsignedInteger { :self :bitCount |
-		<primitive:
-		return sl.integer(
-			BigInt.asUintN(
-				sl.jsIntegerToFloat(_bitCount),
-				_self
-			)
-		);
-		>
+		operand.adaptToIntegerAndApply(self, unsignedInteger/1)
 	}
 
 	zero { :unused |
@@ -664,9 +630,8 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 
 	uncheckedFloatToInteger { :self |
 		<primitive:
-		return sl.integer(
-			_self
-		);
+		const a = sl.primitiveValue(_self);
+		return sl.integer(BigInt(a));
 		>
 	}
 
@@ -732,9 +697,8 @@ Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] 
 
 	uncheckedParseDecimalInteger { :self |
 		<primitive:
-		return sl.integer(
-			BigInt(_self)
-		);
+		const a = sl.primitiveValue(_self);
+		return sl.integer(BigInt(a));
 		>
 	}
 

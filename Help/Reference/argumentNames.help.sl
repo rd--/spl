@@ -22,7 +22,7 @@ At the function implementing a method:
 ```
 >>> system.methodLookupAtType(
 >>> 	'collect',
->>> 	2.0,
+>>> 	2L,
 >>> 	'List'
 >>> ).compiledFunction.argumentNames
 ['self' 'aFunction/1']

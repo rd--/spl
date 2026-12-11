@@ -2,9 +2,11 @@ Float32Array! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put,
 
 	atIfAbsent { :self :index :ifAbsent/0 |
 		<primitive:
-		const zeroIndex = sl.arrayCheckIndex(_self, _index);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_index);
+		const zeroIndex = sl.arrayCheckIndex(a, b);
 		if(zeroIndex != -1.0) {
-			return sl.float(_self[zeroIndex]);
+			return sl.float(a[zeroIndex]);
 		}
 		>
 		ifAbsent()
@@ -12,66 +14,66 @@ Float32Array! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put,
 
 	buffer { :self |
 		<primitive:
-		return _self.buffer;
+		const a = sl.primitiveValue(_self);
+		return a.buffer;
 		>
 	}
 
 	collect { :self :aFunction/1 |
 		<primitive:
-		if(_aFunction_1 instanceof Function) {
-			return _self.map(
-				function(element, _unusedIndex, _unusedArray) {
-					return _aFunction_1(
-						sl.float(element)
-					);
-				}
-			);
-		}
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_aFunction_1);
+		const c = (item, _unusedIndex, _unusedArray) => b(sl.float(item));
+		return sl.byteArray(a.map(c));
 		>
-		self.error('collect: not a function')
 	}
 
 	do { :self :aFunction/1 |
 		<primitive:
-		_self.forEach(
-			function(item, _unusedIndex, _unusedArray) {
-				return _aFunction_1(
-					sl.float(item)
-				)
-			}
-		);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_aFunction_1);
+		const c = (item, _unusedIndex, _unusedArray) => b(sl.float(item));
+		a.forEach(c);
 		>
 		nil
 	}
 
 	encode { :self :littleEndian |
 		<primitive:
-		return sc.encodeFloat32Array(_self, _littleEndian);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_littleEndian);
+		return sl.byteArray(sc.encodeFloat32Array(a, b));
 		>
 	}
 
-	put! { :self :index :anObject |
+	put! { :self :index :aFloat |
 		<primitive:
-		if (sl.isJsFloat(_anObject)) {
-			const zeroIndex = sl.arrayCheckIndex(_self, _index);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_index);
+		const c = sl.primitiveValue(_aFloat);
+		if (sl.isJsFloat(c)) {
+			const zeroIndex = sl.arrayCheckIndex(a, b);
 			if(zeroIndex != -1.0) {
-				_self[zeroIndex] = _anObject;
-				return _anObject;
+				a[zeroIndex] = c;
+				return _aFloat;
 			}
 		}
 		>
-		self.errorInvalidIndex('put!: invalid index or value not a float', [index, anObject])
+		self.errorInvalidIndex('put!: invalid index or value not a float', [index, aFloat])
 	}
 
 	reverse! { :self |
 		<primitive:
-		return _self.reverse();
+		const a = sl.primitiveValue(_self);
+		a.reverse();
 		>
+		self
 	}
 
 	shallowCopy { :self |
 		<primitive:
-		return new Float32Array(_self);
+		const a = sl.primitiveValue(_self);
+		return sl.byteArray(new Float32Array(a));
 		>
 	}
 
@@ -87,31 +89,36 @@ Float32Array! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put,
 
 +[Integer, @SmallInteger] {
 
-	[Float32Array, constantFloat64Array] { :n :x |
+	[Float32Array, constantFloat32Array] { :self :aFloat |
 		<primitive:
-		return new Float32Array(
-			sl.jsIntegerToFloat(_n)
-		).fill(
-			sl.jsAssertIsFloat(_x)
-		);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_aFloat);
+		if (sl.isJsFloat(b)) {
+			const c = new Float32Array(Number(a)).fill(b);
+			return sl.float32Array(c);
+		}
 		>
+		self.error('Integer>>Float32Array: not Float', [aFloat])
 	}
 
-	zeroFloat32Array { :n |
-		Float32Array(n, 0.0)
+	zeroFloat32Array { :self |
+		Float32Array(self, 0.0)
 	}
 
 }
 
 +ArrayBuffer {
 
-	arrayBufferToFloat32Array { :self :byteOffset :size |
+	arrayBufferToFloat32Array { :self :byteOffset SmallInteger :size SmallInteger |
+		self.uncheckedArrayBufferToFloat32Array(byteOffset, size)
+	}
+
+	uncheckedArrayBufferToFloat32Array { :self :byteOffset :size |
 		<primitive:
-		return new Float32Array(
-			_self,
-			sl.jsIntegerToFloat(_byteOffset),
-			sl.jsIntegerToFloat(_size)
-		);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_byteOffset);
+		const c = sl.primitiveValue(_size);
+		return sl.float32Array(new Float32Array(a, b, c));
 		>
 	}
 
@@ -120,19 +127,15 @@ Float32Array! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put,
 +List {
 
 	[Float32Array, listToFloat32Array] { :self |
-		self.atVectorOrElementwise { :aList |
-			let floatList = Float(aList);
-			floatList.isFloatVector.if {
-				floatList.uncheckedFloat32Array
-			} {
-				self.error('List>>Float32Array')
-			}
+		self.atVectorOrElementwise { :v FloatVector |
+			v.uncheckedFloat32Array
 		}
 	}
 
 	uncheckedFloat32Array { :self |
 		<primitive:
-		return new Float32Array(_self);
+		const a = sl.primitiveValue(_self);
+		return sl.float32Array(new Float32Array(a));
 		>
 	}
 

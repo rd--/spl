@@ -50,21 +50,21 @@ Heterogenous keys and values:
 [1 'y']
 ```
 
-`Dictionary` is a `Trait`:
-
-```
->>> system
->>> .traitDictionary['@Dictionary']
->>> .isTrait
-true
-```
-
 `Dictionary` is a `Type`:
 
 ```
 >>> system
 >>> .typeDictionary['Dictionary']
 >>> .isType
+true
+```
+
+`Dictionary` is a `Trait`:
+
+```
+>>> system
+>>> .traitDictionary['@Dictionary']
+>>> .isTrait
 true
 ```
 
@@ -82,6 +82,13 @@ Types implementing `Dictionary`:
 	'TypedDictionary'
 ]
 ```
+
+The required methods are:
+
+- `atIfAbsent`
+- `keysAndValuesDo`
+- `put!`
+- `size`
 
 Dictionaries are homogenous sets of key and value pairs,
 called associations,
@@ -193,6 +200,22 @@ Methods for enumerating:
 - `keysAndValuesDo`
 - `keysDo`
 - `valuesDo`
+
+Empty dictionaries can be constructed by `comparatorToDictionary`:
+
+```
+>>> ==.comparatorToDictionary
+Map()
+
+>>> Map().size
+0L
+
+>>> =.comparatorToDictionary
+Dictionary()
+
+>>> Dictionary().size
+0L
+```
 
 * * *
 

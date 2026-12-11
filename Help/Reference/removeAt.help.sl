@@ -5,12 +5,22 @@
 Remove the element at the index _i_ from the collection _c_ in-place.
 Answers the removed element.
 
-Remove first item of a `List`, see also `removeFirst`:
+Remove first item of a `List`,
+see also `removeFirst!`:
 
 ```
 >>> let l = [1 2 3 4 5];
 >>> (l.removeAt!(1), l)
 (1, [2 3 4 5])
+```
+
+Remove last item of a `List`,
+see also `removeLast!`:
+
+```
+>>> let l = [1 2 3 4 5];
+>>> (l.removeAt!(5), l)
+(5, [1 2 3 4])
 ```
 
 Remove third item:
@@ -24,8 +34,9 @@ Remove third item:
 If is an error if the index is not valid:
 
 ```
->>> let l = [1 2 3 4 5];
->>> { l.removeAt!(7) }.hasError
+>>> {
+>>> 	[1 .. 5].removeAt!(7)
+>>> }.hasError
 true
 ```
 

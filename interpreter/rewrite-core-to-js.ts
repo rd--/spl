@@ -13,12 +13,12 @@ function isJsArityQualifiedName(s: string): boolean {
 	return !isSpecialVar && s.includes('_', 1);
 }
 
-function jsArityQualifiedNameParseArity(s: string): number {
+function jsArityQualifiedNameParseArityAsNumber(s: string): number {
 	const r = /_([0-9]+)$/;
 	const m = s.match(r);
 	if (!m) {
 		throw new Error(
-			`jsArityQualifiedNameParseArity: cannot parse arity from '${s}'`,
+			`jsArityQualifiedNameParseArityAsNumber: cannot parse arity from '${s}'`,
 		);
 	}
 	return Number(m[1]);
@@ -34,9 +34,11 @@ function genArityChecks(argJs: string, arityCheckContextLabel: string): string {
 	const checks = argList.map(
 		function (nm) {
 			if (isJsArityQualifiedName(nm)) {
-				return `sl.splArityCheck(${nm}, ${
-					jsArityQualifiedNameParseArity(nm)
-				}, '${arityCheckContextLabel}');`;
+				return `sl.splArityCheck(
+\t${nm},
+\t${jsArityQualifiedNameParseArityAsNumber(nm)},
+\t'${arityCheckContextLabel}'
+);`;
 			}
 			return '';
 		},
@@ -71,8 +73,8 @@ const asJs: ohm.ActionDict<string> = {
 		return [
 			`sl.annotateFunction(function(${argJs}) {\n`,
 			arityCheck,
-			(prmJs.length > 0) ? ('/* Primitive */\n' + prmJs + '\n') : '',
-			(stmJs.length > 0) ? ('/* Statements */\n' + stmJs + '\n') : '',
+			(prmJs.length > 0.0) ? ('/* Primitive */\n' + prmJs + '\n') : '',
+			(stmJs.length > 0.0) ? ('/* Statements */\n' + stmJs + '\n') : '',
 			`}, ${JSON.stringify(arg.parametersOf)})`,
 		].join('');
 	},

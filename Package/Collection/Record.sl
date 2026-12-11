@@ -8,10 +8,12 @@ Record! : [Object, New, Copy, Store, Equal, Json, Do, At, Indices, Put, Collecti
 		self
 	}
 
-	atIfAbsent { :self :aString :ifAbsent/0 |
+	atIfAbsent { :self :key :ifAbsent/0 |
 		<primitive:
-		if(Object.hasOwn(_self, _aString)) {
-			return _self[_aString];
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_key);
+		if(Object.hasOwn(a, b)) {
+			return a[b];
 		}
 		>
 		ifAbsent()
@@ -27,7 +29,8 @@ Record! : [Object, New, Copy, Store, Equal, Json, Do, At, Indices, Put, Collecti
 
 	encodeIni { :self |
 		<primitive:
-		return sl.encodeIni(_self);
+		const a = sl.primitiveValue(_self);
+		return sl.string(sl.encodeIni(a));
 		>
 	}
 
@@ -41,13 +44,16 @@ Record! : [Object, New, Copy, Store, Equal, Json, Do, At, Indices, Put, Collecti
 
 	includesKey { :self :key |
 		<primitive:
-		return Object.hasOwn(_self, _key);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_key);
+		return sl.boolean(Object.hasOwn(a, b));
 		>
 	}
 
-	[indices, keys] { :self |
+	[keys, indices] { :self |
 		<primitive:
-		return Object.keys(_self);
+		const a = sl.primitiveValue(_self);
+		return sl.stringList(Object.keys(a));
 		>
 	}
 
@@ -65,9 +71,10 @@ Record! : [Object, New, Copy, Store, Equal, Json, Do, At, Indices, Put, Collecti
 
 	keysAndValuesDo { :self :aFunction/2 |
 		<primitive:
-		Object.entries(_self).forEach(function(entry) {
-			_aFunction_2(entry[0], entry[1]);
-		});
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_aFunction_2);
+		const c = (item) => b(sl.string(item[0.0]), item[1.0]);
+		Object.entries(a).forEach(c);
 		>
 		nil
 	}
@@ -76,45 +83,52 @@ Record! : [Object, New, Copy, Store, Equal, Json, Do, At, Indices, Put, Collecti
 		self.storeStringUsing(printString/1)
 	}
 
-	propertyRead { :self :aString |
+	propertyRead { :self :key |
 		<primitive:
-		return _self[_aString];
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_key);
+		return a[b];
 		>
 	}
 
-	propertyWrite { :self :aString :anObject |
+	propertyWrite { :self :key :value |
 		<primitive:
-		return _self[_aString] = _anObject;
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_key);
+		a[b] = _value;
 		>
+		value
 	}
 
-	put! { :self :aString :anObject |
+	put! { :self :key :value |
 		<primitive:
-		if(typeof _aString === 'string') {
-			_self[_aString] = _anObject;
-			return _anObject;
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_key);
+		if(sl.isJsString(b)) {
+			a[b] = _value;
+			return _value;
 		}
 		>
-		self.error('put!: key not a string', [aString.typeName])
+		self.error('put!: key not a string', [key, key.typeName])
 	}
 
-	removeKeyIfAbsent! { :self :key :aFunction |
+	removeKeyIfAbsent! { :self :key :aFunction/0 |
 		<primitive:
-		if(Object.hasOwn(_self, _key)) {
-			const removed = _self[_key];
-			delete _self[_key];
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_key);
+		if(Object.hasOwn(a, b)) {
+			const removed = a[b];
+			delete a[b];
 			return removed;
-		} else {
-			return _aFunction();
 		}
 		>
+		aFunction()
 	}
 
 	size { :self |
 		<primitive:
-		return sl.jsFloatToInteger(
-			Object.keys(_self).length
-		);
+		const a = sl.primitiveValue(_self);
+		return sl.integer(BigInt(Object.keys(a).length));
 		>
 	}
 
@@ -143,13 +157,17 @@ Record! : [Object, New, Copy, Store, Equal, Json, Do, At, Indices, Put, Collecti
 
 	uncheckedAt { :self :key |
 		<primitive:
-		return _self[_key];
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_key);
+		return a[b];
 		>
 	}
 
 	uncheckedPut! { :self :key :value |
 		<primitive:
-		_self[_key] = _value;
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_key);
+		a[b] = _value;
 		>
 		value
 	}
@@ -188,7 +206,10 @@ Record! : [Object, New, Copy, Store, Equal, Json, Do, At, Indices, Put, Collecti
 
 	uncheckedMatrixToRecord { :self |
 		<primitive:
-		return Object.fromEntries(_self);
+		const a = sl.primitiveValue(_self);
+		const b = (item) => [sl.primitiveValue(item[0]), item[1]];
+		const c = a.map(b);
+		return sl.record(Object.fromEntries(c));
 		>
 	}
 
@@ -198,7 +219,7 @@ Record! : [Object, New, Copy, Store, Equal, Json, Do, At, Indices, Put, Collecti
 
 	Record {
 		<primitive:
-		return Object.create(null);
+		return sl.record(Object.create(null));
 		>
 	}
 

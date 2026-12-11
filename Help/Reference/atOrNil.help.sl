@@ -13,8 +13,15 @@ or `nil` if the index is invalid.
 nil
 ```
 
+C.f. `uncheckedAt`:
+
+```
+>>> [1 2 3 4 5].uncheckedAt('x')
+nil
+```
+
 * * *
 
-See also: Nil, at, atIfAbsent, atOrMissing
+See also: Nil, at, atIfAbsent, atOrMissing, uncheckedAt
 
 Guides: Indexing Functions

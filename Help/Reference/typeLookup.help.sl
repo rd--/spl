@@ -9,7 +9,7 @@ answer the named `Type` _t_, if it exists:
 >>> let t = system.typeLookup('List');
 >>> (
 >>> 	t.isType,
->>> 	t.methodDictionary.size > 1200
+>>> 	t.methodDictionary.size > 1200L
 >>> )
 (true, true)
 ```

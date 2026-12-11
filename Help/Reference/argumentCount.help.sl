@@ -7,20 +7,20 @@ the number of arguments that must be used to evaluate the _n_-ary function _f_.
 
 ```
 >>> { }.argumentCount
-0
+0L
 
 >>> { :x | x }.argumentCount
-1
+1L
 
 >>> collect/2.argumentCount
-2
+2L
 ```
 
 `arity` is an alias for `argumentCount`:
 
 ```
 >>> { }.arity
-0
+0L
 ```
 
 `argumentCount` is used to implement `cull`:

@@ -28,6 +28,7 @@
 	'Histogram'
 	'HuffmanCoding'
 	'IdentitySet'
+	'IntegerMap' /* Map */
 	'Link'
 	'LinkedList'
 	'ListView'
@@ -354,7 +355,8 @@
 } { :reason |
 	system.error('Failed to load package sequence?: ', [reason])
 }.thenElse { :byteArray |
-	system.cache['preferences'] := byteArray.utf8String.parseJson
+	let jsonText = byteArray.utf8String;
+	system.cache['preferences'] := jsonText.parseJson
 } { :reason |
 	system.error('Failed to load preferences?', [reason])
 }

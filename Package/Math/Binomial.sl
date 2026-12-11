@@ -451,7 +451,7 @@
 		};
 		let b = 0L.to(m - 1L).product { :i |
 			Polynomial(
-				Map(
+				IntegerMap(
 					[0L -> 1L, (i + 1L) -> -1L]
 				)
 			)

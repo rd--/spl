@@ -423,7 +423,9 @@
 		}.whileTrue {
 			let i = Range(l[j], l.size, l[j] - 1L);
 			i.collect { :k |
-				l.uncheckedRemoveAt(k)
+				(k <= l.size).ifTrue {
+					l.removeAt!(k)
+				}
 			};
 			j := j + 1L
 		};

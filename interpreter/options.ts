@@ -1,2 +1,1 @@
-// Unused
 export const slOptions = {};

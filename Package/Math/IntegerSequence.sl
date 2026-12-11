@@ -158,11 +158,11 @@
 	}
 
 	arshonsSequence { :n :i IntegerVector |
-		let oddRules = [
+		let oddRules = IntegerMap[
 			[1L, [1L, 2L, 3L]],
 			[2L, [2L, 3L, 1L]],
 			[3L, [3L, 1L, 2L]]
-		].Map;
+		];
 		let evenRules = oddRules.collect(reverse/1);
 		{ :w |
 			let k = w.size;
@@ -1605,7 +1605,7 @@
 	tagSystem { :m :r :i :k |
 		let word = i;
 		let answer = [word];
-		let rules = r.Map;
+		let rules = Map(r);
 		let j = 2L;
 		{
 			word.size >= m & {

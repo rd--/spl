@@ -50,6 +50,7 @@
 	'Collection-HuffmanCoding'
 	'Collection-IdentitySet'
 	'Collection-Indices'
+	'Collection-IntegerMap'
 	'Collection-Link'
 	'Collection-LinkedList'
 	'Collection-List'

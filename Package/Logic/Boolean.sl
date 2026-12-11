@@ -17,7 +17,11 @@ Boolean! : [Object, Copy, Store, Equal, Compare, Json] {
 	}
 
 	[and, &] { :self :aFunction/0 |
-		<primitive: return _self && _aFunction_0();>
+		<primitive:
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_aFunction_0);
+		return sl.boolean(a && b());
+		>
 	}
 
 	assertIsBoolean { :self |
@@ -49,7 +53,12 @@ Boolean! : [Object, Copy, Store, Equal, Compare, Json] {
 	}
 
 	if { :self :whenTrue/0 :whenFalse/0 |
-		<primitive: return _self ? _whenTrue_0() : _whenFalse_0();>
+		<primitive:
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_whenTrue_0);
+		const c = sl.primitiveValue(_whenFalse_0);
+		return a ? b() : c();
+		>
 	}
 
 	ifFalse { :self :whenFalse/0 |
@@ -89,7 +98,10 @@ Boolean! : [Object, Copy, Store, Equal, Compare, Json] {
 	}
 
 	not { :self |
-		<primitive: return _self ? false : true;>
+		<primitive:
+		const a = sl.primitiveValue(_self);
+		return sl.boolean(a ? false : true);
+		>
 	}
 
 	[notAnd, nand] { :self :aFunction/0 |
@@ -106,7 +118,11 @@ Boolean! : [Object, Copy, Store, Equal, Compare, Json] {
 	}
 
 	[or, |] { :self :aFunction/0 |
-		<primitive: return _self || _aFunction_0();>
+		<primitive:
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_aFunction_0);
+		return sl.boolean(a || b());
+		>
 	}
 
 	shallowCopy { :self |

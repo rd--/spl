@@ -9,8 +9,20 @@ i.e. `IdentitySet` is an identity set, not an equality set.
 The empty set constructor:
 
 ```
->>> IdentitySet().size
+>>> IdentitySet()
+>>> .size
 0
+```
+
+Individual items are added using `add!` or `include!`:
+
+```
+>>> let a = IdentitySet();
+>>> a.add!(1);
+>>> a.add!(2);
+>>> a.add!(3);
+>>> a
+IdentitySet[1 2 3]
 ```
 
 Answer a `IdentitySet` of the elements of the collection _c_.
@@ -33,7 +45,8 @@ IdentitySet[1 2 3]
 At `String`:
 
 ```
->>> IdentitySet'abracadabra'.size
+>>> IdentitySet'abracadabra'
+>>> .size
 5
 ```
 

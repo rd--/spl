@@ -22,6 +22,6 @@ Detect the first odd number:
 
 * * *
 
-See also: detect
+See also: detect, findFirst
 
 Guides: List Functions

@@ -34,10 +34,10 @@ The arity is given by `argumentCount`:
 
 ```
 >>> { }.argumentCount
-0
+0L
 
 >>> { :x | x * x }.argumentCount
-1
+1L
 ```
 
 The empty function answers `nil`:
@@ -51,8 +51,9 @@ nil
 The names of the arguments can be retrieved using `argumentNames`:
 
 ```
->>> { :x :y | (x * x) + (y * y) }
->>> .argumentNames
+>>> { :x :y |
+>>> 	(x * x) + (y * y)
+>>> }.argumentNames
 ['x' 'y']
 ```
 
@@ -66,13 +67,13 @@ Functions can be tested for identity but not equality:
 ```
 
 _Rationale_:
-The name _block_ is from Smalltalk.
-It is used in Sᴘʟ in preference to _procedure_ or _function_.
-No-argument blocks are used very extensively,
-in particular to implement control structures.
+The name _function_ is used in Sᴘʟ in preference to _procedure_ or _block_.
+The name _block_ is from Smalltalk,
+and is often used to refer to no-argument functions,
+particularly in the context of implementing control structures.
 Because conditional branches are implemented as blocks,
-there is no _block return_ construct.
-Because methods are simply blocks there is no _method return_ construct.
+there is no _function return_ construct.
+Because methods are simply functions there is no _method return_ construct.
 Instead there is the delimited control method `withReturn`.
 
 * * *

@@ -2,17 +2,6 @@ export function isArray<T>(x: unknown): x is Array<T> {
 	return Array.isArray(x);
 }
 
-export function isBitwise(x: number | bigint): boolean {
-	return isInteger(x) || isBitwiseFloat(x);
-}
-
-// Signed 32-bit integer? 2^31=2_147_483_648 2^32=4_294_967_296
-export function isBitwiseFloat(x: number): boolean {
-	return isSmallInteger(x) &&
-		(x >= -2_147_483_648.0) &&
-		(x <= 2_147_483_648.0);
-}
-
 export function isByte(x: number | bigint): boolean {
 	return (isInteger(x) || isSmallInteger(x)) &&
 		(x >= 0.0) &&
@@ -60,29 +49,59 @@ export function isTraitName(x: string): boolean {
 
 /****** Js Predicates ******/
 
-export function isJsNil(x: unknown): x is null {
-	return x === null || x === undefined;
-}
-
-export function isJsString(x: unknown): x is string {
-	return typeof x === 'string';
+// Is signed 32-bit integer valued float?
+export function isJsBitwiseFloat(x: number): boolean {
+	return isSmallInteger(x) &&
+		(x >= -2_147_483_648.0) &&
+		(x <= 2_147_483_648.0);
 }
 
 export function isJsBoolean(x: unknown): x is boolean {
 	return typeof x === 'boolean';
 }
 
+export function isJsByteArray(x: unknown): x is Uint8Array {
+	return x instanceof Uint8Array;
+}
+
+export function isJsError(x: unknown): x is Error {
+	return x instanceof Error;
+}
+
 export function isJsFloat(x: unknown): x is number {
 	return typeof x === 'number';
+}
+
+export function isJsFloat32Array(x: unknown): x is Float32Array {
+	return x instanceof Float32Array;
+}
+
+export function isJsFloat64Array(x: unknown): x is Float64Array {
+	return x instanceof Float64Array;
+}
+
+export function isJsFunction(x: unknown): x is Function {
+	return x instanceof Function;
 }
 
 export function isJsInteger(x: unknown): x is bigint {
 	return typeof x === 'bigint';
 }
 
-export function isJsSmallInteger(x: unknown): x is number {
-	return isJsFloat(x) &&
-		Number.isSafeInteger(x);
+export function isJsList<T>(x: unknown): x is Array<T> {
+	return Array.isArray(x);
+}
+
+export function isJsMap<K,V>(x: unknown): x is Map<K,V> {
+	return x instanceof Map;
+}
+
+export function isJsNil(x: unknown): x is null {
+	return x === null || x === undefined;
+}
+
+export function isJsPromise<T>(x: unknown): x is Promise<T> {
+	return x instanceof Promise;
 }
 
 export function isJsRecord(x: object): x is object {
@@ -90,18 +109,15 @@ export function isJsRecord(x: object): x is object {
 	return c === undefined || c.name === 'Object';
 }
 
-export function isJsList<T>(x: unknown): x is Array<T> {
-	return Array.isArray(x);
+export function isJsSet<T>(x: unknown): x is Set<T> {
+	return x instanceof Set;
 }
 
-export function isJsByteArray(x: unknown): x is Uint8Array {
-	return x instanceof Uint8Array;
+export function isJsSmallInteger(x: unknown): x is number {
+	return isJsFloat(x) &&
+		Number.isSafeInteger(x);
 }
 
-export function isJsPromise<T>(x: unknown): x is Promise<T> {
-	return x instanceof Promise;
-}
-
-export function isJsFunction(x: unknown): x is Function {
-	return x instanceof Function;
+export function isJsString(x: unknown): x is string {
+	return typeof x === 'string';
 }

@@ -24,7 +24,7 @@ If no such element is found answer zero:
 
 * * *
 
-See also: detect, detectIndex, findLast, select
+See also: detect, detectIndex, findFirstElement, findLast, select
 
 Guides: List Functions
 

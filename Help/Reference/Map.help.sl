@@ -11,11 +11,18 @@ Construct a `Map` from a list of lists:
 ```
 >>> Map[1 2; 3 4; 5 6]
 >>> .keysAndValues
-[1 2; 3 4; 5 6]
+[
+	1 2;
+	3 4;
+	5 6
+]
 
 >>> Map[[1, [2, 3]], [3, [4, 5, 6]]]
 >>> .keysAndValues
-[[1, [2, 3]], [3, [4, 5, 6]]]
+[
+	[1, [2, 3]],
+	[3, [4, 5, 6]]
+]
 ```
 
 Construct an empty `Map`:
@@ -33,11 +40,18 @@ Construct a `Map` from an association list:
 ```
 >>> Map[1 -> 2, 3 -> 4, 5 -> 6]
 >>> .associations
-[1 -> 2, 3 -> 4, 5 -> 6]
+[
+	1 -> 2,
+	3 -> 4,
+	5 -> 6
+]
 
 >>> Map[1 -> [2, 3], 3 -> [4, 5, 6]]
 >>> .associations
-[1 -> [2, 3], 3 -> [4, 5, 6]]
+[
+	1 -> [2, 3],
+	3 -> [4, 5, 6]
+]
 ```
 
 If there are duplicate keys,

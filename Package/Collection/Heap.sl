@@ -133,7 +133,19 @@ Heap : [Object, Copy, Equal, Do, At, Add, Remove] {
 		(index > self.size).if {
 			self.errorInvalidIndex('removeAt!', index)
 		} {
-			self.uncheckedRemoveAt(index)
+			let removed = self.array.at(index);
+			(index = self.array.size).if {
+				self.array.removeLast!
+			} {
+				self.array[index] := self.array.last;
+				self.array.removeLast!;
+				(2L * index <= self.size).if {
+					self.downHeap(index)
+				} {
+					self.upHeap(index)
+				}
+			};
+			removed
 		}
 	}
 
@@ -146,7 +158,7 @@ Heap : [Object, Copy, Equal, Do, At, Add, Remove] {
 		withReturn { :return/1 |
 			1L.toDo(self.size) { :i |
 				(array[i] = oldObject).ifTrue {
-					self.uncheckedRemoveAt(i).return
+					self.removeAt!(i).return
 				}
 			};
 			aFunction()
@@ -155,22 +167,6 @@ Heap : [Object, Copy, Equal, Do, At, Add, Remove] {
 
 	size { :self |
 		self.array.size
-	}
-
-	uncheckedRemoveAt { :self :index |
-		let removed = self.array.at(index);
-		(index = self.array.size).if {
-			self.array.removeLast!
-		} {
-			self.array[index] := self.array.last;
-			self.array.removeLast!;
-			(2L * index <= self.size).if {
-				self.downHeap(index)
-			} {
-				self.upHeap(index)
-			}
-		};
-		removed
 	}
 
 	upHeap { :self :anIndex |

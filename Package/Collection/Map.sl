@@ -10,55 +10,73 @@ Map! : [Object, New, Copy, Store, Equal, Do, At, Indices, Put, Collection, Add, 
 		==
 	}
 
-	[indices, keys] { :self |
+	[keys, indices] { :self |
+                <primitive:
+		const a = sl.primitiveValue(_self);
+		return sl.fromJsonType(Array.from(a.keys()), 'Map>>keys');
+		>
+	}
+
+	integerKeys { :self |
 		<primitive:
-		return Array.from(_self.keys());
+		const a = sl.primitiveValue(_self);
+		return sl.integerList(Array.from(a.keys()));
+		>
+	}
+
+	stringKeys { :self |
+		<primitive:
+		const a = sl.primitiveValue(_self);
+		return sl.stringList(Array.from(a.keys()));
 		>
 	}
 
 	keysAndValuesDo { :self :aFunction/2 |
 		<primitive:
-		_self.forEach(
-			function(value, key, _unusedMap) {
-				_aFunction_2(key, value);
-			}
-		);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_aFunction_2);
+		const c = (value, key, _unusedMap) => b(sl.fromJsonType(key, 'Map>>keysAndValuesDo'), value);
+		a.forEach(c);
 		>
 		nil
 	}
 
-	listSubstitutionSystem { :self :aList :anInteger |
-		let rules = self.associations;
-		let answer = [aList];
-		anInteger.timesRepeat {
-			answer.add!(
-				sequenceReplace(answer.last, rules)
-			)
-		};
-		answer
+	stringKeysAndValuesDo { :self :aFunction/2 |
+		<primitive:
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_aFunction_2);
+		const c = (value, key, _unusedMap) => b(sl.string(key), value);
+		a.forEach(c);
+		>
+		nil
 	}
 
-	matrixSubstitutionSystem { :self :aMatrix :anInteger |
-		let answer = [aMatrix];
-		anInteger.timesRepeat {
-			let next = answer.last.deepCollect { :each |
-				self[each]
-			}.arrayFlatten;
-			answer.add!(next)
-		};
-		answer
+	integerKeysAndValuesDo { :self :aFunction/2 |
+		<primitive:
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_aFunction_2);
+		const c = (value, key, _unusedMap) => b(sl.integer(key), value);
+		a.forEach(c);
+		>
+		nil
 	}
 
 	put! { :self :key :value |
-		key.isImmediate.ifFalse {
-			self.error('Map>>put!: non-immediate key', [key])
-		};
+		self.uncheckedPut!(key, value)
+	}
+
+	integerKeyPut! { :self :key Integer :value |
+		self.uncheckedPut!(key, value)
+	}
+
+	stringKeyPut! { :self :key String :value |
 		self.uncheckedPut!(key, value)
 	}
 
 	removeAll! { :self |
 		<primitive:
-		_self.clear();
+		const a = sl.primitiveValue(_self);
+		a.clear();
 		>
 		nil
 	}
@@ -73,15 +91,15 @@ Map! : [Object, New, Copy, Store, Equal, Do, At, Indices, Put, Collection, Add, 
 
 	shallowCopy { :self |
 		<primitive:
-		return new Map(_self);
+		const a = sl.primitiveValue(_self);
+		return sl.map(new Map(a));
 		>
 	}
 
 	size { :self |
 		<primitive:
-		return sl.jsFloatToInteger(
-			_self.size
-		);
+		const a = sl.primitiveValue(_self);
+		return sl.integer(BigInt(a.size));
 		>
 	}
 
@@ -97,50 +115,23 @@ Map! : [Object, New, Copy, Store, Equal, Do, At, Indices, Put, Collection, Add, 
 		self.storeStringLiteral('[:]', '[', ']', storeString/1, ': ', storeString/1)
 	}
 
-	stringSubstitutionSystem { :self :aString :anInteger |
-		let answer = [aString];
-		anInteger.timesRepeat {
-			let next = [];
-			answer.last.do { :each |
-				next.add!(self[each])
-			};
-			answer.add!(next.stringCatenate)
-		};
-		answer
-	}
-
-	substitutionSystem { :self :initialCondition :anInteger |
-		initialCondition.isString.if {
-			self.stringSubstitutionSystem(initialCondition, anInteger)
-		} {
-			initialCondition.isVector.if {
-				self.listSubstitutionSystem(initialCondition, anInteger)
-			} {
-				initialCondition.isMatrix.if {
-					self.matrixSubstitutionSystem(initialCondition, anInteger)
-				} {
-					self.error('substitutionSystem: not string or vector or matrix')
-				}
-			}
-		}
-	}
-
 	uncheckedMapToRecord { :self |
-		<primitive:
-		return Object.fromEntries(_self);
-		>
+		Record(self.keysAndValues)
 	}
 
 	uncheckedPut! { :self :key :value |
 		<primitive:
-		_self.set(_key, _value);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_key);
+		a.set(b, _value);
 		>
 		value
 	}
 
 	values { :self |
 		<primitive:
-		return Array.from(_self.values());
+		const a = sl.primitiveValue(_self);
+		return sl.list(Array.from(a.values()));
 		>
 	}
 
@@ -187,12 +178,13 @@ Map! : [Object, New, Copy, Store, Equal, Do, At, Indices, Put, Collection, Add, 
 	}
 
 	substitutionSystem { :self :initialCondition :anInteger |
-		self.Map.substitutionSystem(initialCondition, anInteger)
+		Map(self).substitutionSystem(initialCondition, anInteger)
 	}
 
 	uncheckedMatrixToMap { :self |
 		<primitive:
-		return new Map(_self);
+		const a = sl.primitiveValue(_self);
+		return sl.map(new Map(a));
 		>
 	}
 
@@ -202,7 +194,7 @@ Map! : [Object, New, Copy, Store, Equal, Do, At, Indices, Put, Collection, Add, 
 
 	Map {
 		<primitive:
-		return new Map();
+		return sl.map(new Map());
 		>
 	}
 
@@ -211,9 +203,7 @@ Map! : [Object, New, Copy, Store, Equal, Do, At, Indices, Put, Collection, Add, 
 +Record {
 
 	[Map, recordToMap] { :self |
-		<primitive:
-		return new Map(Object.entries(_self));
-		>
+		Map(self.keysAndValues)
 	}
 
 }

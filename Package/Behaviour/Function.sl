@@ -32,8 +32,10 @@ Function! : [Object, Equal] {
 
 	applyList { :self :aList |
 		<primitive:
-		if(sl.isArray(_aList) && (_self.length === _aList.length)) {
-			return _self(... _aList);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_aList);
+		if(sl.isJsList(b) && (BigInt(a.length) === BigInt(b.length))) {
+			return a(... b);
 		}
 		>
 		self.error('applyList: argument is not a list or not of required size')
@@ -41,17 +43,15 @@ Function! : [Object, Equal] {
 
 	[argumentCount, arity] { :self |
 		<primitive:
-		return sl.integer(
-			_self.length
-		);
+		const a = sl.primitiveValue(_self);
+		return sl.integer(a.length);
 		>
 	}
 
 	argumentNames { :self |
 		<primitive:
-		return sl.stringList(
-			_self.argumentNames
-		);
+		const a = sl.primitiveValue(_self);
+		return sl.stringList(a.argumentNames);
 		>
 	}
 
@@ -283,13 +283,15 @@ Function! : [Object, Equal] {
 		}
 	}
 
-	ensure { :self :aFunction/0 |
+	ensure { :self/0 :aFunction/0 |
 		<primitive:
+		const a = sl.primitiveValue(_self_0);
+		const b = sl.primitiveValue(_aFunction_0);
 		let returnValue;
 		try {
-			returnValue = _self();
+			returnValue = a();
 		} finally {
-			_aFunction_0();
+			b();
 		};
 		return returnValue;
 		>
@@ -343,11 +345,13 @@ Function! : [Object, Equal] {
 
 	ifError { :self/0 :errorHandlerFunction/1 |
 		<primitive:
+		const a = sl.primitiveValue(_self_0);
+		const b = sl.primitiveValue(_errorHandlerFunction_1);
 		try {
-			return _self_0();
+			return a();
 		} catch (caughtValue) {
 			if(caughtValue instanceof Error) {
-				return _errorHandlerFunction_1(caughtValue)
+				return b(sl.error(caughtValue))
 			} {
 				throw caughtValue;
 			}

@@ -42,18 +42,25 @@ At `List`,
 non-integer numeric indices answer `nil`:
 
 ```
+>>> [1.0 .. 9.0].uncheckedAt(1.0)
+nil
+
 >>> [1.0 .. 9.0].uncheckedAt(1.0.pi)
+nil
+
+>>> [1.0 .. 9.0].uncheckedAt(1/1)
+nil
+
+>>> [1.0 .. 9.0].uncheckedAt(1J0)
 nil
 ```
 
 At `List`,
-non-numeric indices signal errors:
+non-numeric indices answer `nil`:
 
 ```
->>> {
->>> 	[1.0 .. 9.0].uncheckedAt('x')
->>> }.hasError
-true
+>>> [1.0 .. 9.0].uncheckedAt('x')
+nil
 ```
 
 * * *

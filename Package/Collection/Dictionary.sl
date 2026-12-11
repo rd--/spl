@@ -2,6 +2,56 @@
 
 @Dictionary {
 
+	stringSubstitutionSystem { :self :aString :anInteger |
+		let answer = [aString];
+		anInteger.timesRepeat {
+			let next = [];
+			answer.last.do { :each |
+				next.add!(self[each])
+			};
+			answer.add!(next.stringCatenate)
+		};
+		answer
+	}
+
+	substitutionSystem { :self :initialCondition :anInteger |
+		initialCondition.isString.if {
+			self.stringSubstitutionSystem(initialCondition, anInteger)
+		} {
+			initialCondition.isVector.if {
+				self.listSubstitutionSystem(initialCondition, anInteger)
+			} {
+				initialCondition.isMatrix.if {
+					self.matrixSubstitutionSystem(initialCondition, anInteger)
+				} {
+					self.error('substitutionSystem: not string or vector or matrix')
+				}
+			}
+		}
+	}
+
+	listSubstitutionSystem { :self :aList :anInteger |
+		let rules = self.associations;
+		let answer = [aList];
+		anInteger.timesRepeat {
+			answer.add!(
+				sequenceReplace(answer.last, rules)
+			)
+		};
+		answer
+	}
+
+	matrixSubstitutionSystem { :self :aMatrix :anInteger |
+		let answer = [aMatrix];
+		anInteger.timesRepeat {
+			let next = answer.last.deepCollect { :each |
+				self[each]
+			}.arrayFlatten;
+			answer.add!(next)
+		};
+		answer
+	}
+
 	add! { :self :anAssociation |
 		self.includesKey(anAssociation.key).if {
 			self.error('@Dictionary>>add: key exists', [anAssociation.key])
@@ -423,7 +473,7 @@
 		answer
 	}
 
-	[selectIndices, selectKeys] { :self :keys |
+	[selectKeys, selectIndices] { :self :keys |
 		self.associationsSelect { :each |
 			keys.includesBy(each.key, self.comparator)
 		}

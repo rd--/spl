@@ -145,7 +145,7 @@ NBodySystem : [Object] {
 	NBodyBenchmark {
 		Benchmark(
 			'NBody',
-			Map[
+			IntegerMap[
 				1L -0.16907495402506745;
 				250000L -0.1690859889909308
 			]

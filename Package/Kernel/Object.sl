@@ -68,6 +68,13 @@
 		self.constant(1)
 	}
 
+	debugString { :self |
+		<primitive:
+		const a = sl.primitiveValue(_self);
+		return sl.string(a.toString());
+		>
+	}
+
 	displayString { :self |
 		self.concisePrintString
 	}

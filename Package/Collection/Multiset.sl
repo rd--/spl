@@ -3,7 +3,9 @@ Multiset : [Object, New, Copy, Store, Equal, Do, Collection, Add, Remove, Unorde
 	| valuesAndCounts | <@Dictionary>
 
 	[IdentitySet, multisetToIdentitySet] { :self |
-		IdentitySet(self.valuesAndCounts.keys)
+		IdentitySet(
+			self.valuesAndCounts.keys
+		)
 	}
 
 	[List, multitsetToList] { :self |
@@ -34,7 +36,7 @@ Multiset : [Object, New, Copy, Store, Equal, Do, Collection, Add, Remove, Unorde
 	}
 
 	addWithOccurrences! { :self :anObject :anInteger |
-		self.uncheckedAddWithOccurrences(anObject, anInteger)
+		self.uncheckedAddWithOccurrences!(anObject, anInteger)
 	}
 
 	associations { :self |
@@ -208,7 +210,7 @@ Multiset : [Object, New, Copy, Store, Equal, Do, Collection, Add, Remove, Unorde
 		}
 	}
 
-	uncheckedAddWithOccurrences { :self :anObject :anInteger |
+	uncheckedAddWithOccurrences! { :self :anObject :anInteger |
 		let dictionary = self.valuesAndCounts;
 		dictionary.includesIndex(anObject).if {
 			dictionary[anObject] := dictionary[anObject] + anInteger

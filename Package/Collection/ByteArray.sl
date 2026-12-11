@@ -2,23 +2,25 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 
 	[String, utf8String] { :self |
 		<primitive:
-		return new TextDecoder('utf-8').decode(_self).normalize('NFC');
+		const a = sl.primitiveValue(_self);
+		return sl.string(new TextDecoder('utf-8').decode(a).normalize('NFC'));
 		>
 	}
 
 	asciiString { :self |
 		<primitive:
-		return new TextDecoder('ascii').decode(_self);
+		const a = sl.primitiveValue(_self);
+		return sl.string(new TextDecoder('ascii').decode(a));
 		>
 	}
 
 	atIfAbsent { :self :index :ifAbsent/0 |
 		<primitive:
-		const zeroIndex = sl.arrayCheckIndex(_self, _index);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_index);
+		const zeroIndex = sl.arrayCheckIndex(a, b);
 		if(zeroIndex != -1.0) {
-			return sl.integer(
-				_self[zeroIndex]
-			);
+			return sl.integer(a[zeroIndex]);
 		}
 		>
 		ifAbsent()
@@ -38,11 +40,14 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 
 	base64Encode { :self |
 		<primitive:
-		return _self.toBase64(
-			{
-				alphabet: "base64",
-				omitPadding: false
-			}
+		const a = sl.primitiveValue(_self);
+		return sl.string(
+			a.toBase64(
+				{
+					alphabet: "base64",
+					omitPadding: false
+				}
+			)
 		);
 		>
 	}
@@ -57,19 +62,11 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 
 	collect { :self :aFunction/1 |
 		<primitive:
-		if(_aFunction_1 instanceof Function) {
-			return _self.map(
-				function(element, _unusedIndex, _unusedArray) {
-					return Number(
-						_aFunction_1(
-							sl.integer(element)
-						)
-					);
-				}
-			);
-		}
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_aFunction_1);
+		const c = (item, _unusedIndex, _unusedArray) => Number(b(sl.integer(item)));
+		return sl.byteArray(a.map(c));
 		>
-		self.error('collect: not a function')
 	}
 
 	concisePrintString { :self |
@@ -123,13 +120,10 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 
 	do { :self :aFunction/1 |
 		<primitive:
-		_self.forEach(
-			function(item, _unusedIndex, _unusedArray) {
-				return _aFunction_1(
-					sl.integer(item)
-				)
-			}
-		);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_aFunction_1);
+		const c = (item, _unusedIndex, _unusedArray) => Number(b(sl.integer(item)));
+		a.forEach(c);
 		>
 		nil
 	}
@@ -145,29 +139,35 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 		hash
 	}
 
-	put! { :self :index :anObject |
+	put! { :self :index Integer :value Integer |
+		self.uncheckedPut!(index, value)
+	}
+
+	uncheckedPut! { :self :index :aByte |
 		<primitive:
-		if (sl.isJsInteger(_anObject)) {
-			const zeroIndex = sl.arrayCheckIndex(_self, _index);
-			const aFloat = sl.jsIntegerToFloat(_anObject);
-			if(zeroIndex != -1.0 && sl.isByte(aFloat)) {
-				_self[zeroIndex] = aFloat;
-				return _anObject;
-			};
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_index);
+		const c = Number(sl.primitiveValue(_aByte));
+		const zeroIndex = sl.arrayCheckIndex(a, b);
+		if(zeroIndex != -1.0 && c >= 0.0 && c < 256.0) {
+			a[zeroIndex] = c;
+			return _aByte;
 		}
 		>
-		self.error('put!: invalid index or value not a byte', [index, anObject])
+		self.error('put!: invalid index or aByte not a byte', [index, aByte])
 	}
 
 	reverse! { :self |
 		<primitive:
-		return _self.reverse();
+		const a = sl.primitiveValue(_self);
+		return sl.byteArray(a.reverse());
 		>
 	}
 
 	shallowCopy { :self |
 		<primitive:
-		return new Uint8Array(_self);
+		const a = sl.primitiveValue(_self);
+		return sl.byteArray(new Uint8Array(a));
 		>
 	}
 
@@ -181,13 +181,8 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 
 	utf16String { :self |
 		<primitive:
-		return new TextDecoder(
-			'utf-16'
-		).decode(
-			_self
-		).normalize(
-			'NFC'
-		);
+		const a = sl.primitiveValue(_self);
+		return sl.string(new TextDecoder('utf-16').decode(a).normalize('NFC'));
 		>
 	}
 
@@ -201,7 +196,8 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 
 	uncheckedUtf16String { :self |
 		<primitive:
-		return String.fromCodePoint(..._self);
+		const a = sl.primitiveValue(_self);
+		return sl.string(String.fromCodePoint(...a));
 		>
 	}
 
@@ -224,13 +220,11 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 		uncheckedByteArray(n, x)
 	}
 
-	uncheckedByteArray { :self :aByte |
+	uncheckedByteArray { :self :operand |
 		<primitive:
-		return new Uint8Array(
-			sl.jsIntegerToFloat(_self)
-		).fill(
-			sl.jsIntegerToFloat(_aByte)
-		);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_operand);
+		return sl.byteArray(new Uint8Array(Number(a)).fill(Number(b)));
 		>
 	}
 
@@ -243,14 +237,9 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 +List {
 
 	[ByteArray, listToByteArray] { :self |
-		self.atVectorOrElementwise { :aList |
-			let floatList = Float(aList);
-			(
-				floatList.isFloatVector & {
-					floatList.allSatisfy(isByte/1)
-				}
-			).if {
-				floatList.uncheckedByteArray
+		self.atVectorOrElementwise { :v FloatVector |
+			v.allSatisfy(isByte/1).if {
+				v.uncheckedByteArray
 			} {
 				self.error('List>>ByteArray')
 			}
@@ -259,7 +248,8 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 
 	uncheckedByteArray { :self |
 		<primitive:
-		return new Uint8Array(_self);
+		const a = sl.primitiveValue(_self);
+		return sl.byteArray(new Uint8Array(a));
 		>
 	}
 
@@ -283,25 +273,29 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 
 	base16DecodeInto { :self :where |
 		<primitive:
-		for(let i = 0.0; i < _self.length; i++) {
-			_where[i] = parseInt(
-				_self.substr(i * 2.0, 2.0),
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_where);
+		for(let i = 0.0; i < a.length; i++) {
+			b[i] = parseInt(
+				a.substr(i * 2.0, 2.0),
 				16.0
 			);
 		};
-		return _where;
 		>
+		where
 	}
 
 	[base64Decode, parseBase64] { :self |
 		<primitive:
-		return Uint8Array.fromBase64(
-			_self,
+		const a = sl.primitiveValue(_self);
+		const b = Uint8Array.fromBase64(
+			a,
 			{
 				alphabet: "base64",
 				lastChunkHandling: "strict"
 			}
 		);
+		return sl.byteArray(b);
 		>
 	}
 
@@ -316,12 +310,11 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 	decodeInteger { :self :littleEndian |
 		let k = self.size;
 		let f = { :n |
-			littleEndian.if { n - 1L } { k - n } * 8
+			littleEndian.if { n - 1L } { k - n } * 8L
 		};
 		let answer = 0L;
 		self.withIndexDo { :n :i |
-			let m = Integer(n);
-			answer := answer + (m << f(i))
+			answer := answer + (n << f(i))
 		};
 		answer
 	}

@@ -9,9 +9,21 @@ The equality predicate _f_ determines the type of the underlying dictionary stru
 and must be either `=` or `==`.
 If _f_ is elided it is taken to be `=`.
 
+The empty multiset:
+
+```
+>>> Multiset([], ==)
+>>> .size
+0L
+```
+
 At `List`:
 
 ```
+>>> Multiset([1 2 3], ==)
+>>> .items
+[1 2 3]
+
 >>> Multiset([1 1 1 2 2 3], ==)
 >>> .sortedElements
 [1 -> 3, 2 -> 2, 3 -> 1]
@@ -194,6 +206,13 @@ Count occurrences of characters in a string:
 To convert a collection to a `Multiset` use `collectionToMultiset` (or `Multiset`),
 to convert a `Multiset` to a `Set` use `multisetToSet` (or `Set`),
 to convert a `Multiset` to a `List` use `multitsetToList` (or `List`).
+
+Empty multi-sets can be constructed by `comparatorToMultiset`:
+
+```
+>>> ==.comparatorToMultiset
+Multiset([], ==)
+```
 
 * * *
 

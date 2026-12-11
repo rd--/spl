@@ -13,28 +13,12 @@ export {
 import { PriorityQueue } from './libraries/scsynth-wasm-builds/lib/ext/PriorityQueue.js';
 
 import * as evaluate from './evaluate.ts';
-import {
-	isFloat,
-	isRecord,
-	isSmallInteger,
-	isTraitName,
-	isJsFloat,
-	isJsInteger,
-	isJsSmallInteger,
-	isJsNil,
-	isJsList,
-	isJsRecord,
-	isJsString,
-	isJsBoolean,
-	isJsByteArray,
-	isJsPromise,
-	isJsFunction,
-} from './predicates.ts';
+import * as predicate from './predicates.ts';
 import * as rewrite from './rewrite-shared.ts';
 
 export { slGrammar, slParse, slSemantics } from './grammar.ts';
 
-type Arity = number;
+type Arity = bigint;
 type PackageName = string;
 type TypeName = string;
 type TraitName = string; // Qualified (@T)
@@ -104,7 +88,7 @@ function splObjectTypeName(anObject: SplObject): TypeName {
 	if (splType !== undefined) {
 		return splType;
 	}
-	if (isRecord(anObject)) {
+	if (predicate.isJsRecord(anObject)) {
 		return 'Record';
 	}
 	return objectNameByConstructor(anObject);
@@ -160,7 +144,7 @@ export class MethodInformation {
 		this.parameterNames = parameterNames;
 		this.sourceCode = sourceCode;
 		this.origin = origin;
-		this.arity = parameterNames.length; // derived
+		this.arity = BigInt(parameterNames.length); // derived
 	}
 	qualifiedName() {
 		// console.debug(`MethodInformation>>qualifiedName: ${this.name}, ${this.arity}`);
@@ -250,7 +234,7 @@ export function parsePackageRequires(text: string): string[] {
 	return packageNames[1].trim().split(' ');
 }
 
-export function evaluatePackage(pkg: Package): unknown {
+function evaluatePackage(pkg: Package): unknown {
 	// console.debug(`evaluatePackage: ${pkg.name}, ${pkg.url}, ${pkg.preCompiled}`);
 	if (pkg.preCompiled) {
 		try {
@@ -264,7 +248,7 @@ export function evaluatePackage(pkg: Package): unknown {
 	return evaluate.evaluateFor(pkg.name, pkg.text);
 }
 
-export async function evaluatePackageArrayInSequence(pkgArray: Package[]) {
+async function evaluatePackageArrayInSequence(pkgArray: Package[]) {
 	// console.debug(`evaluatePackageArrayInSequence: '${pkgArray}'`);
 	for (const pkg of pkgArray) {
 		await evaluatePackage(pkg);
@@ -453,7 +437,7 @@ export function extendTypeOrTraitWithMethod(
 	sourceCode: MethodSourceCode,
 ): Method[] {
 	// console.debug('extendTypeOrTraitWithMethod', [typeOrTraitName, packageName, methodNameList, parameterNames]);
-	const builderFunction = isTraitName(typeOrTraitName)
+	const builderFunction = predicate.isTraitName(typeOrTraitName)
 		? extendTraitWithMethod
 		: addMethodToExistingType;
 	return builderFunction(
@@ -491,7 +475,7 @@ export function applyGenericAt(
 	// console.debug(`applyGenericAt: ${methodName}, ${parameterArray.length}, ${receiverType}`);
 	const genericMethod = lookupGeneric(
 		methodName,
-		parameterArray.length,
+		BigInt(parameterArray.length),
 		receiverType,
 	);
 	if (!genericMethod) {
@@ -522,10 +506,10 @@ export function dispatchByType(
 ) {
 	const receiver = parameterArray[0];
 	const receiverType = splTypeName(receiver);
-	// console.debug(`dispatchByType: ${methodName}, ${typeTable.size}, ${parameterArray.length}` ${receiverType}`);
+	// console.debug(`dispatchByType: ${methodName}, ${typeTable.size}, ${parameterArray.length}, ${receiverType}`);
 	const typeMethod = typeTable.get(receiverType);
 	if (!typeMethod) {
-		const arity = parameterArray.length;
+		const arity = BigInt(parameterArray.length);
 		const qualifiedName = `${methodName}/${arity}`;
 		throw new Error(
 			`dispatchByType: no method "${qualifiedName}" for "${receiverType}"`,
@@ -577,40 +561,23 @@ function isMoreSpecific(
 	return (existingTraitIndex > methodTraitIndex);
 }
 
-export function addMethodFor(
-	typeName: TypeName,
-	method: Method,
-	requireTypeExists: boolean,
-): Method {
-	if (requireTypeExists && !typeExists(typeName)) {
-		throw new Error(
-			`addMethodFor: type does not exist: ${typeName} (${method})`,
-		);
-	}
+function defineGlobalMethodIfRequired(method: Method): void {
 	const name = method.information.name;
-	// console.debug(`addMethodFor: ${typeName}, ${method.qualifiedName()}, ${requireTypeExists}`);
-	if (!methodExists(name)) {
-		// console.debug(`addMethodFor: new method name`);
-		system.methodDictionary.set(name, new Map());
-	}
 	const arity = method.information.arity;
-	const arityTable = system.methodDictionary.get(name)!;
-	if (!arityTable.has(arity)) {
-		// console.debug(`addMethodFor: new method arity`);
-		arityTable.set(arity, new Map());
-		const prefixedNameWithArity = `_${name}_${arity}`;
-		// console.debug(`addMethodFor: generate global: ${prefixedNameWithArity}`);
-		let globalFunctionWithArity = globalThis[prefixedNameWithArity];
-		if (globalFunctionWithArity === undefined) {
-			// NB. The method name is passed for error reporting only
-			const typeTable = arityTable.get(arity)!;
+	const prefixedNameWithArity = `_${name}_${arity}`;
+	// console.debug(`addMethodFor: generate global: ${prefixedNameWithArity}`);
+	let globalFunctionWithArity = globalThis[prefixedNameWithArity];
+	if (globalFunctionWithArity === undefined) {
+		// NB. The method name is passed for error reporting only
+		const arityTable = system.methodDictionary.get(name)!;
+		const typeTable = arityTable.get(arity)!;
 			const voidFunction = function () {
 				return dispatchVoid(name, typeTable);
 			};
 			const typeFunction = function (...args: unknown[]) {
 				return dispatchByType(name, typeTable, args);
 			};
-			const dispatchFunction = (arity === 0) ? voidFunction : typeFunction;
+			const dispatchFunction = (arity === 0n) ? voidFunction : typeFunction;
 			globalFunctionWithArity = dispatchFunction;
 			globalThis[prefixedNameWithArity] = dispatchFunction;
 			Object.defineProperty(
@@ -634,6 +601,30 @@ export function addMethodFor(
 				}
 			);
 		}
+}
+
+export function addMethodFor(
+	typeName: TypeName,
+	method: Method,
+	requireTypeExists: boolean,
+): Method {
+	if (requireTypeExists && !typeExists(typeName)) {
+		throw new Error(
+			`addMethodFor: type does not exist: ${typeName} (${method})`,
+		);
+	}
+	const name = method.information.name;
+	// console.debug(`addMethodFor: ${typeName}, ${method.qualifiedName()}, ${requireTypeExists}`);
+	if (!methodExists(name)) {
+		// console.debug(`addMethodFor: new method name`);
+		system.methodDictionary.set(name, new Map());
+	}
+	const arity = method.information.arity;
+	const arityTable = system.methodDictionary.get(name)!;
+	if (!arityTable.has(arity)) {
+		// console.debug(`addMethodFor: new method arity`);
+		arityTable.set(arity, new Map());
+		defineGlobalMethodIfRequired(method)
 	}
 	const existingEntry = arityTable.get(arity)!.get(typeName);
 	if (existingEntry && isMoreSpecific(typeName, existingEntry, method)) {
@@ -856,7 +847,7 @@ export function declareMethodList(
 // Check index is valid and return zero-index as number or -1.0.
 export function arrayCheckIndex(a: unknown[], i: number | bigint): number {
 	// console.debug('arrayCheckIndex', [a, i]);
-	if (/*isJsFloat(i) || */ isJsInteger(i)) {
+	if (/*predicate.isJsFloat(i) || */ predicate.isJsInteger(i)) {
 		const zeroIndex = Number(i) - 1.0;
 		const k = a.length;
 		if (
@@ -938,30 +929,6 @@ export function stringToSentences(str: string): Array<string> {
 	) || [];
 }
 
-// Spl does not promote small integers on overflow.
-// The mechanism exists to report unintended overflow.
-// It is not always on because some floating point calculations do in fact overflow.
-// The Help/Reference documentation tests do, however, run without overflow.
-export function checkSmallIntegerOverflow(
-	a: number,
-	b: number,
-	x: number,
-	o: string,
-	f: Function,
-): number | bigint {
-	/*if (
-		Number.isSafeInteger(a)
-			&& Number.isSafeInteger(b)
-			&& !Number.isSafeInteger(x)
-	) {
-		const y = f(BigInt(a), BigInt(b));
-		console.debug(`**** Check Small Integer Overflow: ${a} ${o} ${b} = ${x}: True answer ${y}L`);
-		// throw new Error('checkSmallIntegerOverflow: overflow');
-		return x;
-	}*/
-	return x;
-}
-
 export function splArityCheck(f: Function, n: number, c: string): void {
 	// console.debug('splArityCheck', f, n, c);
 	if (typeof f !== 'function') {
@@ -976,38 +943,38 @@ export function splArityCheck(f: Function, n: number, c: string): void {
 }
 
 export function jsAssertIsFloat(x: unknown): number {
-	if (isJsFloat(x)) {
+	if (predicate.isJsFloat(x)) {
 		return x;
 	}
 	throw new Error(`jsAssertIsFloat: not Float: ${x}`);
 }
 
 export function jsAssertIsInteger(x: unknown): bigint {
-	if (isJsInteger(x)) {
+	if (predicate.isJsInteger(x)) {
 		return x;
 	}
 	throw new Error(`jsAssertIsInteger: not Float: ${x}`);
 }
 
 export function jsIntegerOrFloatToFloat(x: bigint): number {
-	if (isJsFloat(x)) {
+	if (predicate.isJsFloat(x)) {
 		return x;
 	}
-	if (isJsInteger(x)) {
+	if (predicate.isJsInteger(x)) {
 		return Number(x);
 	}
 	throw new Error(`jsIntegerOrFloatToFloat: not Integer or Float: ${x}`);
 }
 
 export function jsIntegerToFloat(x: bigint): number {
-	if (isJsInteger(x)) {
+	if (predicate.isJsInteger(x)) {
 		return Number(x);
 	}
 	throw new Error(`jsIntegerToFloat: not Integer: ${x}`);
 }
 
 export function jsFloatToInteger(x: number): bigint {
-	if (isFloat(x)) {
+	if (predicate.isJsFloat(x)) {
 		return BigInt(x);
 	}
 	throw new Error(`jsFloatToInteger: not Float: ${x}`);
@@ -1048,70 +1015,111 @@ export function addKernelBuiltinMethods(): void {
 	);
 }
 
-/***** Js to Sl value (Identity in dispatch table model) ******/
+/***** Sl to Js value ; Identity in dispatch table model ******/
+
+export function primitiveValue<T>(x: T): T {
+	return x;
+}
+
+/***** Js to Sl value ; Identity in dispatch table model ; Here includes type checks ******/
 
 export function boolean(x: boolean): boolean {
-	if (isJsBoolean(x)) {
+	if (predicate.isJsBoolean(x)) {
 		return x; // new _Boolean(x);
 	}
 	throw new Error(`boolean: ${x}`);
 }
 
 export function byteArray(x: Uint8Array): Uint8Array {
-	if(isJsByteArray(x)) {
+	if(predicate.isJsByteArray(x)) {
 		return x; // new _ByteArray(x);
 	}
 	throw new Error(`byteArray: ${x}`);
 }
 
+export function error(x: Error): Error {
+	if (predicate.isJsError(x)) {
+		return x; // new _Error(x);
+	}
+	throw new Error(`error: ${x}`);
+}
+
 export function float(x: number): number {
-	if (isJsFloat(x)) {
+	if (predicate.isJsFloat(x)) {
 		return x; // new _Float(x);
 	}
 	throw new Error(`float: ${x}`);
 }
 
+export function float32Array(x: Float32Array): Float32Array {
+	if(predicate.isJsFloat32Array(x)) {
+		return x; // new _Float32Array(x);
+	}
+	throw new Error(`float32Array: ${x}`);
+}
+
+export function float64Array(x: Float64Array): Float64Array {
+	if(predicate.isJsFloat64Array(x)) {
+		return x; // new _Float64Array(x);
+	}
+	throw new Error(`float64Array: ${x}`);
+}
+
 export function floatList(x: number[]): number[] {
-	if(isJsList(x)) {
+	if(predicate.isJsList(x)) {
 		return x.map(float); // new _List(x.map(float));
 	}
 	throw new Error(`floatList: ${x}`);
 }
 
+export function identitySet<T>(x: Set<T>): Set<T> {
+	if(predicate.isJsSet(x)) {
+		return x; // new _IdentitySet(x);
+	}
+	throw new Error(`identitySet: ${x}`);
+}
+
 export function integer(x: number | bigint): bigint {
 	// console.debug(`integer: ${x} (${typeof x})`);
-	if (isJsSmallInteger(x)) {
+	if (predicate.isJsSmallInteger(x)) {
 		return BigInt(x); // new _Integer(BigInt(x));
 	}
-	if (isJsInteger(x)) {
+	if (predicate.isJsInteger(x)) {
 		return x; // new _Integer(x);
 	}
 	throw new Error(`integer: ${x} (${typeof x})`);
 }
 
 export function integerList(x: bigint[]): bigint[] {
-	if(isJsList(x)) {
+	if(predicate.isJsList(x)) {
 		return x.map(integer); // new _List(x.map(integer));
 	}
 	throw new Error(`integerList: ${x}`);
 }
 
 export function list<T>(x: Array<T>): Array<T> {
-	if(isJsList(x)) {
+	if(predicate.isJsList(x)) {
 		return x; // new _List(x);
 	}
 	throw new Error(`list: ${x}`);
 }
 
+export function map(x: Map<any, any>): Map<any, any> {
+	if(predicate.isJsMap(x)) {
+		return x; // new _Map(x);
+	}
+	throw new Error(`map: ${x}`);
+}
+
 export function nil(x: null): null {
-	if(isJsNil(x)) {
+	if(predicate.isJsNil(x)) {
 		return null; // nilSingleton;
 	}
 	throw new Error(`nil: ${x}`);
 }
 
 export function promise(x: Uint8Array): Uint8Array {
-	if(isJsPromise(x)) {
+	if(predicate.isJsPromise(x)) {
 		return x; // new _Promise(x);
 	}
 	throw new Error(`promise: ${x}`);
@@ -1119,42 +1127,46 @@ export function promise(x: Uint8Array): Uint8Array {
 
 // Cannot be called function because function is a reserved word.
 export function procedure(x: ArbitraryFunction): ArbitraryFunction {
-	if(isJsFunction(x)) {
+	if(predicate.isJsFunction(x)) {
 		return x; // new _Function(x);
 	}
 	throw new Error(`procedure: ${x}`);
 }
 
-export function record(x: object): object {
-	if(isJsRecord(x)) {
+export function record(x: Record<string, any>): Record<string, any> {
+	if(predicate.isJsRecord(x)) {
 		return x; // new _Record(x);
 	}
 	throw new Error(`record: ${x}`);
 }
 
 export function string(x: string): string {
-	if(isJsString(x)) {
+	if(predicate.isJsString(x)) {
 		return x; // new _String(x);
 	}
 	throw new Error(`string: ${typeof x}, ${x}`);
 }
 
 export function stringList(x: string[]): string[] {
-	if(isJsList(x)) {
+	if(predicate.isJsList(x)) {
 		return x.map(string); // new _List(x.map(string));
 	}
 	throw new Error(`stringList: ${x}`);
 }
 
-export type JsonValue =
+
+/***** Json to Sl value (Identity in dispatch table model) ******/
+
+export type Json =
   | string
   | number // Float
+  | bigint // Integer
   | boolean
-  | null // Nil
-  | JsonObject
+  | null  // Nil
+  | JsonRecord
   | JsonArray;
-export type JsonRecord = Record<string, JsonValue>; // Record
-export type JsonArray = JsonValue[]; // List
+export interface JsonRecord extends Record<string, Json> {}; // Record
+export interface JsonArray extends Array<Json> {}; // List
 
 function recordMap<K extends PropertyKey, V, R>(
   record: Record<K, V>,
@@ -1167,23 +1179,26 @@ function recordMap<K extends PropertyKey, V, R>(
 	) as Record<K, R>;
 }
 
-// Construct an Spl type from a Json value
-export function fromJsonType(x: JsonValue, origin: string): JsonValue {
+// Construct an Spl type from a Json value (extended to allow bigint)
+export function fromJsonType(x: Json, origin: string): Json {
 	// console.log(`fromJsonType: ${origin} => ${x}`);
 	// console.log(`fromJsonType: ${JSON.stringify(x)}`);
-	if(isJsString(x)) {
+	if(predicate.isJsString(x)) {
 		return string(x);
 	};
-	if(isJsFloat(x)) {
+	if(predicate.isJsFloat(x)) {
 		return float(x);
 	};
-	if(isJsBoolean(x)) {
+	if(predicate.isJsBoolean(x)) {
 		return boolean(x);
 	};
-	if(isJsNil(x)) {
+	if(predicate.isJsInteger(x)) {
+		return integer(x);
+	};
+	if(predicate.isJsNil(x)) {
 		return nil(null);
 	};
-	if(isJsList(x)) {
+	if(predicate.isJsList(x)) {
 		// console.log(`fromJsonType: list ${JSON.stringify(x)}`);
 		return list(
 			x.map(
@@ -1191,7 +1206,7 @@ export function fromJsonType(x: JsonValue, origin: string): JsonValue {
 			)
 		);
 	};
-	if(isJsRecord(x)) {
+	if(predicate.isJsRecord(x)) {
 		// console.log(`fromJsonType: record ${JSON.stringify(x)}`);
 		return record(
 			recordMap(

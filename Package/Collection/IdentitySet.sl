@@ -4,17 +4,17 @@ IdentitySet! : [Object, New, Copy, Store, Equal, Do, Collection, Add, Remove, Un
 
 	[List, identitySetToList] { :self |
 		<primitive:
-		return Array.from(_self);
+		const a = sl.primitiveValue(_self);
+		return sl.list(Array.from(a));
 		>
 	}
 
 	do { :self :aFunction/1 |
 		<primitive:
-		_self.forEach(
-			function(item, _unusedKey, _unusedSet) {
-				_aFunction_1(item);
-			}
-		);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_aFunction_1);
+		const c = (item, _unusedKey, _unusedSet) => b(item);
+		a.forEach(c);
 		>
 		nil
 	}
@@ -28,7 +28,9 @@ IdentitySet! : [Object, New, Copy, Store, Equal, Do, Collection, Add, Remove, Un
 
 	includes { :self :anObject |
 		<primitive:
-		return _self.has(_anObject);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_anObject);
+		return sl.boolean(a.has(b));
 		>
 	}
 
@@ -38,25 +40,28 @@ IdentitySet! : [Object, New, Copy, Store, Equal, Do, Collection, Add, Remove, Un
 
 	removeAll! { :self |
 		<primitive:
-		_self.clear();
+		const a = sl.primitiveValue(_self);
+		a.clear();
 		>
 		nil
 	}
 
 	removeIfAbsent! { :self :anObject :aFunction/0 |
 		<primitive:
-		if(_self.has(_anObject)) {
-			_self.delete(_anObject);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_anObject);
+		if(a.has(b)) {
+			a.delete(b);
 			return _anObject;
-		} else {
-			return _aFunction_0();
 		}
 		>
+		aFunction()
 	}
 
 	shallowCopy { :self |
 		<primitive:
-		return new Set(_self);
+		const a = sl.primitiveValue(_self);
+		return sl.identitySet(new Set(a));
 		>
 	}
 
@@ -78,15 +83,19 @@ IdentitySet! : [Object, New, Copy, Store, Equal, Do, Collection, Add, Remove, Un
 
 	uncheckedInclude! { :self :anObject |
 		<primitive:
-		_self.add(_anObject);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_anObject);
+		a.add(b);
 		>
 		anObject
 	}
 
 	uncheckedIncludeAll! { :self :aCollection |
 		<primitive:
-		for (const item of _aCollection) {
-			_self.add(item);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_aCollection);
+		for (const item of b) {
+			a.add(item);
 		};
 		>
 		aCollection
@@ -94,9 +103,11 @@ IdentitySet! : [Object, New, Copy, Store, Equal, Do, Collection, Add, Remove, Un
 
 	uncheckedRemove { :self :anObject |
 		<primitive:
-		_self.delete(_anObject);
-		return _anObject;
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_anObject);
+		a.delete(b)
 		>
+		anObject
 	}
 
 }

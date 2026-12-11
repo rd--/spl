@@ -22,7 +22,7 @@ At a `MethodInformation` value:
 
 ```
 >>> let d = system.methodDictionary;
->>> d['collect'][2.0]['List']
+>>> d['collect'][2L]['List']
 >>> .information
 >>> .parameterNames
 ['self', 'aFunction/1']

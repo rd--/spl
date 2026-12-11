@@ -111,7 +111,7 @@
 		]
 	}
 
-	methodLookupAtType { :self :methodName String :arity SmallInteger :typeName String |
+	methodLookupAtType { :self :methodName String :arity Integer :typeName String |
 		self.methodDictionary[methodName][arity][typeName]
 	}
 
@@ -161,14 +161,14 @@
 
 	multipleArityMethodList { :self |
 		self.methodDictionary.indices.select { :methodName |
-			self.methodArities(methodName).size > 1
+			self.methodArities(methodName).size > 1L
 		}
 	}
 
 	onlyZeroArityMethodList { :self |
 		/* Methods implemented by typeName. */
 		self.methodDictionary.indices.select { :methodName |
-			self.methodArities(methodName) = [0]
+			self.methodArities(methodName) = [0L]
 		}
 	}
 

@@ -18,6 +18,16 @@ export class _ByteArray {
 	}
 }
 
+export class _Error {
+	x: number;
+	constructor(y: number) {
+		this.x = y;
+	}
+	_typeName_0() {
+		return errorTypeName;
+	}
+}
+
 export class _Float {
 	x: number;
 	constructor(y: number) {
@@ -28,6 +38,26 @@ export class _Float {
 	}
 }
 
+export class _Float32Array {
+	x: Float32Array;
+	constructor(y: Float32Array) {
+		this.x = y;
+	}
+	_typeName_0() {
+		return float32ArrayTypeName;
+	}
+}
+
+export class _Float64Array {
+	x: Float64Array;
+	constructor(y: Float64Array) {
+		this.x = y;
+	}
+	_typeName_0() {
+		return float64ArrayTypeName;
+	}
+}
+
 export class _Function {
 	x: (...args: any[]) => any;
 	constructor(y: (...args: any[]) => any) {
@@ -35,6 +65,16 @@ export class _Function {
 	}
 	_typeName_0() {
 		return functionTypeName;
+	}
+}
+
+export class _IdentitySet {
+	x: Set;
+	constructor(y: Set) {
+		this.x = y;
+	}
+	_typeName_0() {
+		return identitySetTypeName;
 	}
 }
 
@@ -110,8 +150,12 @@ export class _String {
 
 export const booleanTypeName = new _String("Boolean");
 export const byteArrayTypeName = new _String("ByteArray");
+export const errorTypeName = new _String("Error");
 export const floatTypeName = new _String("Float");
+export const float32ArrayTypeName = new _String("Float32Array");
+export const float64ArrayTypeName = new _String("Float64Array");
 export const functionTypeName = new _String("Function");
+export const identitySetTypeName = new _String("IdentitySet");
 export const integerTypeName = new _String("Integer");
 export const listTypeName = new _String("List");
 export const mapTypeName = new _String("Map");
