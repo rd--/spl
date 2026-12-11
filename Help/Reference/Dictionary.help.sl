@@ -76,6 +76,7 @@ Types implementing `Dictionary`:
 >>> .sort!
 [
 	'Dictionary'
+	'IntegerMap'
 	'Map'
 	'Record'
 	'Storage'

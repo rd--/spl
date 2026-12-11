@@ -37,6 +37,7 @@ Types implementing `Add`:
 	'Dictionary'
 	'Heap'
 	'IdentitySet'
+	'IntegerMap'
 	'LinkedList'
 	'List'
 	'Map'

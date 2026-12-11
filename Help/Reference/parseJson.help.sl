@@ -18,13 +18,35 @@ Parse `Boolean`:
 ```
 >>> ['true' 'false'].collect(parseJson/1)
 [true false]
+
+>>> '[true, false]'.parseJson
+[true false]
 ```
 
 Parse `Float`:
 
 ```
->>> ['3.141' '23'].collect(parseJson/1)
+>>> ['3.141' '23.0'].collect(parseJson/1)
 [3.141 23.0]
+
+>>> '[3.141, 23.0]'.parseJson
+[3.141 23.0]
+```
+
+Parse `Integer`,
+parses non-standard large integers:
+
+```
+>>> ['23' '504036361936467383']
+>>> .collect(parseJson/1)
+[23L 504036361936467383L]
+
+>>> '[23, 504036361936467383]'
+>>> .parseJson
+[23L 504036361936467383L]
+
+>>> 504036361936467383.0
+504036361936467400.0
 ```
 
 Parse `String`:

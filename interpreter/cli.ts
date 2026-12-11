@@ -65,10 +65,6 @@ const cliPreferences = await readSplPreferences();
 // console.log('cliPreferences', getSplPreferencesFilename(), cliPreferences);
 sl.system.cache.set('preferences', cliPreferences);
 
-BigInt.prototype.toJSON = function () {
-	return this.toString();
-};
-
 function help(): void {
 	console.log('spl');
 	console.log('  replPerLine --dir=splPath [--lib=library ...]');

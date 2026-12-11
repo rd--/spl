@@ -31,6 +31,7 @@ Types implementing `Do`:
 	'FunctionStream'
 	'Heap'
 	'IdentitySet'
+	'IntegerMap'
 	'Link'
 	'LinkedList'
 	'List'

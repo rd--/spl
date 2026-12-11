@@ -44,6 +44,7 @@ Types implementing `At`:
 	'Float32Array'
 	'Float64Array'
 	'Heap'
+	'IntegerMap'
 	'LinkedList'
 	'List'
 	'ListView'

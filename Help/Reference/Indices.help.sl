@@ -46,6 +46,7 @@ Types implementing `Indices`:
 	'DirectedEdge'
 	'Float32Array'
 	'Float64Array'
+	'IntegerMap'
 	'LinkedList'
 	'List'
 	'ListView'

@@ -33,6 +33,7 @@ Types implementing `Remove`:
 	'Dictionary'
 	'Heap'
 	'IdentitySet'
+	'IntegerMap'
 	'LinkedList'
 	'List'
 	'Map'

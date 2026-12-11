@@ -895,25 +895,31 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		const b = sl.primitiveValue(_elseClause_0);
 		let answer = null;
 		try {
-			answer = JSON.parse(a);
+			answer = JSON.parse(
+				a,
+				(_key, value, context) => {
+					if (typeof value === 'number') {
+						const text = context.source;
+						const isFloat = (
+							text.includes('.')
+							|| text.toLowerCase().includes('e')
+						);
+						return isFloat ? value : BigInt(text);
+					}
+					return value;
+				}
+			);
 		} catch (_unused) {
 			return b();
 		};
-		return sl.fromJsonType(
-			answer,
-			'String>>parseJson'
-		);
+		return sl.fromJsonType(answer, 'String>>parseJson');
 		>
 	}
 
 	parseJson { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return sl.fromJsonType(
-			JSON.parse(a),
-			'String>>parseJson'
-		);
-		>
+		self.parseJson {
+			self.error('parseJson')
+		}
 	}
 
 	partition { :self :n :d |

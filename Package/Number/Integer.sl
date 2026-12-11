@@ -1,6 +1,10 @@
 /* Requires: List Float String */
 
-Integer! : [Object, Copy, Store, Equal, Compare, Binary, Number, ImplicitFloat] {
+Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitFloat] {
+
+	[encodeJson, integerToJson] { :self |
+		self.uncheckedEncodeJson
+	}
 
 	[Float, F, integerToFloat] { :self |
 		<primitive:

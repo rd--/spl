@@ -35,6 +35,7 @@ Types implementing `New`:
 	'Float32Array'
 	'Float64Array'
 	'IdentitySet'
+	'IntegerMap'
 	'LinkedList'
 	'List'
 	'ListView'

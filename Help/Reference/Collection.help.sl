@@ -59,6 +59,7 @@ Types implementing `Collection`:
 	'Float64Array'
 	'FunctionStream'
 	'IdentitySet'
+	'IntegerMap'
 	'Link'
 	'LinkedList'
 	'List'
