@@ -2,7 +2,7 @@ MethodInformation! : [Object] {
 
 	arity { :self |
 		<primitive:
-		return sl.integer(
+		return sl.slInteger(
 			_self.arity
 		);
 		>
@@ -10,7 +10,7 @@ MethodInformation! : [Object] {
 
 	name { :self |
 		<primitive:
-		return sl.string(
+		return sl.slString(
 			_self.name
 		);
 		>
@@ -24,7 +24,7 @@ MethodInformation! : [Object] {
 
 	packageName { :self |
 		<primitive:
-		return sl.string(
+		return sl.slString(
 			_self.packageName
 		);
 		>
@@ -32,7 +32,7 @@ MethodInformation! : [Object] {
 
 	parameterNames { :self |
 		<primitive:
-		return sl.stringList(
+		return sl.slStringList(
 			_self.parameterNames
 		);
 		>
@@ -44,7 +44,7 @@ MethodInformation! : [Object] {
 
 	sourceCode { :self |
 		<primitive:
-		return sl.string(
+		return sl.slString(
 			_self.sourceCode
 		);
 		>
@@ -60,7 +60,7 @@ Method! : [Object, Equal] {
 
 	compiledFunction { :self |
 		<primitive:
-		return sl.procedure(
+		return sl.slFunction(
 			_self.compiledFunction
 		);
 		>

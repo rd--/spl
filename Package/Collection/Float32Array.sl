@@ -6,7 +6,7 @@ Float32Array! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put,
 		const b = sl.primitiveValue(_index);
 		const zeroIndex = sl.arrayCheckIndex(a, b);
 		if(zeroIndex != -1.0) {
-			return sl.float(a[zeroIndex]);
+			return sl.slFloat(a[zeroIndex]);
 		}
 		>
 		ifAbsent()
@@ -23,8 +23,8 @@ Float32Array! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put,
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_aFunction_1);
-		const c = (item, _unusedIndex, _unusedArray) => b(sl.float(item));
-		return sl.byteArray(a.map(c));
+		const c = (item, _unusedIndex, _unusedArray) => b(sl.slFloat(item));
+		return sl.slByteArray(a.map(c));
 		>
 	}
 
@@ -32,7 +32,7 @@ Float32Array! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put,
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_aFunction_1);
-		const c = (item, _unusedIndex, _unusedArray) => b(sl.float(item));
+		const c = (item, _unusedIndex, _unusedArray) => b(sl.slFloat(item));
 		a.forEach(c);
 		>
 		nil
@@ -42,7 +42,7 @@ Float32Array! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put,
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_littleEndian);
-		return sl.byteArray(sc.encodeFloat32Array(a, b));
+		return sl.slByteArray(sc.encodeFloat32Array(a, b));
 		>
 	}
 
@@ -73,7 +73,7 @@ Float32Array! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put,
 	shallowCopy { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.byteArray(new Float32Array(a));
+		return sl.slByteArray(new Float32Array(a));
 		>
 	}
 
@@ -95,7 +95,7 @@ Float32Array! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put,
 		const b = sl.primitiveValue(_aFloat);
 		if (sl.isJsFloat(b)) {
 			const c = new Float32Array(Number(a)).fill(b);
-			return sl.float32Array(c);
+			return sl.slFloat32Array(c);
 		}
 		>
 		self.error('Integer>>Float32Array: not Float', [aFloat])
@@ -118,7 +118,7 @@ Float32Array! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put,
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_byteOffset);
 		const c = sl.primitiveValue(_size);
-		return sl.float32Array(new Float32Array(a, b, c));
+		return sl.slFloat32Array(new Float32Array(a, b, c));
 		>
 	}
 
@@ -135,7 +135,7 @@ Float32Array! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put,
 	uncheckedFloat32Array { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.float32Array(new Float32Array(a));
+		return sl.slFloat32Array(new Float32Array(a));
 		>
 	}
 

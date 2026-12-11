@@ -5,7 +5,7 @@ IdentitySet! : [Object, New, Copy, Store, Equal, Do, Collection, Add, Remove, Un
 	[List, identitySetToList] { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.list(Array.from(a));
+		return sl.slList(Array.from(a));
 		>
 	}
 
@@ -30,7 +30,7 @@ IdentitySet! : [Object, New, Copy, Store, Equal, Do, Collection, Add, Remove, Un
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_anObject);
-		return sl.boolean(a.has(b));
+		return sl.slBoolean(a.has(b));
 		>
 	}
 
@@ -61,7 +61,7 @@ IdentitySet! : [Object, New, Copy, Store, Equal, Do, Collection, Add, Remove, Un
 	shallowCopy { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.identitySet(new Set(a));
+		return sl.slIdentitySet(new Set(a));
 		>
 	}
 

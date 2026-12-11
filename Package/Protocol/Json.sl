@@ -23,7 +23,7 @@
 				return value;
 			}
 		);
-		return sl.string(r);
+		return sl.slString(r);
 		>
 	}
 
@@ -32,7 +32,7 @@
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_replacer);
 		const c = sl.primitiveValue(_space);
-		return sl.string(JSON.stringify(a, b, c));
+		return sl.slString(JSON.stringify(a, b, c));
 		>
 	}
 

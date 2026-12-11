@@ -19,7 +19,8 @@ Answers the bitwise and of the integers _i_ and _j_.
 It is an `error` if _i_ answers `false` to `isBitwise`:
 
 ```
->>> Float(13.factorial).isBitwise
+>>> Float(13.factorial)
+>>> .isBitwise
 false
 
 >>> 13L.factorial.bitLength

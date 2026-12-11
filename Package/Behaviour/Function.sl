@@ -44,14 +44,14 @@ Function! : [Object, Equal] {
 	[argumentCount, arity] { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.integer(a.length);
+		return sl.slInteger(a.length);
 		>
 	}
 
 	argumentNames { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.stringList(a.argumentNames);
+		return sl.slStringList(a.argumentNames);
 		>
 	}
 
@@ -351,7 +351,7 @@ Function! : [Object, Equal] {
 			return a();
 		} catch (caughtValue) {
 			if(caughtValue instanceof Error) {
-				return b(sl.error(caughtValue))
+				return b(sl.slError(caughtValue))
 			} {
 				throw caughtValue;
 			}
@@ -525,9 +525,8 @@ Function! : [Object, Equal] {
 
 	name { :self |
 		<primitive:
-		return sl.string(
-			_self.name
-		);
+		const a = sl.primitiveValue(_self);
+		return sl.slString(a.name);
 		>
 	}
 
@@ -559,8 +558,9 @@ Function! : [Object, Equal] {
 
 	parameterNames { :self |
 		<primitive:
-		let x = _self.parameterNames;
-		return x ? sl.stringList(x) : sl.nil(null);
+		const a = sl.primitiveValue(_self);
+		let x = a.parameterNames;
+		return x ? sl.slStringList(x) : sl.slNil(null);
 		>
 	}
 
@@ -588,22 +588,23 @@ Function! : [Object, Equal] {
 
 	sortFunctionToTypeCheckedCompareFunction { :sortFunction/2 |
 		<primitive:
-		return function(p, q) {
-			const c = _sortFunction_2(p, q);
-			if (typeof c === 'boolean') {
-				return sl.integer(c ? -1n : 1n);
+		const a = sl.primitiveValue(_sortFunction_2);
+		const r = function(p, q) {
+			const c = a(p, q);
+			if (sl.isJsBoolean(c)) {
+				return sl.slInteger(c ? -1n : 1n);
 			} {
 				throw new Error('Non-boolean sort function');
 			}
 		};
+		return sl.slFunction(r);
 		>
 	}
 
 	sourceCode { :self |
 		<primitive:
-		return sl.string(
-			_self.sourceCode
-		);
+		const a = sl.primitiveValue(_self);
+		return sl.slString(a.sourceCode);
 		>
 	}
 
@@ -645,14 +646,16 @@ Function! : [Object, Equal] {
 
 	typeCheckedCompareFunction { :compareFunction/2 |
 		<primitive:
-		return function(p, q) {
-			const c = _compareFunction_2(p, q);
+		const a = sl.primitiveValue(_compareFunction_2);
+		const r = function(p, q) {
+			const c = a(p, q);
 			if (c === -1n || c === 0n || c === 1n) {
-				return sl.integer(c);
+				return sl.slInteger(c);
 			} {
 				throw new Error('Non-ternary compare function', [p, q, c]);
 			}
 		};
+		return sl.slFunction(r);
 		>
 	}
 
@@ -666,15 +669,16 @@ Function! : [Object, Equal] {
 
 	uncheckedApplyList { :self :argumentsList |
 		<primitive:
-		return _self.apply(null, _argumentsList);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_argumentsList);
+		return a.apply(null, b);
 		>
 	}
 
 	unqualifiedName { :self |
 		<primitive:
-		return sl.string(
-			_self.name.split('/')[0]
-		);
+		const a = sl.primitiveValue(_self);
+		return sl.slString(a.name.split('/')[0]);
 		>
 	}
 
@@ -687,8 +691,10 @@ Function! : [Object, Equal] {
 
 	whileFalse { :self/0 :aFunction/0 |
 		<primitive:
-		while(!_self_0()) {
-			_aFunction_0();
+		const a = sl.primitiveValue(_self_0);
+		const b = sl.primitiveValue(_aFunction_0);
+		while(!a()) {
+			b();
 		};
 		>
 		nil
@@ -712,8 +718,10 @@ Function! : [Object, Equal] {
 
 	whileTrue { :self/0 :aFunction/0 |
 		<primitive:
-		while(_self_0()) {
-			_aFunction_0();
+		const a = sl.primitiveValue(_self_0);
+		const b = sl.primitiveValue(_aFunction_0);
+		while(a()) {
+			b();
 		};
 		>
 		nil
@@ -721,11 +729,12 @@ Function! : [Object, Equal] {
 
 	withReturn { :self/1 |
 		<primitive:
+		const a = sl.primitiveValue(_self_1);
 		const returnFunction = function(returnValue) {
 			throw returnValue;
 		};
 		try {
-			return _self_1(returnFunction);
+			return a(returnFunction);
 		} catch (returnedValue) {
 			if(returnedValue instanceof Error) {
 				throw returnedValue;

@@ -16,17 +16,15 @@ RegExp! : [Object, Store, Equal] {
 
 	flags { :self |
 		<primitive:
-		return sl.string(
-			_self.flags
-		);
+		const a = sl.primitiveValue(_self);
+		return sl.slString(a.flags);
 		>
 	}
 
 	hasIndices { :self |
 		<primitive:
-		return sl.boolean(
-			_self.hasIndices
-		);
+		const a = sl.primitiveValue(_self);
+		return sl.slBoolean(a.hasIndices);
 		>
 	}
 
@@ -40,9 +38,8 @@ RegExp! : [Object, Store, Equal] {
 
 	isGlobal { :self |
 		<primitive:
-		return sl.boolean(
-			_self.global
-		);
+		const a = sl.primitiveValue(_self);
+		return sl.slBoolean(a.global);
 		>
 	}
 
@@ -52,9 +49,8 @@ RegExp! : [Object, Store, Equal] {
 
 	lastIndex { :self |
 		<primitive:
-		return sl.integer(
-			_self.lastIndex
-		);
+		const a = sl.primitiveValue(_self);
+		return sl.slInteger(a.lastIndex);
 		>
 	}
 
@@ -108,9 +104,8 @@ RegExp! : [Object, Store, Equal] {
 
 	source { :self |
 		<primitive:
-		return sl.string(
-			_self.source
-		);
+		const a = sl.primitiveValue(_self);
+		return sl.slString(a.source);
 		>
 	}
 
@@ -121,97 +116,101 @@ RegExp! : [Object, Store, Equal] {
 
 	storeString { :self |
 		<primitive:
-		return sl.string(
-			`RegularExpression('${_self.source}', '${_self.flags}')`
-		);
+		const a = sl.primitiveValue(_self);
+		const r = `RegularExpression('${a.source}', '${a.flags}')`;
+		return sl.slString(r);
 		>
 	}
 
 	stringLiteral { :self |
 		<primitive:
-		return sl.string(
-			_self.toString()
-		);
+		const a = sl.primitiveValue(_self);
+		return sl.slString(a.toString());
 		>
 	}
 
 	uncheckedExec { :self :aString |
 		<primitive:
-		const result = _self.exec(_aString);
-		return sl.record(
-			{
-				match: result ? sl.string(result[0]) : sl.nil(null)
-			}
-		);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_aString);
+		const c = a.exec(b);
+		const r = {
+			match: c ? sl.slString(c[0]) : sl.slNil(null)
+		};
+		return sl.slRecord(r);
 		>
 	}
 
 	uncheckedExecIndices { :self :aString |
 		<primitive:
-		const result = _self.exec(_aString);
-		return sl.record(
-			{
-				match: (
-					result
-					? sl.string(result[0])
-					: sl.nil(null)
-				),
-				indices: (
-					result
-					? sl.integerList(
-						[
-							result.indices[0.0][0.0] + 1.0,
-							result.indices[0.0][1.0]
-						]
-					)
-					: sl.nil(null)
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_aString);
+		const c = a.exec(b);
+		const r = {
+			match: (
+				c
+				? sl.slString(c[0])
+				: sl.slNil(null)
+			),
+			indices: (
+				c
+				? sl.slIntegerList(
+					[
+						c.indices[0.0][0.0] + 1.0,
+						c.indices[0.0][1.0]
+					]
 				)
-			}
-		);
+				: sl.slNil(null)
+			)
+		};
+		return sl.slRecord(r);
 		>
 	}
 
 	uncheckedMatchAll { :self :aString |
 		<primitive:
-		return sl.stringList(
-			[..._aString.matchAll(_self)].map(
-				function(each) {
-					return each[0]
-				}
-			)
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_aString);
+		const r = [...b.matchAll(a)].map(
+			function(each) {
+				return each[0]
+			}
 		);
+		return sl.slStringList(r);
 		>
 	}
 
 	uncheckedReplaceAllWith { :self :aString :replacementString |
 		<primitive:
-		return sl.string(
-			_aString.replaceAll(_self, _replacementString)
-		);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_aString);
+		const c = sl.primitiveValue(_replacementString);
+		return sl.slString(b.replaceAll(a, c));
 		>
 	}
 
 	uncheckedReplaceWith { :self :aString :replacementString |
 		<primitive:
-		return sl.string(
-			_aString.replace(_self, _replacementString)
-		);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_aString);
+		const c = sl.primitiveValue(_replacementString);
+		return sl.slString(b.replace(a, c));
 		>
 	}
 
 	uncheckedSearch { :self :aString |
 		<primitive:
-		return sl.boolean(
-			_self.test(_aString)
-		);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_aString);
+		return sl.slBoolean(a.test(b));
 		>
 	}
 
 	uncheckedSplit { :self :aString |
 		<primitive:
-		return sl.stringList(
-			_aString.split(_self)
-		);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_aString);
+		return sl.slStringList(b.split(a));
 		>
 	}
 
@@ -221,14 +220,14 @@ RegExp! : [Object, Store, Equal] {
 
 	RegularExpression { :self :flags |
 		<primitive:
-		return new RegExp(_self, _flags);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_flags);
+		return new RegExp(a, b); /* RegularExpression */
 		>
 	}
 
 	RegularExpression { :self |
-		<primitive:
-		return new RegExp(_self, 'd');
-		>
+		self.RegularExpression('d')
 	}
 
 	allRegularExpressionMatches { :self :regexp |
@@ -244,7 +243,8 @@ RegExp! : [Object, Store, Equal] {
 
 	escapeForRegularExpression { :self |
 		<primitive:
-		return RegExp.escape(self);
+		const a = sl.primitiveValue(_self);
+		return RegExp.escape(a);
 		>
 	}
 
@@ -302,18 +302,19 @@ RegExp! : [Object, Store, Equal] {
 		RegularExpression(regExpToFind).replaceAllWith(self, stringToReplaceWith)
 	}
 
-	replaceMultipleStrings { :aString :aRecord |
+	replaceMultipleStrings { :self :aRecord |
 		<primitive:
-		let k = Object.keys(_aRecord).map(x => RegExp.escape(x));
-		let r = new RegExp(k.join('|'), 'g');
-		return sl.string(
-			_aString.replace(
-				r,
-				function(matched) {
-					return _aRecord[matched];
-				}
-			)
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_aRecord);
+		const c = Object.keys(b).map((x) => RegExp.escape(x));
+		const d = new RegExp(c.join('|'), 'g');
+		const r = a.replace(
+			d,
+			function(matched) {
+				return b[matched];
+			}
 		);
+		return sl.slString(r);
 		>
 	}
 

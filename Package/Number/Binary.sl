@@ -267,7 +267,7 @@
 
 	encodeFloat32 { :self :littleEndian |
 		<primitive:
-		return sl.byteArray(
+		return sl.slByteArray(
 			sc.encodeFloat32(
 				_self,
 				_littleEndian
@@ -278,7 +278,7 @@
 
 	encodeFloat64 { :self :littleEndian |
 		<primitive:
-		return sl.byteArray(
+		return sl.slByteArray(
 			sc.encodeFloat64(
 				_self,
 				_littleEndian
@@ -293,7 +293,7 @@
 
 	encodeInt16 { :self :littleEndian |
 		<primitive:
-		return sl.byteArray(
+		return sl.slByteArray(
 			sc.encodeInt16(
 				sl.jsIntegerToFloat(_self),
 				_littleEndian
@@ -304,7 +304,7 @@
 
 	encodeInt32 { :self :littleEndian |
 		<primitive:
-		return sl.byteArray(
+		return sl.slByteArray(
 			sc.encodeInt32(
 				sl.jsIntegerToFloat(_self),
 				_littleEndian
@@ -315,7 +315,7 @@
 
 	encodeInt8 { :self |
 		<primitive:
-		return sl.byteArray(
+		return sl.slByteArray(
 			sc.encodeInt8(
 				sl.jsIntegerToFloat(_self)
 			)

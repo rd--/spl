@@ -35,14 +35,14 @@ Type! : [Object, Equal] {
 	name { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.string(a.name);
+		return sl.slString(a.name);
 		>
 	}
 
 	packageName { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.string(a.packageName);
+		return sl.slString(a.packageName);
 		>
 	}
 
@@ -57,7 +57,7 @@ Type! : [Object, Equal] {
 	slotNameList { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.stringList(a.slotNameArray);
+		return sl.slStringList(a.slotNameArray);
 		>
 	}
 
@@ -70,7 +70,7 @@ Type! : [Object, Equal] {
 	traitNameList { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.stringList(a.traitNameArray);
+		return sl.slStringList(a.traitNameArray);
 		>
 	}
 

@@ -30,7 +30,7 @@ Record! : [Object, New, Copy, Store, Equal, Json, Do, At, Indices, Put, Collecti
 	encodeIni { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.string(sl.encodeIni(a));
+		return sl.slString(sl.encodeIni(a));
 		>
 	}
 
@@ -46,7 +46,7 @@ Record! : [Object, New, Copy, Store, Equal, Json, Do, At, Indices, Put, Collecti
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_key);
-		return sl.boolean(Object.hasOwn(a, b));
+		return sl.slBoolean(Object.hasOwn(a, b));
 		>
 	}
 
@@ -65,7 +65,7 @@ Record! : [Object, New, Copy, Store, Equal, Json, Do, At, Indices, Put, Collecti
 	[keys, indices] { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.stringList(Object.keys(a));
+		return sl.slStringList(Object.keys(a));
 		>
 	}
 
@@ -73,7 +73,7 @@ Record! : [Object, New, Copy, Store, Equal, Json, Do, At, Indices, Put, Collecti
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_aFunction_2);
-		const c = (item) => b(sl.string(item[0.0]), item[1.0]);
+		const c = (item) => b(sl.slString(item[0.0]), item[1.0]);
 		Object.entries(a).forEach(c);
 		>
 		nil
@@ -128,7 +128,7 @@ Record! : [Object, New, Copy, Store, Equal, Json, Do, At, Indices, Put, Collecti
 	size { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.integer(BigInt(Object.keys(a).length));
+		return sl.slInteger(BigInt(Object.keys(a).length));
 		>
 	}
 
@@ -209,7 +209,7 @@ Record! : [Object, New, Copy, Store, Equal, Json, Do, At, Indices, Put, Collecti
 		const a = sl.primitiveValue(_self);
 		const b = (item) => [sl.primitiveValue(item[0]), item[1]];
 		const c = a.map(b);
-		return sl.record(Object.fromEntries(c));
+		return sl.slRecord(Object.fromEntries(c));
 		>
 	}
 
@@ -219,7 +219,7 @@ Record! : [Object, New, Copy, Store, Equal, Json, Do, At, Indices, Put, Collecti
 
 	Record {
 		<primitive:
-		return sl.record(Object.create(null));
+		return sl.slRecord(Object.create(null));
 		>
 	}
 

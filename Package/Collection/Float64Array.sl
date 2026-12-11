@@ -4,7 +4,7 @@ Float64Array! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put,
 		<primitive:
 		const zeroIndex = sl.arrayCheckIndex(_self, _index);
 		if(zeroIndex != -1.0) {
-			return sl.float(_self[zeroIndex]);
+			return sl.slFloat(_self[zeroIndex]);
 		}
 		>
 		ifAbsent()
@@ -16,7 +16,7 @@ Float64Array! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put,
 			return _self.map(
 				function(element, _unusedIndex, _unusedArray) {
 					return _aFunction_1(
-						sl.float(element)
+						sl.slFloat(element)
 					);
 				}
 			);
@@ -30,7 +30,7 @@ Float64Array! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put,
 		_self.forEach(
 			function(item, _unusedIndex, _unusedArray) {
 				return _aFunction_1(
-					sl.float(item)
+					sl.slFloat(item)
 				)
 			}
 		);

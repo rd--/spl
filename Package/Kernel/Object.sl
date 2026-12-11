@@ -71,7 +71,7 @@
 	debugString { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.string(a.toString());
+		return sl.slString(a.toString());
 		>
 	}
 
@@ -131,7 +131,7 @@
 
 	[isIdentical, ==] { :self :operand |
 		<primitive:
-		return sl.boolean(
+		return sl.slBoolean(
 			_self === _operand
 		);
 		>
@@ -151,7 +151,7 @@
 
 	[isNonidentical, !==] { :self :operand |
 		<primitive:
-		return sl.boolean(
+		return sl.slBoolean(
 			_self !== _operand
 		);
 		>
@@ -254,7 +254,7 @@
 
 	typeName { :self |
 		<primitive:
-		return sl.string(
+		return sl.slString(
 			sl.splTypeName(_self)
 		);
 		>

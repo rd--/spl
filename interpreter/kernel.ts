@@ -13,7 +13,7 @@ export {
 import { PriorityQueue } from './libraries/scsynth-wasm-builds/lib/ext/PriorityQueue.js';
 
 import * as evaluate from './evaluate.ts';
-import * as predicate from './predicates.ts';
+import * as predicate from './predicates-js.ts';
 import * as rewrite from './rewrite-shared.ts';
 import * as code from './code-generation.ts';
 
@@ -428,6 +428,11 @@ export function extendTraitWithMethod(
 	return methodList;
 }
 
+// Trait names being with an ampersand (@T)
+function isTraitName(x: string): boolean {
+	return x.startsWith('@');
+}
+
 // CF. rewrite/makeMethodList
 export function extendTypeOrTraitWithMethod(
 	typeOrTraitName: TypeOrTraitName,
@@ -438,7 +443,7 @@ export function extendTypeOrTraitWithMethod(
 	sourceCode: MethodSourceCode,
 ): Method[] {
 	// console.debug('extendTypeOrTraitWithMethod', [typeOrTraitName, packageName, methodNameList, parameterNames]);
-	const builderFunction = predicate.isTraitName(typeOrTraitName)
+	const builderFunction = isTraitName(typeOrTraitName)
 		? extendTraitWithMethod
 		: addMethodToExistingType;
 	return builderFunction(
@@ -985,63 +990,70 @@ export function primitiveValue<T>(x: T): T {
 
 /***** Js to Sl value ; Identity in dispatch table model ; Here includes type checks ******/
 
-export function boolean(x: boolean): boolean {
+export function slBoolean(x: boolean): boolean {
 	if (predicate.isJsBoolean(x)) {
 		return x; // new _Boolean(x);
 	}
-	throw new Error(`boolean: ${x}`);
+	throw new Error(`slBoolean: ${x}`);
 }
 
-export function byteArray(x: Uint8Array): Uint8Array {
+export function slByteArray(x: Uint8Array): Uint8Array {
 	if(predicate.isJsByteArray(x)) {
 		return x; // new _ByteArray(x);
 	}
-	throw new Error(`byteArray: ${x}`);
+	throw new Error(`slByteArray: ${x}`);
 }
 
-export function error(x: Error): Error {
+export function slError(x: Error): Error {
 	if (predicate.isJsError(x)) {
 		return x; // new _Error(x);
 	}
 	throw new Error(`error: ${x}`);
 }
 
-export function float(x: number): number {
+export function slFloat(x: number): number {
 	if (predicate.isJsFloat(x)) {
 		return x; // new _Float(x);
 	}
 	throw new Error(`float: ${x}`);
 }
 
-export function float32Array(x: Float32Array): Float32Array {
+export function slFloat32Array(x: Float32Array): Float32Array {
 	if(predicate.isJsFloat32Array(x)) {
 		return x; // new _Float32Array(x);
 	}
 	throw new Error(`float32Array: ${x}`);
 }
 
-export function float64Array(x: Float64Array): Float64Array {
+export function slFloat64Array(x: Float64Array): Float64Array {
 	if(predicate.isJsFloat64Array(x)) {
 		return x; // new _Float64Array(x);
 	}
 	throw new Error(`float64Array: ${x}`);
 }
 
-export function floatList(x: number[]): number[] {
+export function slFloatList(x: number[]): number[] {
 	if(predicate.isJsList(x)) {
-		return x.map(float); // new _List(x.map(float));
+		return x.map(slFloat); // new _List(x.map(float));
 	}
 	throw new Error(`floatList: ${x}`);
 }
 
-export function identitySet<T>(x: Set<T>): Set<T> {
+export function slFunction(x: ArbitraryFunction): ArbitraryFunction {
+	if(predicate.isJsFunction(x)) {
+		return x; // new _Function(x);
+	}
+	throw new Error(`procedure: ${x}`);
+}
+
+export function slIdentitySet<T>(x: Set<T>): Set<T> {
 	if(predicate.isJsSet(x)) {
 		return x; // new _IdentitySet(x);
 	}
 	throw new Error(`identitySet: ${x}`);
 }
 
-export function integer(x: number | bigint): bigint {
+export function slInteger(x: number | bigint): bigint {
 	// console.debug(`integer: ${x} (${typeof x})`);
 	if (predicate.isJsSmallInteger(x)) {
 		return BigInt(x); // new _Integer(BigInt(x));
@@ -1052,66 +1064,58 @@ export function integer(x: number | bigint): bigint {
 	throw new Error(`integer: ${x} (${typeof x})`);
 }
 
-export function integerList(x: bigint[]): bigint[] {
+export function slIntegerList(x: bigint[]): bigint[] {
 	if(predicate.isJsList(x)) {
-		return x.map(integer); // new _List(x.map(integer));
+		return x.map(slInteger); // new _List(x.map(integer));
 	}
 	throw new Error(`integerList: ${x}`);
 }
 
-export function list<T>(x: Array<T>): Array<T> {
+export function slList<T>(x: Array<T>): Array<T> {
 	if(predicate.isJsList(x)) {
 		return x; // new _List(x);
 	}
 	throw new Error(`list: ${x}`);
 }
 
-export function map(x: Map<any, any>): Map<any, any> {
+export function slMap(x: Map<any, any>): Map<any, any> {
 	if(predicate.isJsMap(x)) {
 		return x; // new _Map(x);
 	}
 	throw new Error(`map: ${x}`);
 }
 
-export function nil(x: null): null {
+export function slNil(x: null): null {
 	if(predicate.isJsNil(x)) {
 		return null; // nilSingleton;
 	}
 	throw new Error(`nil: ${x}`);
 }
 
-export function promise(x: Uint8Array): Uint8Array {
+export function slPromise(x: Uint8Array): Uint8Array {
 	if(predicate.isJsPromise(x)) {
 		return x; // new _Promise(x);
 	}
 	throw new Error(`promise: ${x}`);
 }
 
-// Cannot be called function because function is a reserved word.
-export function procedure(x: ArbitraryFunction): ArbitraryFunction {
-	if(predicate.isJsFunction(x)) {
-		return x; // new _Function(x);
-	}
-	throw new Error(`procedure: ${x}`);
-}
-
-export function record(x: Record<string, any>): Record<string, any> {
+export function slRecord(x: Record<string, any>): Record<string, any> {
 	if(predicate.isJsRecord(x)) {
 		return x; // new _Record(x);
 	}
 	throw new Error(`record: ${x}`);
 }
 
-export function string(x: string): string {
+export function slString(x: string): string {
 	if(predicate.isJsString(x)) {
 		return x; // new _String(x);
 	}
 	throw new Error(`string: ${typeof x}, ${x}`);
 }
 
-export function stringList(x: string[]): string[] {
+export function slStringList(x: string[]): string[] {
 	if(predicate.isJsList(x)) {
-		return x.map(string); // new _List(x.map(string));
+		return x.map(slString); // new _List(x.map(string));
 	}
 	throw new Error(`stringList: ${x}`);
 }
@@ -1140,45 +1144,45 @@ function recordMap<K extends PropertyKey, V, R>(
 	) as Record<K, R>;
 }
 
-export function fromJsonType(x: Json, origin: string): Json {
+export function slInferType(x: Json, origin: string): Json {
 	// console.log(`fromJsonType: ${origin} => ${x}`);
 	// console.log(`fromJsonType: ${JSON.stringify(x)}`);
 	if(predicate.isJsString(x)) {
-		return string(x);
+		return slString(x);
 	};
 	if(predicate.isJsFloat(x)) {
-		return float(x);
+		return slFloat(x);
 	};
 	if(predicate.isJsBoolean(x)) {
-		return boolean(x);
+		return slBoolean(x);
 	};
 	if(predicate.isJsInteger(x)) {
-		return integer(x);
+		return slInteger(x);
 	};
 	if(predicate.isJsNil(x)) {
-		return nil(null);
+		return slNil(null);
 	};
 	if(predicate.isJsList(x)) {
 		// console.log(`fromJsonType: list ${JSON.stringify(x)}`);
-		return list(
+		return slList(
 			x.map(
-				(y) => fromJsonType(y, origin)
+				(y) => slInferType(y, origin)
 			)
 		);
 	};
 	if(predicate.isJsRecord(x)) {
 		// console.log(`fromJsonType: record ${JSON.stringify(x)}`);
-		return record(
+		return slRecord(
 			recordMap(
 				x,
-				(y) => fromJsonType(y, origin)
+				(y) => slInferType(y, origin)
 			)
 		);
 	};
-	throw new Error(`fromJsonType: ${origin} => ${x} (${typeof x})`);
+	throw new Error(`slInferType: ${origin} => ${x} (${typeof x})`);
 }
 
-export function opaqueObject(x: unknown, origin: string): unknown {
+export function slOpaqueObject(x: unknown, origin: string): unknown {
 	// console.log(`opaqueObject: ${origin} => ${x}`);
 	return x;
 }

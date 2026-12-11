@@ -25,7 +25,7 @@
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_key);
-		return sl.boolean(a.has(b));
+		return sl.slBoolean(a.has(b));
 		>
 	}
 

@@ -3,14 +3,14 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 	[String, utf8String] { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.string(new TextDecoder('utf-8').decode(a).normalize('NFC'));
+		return sl.slString(new TextDecoder('utf-8').decode(a).normalize('NFC'));
 		>
 	}
 
 	asciiString { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.string(new TextDecoder('ascii').decode(a));
+		return sl.slString(new TextDecoder('ascii').decode(a));
 		>
 	}
 
@@ -20,7 +20,7 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 		const b = sl.primitiveValue(_index);
 		const zeroIndex = sl.arrayCheckIndex(a, b);
 		if(zeroIndex != -1.0) {
-			return sl.integer(a[zeroIndex]);
+			return sl.slInteger(a[zeroIndex]);
 		}
 		>
 		ifAbsent()
@@ -41,7 +41,7 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 	base64Encode { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.string(
+		return sl.slString(
 			a.toBase64(
 				{
 					alphabet: "base64",
@@ -64,8 +64,8 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_aFunction_1);
-		const c = (item, _unusedIndex, _unusedArray) => Number(b(sl.integer(item)));
-		return sl.byteArray(a.map(c));
+		const c = (item, _unusedIndex, _unusedArray) => Number(b(sl.slInteger(item)));
+		return sl.slByteArray(a.map(c));
 		>
 	}
 
@@ -122,7 +122,7 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_aFunction_1);
-		const c = (item, _unusedIndex, _unusedArray) => Number(b(sl.integer(item)));
+		const c = (item, _unusedIndex, _unusedArray) => Number(b(sl.slInteger(item)));
 		a.forEach(c);
 		>
 		nil
@@ -146,14 +146,14 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 	reverse! { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.byteArray(a.reverse());
+		return sl.slByteArray(a.reverse());
 		>
 	}
 
 	shallowCopy { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.byteArray(new Uint8Array(a));
+		return sl.slByteArray(new Uint8Array(a));
 		>
 	}
 
@@ -182,7 +182,7 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 	utf16String { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.string(new TextDecoder('utf-16').decode(a).normalize('NFC'));
+		return sl.slString(new TextDecoder('utf-16').decode(a).normalize('NFC'));
 		>
 	}
 
@@ -197,7 +197,7 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 	uncheckedUtf16String { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.string(String.fromCodePoint(...a));
+		return sl.slString(String.fromCodePoint(...a));
 		>
 	}
 
@@ -224,7 +224,7 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_operand);
-		return sl.byteArray(new Uint8Array(Number(a)).fill(Number(b)));
+		return sl.slByteArray(new Uint8Array(Number(a)).fill(Number(b)));
 		>
 	}
 
@@ -249,7 +249,7 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 	uncheckedByteArray { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.byteArray(new Uint8Array(a));
+		return sl.slByteArray(new Uint8Array(a));
 		>
 	}
 
@@ -295,7 +295,7 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 				lastChunkHandling: "strict"
 			}
 		);
-		return sl.byteArray(b);
+		return sl.slByteArray(b);
 		>
 	}
 

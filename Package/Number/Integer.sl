@@ -4,7 +4,7 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 
 	[Float, F, integerToFloat] { :self |
 		<primitive:
-		return sl.float(Number(_self));
+		return sl.slFloat(Number(_self));
 		>
 	}
 
@@ -23,7 +23,7 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 	[absoluteValue, abs] { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.integer(a < 0n ? -a : a);
+		return sl.slInteger(a < 0n ? -a : a);
 		>
 	}
 
@@ -37,7 +37,7 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 		if (sl.isInteger(_operand)) {
 			const a = sl.primitiveValue(_self);
 			const b = sl.primitiveValue(_operand);
-			return sl.integer(a & b);
+			return sl.slInteger(a & b);
 		};
 		>
 		operand.adaptToIntegerAndApply(self, bitAnd/2)
@@ -46,7 +46,7 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 	bitNot { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.integer(~a);
+		return sl.slInteger(~a);
 		>
 	}
 
@@ -55,7 +55,7 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 		if(sl.isInteger(_operand)) {
 			const a = sl.primitiveValue(_self);
 			const b = sl.primitiveValue(_operand);
-			return sl.integer(a | b);
+			return sl.slInteger(a | b);
 		}
 		>
 		operand.adaptToIntegerAndApply(self, bitOr/2)
@@ -67,7 +67,7 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 		if(sl.isInteger(_operand)) {
 			const a = sl.primitiveValue(_self);
 			const b = sl.primitiveValue(_operand);
-			return sl.integer(a << b);
+			return sl.slInteger(a << b);
 		}
 		>
 		operand.adaptToIntegerAndApply(self, bitShiftLeft/2)
@@ -79,7 +79,7 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 		if(sl.isInteger(_operand)) {
 			const a = sl.primitiveValue(_self);
 			const b = sl.primitiveValue(_operand);
-			return sl.integer(a >> b);
+			return sl.slInteger(a >> b);
 		}
 		>
 		operand.adaptToIntegerAndApply(self, bitShiftRight/2)
@@ -90,7 +90,7 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 		if(sl.isInteger(_operand)) {
 			const a = sl.primitiveValue(_self);
 			const b = sl.primitiveValue(_operand);
-			return sl.integer(a ^ b);
+			return sl.slInteger(a ^ b);
 		}
 		>
 		operand.adaptToIntegerAndApply(self, bitXor/2)
@@ -297,10 +297,10 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 		/* https://github.com/Aisse-258/bigint-isqrt */
 		const a = sl.primitiveValue(_self);
 		if (a < 2n) {
-			return sl.integer(a);
+			return sl.slInteger(a);
 		}
 		if (a < 16n) {
-			return sl.integer(Math.sqrt(Number(a)) | 0.0);
+			return sl.slInteger(Math.sqrt(Number(a)) | 0.0);
 		}
 		let x0, x1;
 		if (a < 4503599627370496n) {
@@ -317,7 +317,7 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 			x0 = x1;
 			x1 = ((a / x0) + x0) >> 1n;
 		} while ((x0 !== x1 && x0 !== (x1 - 1n)));
-		return sl.integer(x0);
+		return sl.slInteger(x0);
 		>
 	}
 
@@ -326,7 +326,7 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 		if (sl.isInteger(_operand)) {
 			const a = sl.primitiveValue(_self);
 			const b = sl.primitiveValue(_operand);
-			return sl.string(a.toString(Number(b)).toUpperCase());
+			return sl.slString(a.toString(Number(b)).toUpperCase());
 		}
 		>
 		operand.adaptToIntegerAndApply(self, integerString/2)
@@ -353,7 +353,7 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 		if (sl.isInteger(_operand)) {
 			const a = sl.primitiveValue(_self);
 			const b = sl.primitiveValue(_operand);
-			return sl.boolean(a === b);
+			return sl.slBoolean(a === b);
 		};
 		>
 		operand.isNumber & {
@@ -387,7 +387,7 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 		if (sl.isInteger(_operand)) {
 			const a = sl.primitiveValue(_self);
 			const b = sl.primitiveValue(_operand);
-			return sl.boolean(a < b);
+			return sl.slBoolean(a < b);
 		}
 		>
 		operand.adaptToIntegerAndApply(self, isLess/2)
@@ -398,7 +398,7 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 		if(sl.isInteger(_operand)) {
 			const a = sl.primitiveValue(_self);
 			const b = sl.primitiveValue(_operand);
-			return sl.boolean(a <= b);
+			return sl.slBoolean(a <= b);
 		}
 		>
 		operand.adaptToIntegerAndApply(self, isLessOrEqual/2)
@@ -454,7 +454,7 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 		if (sl.isInteger(_operand)) {
 			const a = sl.primitiveValue(_self);
 			const b = sl.primitiveValue(_operand);
-			return sl.integer(((a % b) + b) % b);
+			return sl.slInteger(((a % b) + b) % b);
 		}
 		>
 		operand.adaptToIntegerAndApply(self, mod/2)
@@ -482,7 +482,7 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 		if (sl.isInteger(_operand)) {
 			const a = sl.primitiveValue(_self);
 			const b = sl.primitiveValue(_operand);
-			return sl.integer(a + b);
+			return sl.slInteger(a + b);
 		}
 		>
 		operand.adaptToIntegerAndApply(self, plus/2)
@@ -506,7 +506,7 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 		if (sl.isInteger(_operand)) {
 			const a = sl.primitiveValue(_self);
 			const b = sl.primitiveValue(_operand);
-			return sl.integer(a / b);
+			return sl.slInteger(a / b);
 		};
 		>
 		operand.adaptToIntegerAndApply(self, quotient/2)
@@ -532,7 +532,7 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 		if (sl.isInteger(_operand)) {
 			const a = sl.primitiveValue(_self);
 			const b = sl.primitiveValue(_operand);
-			return sl.integer(a ** b);
+			return sl.slInteger(a ** b);
 		};
 		>
 		self.error('raisedToPositiveInteger: not integer', [operand])
@@ -544,7 +544,7 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 		if (sl.isInteger(_operand)) {
 			const a = sl.primitiveValue(_self);
 			const b = sl.primitiveValue(_operand);
-			return sl.integer(a % b);
+			return sl.slInteger(a % b);
 		}
 		>
 		operand.adaptToIntegerAndApply(self, remainder/2)
@@ -559,7 +559,7 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 		if (sl.isInteger(_operand)) {
 			const a = sl.primitiveValue(_self);
 			const b = sl.primitiveValue(_operand);
-			return sl.integer(BigInt.asIntN(Number(b), a));
+			return sl.slInteger(BigInt.asIntN(Number(b), a));
 		}
 		>
 		operand.adaptToIntegerAndApply(self, signedInteger/1)
@@ -579,7 +579,7 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 		if (sl.isInteger(_operand)) {
 			const a = sl.primitiveValue(_self);
 			const b = sl.primitiveValue(_operand);
-			return sl.integer(a - b);
+			return sl.slInteger(a - b);
 		}
 		>
 		operand.adaptToIntegerAndApply(self, subtract/2)
@@ -591,7 +591,7 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 		if (sl.isInteger(_operand)) {
 			const a = sl.primitiveValue(_self);
 			const b = sl.primitiveValue(_operand);
-			return sl.integer(a * b);
+			return sl.slInteger(a * b);
 		}
 		>
 		operand.adaptToIntegerAndApply(self, times/2)
@@ -606,7 +606,7 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 		if (sl.isInteger(_operand)) {
 			const a = sl.primitiveValue(_self);
 			const b = sl.primitiveValue(_operand);
-			return sl.integer(BigInt.asUintN(Number(b), a));
+			return sl.slInteger(BigInt.asUintN(Number(b), a));
 		}
 		>
 		operand.adaptToIntegerAndApply(self, unsignedInteger/1)
@@ -635,7 +635,7 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 	uncheckedFloatToInteger { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.integer(BigInt(a));
+		return sl.slInteger(BigInt(a));
 		>
 	}
 
@@ -702,7 +702,7 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 	uncheckedParseDecimalInteger { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.integer(BigInt(a));
+		return sl.slInteger(BigInt(a));
 		>
 	}
 

@@ -90,7 +90,7 @@ Markdown : [Object, Equal, Cache, Do] {
 					case 'thematic_break': item.type = 'thematicBreak'; break;
 				}
 				_aFunction_1(
-					sl.fromJsonType(item, 'Markdown>>do')
+					sl.slInferType(item, 'Markdown>>do')
 				);
 			}
 		}
@@ -172,20 +172,19 @@ Markdown : [Object, Equal, Cache, Do] {
 
 	uncheckedHtmlString { :self |
 		<primitive:
-		const writer = new commonmark.HtmlRenderer();
-		return sl.string(
-			writer.render(_parseTree_1(_self))
-		);
+		const w = new commonmark.HtmlRenderer();
+		const t = _parseTree_1(_self);
+		const r = w.render(t);
+		return sl.slString(r);
 		>
 	}
 
 	uncheckedParseTree { :self |
 		<primitive:
-		const reader = new commonmark.Parser({smart: true});
-		return sl.opaqueObject(
-			reader.parse(_self.source),
-			'Markdown>>uncheckedParseTree'
-		);
+		const p = new commonmark.Parser({smart: true});
+		const s = _source_1(_self);
+		const t = p.parse(s);
+		return sl.slOpaqueObject(t, 'Markdown>>uncheckedParseTree');
 		>
 	}
 
