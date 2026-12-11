@@ -2,10 +2,6 @@
 
 Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitFloat] {
 
-	[encodeJson, integerToJson] { :self |
-		self.uncheckedEncodeJson
-	}
-
 	[Float, F, integerToFloat] { :self |
 		<primitive:
 		return sl.float(Number(_self));
@@ -152,6 +148,10 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 		} {
 			operand.adaptToIntegerAndApply(self, divide/2)
 		}
+	}
+
+	[encodeJson, integerToJson] { :self |
+		self.uncheckedEncodeJson
 	}
 
 	floor { :self |

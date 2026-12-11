@@ -2,7 +2,8 @@
 
 - _revokeObjectUrl(u)_
 
-release an existing object Url, previously created by `createObjectUrl`.
+Release an existing object Url,
+previously created by `createObjectUrl`.
 
 * * *
 

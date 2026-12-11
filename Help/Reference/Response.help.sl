@@ -21,17 +21,17 @@ The `contentType` method at `Headers` can be used to get the 'Content-Type' fiel
 >>> );
 >>> (
 >>> 	r.body.isReadableStream,
->>> 	r.bodyUsed,
+>>> 	r.isBodyUsed,
 >>> 	r.headers.contentType,
 >>> 	r.status,
 >>> 	r.type,
->>> 	r.ok
+>>> 	r.isOkay
 >>> )
 (
 	true,
 	false,
 	'text/plain',
-	200,
+	200L,
 	'default',
 	true
 )

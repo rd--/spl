@@ -143,20 +143,6 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 		self.uncheckedPut!(index, value)
 	}
 
-	uncheckedPut! { :self :index :aByte |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_index);
-		const c = Number(sl.primitiveValue(_aByte));
-		const zeroIndex = sl.arrayCheckIndex(a, b);
-		if(zeroIndex != -1.0 && c >= 0.0 && c < 256.0) {
-			a[zeroIndex] = c;
-			return _aByte;
-		}
-		>
-		self.error('put!: invalid index or aByte not a byte', [index, aByte])
-	}
-
 	reverse! { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
@@ -177,6 +163,20 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 
 	storageType { :unused |
 		'Byte'
+	}
+
+	uncheckedPut! { :self :index :aByte |
+		<primitive:
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_index);
+		const c = Number(sl.primitiveValue(_aByte));
+		const zeroIndex = sl.arrayCheckIndex(a, b);
+		if(zeroIndex != -1.0 && c >= 0.0 && c < 256.0) {
+			a[zeroIndex] = c;
+			return _aByte;
+		}
+		>
+		self.error('put!: invalid index or aByte not a byte', [index, aByte])
 	}
 
 	utf16String { :self |

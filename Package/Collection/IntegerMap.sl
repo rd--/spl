@@ -2,6 +2,14 @@ IntegerMap : [Object, New, Copy, Store, Equal, Do, At, Indices, Put, Collection,
 
 	| map | <Map>
 
+	atIfAbsent { :self :key Integer :ifAbsent/0 |
+		self.map.atIfAbsent(key, ifAbsent/0)
+	}
+
+	includesKey { :self :key Integer |
+		self.map.includesKey(key)
+	}
+
 	[keys, indices] { :self |
 		self.map.integerKeys
 	}
@@ -10,24 +18,16 @@ IntegerMap : [Object, New, Copy, Store, Equal, Do, At, Indices, Put, Collection,
 		self.map.integerKeysAndValuesDo(aFunction/2)
 	}
 
-	size { :self |
-		self.map.size
-	}
-
-	atIfAbsent { :self :key Integer :ifAbsent/0 |
-		self.map.atIfAbsent(key, ifAbsent/0)
-	}
-
 	put! { :self :key Integer :value |
 		self.map.put!(key, value)
 	}
 
-	includesKey { :self :key Integer |
-		self.map.includesKey(key)
-	}
-
 	removeKeyIfAbsent! { :self :key Integer :aFunction/0 |
 		self.map.removeKeyIfAbsent!(key, aFunction/0)
+	}
+
+	size { :self |
+		self.map.size
 	}
 
 	species { :unused |

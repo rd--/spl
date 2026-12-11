@@ -1,24 +1,23 @@
 Headers! : [Object] {
 
-	Record { :self |
+	[Record, headersToRecord] { :self |
 		<primitive:
-		const answer = {};
-		_self.forEach(
+		const a = sl.primitiveValue(_self);
+		const r = {};
+		a.forEach(
 			function(value, key) {
-				answer[key] = value;
+				r[key] = sl.string(value);
 			}
 		);
-		return answer;
+		return r;
 		>
 	}
 
-	at { :self :name |
-		<primitive:
-		return _self.get(_name);
-		>
+	at { :self :name String |
+		self.uncheckedAt(name)
 	}
 
-	atIfAbsent { :self :name :aFunction/0 |
+	atIfAbsent { :self :name String :aFunction/0 |
 		self.includesKey(name).if {
 			self[name]
 		} {
@@ -32,21 +31,49 @@ Headers! : [Object] {
 		}
 	}
 
-	includesKey { :self :name |
+	includesKey { :self :name String |
+		self.uncheckedIncludesKey(name)
+	}
+
+	put! { :self :name String :value String |
+		self.uncheckedPut!(name, value)
+	}
+
+	removeKey! { :self :name String |
+		self.uncheckedRemoveKey!(name)
+	}
+
+	uncheckedAt { :self :name |
 		<primitive:
-		return _self.has(_name);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_name);
+		const r = a.get(b);
+		return r ? sl.string(r) : sl.nil(null);
 		>
 	}
 
-	put! { :self :name :value |
+	uncheckedIncludesKey { :self :name |
 		<primitive:
-		return _self.set(_name, _value);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_name);
+		return sl.boolean(a.has(b));
 		>
 	}
 
-	removeKey! { :self :name |
+	uncheckedPut! { :self :name :value |
 		<primitive:
-		return _self.delete(_name);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_name);
+		const c = sl.primitiveValue(_value);
+		return a.set(b, c);
+		>
+	}
+
+	uncheckedRemoveKey! { :self :name |
+		<primitive:
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_name);
+		return a.delete(b);
 		>
 	}
 
@@ -56,7 +83,7 @@ Headers! : [Object] {
 
 	Headers { :self |
 		<primitive:
-		return new Headers(_self);
+		return new Headers(_self); /* Headers */
 		>
 	}
 

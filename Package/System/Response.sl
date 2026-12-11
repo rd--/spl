@@ -2,115 +2,129 @@ Response! : [Object] {
 
 	arrayBuffer { :self |
 		<primitive:
-		return _self.arrayBuffer();
+		const a = sl.primitiveValue(_self);
+		return sl.promise(a.arrayBuffer());
 		>
 	}
 
-	asMimeType { :self :mimeType :onError |
-		mimeType.caseOf([
-			'application/json' -> {
-				self.json
-			},
-			'application/octet-stream' -> {
-				self.byteArray
-			},
-			'text/plain' -> {
-				self.text
-			}
-		]) {
-			onError.cull(
-				Error('Response>>asMimeType: unknown mimeType: ' ++ mimeType)
-			)
+	asMimeType { :self :mimeType :onError/0 |
+		mimeType.caseOf(
+			[
+				'application/json' -> {
+					self.json
+				},
+				'application/octet-stream' -> {
+					self.byteArray
+				},
+				'text/plain' -> {
+					self.text
+				}
+			]
+		) {
+			onError()
 		}
 	}
 
 	asMimeType { :self :mimeType |
-		self.asMimeType(mimeType) { :err |
-			self.error(err)
+		self.asMimeType(mimeType) {
+			self.error('Response>>asMimeType: unknown mimeType: ' ++ mimeType)
 		}
 	}
 
 	binaryLargeObject { :self |
 		<primitive:
-		return _self.blob();
+		const a = sl.primitiveValue(_self);
+		return sl.promise(a.blob());
 		>
 	}
 
 	body { :self |
 		<primitive:
-		return _self.body;
-		>
-	}
-
-	bodyUsed { :self |
-		<primitive:
-		return _self.bodyUsed;
+		const a = sl.primitiveValue(_self);
+		return a.body; /* ReadableStream */
 		>
 	}
 
 	byteArray { :self |
 		<primitive:
-		return _self.arrayBuffer().then(function(b) {
-			return new Uint8Array(b);
-		});
+		const a = sl.primitiveValue(_self);
+		return sl.promise(
+			a.arrayBuffer().then(
+				function(b) {
+					return new Uint8Array(b);
+				}
+			)
+		);
 		>
 	}
 
 	clone { :self |
 		<primitive:
-		return _self.clone();
+		const a = sl.primitiveValue(_self);
+		return a.clone(); /* Response */
 		>
 	}
 
 	headers { :self |
 		<primitive:
-		return _self.headers;
+		const a = sl.primitiveValue(_self);
+		return a.headers; /* Headers */
+		>
+	}
+
+	isBodyUsed { :self |
+		<primitive:
+		const a = sl.primitiveValue(_self);
+		return sl.boolean(a.bodyUsed);
+		>
+	}
+
+	isOkay { :self |
+		<primitive:
+		const a = sl.primitiveValue(_self);
+		return sl.boolean(a.ok);
 		>
 	}
 
 	json { :self |
 		<primitive:
-		return _self.json();
+		const a = sl.primitiveValue(_self);
+		return sl.promise(a.json());
 		>
-	}
-
-	ok { :self |
-		<primitive:
-		return _self.ok;
-		>
-	}
-
-	pseudoSlotNameList { :self |
-		['ok']
 	}
 
 	status { :self |
 		<primitive:
-		return _self.status;
+		const a = sl.primitiveValue(_self);
+		return sl.integer(BigInt(a.status));
 		>
 	}
 
 	statusText { :self |
 		<primitive:
-		return _self.statusText;
+		const a = sl.primitiveValue(_self);
+		return sl.string(a.statusText);
 		>
 	}
 
 	text { :self |
 		<primitive:
-		return _self.text();
+		const a = sl.primitiveValue(_self);
+		return sl.promise(a.text());
 		>
 	}
 
 	type { :self |
 		<primitive:
-		return _self.type;
+		const a = sl.primitiveValue(_self);
+		return sl.string(a.type);
 		>
 	}
 
 	url { :self |
 		<primitive:
-		return _self.url;
+		const a = sl.primitiveValue(_self);
+		return sl.string(a.url);
 		>
 	}
 
@@ -120,7 +134,9 @@ Response! : [Object] {
 
 	Response { :self :options |
 		<primitive:
-		return new Response(_self, _options);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_options);
+		return new Response(a, b); /* Response */
 		>
 	}
 
@@ -128,7 +144,7 @@ Response! : [Object] {
 		Response(
 			self,
 			(
-				status: 200,
+				status: 200.0,
 				statusText: '',
 				headers: Record()
 			)

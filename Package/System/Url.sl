@@ -20,25 +20,29 @@
 
 	fragment { :self |
 		<primitive:
-		return _self.hash;
+		const a = sl.primitiveValue(_self);
+		return sl.string(a.hash);
 		>
 	}
 
 	host { :self |
 		<primitive:
-		return _self.host;
+		const a = sl.primitiveValue(_self);
+		return sl.string(a.host);
 		>
 	}
 
 	hostName { :self |
 		<primitive:
-		return _self.hostname;
+		const a = sl.primitiveValue(_self);
+		return sl.string(a.hostname);
 		>
 	}
 
 	href { :self |
 		<primitive:
-		return _self.href;
+		const a = sl.primitiveValue(_self);
+		return sl.string(a.href);
 		>
 	}
 
@@ -48,31 +52,36 @@
 
 	origin { :self |
 		<primitive:
-		return _self.origin;
+		const a = sl.primitiveValue(_self);
+		return sl.string(a.origin);
 		>
 	}
 
 	pathName { :self |
 		<primitive:
-		return _self.pathname;
+		const a = sl.primitiveValue(_self);
+		return sl.string(a.pathname);
 		>
 	}
 
 	port { :self |
 		<primitive:
-		return _self.port;
+		const a = sl.primitiveValue(_self);
+		return sl.string(a.port);
 		>
 	}
 
 	protocol { :self |
 		<primitive:
-		return _self.protocol;
+		const a = sl.primitiveValue(_self);
+		return sl.string(a.protocol);
 		>
 	}
 
 	query { :self |
 		<primitive:
-		return _self.search;
+		const a = sl.primitiveValue(_self);
+		return sl.string(a.search);
 		>
 	}
 
@@ -86,13 +95,15 @@ URL! : [Object, Store, Equal, Url] {
 
 	password { :self |
 		<primitive:
-		return _self.password;
+		const a = sl.primitiveValue(_self);
+		return sl.string(a.password);
 		>
 	}
 
 	queryParameters { :self |
 		<primitive:
-		return _self.searchParams;
+		const a = sl.primitiveValue(_self);
+		return a.searchParams; /* UrlQueryParameters */
 		>
 	}
 
@@ -102,7 +113,8 @@ URL! : [Object, Store, Equal, Url] {
 
 	userName { :self |
 		<primitive:
-		return _self.username;
+		const a = sl.primitiveValue(_self);
+		return sl.string(a.username);
 		>
 	}
 
@@ -120,37 +132,44 @@ URL! : [Object, Store, Equal, Url] {
 
 	Url { :self |
 		<primitive:
-		return new URL(_self);
+		const a = sl.primitiveValue(_self);
+		return new URL(a); /* Url */
 		>
 	}
 
 	Url { :self :base |
 		<primitive:
-		return new URL(_self, _base);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_base);
+		return new URL(a, b); /* Url */
 		>
 	}
 
 	decodeUri { :self |
 		<primitive:
-		return decodeURI(_self);
+		const a = sl.primitiveValue(_self);
+		return sl.string(decodeURI(a));
 		>
 	}
 
 	decodeUriComponent { :self |
 		<primitive:
-		return decodeURIComponent(_self);
+		const a = sl.primitiveValue(_self);
+		return sl.string(decodeURIComponent(a));
 		>
 	}
 
 	encodeUri { :self |
 		<primitive:
-		return encodeURI(_self);
+		const a = sl.primitiveValue(_self);
+		return sl.string(encodeURI(a));
 		>
 	}
 
 	encodeUriComponent { :self |
 		<primitive:
-		return encodeURIComponent(_self);
+		const a = sl.primitiveValue(_self);
+		return sl.string(encodeURIComponent(a));
 		>
 	}
 
@@ -160,8 +179,10 @@ URL! : [Object, Store, Equal, Url] {
 
 	revokeObjectUrl { :self |
 		<primitive:
-		return URL.revokeObjectURL(_self);
+		const a = sl.primitiveValue(_self);
+		URL.revokeObjectURL(a);
 		>
+		nil
 	}
 
 }
@@ -170,7 +191,8 @@ URL! : [Object, Store, Equal, Url] {
 
 	createObjectUrl { :self |
 		<primitive:
-		return URL.createObjectURL(_self);
+		const a = sl.primitiveValue(_self);
+		return sl.string(URL.createObjectURL(a));
 		>
 	}
 
@@ -180,7 +202,8 @@ URL! : [Object, Store, Equal, Url] {
 
 	fetch { :self |
 		<primitive:
-		return fetch(_self);
+		const a = sl.primitiveValue(_self);
+		return sl.promise(fetch(a));
 		>
 	}
 
@@ -226,15 +249,15 @@ URL! : [Object, Store, Equal, Url] {
 		}
 	}
 
-	fetchThenElse { :self :onSuccess/1 :onError |
+	fetchThenElse { :self :onSuccess/1 :onError/1 |
 		self.fetch.thenElse { :response |
-			response.ok.if {
+			response.isOkay.if {
 				onSuccess(response)
 			} {
-				onError.cull(response.ok)
+				onError(response.isOkay)
 			}
 		} { :reason |
-			onError.cull(reason)
+			onError(reason)
 		}
 	}
 

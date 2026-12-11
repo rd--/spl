@@ -50,13 +50,6 @@ Record! : [Object, New, Copy, Store, Equal, Json, Do, At, Indices, Put, Collecti
 		>
 	}
 
-	[keys, indices] { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return sl.stringList(Object.keys(a));
-		>
-	}
-
 	isJson { :self |
 		self.allSatisfy(isJson/1)
 	}
@@ -67,6 +60,13 @@ Record! : [Object, New, Copy, Store, Equal, Json, Do, At, Indices, Put, Collecti
 
 	keyType { :unused |
 		'String'
+	}
+
+	[keys, indices] { :self |
+		<primitive:
+		const a = sl.primitiveValue(_self);
+		return sl.stringList(Object.keys(a));
+		>
 	}
 
 	keysAndValuesDo { :self :aFunction/2 |

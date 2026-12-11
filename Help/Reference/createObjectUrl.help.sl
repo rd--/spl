@@ -7,7 +7,7 @@ which should be either a `File` or `BinaryLargeObject`.
 
 ~~~spl async
 system
-.splUrl('png/Emacs Editor.3.png')
+.splUrl('Help/Image/constantImage-B.png')
 .fetchBinaryLargeObject
 .then { :answer |
 	answer

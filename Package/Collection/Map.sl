@@ -10,11 +10,8 @@ Map! : [Object, New, Copy, Store, Equal, Do, At, Indices, Put, Collection, Add, 
 		==
 	}
 
-	[keys, indices] { :self |
-                <primitive:
-		const a = sl.primitiveValue(_self);
-		return sl.fromJsonType(Array.from(a.keys()), 'Map>>keys');
-		>
+	integerKeyPut! { :self :key Integer :value |
+		self.uncheckedPut!(key, value)
 	}
 
 	integerKeys { :self |
@@ -24,10 +21,20 @@ Map! : [Object, New, Copy, Store, Equal, Do, At, Indices, Put, Collection, Add, 
 		>
 	}
 
-	stringKeys { :self |
+	integerKeysAndValuesDo { :self :aFunction/2 |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.stringList(Array.from(a.keys()));
+		const b = sl.primitiveValue(_aFunction_2);
+		const c = (value, key, _unusedMap) => b(sl.integer(key), value);
+		a.forEach(c);
+		>
+		nil
+	}
+
+	[keys, indices] { :self |
+                <primitive:
+		const a = sl.primitiveValue(_self);
+		return sl.fromJsonType(Array.from(a.keys()), 'Map>>keys');
 		>
 	}
 
@@ -41,35 +48,7 @@ Map! : [Object, New, Copy, Store, Equal, Do, At, Indices, Put, Collection, Add, 
 		nil
 	}
 
-	stringKeysAndValuesDo { :self :aFunction/2 |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_aFunction_2);
-		const c = (value, key, _unusedMap) => b(sl.string(key), value);
-		a.forEach(c);
-		>
-		nil
-	}
-
-	integerKeysAndValuesDo { :self :aFunction/2 |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_aFunction_2);
-		const c = (value, key, _unusedMap) => b(sl.integer(key), value);
-		a.forEach(c);
-		>
-		nil
-	}
-
 	put! { :self :key :value |
-		self.uncheckedPut!(key, value)
-	}
-
-	integerKeyPut! { :self :key Integer :value |
-		self.uncheckedPut!(key, value)
-	}
-
-	stringKeyPut! { :self :key String :value |
 		self.uncheckedPut!(key, value)
 	}
 
@@ -113,6 +92,27 @@ Map! : [Object, New, Copy, Store, Equal, Do, At, Indices, Put, Collection, Add, 
 
 	storeStringLiteral { :self |
 		self.storeStringLiteral('[:]', '[', ']', storeString/1, ': ', storeString/1)
+	}
+
+	stringKeyPut! { :self :key String :value |
+		self.uncheckedPut!(key, value)
+	}
+
+	stringKeys { :self |
+		<primitive:
+		const a = sl.primitiveValue(_self);
+		return sl.stringList(Array.from(a.keys()));
+		>
+	}
+
+	stringKeysAndValuesDo { :self :aFunction/2 |
+		<primitive:
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_aFunction_2);
+		const c = (value, key, _unusedMap) => b(sl.string(key), value);
+		a.forEach(c);
+		>
+		nil
 	}
 
 	uncheckedMapToRecord { :self |
