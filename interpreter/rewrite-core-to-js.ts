@@ -82,7 +82,7 @@ const asJs: ohm.ActionDict<string> = {
 		return arityCheckInitializer(name.asJs, blk.asJs);
 	},
 	EmptyListSyntax(_l, _r) {
-		return '[]';
+		return '[]'; // sl.slList([])
 	},
 	ExpressionInitializer(name, _equals, exp) {
 		return arityCheckInitializer(name.asJs, exp.asJs);
@@ -109,7 +109,8 @@ const asJs: ohm.ActionDict<string> = {
 		return `(${e.asJs})`;
 	},
 	Primitive(_l, s, _r) {
-		return s.sourceString;
+		const sStr = s.sourceString;
+		return sStr;
 	},
 	Program(tmp, stm, _optionalSemicolon) {
 		return tmp.asJs + stm.asJs;
@@ -123,7 +124,7 @@ const asJs: ohm.ActionDict<string> = {
 	VectorSyntax(_l, items, _r) {
 		const c = items.children;
 		if (c.length === 1) {
-			return `[${c[0].asJs}]`;
+			return `[${c[0].asJs}]`; // sl.slList()
 		}
 		throw new Error(`VectorSyntax: ${c.length}`);
 	},
@@ -145,10 +146,12 @@ const asJs: ohm.ActionDict<string> = {
 		const sStr = s.sourceString;
 		const iStr = i.sourceString;
 		const fStr = f.sourceString;
-		return `${sStr}${iStr}.${fStr}`;
+		return `${sStr}${iStr}.${fStr}`; // sl.slFloat()
 	},
 	infinityLiteral(s, i) {
-		return s.sourceString + i.sourceString;
+		const sStr = s.sourceString;
+		const iStr = i.sourceString;
+		return `${sStr}${iStr}`; // sl.slFloat()
 	},
 	lowercaseArityQualifiedIdentifier(c0, c, ip, _solidus, a) {
 		const c0Str = c0.sourceString;
@@ -163,7 +166,7 @@ const asJs: ohm.ActionDict<string> = {
 	largeIntegerLiteral(s, i, _letterL) {
 		const sStr = s.sourceString;
 		let iStr = i.sourceString;
-		return `${sStr}${iStr}n`;
+		return `${sStr}${iStr}n`; // sl.slInteger()
 	},
 	lowercaseIdentifier(c0, c, ip) {
 		const c0Str = c0.sourceString;
@@ -177,11 +180,11 @@ const asJs: ohm.ActionDict<string> = {
 	reservedIdentifier(id) {
 		switch (id.sourceString) {
 			case 'nil':
-				return 'null';
+				return 'null'; // _nil
 			case 'true':
-				return 'true';
+				return 'true'; // _true
 			case 'false':
-				return 'false';
+				return 'false'; // _false
 			default:
 				throw new Error('rewrite_core_js: reservedIdentifier?');
 		}

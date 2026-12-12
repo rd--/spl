@@ -1,17 +1,21 @@
 export class _Boolean {
 	x: boolean;
+	t: string;
 	constructor(y: boolean) {
 		this.x = y;
-	}
-	_typeName_0() {
-		return booleanTypeName;
+		this.t = 'Boolean';
 	}
 }
 
+export const _true = new _Boolean(true);
+export const _fale = new _Boolean(false);
+
 export class _ByteArray {
 	x: Uint8Array;
+	t: string;
 	constructor(y: Uint8Array) {
 		this.x = y;
+		this.t = 'ByteArray';
 	}
 	_typeName_0() {
 		return byteArrayTypeName;
@@ -20,8 +24,10 @@ export class _ByteArray {
 
 export class _Error {
 	x: number;
+	t: string;
 	constructor(y: number) {
 		this.x = y;
+		this.t = 'Error';
 	}
 	_typeName_0() {
 		return errorTypeName;
@@ -30,138 +36,110 @@ export class _Error {
 
 export class _Float {
 	x: number;
+	t: string;
 	constructor(y: number) {
 		this.x = y;
-	}
-	_typeName_0() {
-		return floatTypeName;
+		this.t = 'Float';
 	}
 }
 
 export class _Float32Array {
 	x: Float32Array;
+	t: string;
 	constructor(y: Float32Array) {
 		this.x = y;
-	}
-	_typeName_0() {
-		return float32ArrayTypeName;
+		this.t = 'Float32Array';
 	}
 }
 
 export class _Float64Array {
 	x: Float64Array;
+	t: string;
 	constructor(y: Float64Array) {
 		this.x = y;
-	}
-	_typeName_0() {
-		return float64ArrayTypeName;
+		this.t = 'Float64Array';
 	}
 }
 
 export class _Function {
 	x: (...args: any[]) => any;
+	t: string;
 	constructor(y: (...args: any[]) => any) {
 		this.x = y;
-	}
-	_typeName_0() {
-		return functionTypeName;
+		this.t = 'Function';
 	}
 }
 
 export class _IdentitySet {
 	x: Set;
+	t: string;
 	constructor(y: Set) {
 		this.x = y;
-	}
-	_typeName_0() {
-		return identitySetTypeName;
+		this.t = 'IdentitySet';
 	}
 }
 
 export class _Integer {
 	x: bigint;
+	t: string;
 	constructor(y: bigint) {
 		this.x = y;
-	}
-	_typeName_0() {
-		return integerTypeName;
+		this.t = 'Integer';
 	}
 }
 
 export class _List {
 	x: any[];
+	t: string;
 	constructor(y: any[]) {
 		this.x = y;
-	}
-	_typeName_0() {
-		return listTypeName;
+		this.t = 'List';
 	}
 }
 
 export class _Map {
 	x: Map<any,any>;
+	t: string;
 	constructor(y: Map<any,any>) {
 		this.x = y;
-	}
-	_typeName_0() {
-		return mapTypeName;
+		this.t = 'Map';
 	}
 }
 
 export class _Nil {
 	x: null;
+	t: string;
 	constructor(y: null) {
 		this.x = y;
-	}
-	_typeName_0() {
-		return nilTypeName;
+		this.t = 'Nil';
 	}
 }
 
+export const _nil = new _Nil(null);
+
 export class _Promise {
 	x: Promise<any>;
+	t: string;
 	constructor(y: Promise<any>) {
 		this.x = y;
-	}
-	_typeName_0() {
-		return promiseTypeName;
+		this.t = 'Promise';
 	}
 }
 
 export class _Record {
 	x: object;
+	t: string;
 	constructor(y: object) {
 		this.x = y;
-	}
-	_typeName_0() {
-		return recordTypeName;
+		this.t = 'Record';
 	}
 }
 
 export class _String {
 	x: string;
+	t: string;
 	constructor(y: string) {
 		this.x = y;
-	}
-	_typeName_0() {
-		return stringTypeName;
+		this.t = 'String';
 	}
 }
-
-export const booleanTypeName = new _String("Boolean");
-export const byteArrayTypeName = new _String("ByteArray");
-export const errorTypeName = new _String("Error");
-export const floatTypeName = new _String("Float");
-export const float32ArrayTypeName = new _String("Float32Array");
-export const float64ArrayTypeName = new _String("Float64Array");
-export const functionTypeName = new _String("Function");
-export const identitySetTypeName = new _String("IdentitySet");
-export const integerTypeName = new _String("Integer");
-export const listTypeName = new _String("List");
-export const mapTypeName = new _String("Map");
-export const nilTypeName = new _String("Nil");
-export const promiseTypeName = new _String("Promise");
-export const recordTypeName = new _String("Record");
-export const stringTypeName = new _String("String");
-
-export const nilSingleton: _Nil = new _Nil(null);

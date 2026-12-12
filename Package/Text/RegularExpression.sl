@@ -135,7 +135,7 @@ RegExp! : [Object, Store, Equal] {
 		const b = sl.primitiveValue(_aString);
 		const c = a.exec(b);
 		const r = {
-			match: c ? sl.slString(c[0]) : sl.slNil(null)
+			match: (c ? sl.slString(c[0]) : sl.slNil)
 		};
 		return sl.slRecord(r);
 		>
@@ -150,7 +150,7 @@ RegExp! : [Object, Store, Equal] {
 			match: (
 				c
 				? sl.slString(c[0])
-				: sl.slNil(null)
+				: sl.slNil
 			),
 			indices: (
 				c
@@ -160,7 +160,7 @@ RegExp! : [Object, Store, Equal] {
 						c.indices[0.0][1.0]
 					]
 				)
-				: sl.slNil(null)
+				: sl.slNil
 			)
 		};
 		return sl.slRecord(r);

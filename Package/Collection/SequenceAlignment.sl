@@ -385,40 +385,35 @@
 
 	includesSubstring { :self :aString |
 		<primitive:
-		return sl.slBoolean(
-			_self.includes(_aString)
-		);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_aString);
+		return sl.slBoolean(a.includes(b));
 		>
 	}
 
 	indexOfSubstring { :self :aString |
 		<primitive:
-		return sl.slInteger(
-			sl.jsFloatToInteger(
-				_self.indexOf(_aString) + 1.0
-			)
-		);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_aString);
+		return sl.slInteger(BigInt(a.indexOf(b) + 1.0));
 		>
 	}
 
 	indexOfSubstringStartingAt { :self :aString :anInteger |
 		<primitive:
-		const zeroIndex = sl.jsIntegerToFloat(_anInteger) - 1.0;
-		return sl.slInteger(
-			sl.jsFloatToInteger(
-				_self.indexOf(_aString, zeroIndex) + 1.0
-			)
-		);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_aString);
+		const c = sl.primitiveValue(_anInteger);
+		const zeroIndex = Number(c) - 1.0;
+		return sl.slInteger(BigInt(a.indexOf(b, zeroIndex) + 1.0));
 		>
 	}
 
-	lastIndexOfSubstring { :self :subString |
+	lastIndexOfSubstring { :self :aString |
 		<primitive:
-		return sl.slInteger(
-			sl.jsFloatToInteger(
-				_self.lastIndexOf(_subString) + 1.0
-			)
-		);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_aString);
+		return sl.slInteger(BigInt(a.lastIndexOf(b) + 1.0));
 		>
 	}
 

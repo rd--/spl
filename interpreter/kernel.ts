@@ -13,7 +13,7 @@ export {
 import { PriorityQueue } from './libraries/scsynth-wasm-builds/lib/ext/PriorityQueue.js';
 
 import * as evaluate from './evaluate.ts';
-import * as predicate from './predicates-js.ts';
+import * as predicate from './predicates.ts';
 import * as rewrite from './rewrite-shared.ts';
 import * as code from './code-generation.ts';
 
@@ -990,9 +990,12 @@ export function primitiveValue<T>(x: T): T {
 
 /***** Js to Sl value ; Identity in dispatch table model ; Here includes type checks ******/
 
+export const slTrue = true; // new sl._Boolean(true)
+export const slFalse = false; // new sl._Boolean(false)
+
 export function slBoolean(x: boolean): boolean {
 	if (predicate.isJsBoolean(x)) {
-		return x; // new _Boolean(x);
+		return x ? slTrue : slFalse;
 	}
 	throw new Error(`slBoolean: ${x}`);
 }
@@ -1085,12 +1088,7 @@ export function slMap(x: Map<any, any>): Map<any, any> {
 	throw new Error(`map: ${x}`);
 }
 
-export function slNil(x: null): null {
-	if(predicate.isJsNil(x)) {
-		return null; // nilSingleton;
-	}
-	throw new Error(`nil: ${x}`);
-}
+export const slNil = null; // sl._Nil(null)
 
 export function slPromise(x: Uint8Array): Uint8Array {
 	if(predicate.isJsPromise(x)) {
@@ -1160,7 +1158,7 @@ export function slInferType(x: Json, origin: string): Json {
 		return slInteger(x);
 	};
 	if(predicate.isJsNil(x)) {
-		return slNil(null);
+		return slNil;
 	};
 	if(predicate.isJsList(x)) {
 		// console.log(`fromJsonType: list ${JSON.stringify(x)}`);

@@ -560,7 +560,7 @@ Function! : [Object, Equal] {
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		let x = a.parameterNames;
-		return x ? sl.slStringList(x) : sl.slNil(null);
+		return x ? sl.slStringList(x) : sl.slNil;
 		>
 	}
 

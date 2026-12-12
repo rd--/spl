@@ -172,7 +172,7 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_aFunction_1);
 		const c = a.find(b);
-		return (c === undefined) ? sl.slNil(null) : c;
+		return (c === undefined) ? sl.slNil : c;
 		>
 	}
 

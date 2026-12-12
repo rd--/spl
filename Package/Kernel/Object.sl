@@ -131,9 +131,9 @@
 
 	[isIdentical, ==] { :self :operand |
 		<primitive:
-		return sl.slBoolean(
-			_self === _operand
-		);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_operand);
+		return sl.slBoolean(a === b);
 		>
 	}
 

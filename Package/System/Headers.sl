@@ -48,7 +48,7 @@ Headers! : [Object] {
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_name);
 		const r = a.get(b);
-		return r ? sl.slString(r) : sl.slNil(null);
+		return r ? sl.slString(r) : sl.slNil;
 		>
 	}
 

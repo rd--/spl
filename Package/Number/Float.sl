@@ -237,9 +237,9 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 
 	decimalStringToPrecision { :self :operand |
 		<primitive:
-		if(sl.isInteger(_operand)) {
-			const a = sl.primitiveValue(_self);
-			const b = sl.primitiveValue(_operand);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_operand);
+		if(sl.isJsInteger(b)) {
 			return sl.slString(a.toPrecision(Number(b)));
 		}
 		>
@@ -248,9 +248,9 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 
 	decimalStringToScale { :self :operand |
 		<primitive:
-		if(sl.isInteger(_operand)) {
-			const a = sl.primitiveValue(_self);
-			const b = sl.primitiveValue(_operand);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_operand);
+		if(sl.isJsInteger(b)) {
 			return sl.slString(a.toFixed(Number(b)));
 		}
 		>
@@ -286,9 +286,9 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 
 	[divide, divideFloat, /] { :self :operand |
 		<primitive:
-		if(sl.isFloat(_operand)) {
-			const a = sl.primitiveValue(_self);
-			const b = sl.primitiveValue(_operand);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_operand);
+		if (sl.isJsFloat(b)) {
 			return sl.slFloat(a / b);
 		}
 		>
@@ -297,9 +297,9 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 
 	divideFraction { :self :operand |
 		<primitive:
-		if(sl.isFloat(_operand)) {
-			const a = sl.primitiveValue(_self);
-			const b = sl.primitiveValue(_operand);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_operand);
+		if (sl.isJsFloat(b)) {
 			if(b === 0.0) {
 				return sl.slFloat(Infinity);
 			}
@@ -404,9 +404,9 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 
 	hypotenuse { :self :operand |
 		<primitive:
-		if(sl.isFloat(_operand)) {
-			const a = sl.primitiveValue(_self);
-			const b = sl.primitiveValue(_operand);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_operand);
+		if (sl.isJsFloat(b)) {
 			return sl.slFloat(Math.hypot(a, b));
 		}
 		>
@@ -528,9 +528,9 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 
 	[isEqual, =] { :self :operand |
 		<primitive:
-		if (sl.isFloat(_operand)) {
-			const a = sl.primitiveValue(_self);
-			const b = sl.primitiveValue(_operand);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_operand);
+		if (sl.isJsFloat(b)) {
 			return sl.slBoolean(a === b);
 		};
 		>
@@ -579,9 +579,9 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 
 	[isLess, <] { :self :operand |
 		<primitive:
-		if(sl.isFloat(_operand)) {
-			const a = sl.primitiveValue(_self);
-			const b = sl.primitiveValue(_operand);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_operand);
+		if (sl.isJsFloat(b)) {
 			return sl.slBoolean(a < b);
 		}
 		>
@@ -590,9 +590,9 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 
 	[isLessOrEqual, <=] { :self :operand |
 		<primitive:
-		if(sl.isFloat(_operand)) {
-			const a = sl.primitiveValue(_self);
-			const b = sl.primitiveValue(_operand);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_operand);
+		if (sl.isJsFloat(b)) {
 			return sl.slBoolean(a <= b);
 		}
 		>
@@ -703,9 +703,9 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 
 	[maximum, max] { :self :operand |
 		<primitive:
-		if(sl.isFloat(_operand)) {
-			const a = sl.primitiveValue(_self);
-			const b = sl.primitiveValue(_operand);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_operand);
+		if (sl.isJsFloat(b)) {
 			return sl.slFloat(Math.max(a, b));
 		}
 		>
@@ -714,9 +714,9 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 
 	[minimum, min] { :self :operand |
 		<primitive:
-		if(sl.isFloat(_operand)) {
-			const a = sl.primitiveValue(_self);
-			const b = sl.primitiveValue(_operand);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_operand);
+		if (sl.isJsFloat(b)) {
 			return sl.slFloat(Math.min(a, b));
 		}
 		>
@@ -744,9 +744,9 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 
 	[mod, %] { :self :operand |
 		<primitive:
-		if(sl.isFloat(_operand)) {
-			const a = sl.primitiveValue(_self);
-			const b = sl.primitiveValue(_operand);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_operand);
+		if (sl.isJsFloat(b)) {
 			return sl.slFloat(((a % b) + b) % b);
 		}
 		>
@@ -801,9 +801,9 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 
 	[plus, +] { :self :operand |
 		<primitive:
-		if(sl.isFloat(_operand)) {
-			const a = sl.primitiveValue(_self);
-			const b = sl.primitiveValue(_operand);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_operand);
+		if (sl.isJsFloat(b)) {
 			return sl.slFloat(a + b);
 		}
 		>
@@ -871,9 +871,9 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 
 	raisedToFloat { :self :operand |
 		<primitive:
-		if(sl.isFloat(_operand)) {
-			const a = sl.primitiveValue(_self);
-			const b = sl.primitiveValue(_operand);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_operand);
+		if (sl.isJsFloat(b)) {
 			return sl.slFloat(Math.pow(a, b));
 		}
 		>
@@ -913,9 +913,9 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 
 	[remainder, \\] { :self :operand |
 		<primitive:
-		if(sl.isFloat(_operand)) {
-			const a = sl.primitiveValue(_self);
-			const b = sl.primitiveValue(_operand);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_operand);
+		if (sl.isJsFloat(b)) {
 			return sl.slFloat(a % b);
 		}
 		>
@@ -992,9 +992,9 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 
 	[signedPower, ^*] { :self :operand |
 		<primitive:
-		if (sl.isFloat(_operand)) {
-			const a = sl.primitiveValue(_self);
-			const b = sl.primitiveValue(_operand);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_operand);
+		if (sl.isJsFloat(b)) {
 			if(a < 0) {
 				return sl.slFloat(0.0 - Math.pow(0.0 - a, b));
 			} {
@@ -1019,9 +1019,9 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 
 	[subtract, -] { :self :operand |
 		<primitive:
-		if(sl.isFloat(_operand)) {
-			const a = sl.primitiveValue(_self);
-			const b = sl.primitiveValue(_operand);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_operand);
+		if (sl.isJsFloat(b)) {
 			return sl.slFloat(a - b);
 		}
 		>
@@ -1038,9 +1038,9 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 
 	[times, *] { :self :operand |
 		<primitive:
-		if(sl.isFloat(_operand)) {
-			const a = sl.primitiveValue(_self);
-			const b = sl.primitiveValue(_operand);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_operand);
+		if (sl.isJsFloat(b)) {
 			return sl.slFloat(a * b);
 		}
 		>

@@ -100,7 +100,7 @@ Boolean! : [Object, Copy, Store, Equal, Compare, Json] {
 	not { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slBoolean(a ? false : true);
+		return a ? sl.slFalse : sl.slTrue;
 		>
 	}
 

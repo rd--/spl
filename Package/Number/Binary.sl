@@ -267,23 +267,17 @@
 
 	encodeFloat32 { :self :littleEndian |
 		<primitive:
-		return sl.slByteArray(
-			sc.encodeFloat32(
-				_self,
-				_littleEndian
-			)
-		);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_littleEndian);
+		return sl.slByteArray(sc.encodeFloat32(a, b));
 		>
 	}
 
 	encodeFloat64 { :self :littleEndian |
 		<primitive:
-		return sl.slByteArray(
-			sc.encodeFloat64(
-				_self,
-				_littleEndian
-			)
-		);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_littleEndian);
+		return sl.slByteArray(sc.encodeFloat64(a, b));
 		>
 	}
 
@@ -293,33 +287,24 @@
 
 	encodeInt16 { :self :littleEndian |
 		<primitive:
-		return sl.slByteArray(
-			sc.encodeInt16(
-				sl.jsIntegerToFloat(_self),
-				_littleEndian
-			)
-		);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_littleEndian);
+		return sl.slByteArray(sc.encodeInt16(Number(a), b));
 		>
 	}
 
 	encodeInt32 { :self :littleEndian |
 		<primitive:
-		return sl.slByteArray(
-			sc.encodeInt32(
-				sl.jsIntegerToFloat(_self),
-				_littleEndian
-			)
-		);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_littleEndian);
+		return sl.slByteArray(sc.encodeInt32(Number(a), b));
 		>
 	}
 
 	encodeInt8 { :self |
 		<primitive:
-		return sl.slByteArray(
-			sc.encodeInt8(
-				sl.jsIntegerToFloat(_self)
-			)
-		);
+		const a = sl.primitiveValue(_self);
+		return sl.slByteArray(sc.encodeInt8(Number(a)));
 		>
 	}
 

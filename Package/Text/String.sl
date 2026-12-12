@@ -882,10 +882,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	parseIni { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slInferType(
-			sl.parseIni(a, 'String>>parseIni'),
-			'parseIni'
-		);
+		return sl.slInferType(sl.parseIni(a, 'String>>parseIni'), 'parseIni');
 		>
 	}
 
@@ -988,9 +985,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	removeQuotationMarks { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slString(
-			a.replace(/[\u0022\u0027]/gu, '')
-		);
+		return sl.slString(a.replace(/[\u0022\u0027]/gu, ''));
 		>
 	}
 
