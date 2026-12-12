@@ -22,6 +22,6 @@ Answer a `List` of two places giving the holder and selector of the method signa
 
 * * *
 
-See also: Method, asMethodName, parseQualifiedMethodName
+See also: Method, resolveMethodName, methodLookupAtSignature, parseQualifiedMethodName
 
 Guides: Reflection Functions

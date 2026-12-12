@@ -20,7 +20,7 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 		const b = sl.primitiveValue(_index);
 		const zeroIndex = sl.arrayCheckIndex(a, b);
 		if(zeroIndex != -1.0) {
-			return sl.slInteger(a[zeroIndex]);
+			return sl.slInteger(BigInt(a[zeroIndex]));
 		}
 		>
 		ifAbsent()
@@ -64,7 +64,7 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_aFunction_1);
-		const c = (item, _unusedIndex, _unusedArray) => Number(b(sl.slInteger(item)));
+		const c = (item, _unusedIndex, _unusedArray) => Number(b(sl.slInteger(BigInt(item))));
 		return sl.slByteArray(a.map(c));
 		>
 	}
@@ -122,7 +122,7 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_aFunction_1);
-		const c = (item, _unusedIndex, _unusedArray) => Number(b(sl.slInteger(item)));
+		const c = (item, _unusedIndex, _unusedArray) => b(sl.slInteger(BigInt(item)));
 		a.forEach(c);
 		>
 		nil

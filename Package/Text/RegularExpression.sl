@@ -50,7 +50,7 @@ RegExp! : [Object, Store, Equal] {
 	lastIndex { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slInteger(a.lastIndex);
+		return sl.slInteger(BigInt(a.lastIndex));
 		>
 	}
 
@@ -156,8 +156,8 @@ RegExp! : [Object, Store, Equal] {
 				c
 				? sl.slIntegerList(
 					[
-						c.indices[0.0][0.0] + 1.0,
-						c.indices[0.0][1.0]
+						BigInt(c.indices[0.0][0.0] + 1.0),
+						BigInt(c.indices[0.0][1.0])
 					]
 				)
 				: sl.slNil

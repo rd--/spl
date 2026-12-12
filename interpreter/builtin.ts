@@ -1,4 +1,4 @@
-export class _Boolean {
+export class _BooleanType {
 	x: boolean;
 	t: string;
 	constructor(y: boolean) {
@@ -7,8 +7,21 @@ export class _Boolean {
 	}
 }
 
-export const _true = new _Boolean(true);
-export const _fale = new _Boolean(false);
+export const _true = new _BooleanType(true);
+export const _fale = new _BooleanType(false);
+
+export class _NilType {
+	x: null;
+	t: string;
+	constructor(y: null) {
+		this.x = y;
+		this.t = 'Nil';
+	}
+}
+
+export const _nil = new _NilType(null);
+
+/***** Dynamic *****/
 
 export class _ByteArray {
 	x: Uint8Array;
@@ -16,9 +29,6 @@ export class _ByteArray {
 	constructor(y: Uint8Array) {
 		this.x = y;
 		this.t = 'ByteArray';
-	}
-	_typeName_0() {
-		return byteArrayTypeName;
 	}
 }
 
@@ -28,9 +38,6 @@ export class _Error {
 	constructor(y: number) {
 		this.x = y;
 		this.t = 'Error';
-	}
-	_typeName_0() {
-		return errorTypeName;
 	}
 }
 
@@ -105,17 +112,6 @@ export class _Map {
 		this.t = 'Map';
 	}
 }
-
-export class _Nil {
-	x: null;
-	t: string;
-	constructor(y: null) {
-		this.x = y;
-		this.t = 'Nil';
-	}
-}
-
-export const _nil = new _Nil(null);
 
 export class _Promise {
 	x: Promise<any>;

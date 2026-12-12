@@ -2,39 +2,36 @@ MethodInformation! : [Object] {
 
 	arity { :self |
 		<primitive:
-		return sl.slInteger(
-			_self.arity
-		);
+		const a = sl.primitiveValue(_self);
+		return sl.slInteger(a.arity);
 		>
 	}
 
 	name { :self |
 		<primitive:
-		return sl.slString(
-			_self.name
-		);
+		const a = sl.primitiveValue(_self);
+		return sl.slString(a.name);
 		>
 	}
 
 	origin { :self |
 		<primitive:
-		return _self.origin;
+		const a = sl.primitiveValue(_self);
+		return a.origin; /* Trait | Type */
 		>
 	}
 
 	packageName { :self |
 		<primitive:
-		return sl.slString(
-			_self.packageName
-		);
+		const a = sl.primitiveValue(_self);
+		return sl.slString(a.packageName);
 		>
 	}
 
 	parameterNames { :self |
 		<primitive:
-		return sl.slStringList(
-			_self.parameterNames
-		);
+		const a = sl.primitiveValue(_self);
+		return sl.slStringList(a.parameterNames);
 		>
 	}
 
@@ -44,9 +41,8 @@ MethodInformation! : [Object] {
 
 	sourceCode { :self |
 		<primitive:
-		return sl.slString(
-			_self.sourceCode
-		);
+		const a = sl.primitiveValue(_self);
+		return sl.slString(a.sourceCode);
 		>
 	}
 
@@ -60,9 +56,8 @@ Method! : [Object, Equal] {
 
 	compiledFunction { :self |
 		<primitive:
-		return sl.slFunction(
-			_self.compiledFunction
-		);
+		const a = sl.primitiveValue(_self);
+		return sl.slFunction(a.compiledFunction);
 		>
 	}
 
@@ -84,7 +79,8 @@ Method! : [Object, Equal] {
 
 	information { :self |
 		<primitive:
-		return _self.information;
+		const a = sl.primitiveValue(_self);
+		return a.information; /* MethodInformation */
 		>
 	}
 
@@ -151,7 +147,7 @@ Method! : [Object, Equal] {
 
 +String {
 
-	asMethodName { :self |
+	resolveMethodName { :self |
 		self.isSplOperatorToken.if {
 			self.splOperatorTokenName
 		} {

@@ -4,7 +4,8 @@
 
 	arrayBuffer { :self |
 		<primitive:
-		return _self.arrayBuffer();
+		const a = sl.primitiveValue(_self);
+		return sl.slPromise(a.arrayBuffer());
 		>
 	}
 
@@ -18,31 +19,36 @@
 
 	size { :self |
 		<primitive:
-		return sl.jsFloatToInteger(
-			_self.size
-		);
+		const a = sl.primitiveValue(_self);
+		return sl.slInteger(BigInt(a.size));
 		>
 	}
 
-	slice { :self :start :end :contentType |
+	slice { :self :start Integer :end Integer :contentType String |
+		self.uncheckedSlice(start, end, contentType)
+	}
+
+	uncheckedSlice { :self :start :end :contentType |
 		<primitive:
-		return _self.slice(
-			sl.jsIntegerToFloat(_start),
-			sl.jsIntegerToFloat(_end),
-			_contentType
-		);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_start);
+		const c = sl.primitiveValue(_end);
+		const d = sl.primitiveValue(_contentType);
+		return a.slice(Number(b), Number(c),	d);
 		>
 	}
 
 	text { :self |
 		<primitive:
-		return _self.text();
+		const a = sl.primitiveValue(_self);
+		return sl.slPromise(a.text());
 		>
 	}
 
 	type { :self |
 		<primitive:
-		return _self.type;
+		const a = sl.primitiveValue(_self);
+		return sl.slString(a.type);
 		>
 	}
 
@@ -64,7 +70,9 @@ BinaryLargeObject! : [Object, Equal, BinaryLargeObject] {
 
 	BinaryLargeObject { :self :options |
 		<primitive:
-		return new Blob(_self, _options);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_options);
+		return new Blob(a, b); /* BinaryLargeObject */
 		>
 	}
 

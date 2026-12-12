@@ -1,13 +1,24 @@
-export function generateTypeClass(
+export function generateType(
 	typeName: string
 ): string {
 	return `
-export class _${typeName} {
+export class _${typeName}Type {
 	constructor(x) {
 		this.primitiveValue = x;
 		this.typeName = '${typeName}';
 	}
+	static _${typeName}(y) {
+		return new _${typeName}Type(y);
+	}
 }`;
+}
+
+export function generateTypeBuiltin(
+	typeName: string
+): string {
+	return `
+globalThis[_${typeName}] = (y) => y;
+`
 }
 
 export function generateNewMethod(

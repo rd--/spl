@@ -414,10 +414,6 @@ Complex : [Object, Copy, Store, Equal, Compare, Number] {
 		self / self.abs
 	}
 
-	square { :self |
-		self * self
-	}
-
 	[squareRoot, sqrt] { :self |
 		let x = self.real;
 		let y = self.imaginary;

@@ -1002,42 +1002,42 @@ export function slBoolean(x: boolean): boolean {
 
 export function slByteArray(x: Uint8Array): Uint8Array {
 	if(predicate.isJsByteArray(x)) {
-		return x; // new _ByteArray(x);
+		return x; // _ByteArray(x);
 	}
 	throw new Error(`slByteArray: ${x}`);
 }
 
 export function slError(x: Error): Error {
 	if (predicate.isJsError(x)) {
-		return x; // new _Error(x);
+		return x; // _Error(x);
 	}
 	throw new Error(`error: ${x}`);
 }
 
 export function slFloat(x: number): number {
 	if (predicate.isJsFloat(x)) {
-		return x; // new _Float(x);
+		return x; // _Float(x);
 	}
 	throw new Error(`float: ${x}`);
 }
 
 export function slFloat32Array(x: Float32Array): Float32Array {
 	if(predicate.isJsFloat32Array(x)) {
-		return x; // new _Float32Array(x);
+		return x; // _Float32Array(x);
 	}
 	throw new Error(`float32Array: ${x}`);
 }
 
 export function slFloat64Array(x: Float64Array): Float64Array {
 	if(predicate.isJsFloat64Array(x)) {
-		return x; // new _Float64Array(x);
+		return x; // _Float64Array(x);
 	}
 	throw new Error(`float64Array: ${x}`);
 }
 
 export function slFloatList(x: number[]): number[] {
 	if(predicate.isJsList(x)) {
-		return x.map(slFloat); // new _List(x.map(float));
+		return x.map(slFloat); // _List(x.map(_Float));
 	}
 	throw new Error(`floatList: ${x}`);
 }
@@ -1058,67 +1058,74 @@ export function slIdentitySet<T>(x: Set<T>): Set<T> {
 
 export function slInteger(x: number | bigint): bigint {
 	// console.debug(`integer: ${x} (${typeof x})`);
-	if (predicate.isJsSmallInteger(x)) {
-		return BigInt(x); // new _Integer(BigInt(x));
-	}
+	/*if (predicate.isJsSmallInteger(x)) {
+		return BigInt(x); // _Integer(BigInt(x));
+	}*/
 	if (predicate.isJsInteger(x)) {
-		return x; // new _Integer(x);
+		return x; // _Integer(x);
 	}
 	throw new Error(`integer: ${x} (${typeof x})`);
 }
 
 export function slIntegerList(x: bigint[]): bigint[] {
 	if(predicate.isJsList(x)) {
-		return x.map(slInteger); // new _List(x.map(integer));
+		return x.map(slInteger); // _List(x.map(_Integer));
 	}
 	throw new Error(`integerList: ${x}`);
 }
 
 export function slList<T>(x: Array<T>): Array<T> {
 	if(predicate.isJsList(x)) {
-		return x; // new _List(x);
+		return x; // _List(x);
 	}
 	throw new Error(`list: ${x}`);
 }
 
 export function slMap(x: Map<any, any>): Map<any, any> {
 	if(predicate.isJsMap(x)) {
-		return x; // new _Map(x);
+		return x; // _Map(x);
 	}
 	throw new Error(`map: ${x}`);
 }
 
-export const slNil = null; // sl._Nil(null)
+export const slNil = null; // _Nil(null)
 
 export function slPromise(x: Uint8Array): Uint8Array {
 	if(predicate.isJsPromise(x)) {
-		return x; // new _Promise(x);
+		return x; // _Promise(x);
 	}
 	throw new Error(`promise: ${x}`);
 }
 
 export function slRecord(x: Record<string, any>): Record<string, any> {
 	if(predicate.isJsRecord(x)) {
-		return x; // new _Record(x);
+		return x; // _Record(x);
 	}
 	throw new Error(`record: ${x}`);
 }
 
+export function slRecordList(x: Record<string, any>[]): Record<string, any>[] {
+	if(predicate.isJsList(x)) {
+		return x.map(slRecord); // _List(x.map(_Record));
+	}
+	throw new Error(`stringList: ${x}`);
+}
+
 export function slString(x: string): string {
 	if(predicate.isJsString(x)) {
-		return x; // new _String(x);
+		return x; // _String(x);
 	}
 	throw new Error(`string: ${typeof x}, ${x}`);
 }
 
 export function slStringList(x: string[]): string[] {
 	if(predicate.isJsList(x)) {
-		return x.map(slString); // new _List(x.map(string));
+		return x.map(slString); // _List(x.map(_String));
 	}
 	throw new Error(`stringList: ${x}`);
 }
 
-/***** Infer Sl Type for standard (Json) values ; Identity in dispatch table model ******/
+/***** Js to Sl value ; Infer Sl Type for Json values ; Identity in dispatch table model ******/
 
 export type Json =
   | string
@@ -1179,6 +1186,8 @@ export function slInferType(x: Json, origin: string): Json {
 	};
 	throw new Error(`slInferType: ${origin} => ${x} (${typeof x})`);
 }
+
+/***** Js to Sl value ; Opaque object (primitive use only) ; Identity in dispatch table model ******/
 
 export function slOpaqueObject(x: unknown, origin: string): unknown {
 	// console.log(`opaqueObject: ${origin} => ${x}`);

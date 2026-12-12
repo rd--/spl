@@ -36,6 +36,16 @@ true
 true
 ```
 
+`square/1` is a method at type `Number`:
+
+```
+>>> system
+>>> .traitDictionary['@Number']
+>>> .methodDictionary
+>>> .includesKey('square/1')
+true
+```
+
 Find the types that have a slot named _cache_:
 
 ```

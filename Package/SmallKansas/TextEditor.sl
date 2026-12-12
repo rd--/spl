@@ -138,13 +138,13 @@ TextEditor : [Object, UserEventTarget, View] {
 			},
 			MenuItem('Help For It', 'h') { :event |
 				self.helpFor(
-					system.window.selectedTextOrWordAtCaret.asMethodName,
+					system.window.selectedTextOrWordAtCaret.resolveMethodName,
 					event
 				)
 			},
 			MenuItem('Implementors Of It', 'm') { :event |
 				self.implementorsOf(
-					system.window.selectedTextOrWordAtCaret.asMethodName,
+					system.window.selectedTextOrWordAtCaret.resolveMethodName,
 					event
 				)
 			},
@@ -169,7 +169,7 @@ TextEditor : [Object, UserEventTarget, View] {
 			},
 			MenuItem('References To It', nil) { :event |
 				self.referencesTo(
-					system.window.selectedTextOrWordAtCaret.asMethodName,
+					system.window.selectedTextOrWordAtCaret.resolveMethodName,
 					event
 				)
 			},

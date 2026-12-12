@@ -289,13 +289,6 @@ Decimal : [Object, Store, Equal, Compare, Number] {
 		self.decimalFraction.round
 	}
 
-	square { :self |
-		uncheckedDecimal(
-			self.decimalFraction.square,
-			self.scale * 2
-		)
-	}
-
 	[subtract, -] { :self :operand |
 		operand.isDecimal.if {
 			uncheckedDecimal(

@@ -301,14 +301,14 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 			return sl.slInteger(a);
 		}
 		if (a < 16n) {
-			return sl.slInteger(Math.sqrt(Number(a)) | 0.0);
+			return sl.slInteger(BigInt(Math.sqrt(Number(a)) | 0.0));
 		}
 		let x0, x1;
 		if (a < 4503599627370496n) {
 			x1 = BigInt(Math.sqrt(Number(a)) | 0.0) - 3n;
 		} else {
 			const vlen = a.toString().length;
-			if (!(vlen & 1)) {
+			if (!(vlen & 1.0)) {
 				x1 = 10n ** (BigInt(vlen / 2));
 			} else {
 				x1 = 4n * 10n ** (BigInt((vlen / 2) | 0));

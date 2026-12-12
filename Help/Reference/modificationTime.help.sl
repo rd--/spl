@@ -6,7 +6,7 @@ Answer the modification time of the filename path _p_ as milliseconds since the 
 
 ```
 >>> FilePath'/tmp'
->>> .modificationTime > 0
+>>> .modificationTime > 0.0
 true
 ```
 
@@ -15,13 +15,13 @@ If _p_ does not exist, the modification time will be reported as `zero`.
 ```
 >>> FilePath'/DirectoryDoesNotExist'
 >>> .modificationTime
-0
+0.0
 ```
 
 At `System`:
 
 ```
->>> system.modificationTime('/etc') > 0
+>>> system.modificationTime('/etc') > 0.0
 true
 ```
 

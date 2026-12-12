@@ -44,7 +44,7 @@ Function! : [Object, Equal] {
 	[argumentCount, arity] { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slInteger(a.length);
+		return sl.slInteger(BigInt(a.length));
 		>
 	}
 

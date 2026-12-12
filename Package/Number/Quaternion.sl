@@ -139,10 +139,6 @@ Quaternion : [Object, Store, Equal, Number] {
 		}
 	}
 
-	square { :self |
-		self * self
-	}
-
 	[subtract, -] { :self :anObject |
 		anObject.isQuaternion.if {
 			Quaternion(self.components + anObject.components)

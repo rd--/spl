@@ -18,37 +18,46 @@
 
 	fileInformation { :unused :aString |
 		<primitive:
-		return host.fileInformationSync(_aString);
+		const b = sl.primitiveValue(_aString);
+		return sl.slRecord(host.fileInformationSync(b));
 		>
 	}
 
 	makeDirectory { :unused :fileName :allowRecursive :fileMode |
 		<primitive:
-		return host.makeDirectorySync(_fileName, _allowRecursive, _fileMode);
+		const b = sl.primitiveValue(_fileName);
+		const c = sl.primitiveValue(_allowRecursive);
+		const d = sl.primitiveValue(_fileMode);
+		host.makeDirectorySync(b, c, d);
 		>
+		nil
 	}
 
 	modificationTime { :unused :fileName |
 		<primitive:
-		return host.modificationTimeSync(_fileName);
+		const b = sl.primitiveValue(_fileName);
+		return sl.slFloat(host.modificationTimeSync(b));
 		>
 	}
 
-	readBinaryFile { :unused :aString |
+	readBinaryFile { :unused :fileName |
 		<primitive:
-		return host.readBinaryFileSync(_aString);
+		const b = sl.primitiveValue(_fileName);
+		return sl.slByteArray(host.readBinaryFileSync(b));
 		>
 	}
 
 	readDirectory { :unused :fileName |
 		<primitive:
-		return host.readDirectorySync(_fileName);
+		const b = sl.primitiveValue(_fileName);
+		return sl.slRecordList(host.readDirectorySync(b));
 		>
 	}
 
 	readDirectoryAsync { :unused :fileName |
 		<primitive:
-		return host.readDirectoryAsync(_fileName);
+		const b = sl.primitiveValue(_fileName);
+		return sl.slPromise(host.readDirectoryAsync(b));
 		>
 	}
 
@@ -70,46 +79,61 @@
 		}
 	}
 
-	readTextFile { :unused :aString |
+	readTextFile { :unused :fileName |
 		<primitive:
-		return host.readTextFileSync(_aString);
+		const b = sl.primitiveValue(_fileName);
+		return sl.slString(host.readTextFileSync(b));
 		>
 	}
 
 	readTextFileList { :unused :aList |
 		<primitive:
-		return host.readTextFileArraySync(_aList);
+		const b = sl.primitiveValue(_aList);
+		return sl.slStringList(host.readTextFileArraySync(b));
 		>
 	}
 
 	removeDirectory { :unused :fileName :recursive |
 		<primitive:
-		return host.removeDirectorySync(_fileName, _recursive);
+		const b = sl.primitiveValue(_fileName);
+		const c = sl.primitiveValue(_recursive);
+		host.removeDirectorySync(b, c);
 		>
+		nil
 	}
 
 	removeFile { :unused :fileName |
 		<primitive:
-		return host.removeFileSync(_fileName);
+		const b = sl.primitiveValue(_fileName);
+		host.removeFileSync(b);
 		>
+		nil
 	}
 
 	temporaryFileName { :unused :prefix :suffix |
 		<primitive:
-		return host.makeTemporaryFileSync(_prefix, _suffix);
+		const b = sl.primitiveValue(_prefix);
+		const c = sl.primitiveValue(_suffix);
+		return sl.slString(host.makeTemporaryFileSync(b, c));
 		>
 	}
 
 	writeBinaryFile { :unused :fileName :aByteArray |
 		<primitive:
-		return host.writeBinaryFileSync(_fileName, _aByteArray);
+		const b = sl.primitiveValue(_fileName);
+		const c = sl.primitiveValue(_aByteArray);
+		host.writeBinaryFileSync(b, c);
 		>
+		nil
 	}
 
 	writeTextFile { :unused :fileName :aString |
 		<primitive:
-		return host.writeTextFileSync(_fileName, _aString);
+		const b = sl.primitiveValue(_fileName);
+		const c = sl.primitiveValue(_aString);
+		host.writeTextFileSync(b, c);
 		>
+		nil
 	}
 
 }

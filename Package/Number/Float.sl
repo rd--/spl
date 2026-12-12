@@ -142,7 +142,9 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 	ceiling { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return Number.isFinite(a) ? sl.slInteger(Math.ceil(a)) : sl.slFloat(a);
+		return Number.isFinite(a)
+		? sl.slInteger(BigInt(Math.ceil(a)))
+		: sl.slFloat(a);
 		>
 	}
 
@@ -360,7 +362,9 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 	floor { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return Number.isFinite(a) ? sl.slInteger(Math.floor(a)) : _self;
+		return Number.isFinite(a)
+		? sl.slInteger(BigInt(Math.floor(a)))
+		: _self;
 		>
 	}
 
@@ -481,7 +485,9 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 	[integerPart, truncate] { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return Number.isFinite(a) ? sl.slInteger(Math.trunc(a)) : _self;
+		return Number.isFinite(a) ?
+		sl.slInteger(BigInt(Math.trunc(a)))
+		: _self;
 		>
 	}
 
@@ -933,7 +939,10 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 	round { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return Number.isFinite(a) ? sl.slInteger(Math.round(a)) : _self;
+		return Number.isFinite(a)
+		?
+		sl.slInteger(BigInt(Math.round(a)))
+		: _self;
 		>
 	}
 

@@ -214,7 +214,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_index);
 		const zeroIndex = Number(b) - 1.0;
-		return sl.slInteger(a.codePointAt(zeroIndex));
+		return sl.slInteger(BigInt(a.codePointAt(zeroIndex)));
 		>
 	}
 
@@ -305,7 +305,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	countUtf16CodeUnits { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slInteger(a.length);
+		return sl.slInteger(BigInt(a.length));
 		>
 	}
 
@@ -393,7 +393,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		const b = sl.primitiveValue(_subString);
 		const c = sl.primitiveValue(_start);
 		const zeroIndex = Number(c) - 1.0;
-		return sl.slInteger(a.lastIndexOf(b, zeroIndex) + 1.0);
+		return sl.slInteger(BigInt(a.lastIndexOf(b, zeroIndex) + 1.0));
 		>
 	}
 
@@ -1247,7 +1247,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_index);
 		const zeroIndex = Number(b) - 1.0;
-		return sl.slInteger(a.charCodeAt(zeroIndex));
+		return sl.slInteger(BigInt(a.charCodeAt(zeroIndex)));
 		>
 	}
 
