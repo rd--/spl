@@ -31,9 +31,11 @@
 
 	isEqualByAtNamedSlots { :self :anObject :slotNameList :aFunction/2 |
 		<primitive:
-		return _slotNameList.every(function (key) {
-			return _aFunction_2(_self[key], _anObject[key]);
-		});
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_anObject);
+		const c = sl.primitiveValue(_slotNameList);
+		const d = sl.primitiveValue(_aFunction_2);
+		return sl.slBoolean(c.every((key) => d(a[key], b[key])));
 		>
 	}
 

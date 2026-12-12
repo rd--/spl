@@ -48,13 +48,12 @@ Response! : [Object] {
 	byteArray { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slPromise(
-			a.arrayBuffer().then(
-				function(b) {
-					return new Uint8Array(b);
-				}
-			)
+		const r = a.arrayBuffer().then(
+			function(b) {
+				return new Uint8Array(b);
+			}
 		);
+		return sl.slPromise(r);
 		>
 	}
 

@@ -16,13 +16,12 @@ The method `channelData` reads the indicated one-indexed channel data as a `Floa
 Fetch sound file, print header information, and plot short segment:
 
 ~~~spl svg=A
-let url = [
+let u = Url(
+	'pub/jssc3/flac/Then.wav',
 	'https://rohandrape.net/'
-	'pub/jssc3/flac/'
-	'Then.wav'
-].stringCatenate.Url;
-SoundFile(url).then { :soundFile |
-	let channelData = soundFile.channelData(1);
+);
+SoundFile(u).then { :soundFile |
+	let channelData = soundFile.channelData(1L);
 	(
 		soundFile.numberOfChannels,
 		soundFile.numberOfFrames,

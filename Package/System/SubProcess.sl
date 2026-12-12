@@ -2,81 +2,82 @@
 
 	currentWorkingDirectory { :unused |
 		<primitive:
-		return host.currentWorkingDirectory();
+		return sl.slString(host.currentWorkingDirectory());
 		>
 	}
 
 	currentWorkingDirectory { :unused :aPath |
 		<primitive:
-		host.changeCurrentWorkingDirectory(_aPath);
+		const b = sl.primitiveValue(_aPath);
+		host.changeCurrentWorkingDirectory(b);
 		>
 		aPath
 	}
 
 	environmentVariable { :unused :name |
 		<primitive:
-		return host.environmentVariableGet(_name);
+		const b = sl.primitiveValue(_name);
+		const r = host.environmentVariableGet(b);
+		return sl.isJsString(r) ? sl.slString(r) : sl.slNil;
 		>
 	}
 
-	environmentVariable { :unused :name :aString |
+	environmentVariable! { :unused :name :aString |
 		<primitive:
-		return host.environmentVariableSet(_name, _aString);
+		const b = sl.primitiveValue(_name);
+		const c = sl.primitiveValue(_aString);
+		return host.environmentVariableSet(b, c);
 		>
 	}
 
 	environmentVariables { :unused |
 		<primitive:
-		return host.environmentVariables();
+		return sl.slRecord(host.environmentVariables());
 		>
 	}
 
 	exit { :unused :exitCode |
 		<primitive:
-		host.exit(
-			sl.jsIntegerToFloat(_exitCode)
-		);
+		const b = sl.primitiveValue(_exitCode);
+		host.exit(Number(b));
 		>
+		nil
 	}
 
 	hostName { :unused |
 		<primitive:
-		return host.hostName();
+		return sl.slString(host.hostName());
 		>
 	}
 
 	instructionSetArchitecture { :unused |
 		<primitive:
-		return host.instructionSetArchitecture();
+		return sl.slString(host.instructionSetArchitecture());
 		>
 	}
 
 	operatingSystem { :unused |
 		<primitive:
-		return host.operatingSystem();
+		return sl.slString(host.operatingSystem());
 		>
 	}
 
-	primitiveSystemCommand { :unused :commandName :arguments |
+	uncheckedSystemCommand { :unused :commandName :arguments |
 		<primitive:
-		return host.systemCommand(_commandName, _arguments);
+		const b = sl.primitiveValue(_commandName);
+		const c = sl.primitiveValue(_arguments);
+		return sl.slRecord(host.systemCommand(b, c));
 		>
 	}
 
 	scriptArguments { :unused |
 		<primitive:
-		return Deno.args;
+		return sl.slStringList(Deno.args);
 		>
 	}
 
-	systemCommand { :self :commandName :arguments |
-		commandName.isString.ifFalse {
-			self.error('systemCommand: invalid command name', [commandName])
-		};
-		arguments.isList.ifFalse {
-			self.error('systemCommand: invalid arguments', [arguments])
-		};
-		self.primitiveSystemCommand(commandName, arguments)
+	systemCommand { :self :commandName String :arguments List |
+		self.uncheckedSystemCommand(commandName, arguments)
 	}
 
 }

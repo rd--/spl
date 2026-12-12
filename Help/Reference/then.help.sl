@@ -2,9 +2,25 @@
 
 - _then(p, f/1)_
 
-Schedules the function _f_ to be called when the promise _p_ resolves, with the value it has resolved to.
+Schedules the unary function _f_ to be called when the promise _p_ resolves,
+with the value it has resolved to.
 If the `Promise` rejects an `error` is raised.
 The answer is an equivalent `Promise` object to _p_.
+
+```
+>>> 'x'.resolvedPromise
+>>> .then { :x |
+>>> 	{ x = 'x' }.assert
+>>> }.isPromise
+true
+```
+
+Implemented at `Object`:
+
+```
+>>> 3.141.then(square/1)
+9.86588
+```
 
 * * *
 

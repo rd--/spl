@@ -2,7 +2,7 @@
 
 - _onRejection(p, f/1)_
 
-Schedule the function _f_ be called if the promise _p_ is rejected,
+Schedule the unary function _f_ be called if the promise _p_ is rejected,
 with the reason as argument.
 Answer an equivalent `Promise` object to _p_.
 

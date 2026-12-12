@@ -24,7 +24,7 @@ Type! : [Object, Equal] {
 	methodDictionary { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return a.methodDictionary;
+		return sl.slMap(a.methodDictionary);
 		>
 	}
 

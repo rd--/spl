@@ -4,7 +4,7 @@ Promise! : [Object] {
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_aFunction_0);
-		return a.finally(b);
+		return sl.slPromise(a.finally(b));
 		>
 	}
 
@@ -12,7 +12,7 @@ Promise! : [Object] {
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_aFunction_1);
-		return a.catch(b);
+		return sl.slPromise(a.catch(b));
 		>
 	}
 
@@ -20,7 +20,7 @@ Promise! : [Object] {
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_aFunction_1);
-		return a.then(b);
+		return sl.slPromise(a.then(b));
 		>
 	}
 
@@ -29,7 +29,7 @@ Promise! : [Object] {
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_onResolve_1);
 		const c = sl.primitiveValue(_onReject_1);
-		return a.then(b, c);
+		return sl.slPromise(a.then(b, c));
 		>
 	}
 

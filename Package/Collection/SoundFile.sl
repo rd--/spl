@@ -2,38 +2,46 @@ SoundFile! : [Object, Equal] {
 
 	allocSendMessage { :self :bufferNumber |
 		<primitive:
-		return sc.b_allocMemcpyFloat32Array(
-			_bufferNumber,
-			_self.numberOfFrames,
-			_self.numberOfChannels,
-			_self.sampleRate,
-			_self.interleavedData
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_bufferNumber);
+		sc.b_allocMemcpyFloat32Array(
+			b,
+			a.numberOfFrames,
+			a.numberOfChannels,
+			a.sampleRate,
+			a.interleavedData
 		);
 		>
+		nil
 	}
 
 	channelData { :self :index |
 		<primitive:
-		const zeroIndex = sl.jsIntegerToFloat(_index) - 1;
-		return _self.channelData(zeroIndex);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_index);
+		const zeroIndex = Number(b) - 1.0;
+		return sl.slFloat32Array(a.channelData(zeroIndex));
 		>
 	}
 
 	interleavedData { :self |
 		<primitive:
-		return _self.interleavedData;
+		const a = sl.primitiveValue(_self);
+		return sl.slFloat32Array(a.interleavedData);
 		>
 	}
 
 	numberOfChannels { :self |
 		<primitive:
-		return _self.numberOfChannels;
+		const a = sl.primitiveValue(_self);
+		return sl.slInteger(BigInt(a.numberOfChannels));
 		>
 	}
 
 	numberOfFrames { :self |
 		<primitive:
-		return _self.numberOfFrames;
+		const a = sl.primitiveValue(_self);
+		return sl.slInteger(BigInt(a.numberOfFrames));
 		>
 	}
 
@@ -43,13 +51,15 @@ SoundFile! : [Object, Equal] {
 
 	sampleRate { :self |
 		<primitive:
-		return _self.sampleRate;
+		const a = sl.primitiveValue(_self);
+		return sl.slFloat(a.sampleRate);
 		>
 	}
 
 	url { :self |
 		<primitive:
-		return _self.url;
+		const a = sl.primitiveValue(_self);
+		return a.url; /* Url */
 		>
 	}
 
@@ -59,7 +69,9 @@ SoundFile! : [Object, Equal] {
 
 	SoundFile { :self :url |
 		<primitive:
-		return sc.arrayBufferToSoundFile(_url, _self);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_url);
+		return sc.arrayBufferToSoundFile(b, a); /* SoundFile */
 		>
 	}
 
@@ -69,13 +81,12 @@ SoundFile! : [Object, Equal] {
 
 	SoundFile { :interleavedData :numberOfChannels :numberOfFrames :sampleRate :urlOrNil |
 		<primitive:
-		return new sc.SoundFile(
-			_urlOrNil,
-			_numberOfChannels,
-			_numberOfFrames,
-			_sampleRate,
-			_interleavedData
-		);
+		const a = sl.primitiveValue(_interleavedData);
+		const b = sl.primitiveValue(_numberOfChannels);
+		const c = sl.primitiveValue(_numberOfFrames);
+		const d = sl.primitiveValue(_sampleRate);
+		const e = sl.primitiveValue(_urlOrNil);
+		return new sc.SoundFile(a, Number(b), Number(c), d, e); /* SoundFile */
 		>
 	}
 
@@ -85,7 +96,8 @@ SoundFile! : [Object, Equal] {
 
 	SoundFile { :self |
 		<primitive:
-		return sc.fetchSoundFile(_self);
+		const a = sl.primitiveValue(_self);
+		return sc.fetchSoundFile(a); /* SoundFile */
 		>
 	}
 

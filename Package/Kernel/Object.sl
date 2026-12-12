@@ -151,9 +151,9 @@
 
 	[isNonidentical, !==] { :self :operand |
 		<primitive:
-		return sl.slBoolean(
-			_self !== _operand
-		);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_operand);
+		return sl.slBoolean(a !== b);
 		>
 	}
 
@@ -188,13 +188,15 @@
 
 	primitiveObjectDeepCopy { :self |
 		<primitive:
-		return structuredClone(_self);
+		const a = sl.primitiveValue(_self);
+		return structuredClone(a);
 		>
 	}
 
 	primitiveObjectShallowCopy { :self |
 		<primitive:
-		return Object.assign({}, _self);
+		const a = sl.primitiveValue(_self);
+		return Object.assign({}, a);
 		>
 	}
 
@@ -254,31 +256,33 @@
 
 	typeName { :self |
 		<primitive:
-		return sl.slString(
-			sl.splTypeName(_self)
-		);
+		const a = sl.primitiveValue(_self);
+		return sl.slString(sl.splTypeName(a));
 		>
 	}
 
 	uncheckedSlotRead { :self :key |
 		<primitive:
-		return _self[_key];
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_key);
+		return a[b];
 		>
 	}
 
 	uncheckedSlotReadList { :self :keyList |
 		<primitive:
-		return _keyList.map(
-			function (key) {
-				return _self[key];
-			}
-		);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_keyList);
+		return sl.slList(b.map((key) => a[key]));
 		>
 	}
 
 	uncheckedSlotWrite { :self :key :value |
 		<primitive:
-		_self[_key] = _value;
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_key);
+		const c = sl.primitiveValue(_value);
+		a[b] = c;
 		>
 		nil
 	}

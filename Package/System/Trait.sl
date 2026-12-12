@@ -8,7 +8,8 @@ Trait! : [Object, Equal] {
 
 	methodDictionary { :self |
 		<primitive:
-		return _self.methodDictionary;
+		const a = sl.primitiveValue(_self);
+		return sl.slMap(a.methodDictionary);
 		>
 	}
 
@@ -18,13 +19,15 @@ Trait! : [Object, Equal] {
 
 	name { :self |
 		<primitive:
-		return _self.name;
+		const a = sl.primitiveValue(_self);
+		return sl.slString(a.name);
 		>
 	}
 
 	packageName { :self |
 		<primitive:
-		return _self.packageName;
+		const a = sl.primitiveValue(_self);
+		return sl.slString(a.packageName);
 		>
 	}
 

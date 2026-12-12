@@ -1,26 +1,27 @@
 +Function {
 
-	scheduleAfter { :self/0 :delay |
+	scheduleAfter { :self/0 :delay Float |
+		self/0.uncheckedScheduleAfter(delay)
+	}
+
+	uncheckedScheduleAfter { :self/0 :delay |
 		<primitive:
-		return setTimeout(
-			_self_0,
-			sl.jsIntegerOrFloatToFloat(
-				_delay
-			) * 1000.0
-		);
+		const a = sl.primitiveValue(_self_0);
+		const b = sl.primitiveValue(_delay);
+		return sl.slOpaqueObject(setTimeout(a, b * 1000.0));
 		>
 	}
 
-	scheduleAfterWith { :self/1 :delay :anObject |
+	scheduleAfterWith { :self/1 :delay Float :anObject |
+		self/1.uncheckedScheduleAfterWith(delay, anObject)
+	}
+
+	uncheckedScheduleAfterWith { :self/1 :delay :anObject |
 		<primitive:
-		sl.assertIsNumber(_delay);
-		return setTimeout(
-			_self_1,
-			sl.jsIntegerOrFloatToFloat(
-				_delay
-			) * 1000.0,
-			_anObject
-		);
+		const a = sl.primitiveValue(_self_0);
+		const b = sl.primitiveValue(_delay);
+		const c = sl.primitiveValue(_anObject);
+		return sl.slOpaqueObject(setTimeout(a, b * 1000.0, c));
 		>
 	}
 
@@ -39,12 +40,9 @@
 
 	scheduleEvery { :self/0 :delay |
 		<primitive:
-		return setInterval(
-			_self_0,
-			sl.jsIntegerOrFloatToFloat(
-				_delay
-			) * 1000.0
-		);
+		const a = sl.primitiveValue(_self_0);
+		const b = sl.primitiveValue(_delay);
+		return sl.slOpaqueObject(setInterval(a, b * 1000.0));
 		>
 	}
 
@@ -54,7 +52,8 @@
 
 	cancel { :self |
 		<primitive:
-		clearTimeout(_self);
+		const a = sl.primitiveValue(_self);
+		clearTimeout(a);
 		>
 		nil
 	}
@@ -65,7 +64,8 @@ Timeout! : [Object] {
 
 	cancel { :self |
 		<primitive:
-		clearTimeout(_self);
+		const a = sl.opaqueValue(_self);
+		clearTimeout(a);
 		>
 		nil
 	}

@@ -1,38 +1,38 @@
 # systemCommand
 
-- _systemCommand(system, commandName, arguments)_
+- _systemCommand(system, c, [a₁ a₂ …])_
 
-Run _commandName_ with _arguments_ and answer a `Promise` of the result,
-a `Record` with the fields _exitCode_, _outputText_ and _errorText_.
+Run the system command name _c_ with arguments _a_ synchronously.
+Answer a `Record` of the result.
+The result fields are _exitCode_, _outputText_ and _errorText_.
 
 Test that a file exists:
 
-~~~spl async
-system
-.systemCommand(
-	'test',
-	[
-		'-f',
-		'/etc/passwd'
-	]
-).then { :result |
-	result['exitCode'] = 0
-}
+~~~spl
+>>> system
+>>> .systemCommand(
+>>> 	'test',
+>>> 	[
+>>> 		'-f',
+>>> 		'/etc/passwd'
+>>> 	]
+>>> )
+(exitCode: 0.0, outputText: '', errorText: '')
 ~~~
 
 Count the words in a file:
 
-~~~spl async
-system
-.systemCommand(
-	'wc',
-	[
-		'-w',
-		'/etc/passwd'
-	]
-).then { :result |
-	result['outputText']
-}
+~~~spl
+>>> system
+>>> .systemCommand(
+>>> 	'wc',
+>>> 	[
+>>> 		'-w',
+>>> 		'/etc/passwd'
+>>> 	]
+>>> ).at('outputText')
+>>> .withoutTrailingBlanks
+'62 /etc/passwd'
 ~~~
 
 If the system command does not exist an `error` is signaled:

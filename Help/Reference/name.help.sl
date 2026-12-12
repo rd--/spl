@@ -14,7 +14,8 @@ At `Function`:
 'sqrt/1'
 ```
 
-Note that aliased blocks are not identical, because they have different names:
+Note that aliased blocks are not identical,
+because they have different names:
 
 ```
 >>> =.name

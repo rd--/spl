@@ -1,21 +1,23 @@
 # environmentVariable
 
 - _environmentVariable(system, k)_
-- _environmentVariable(system, k, v)_
+- _environmentVariable!(system, k, v)_
 
 With two arguments read the environment variable with key _k_,
-with three arguments set _k_ to the indicated value _v_,
-which must be a `String`.
+answers `String` or `nil`.
 
 Set 'Editor' to 'emacs':
 
 ```
->>> system.environmentVariable(
+>>> system.environmentVariable!(
 >>> 	'Editor',
 >>> 	'emacs'
 >>> )
 nil
 ```
+
+With three arguments set _k_ to the indicated value _v_,
+which must be a `String`.
 
 Read 'Editor':
 

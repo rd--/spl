@@ -21,7 +21,8 @@ Package! : [Object, Equal, Compare] {
 
 	category { :self |
 		<primitive:
-		return _self.category;
+		const a = sl.primitiveValue(_self);
+		return sl.slString(a.category);
 		>
 	}
 
@@ -45,7 +46,8 @@ Package! : [Object, Equal, Compare] {
 
 	isLoaded { :self |
 		<primitive:
-		return _self.isLoaded;
+		const a = sl.primitiveValue(_self);
+		return sl.slBoolean(a.isLoaded);
 		>
 	}
 
@@ -55,7 +57,8 @@ Package! : [Object, Equal, Compare] {
 
 	name { :self |
 		<primitive:
-		return _self.name;
+		const a = sl.primitiveValue(_self);
+		return sl.slString(a.name);
 		>
 	}
 
@@ -72,19 +75,22 @@ Package! : [Object, Equal, Compare] {
 
 	requires { :self |
 		<primitive:
-		return _self.requires;
+		const a = sl.primitiveValue(_self);
+		return sl.slStringList(a.requires);
 		>
 	}
 
 	text { :self |
 		<primitive:
-		return _self.text;
+		const a = sl.primitiveValue(_self);
+		return sl.slString(a.text);
 		>
 	}
 
 	url { :self |
 		<primitive:
-		return _self.url;
+		const a = sl.primitiveValue(_self);
+		return sl.slString(a.url);
 		>
 	}
 
@@ -123,7 +129,12 @@ Package! : [Object, Equal, Compare] {
 
 	Package { :self :name :requires :url :text |
 		<primitive:
-		return new sl.Package(_self, _name, _requires, _url, _text);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_name);
+		const c = sl.primitiveValue(_requires);
+		const d = sl.primitiveValue(_url);
+		const e = sl.primitiveValue(_text);
+		return new sl.Package(a, b, c, d, e); /* Package */
 		>
 	}
 
