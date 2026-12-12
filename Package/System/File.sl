@@ -5,14 +5,14 @@ File! : [Object, BinaryLargeObject] {
 	lastModified { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slFloat(a.lastModified);
+		return _Float(a.lastModified);
 		>
 	}
 
 	name { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slString(a.name);
+		return _String(a.name);
 		>
 	}
 

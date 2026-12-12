@@ -71,7 +71,7 @@
 	debugString { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slString(a.toString());
+		return _String(a.toString());
 		>
 	}
 
@@ -133,7 +133,7 @@
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_operand);
-		return sl.slBoolean(a === b);
+		return _Boolean(a === b);
 		>
 	}
 
@@ -153,7 +153,7 @@
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_operand);
-		return sl.slBoolean(a !== b);
+		return _Boolean(a !== b);
 		>
 	}
 
@@ -257,7 +257,7 @@
 	typeName { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slString(sl.splTypeName(a));
+		return _String(sl.splTypeName(a));
 		>
 	}
 
@@ -273,7 +273,7 @@
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_keyList);
-		return sl.slList(b.map((key) => a[key]));
+		return _List(b.map((key) => a[key]));
 		>
 	}
 

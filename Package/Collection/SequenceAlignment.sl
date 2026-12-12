@@ -387,7 +387,7 @@
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_aString);
-		return sl.slBoolean(a.includes(b));
+		return _Boolean(a.includes(b));
 		>
 	}
 
@@ -395,7 +395,7 @@
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_aString);
-		return sl.slInteger(BigInt(a.indexOf(b) + 1.0));
+		return _Integer(BigInt(a.indexOf(b) + 1.0));
 		>
 	}
 
@@ -405,7 +405,7 @@
 		const b = sl.primitiveValue(_aString);
 		const c = sl.primitiveValue(_anInteger);
 		const zeroIndex = Number(c) - 1.0;
-		return sl.slInteger(BigInt(a.indexOf(b, zeroIndex) + 1.0));
+		return _Integer(BigInt(a.indexOf(b, zeroIndex) + 1.0));
 		>
 	}
 
@@ -413,7 +413,7 @@
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_aString);
-		return sl.slInteger(BigInt(a.lastIndexOf(b) + 1.0));
+		return _Integer(BigInt(a.lastIndexOf(b) + 1.0));
 		>
 	}
 

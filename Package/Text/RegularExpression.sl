@@ -17,14 +17,14 @@ RegExp! : [Object, Store, Equal] {
 	flags { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slString(a.flags);
+		return _String(a.flags);
 		>
 	}
 
 	hasIndices { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slBoolean(a.hasIndices);
+		return _Boolean(a.hasIndices);
 		>
 	}
 
@@ -39,7 +39,7 @@ RegExp! : [Object, Store, Equal] {
 	isGlobal { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slBoolean(a.global);
+		return _Boolean(a.global);
 		>
 	}
 
@@ -50,7 +50,7 @@ RegExp! : [Object, Store, Equal] {
 	lastIndex { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slInteger(BigInt(a.lastIndex));
+		return _Integer(BigInt(a.lastIndex));
 		>
 	}
 
@@ -105,7 +105,7 @@ RegExp! : [Object, Store, Equal] {
 	source { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slString(a.source);
+		return _String(a.source);
 		>
 	}
 
@@ -118,14 +118,14 @@ RegExp! : [Object, Store, Equal] {
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const r = `RegularExpression('${a.source}', '${a.flags}')`;
-		return sl.slString(r);
+		return _String(r);
 		>
 	}
 
 	stringLiteral { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slString(a.toString());
+		return _String(a.toString());
 		>
 	}
 
@@ -135,9 +135,9 @@ RegExp! : [Object, Store, Equal] {
 		const b = sl.primitiveValue(_aString);
 		const c = a.exec(b);
 		const r = {
-			match: (c ? sl.slString(c[0]) : sl.slNil)
+			match: (c ? _String(c[0]) : _nil)
 		};
-		return sl.slRecord(r);
+		return _Record(r);
 		>
 	}
 
@@ -149,8 +149,8 @@ RegExp! : [Object, Store, Equal] {
 		const r = {
 			match: (
 				c
-				? sl.slString(c[0])
-				: sl.slNil
+				? _String(c[0])
+				: _nil
 			),
 			indices: (
 				c
@@ -160,10 +160,10 @@ RegExp! : [Object, Store, Equal] {
 						BigInt(c.indices[0.0][1.0])
 					]
 				)
-				: sl.slNil
+				: _nil
 			)
 		};
-		return sl.slRecord(r);
+		return _Record(r);
 		>
 	}
 
@@ -185,7 +185,7 @@ RegExp! : [Object, Store, Equal] {
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_aString);
 		const c = sl.primitiveValue(_replacementString);
-		return sl.slString(b.replaceAll(a, c));
+		return _String(b.replaceAll(a, c));
 		>
 	}
 
@@ -194,7 +194,7 @@ RegExp! : [Object, Store, Equal] {
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_aString);
 		const c = sl.primitiveValue(_replacementString);
-		return sl.slString(b.replace(a, c));
+		return _String(b.replace(a, c));
 		>
 	}
 
@@ -202,7 +202,7 @@ RegExp! : [Object, Store, Equal] {
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_aString);
-		return sl.slBoolean(a.test(b));
+		return _Boolean(a.test(b));
 		>
 	}
 
@@ -314,7 +314,7 @@ RegExp! : [Object, Store, Equal] {
 				return b[matched];
 			}
 		);
-		return sl.slString(r);
+		return _String(r);
 		>
 	}
 

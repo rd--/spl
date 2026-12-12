@@ -40,7 +40,7 @@ export function isJsList<T>(x: unknown): x is Array<T> {
 	return Array.isArray(x);
 }
 
-export function isJsMap<K,V>(x: unknown): x is Map<K,V> {
+export function isJsMap<K, V>(x: unknown): x is Map<K, V> {
 	return x instanceof Map;
 }
 

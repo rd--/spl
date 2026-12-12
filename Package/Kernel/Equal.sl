@@ -35,7 +35,7 @@
 		const b = sl.primitiveValue(_anObject);
 		const c = sl.primitiveValue(_slotNameList);
 		const d = sl.primitiveValue(_aFunction_2);
-		return sl.slBoolean(c.every((key) => d(a[key], b[key])));
+		return _Boolean(c.every((key) => d(a[key], b[key])));
 		>
 	}
 

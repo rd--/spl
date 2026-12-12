@@ -152,13 +152,13 @@ HelpFile : [Object, Equal, Cache] {
 		paragraphs.detectIndices { :each |
 			each.beginsWith('~~~spl')
 		}.collect { :i |
-			let commentary = paragraphs[i - 1];
+			let commentary = paragraphs[i - 1L];
 			let codeBlock = paragraphs[i].lines;
-			let annotations = codeBlock[1].allButFirst(6).parseUnquotedAttributeList;
+			let annotations = codeBlock[1L].allButFirst(6).parseUnquotedAttributeList;
 			let programText = codeBlock.allButFirstAndLast.unlines;
 			let helpProgram = HelpProgram(topic, language, commentary, annotations, programText);
 			helpProgram.isImageProgram.ifTrue {
-				(helpProgram.markdownImageReference != paragraphs[i + 1]).ifTrue {
+				(helpProgram.markdownImageReference != paragraphs[i + 1L]).ifTrue {
 					['helpPrograms: Image reference mismatch?', topic, annotations].printLine
 				}
 			};
@@ -253,7 +253,7 @@ HelpFile : [Object, Equal, Cache] {
 			s.matchRegularExpression('oeis.org/A[0-9]+')
 		}.deleteMissing
 		.collect { :s |
-			s.last(7)
+			s.last(7L)
 		}.lexicographicSort
 		.nub
 	}

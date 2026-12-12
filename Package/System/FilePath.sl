@@ -108,42 +108,42 @@ FilePath : [Object, Store, Equal] {
 	pathBaseName { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slString(sc.pathBaseName(a));
+		return _String(sc.pathBaseName(a));
 		>
 	}
 
 	pathDirectory { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slString(sc.pathDirectory(a));
+		return _String(sc.pathDirectory(a));
 		>
 	}
 
 	pathExtension { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slString(sc.pathExtension(a));
+		return _String(sc.pathExtension(a));
 		>
 	}
 
 	pathIsAbsolute { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slBoolean(sc.pathIsAbsolute(a));
+		return _Boolean(sc.pathIsAbsolute(a));
 		>
 	}
 
 	pathNormalize { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slString(sc.pathNormalize(a));
+		return _String(sc.pathNormalize(a));
 		>
 	}
 
 	pathStem { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slString(sc.pathStem(a));
+		return _String(sc.pathStem(a));
 		>
 	}
 
@@ -158,7 +158,7 @@ FilePath : [Object, Store, Equal] {
 	pathJoin { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slString(sc.pathJoin(a));
+		return _String(sc.pathJoin(a));
 		>
 	}
 

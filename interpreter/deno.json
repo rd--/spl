@@ -20,7 +20,6 @@
 		"ohm-js/cli": "npm:ohm-js/cli@^17.1.0"
 	},
 	"tasks": {
-		"generate-grammar":
-			"deno run --permission-set npm:@ohm-js/cli generateBundles --esm --withTypes 'spl-grammar.ohm'"
+		"generate-grammar": "deno run --permission-set npm:@ohm-js/cli generateBundles --esm --withTypes 'spl-grammar.ohm'"
 	}
 }

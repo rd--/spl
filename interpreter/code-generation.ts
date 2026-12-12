@@ -1,5 +1,5 @@
 export function generateType(
-	typeName: string
+	typeName: string,
 ): string {
 	return `
 export class _${typeName}Type {
@@ -7,24 +7,24 @@ export class _${typeName}Type {
 		this.primitiveValue = x;
 		this.typeName = '${typeName}';
 	}
-	static _${typeName}(y) {
-		return new _${typeName}Type(y);
+	static _${typeName}(x) {
+		return new _${typeName}Type(x);
 	}
 }`;
 }
 
 export function generateTypeBuiltin(
-	typeName: string
+	typeName: string,
 ): string {
 	return `
-globalThis[_${typeName}] = (y) => y;
-`
+globalThis[_${typeName}] = (x) => x;
+`;
 }
 
 export function generateNewMethod(
 	packageName: string,
 	typeName: string,
-	slotNameList: string[]
+	slotNameList: string[],
 ): string {
 	const nilSlots = slotNameList.map(
 		(slotName) => `${slotName}: null`,
@@ -45,7 +45,7 @@ sl.addMethodToExistingType(
 export function generateInitializeSlotsMethod(
 	packageName: string,
 	typeName: string,
-	slotNameList: string[]
+	slotNameList: string[],
 ): string {
 	const assignSlots = slotNameList.map(
 		(slotName) => `anInstance.${slotName} = ${slotName}`,
@@ -68,7 +68,7 @@ export function generateUncheckedConstructor(
 	packageName: string,
 	typeName: string,
 	slotNameList: string[],
-	uncheckedConstructorTypeOrTraitName: string
+	uncheckedConstructorTypeOrTraitName: string,
 ): string {
 	return `
 sl.extendTypeOrTraitWithMethod(
@@ -89,7 +89,7 @@ sl.extendTypeOrTraitWithMethod(
 export function generateFalseTypePredicate(
 	packageName: string,
 	typeName: string,
-):string {
+): string {
 	return `
 sl.extendTraitWithMethod(
 	'@Object',
@@ -104,7 +104,7 @@ sl.extendTraitWithMethod(
 export function generateTrueTypePredicate(
 	packageName: string,
 	typeName: string,
-):string {
+): string {
 	return `
 sl.addMethodToExistingType(
 	'${typeName}',
@@ -119,8 +119,8 @@ sl.addMethodToExistingType(
 export function generateSlotReader(
 	packageName: string,
 	typeName: string,
-	slotName: string
-):string {
+	slotName: string,
+): string {
 	return `
 sl.addMethodToExistingType(
 	'${typeName}',
@@ -135,8 +135,8 @@ sl.addMethodToExistingType(
 export function generateSlotWriter(
 	packageName: string,
 	typeName: string,
-	slotName: string
-):string {
+	slotName: string,
+): string {
 	return `
 sl.addMethodToExistingType(
 	'${typeName}',
@@ -148,16 +148,16 @@ sl.addMethodToExistingType(
 		return anObject;
 	},
 	'<primitive: mutator>'
-)`
+)`;
 }
 
 export function generateTraitCopier(
 	traitName: string,
-	typeName: string
-):string {
+	typeName: string,
+): string {
 	return `
 sl.copyTraitMethodsToType(
 	'${traitName}',
 	'${typeName}'
-);`
+);`;
 }

@@ -81,14 +81,18 @@ function rewriteMethodListToCore(
 	for (let i = 0; i < k; i++) {
 		const n = nArray[i];
 		const nUnresolved = n.asSl;
-		const nResolved = nUnresolved.startsWith('[') ? nUnresolved : `['${nUnresolved}']`;
+		const nResolved = nUnresolved.startsWith('[')
+			? nUnresolved
+			: `['${nUnresolved}']`;
 		const b = bArray[i];
 		const bParameters = b.parametersOf.map((x) => `'${x}'`).join(', ');
 		const bInitial = rewrite.encodeStringBase64(b.sourceString);
 		const bCore = b.asSl;
 		// console.log('rewriteMethodListToCore', [nUnresolved, nResolved]);
 		rewrite.rewriteContext.methodBodyInitialSourceTable.set(bCore, bInitial);
-		answer.push(`\t\t[${nResolved}, [${bParameters}], '${bInitial}', ${bCore}]`);
+		answer.push(
+			`\t\t[${nResolved}, [${bParameters}], '${bInitial}', ${bCore}]`,
+		);
 	}
 	return `[\n${answer.join(',\n')}\n\t]`;
 }
@@ -103,7 +107,7 @@ function rewriteTypeOrTraitExtensionToCore(
 	['${t.sourceString}'],
 	'${rewrite.rewriteContext.packageName}',
 	${rewriteMethodListToCore(n, b)}
-);`
+);`;
 }
 
 const asSl: ohm.ActionDict<string> = {
@@ -162,7 +166,7 @@ const asSl: ohm.ActionDict<string> = {
 		return `{ ${argSl}${vBar}${prm.asSl}${stm.asSl} }`;
 	},
 	FunctionLiteralInitializer(name, _equals, blk) {
-		let nameStr = name.asSl;
+		const nameStr = name.asSl;
 		if (isSplArityQualifiedName(nameStr)) {
 			return `${nameStr} = ${blk.asSl}`;
 		} else {
@@ -271,20 +275,20 @@ const asSl: ohm.ActionDict<string> = {
 	MethodNameList(_l, items, _r) {
 		const quotedItems = rewrite.commaList(
 			items.asIteration().children,
-			(x) => `'${x.asSl}'`
+			(x) => `'${x.asSl}'`,
 		);
 		return `[${quotedItems}]`;
 	},
 	MethodDefinitions(_p, _l, n, _r, _lc, mn, mb, _rc) {
 		const nStr = rewrite.commaList(
 			n.asIteration().children,
-			(x) => `'${x.sourceString}'`
+			(x) => `'${x.sourceString}'`,
 		);
 		return `declareMethodList(
 	[${nStr}],
 	'${rewrite.rewriteContext.packageName}',
 	${rewriteMethodListToCore(mn, mb)}
-);`
+);`;
 	},
 	NonEmptyListSyntax(_l, items, _r) {
 		return `[${rewrite.commaListSl(items.asIteration().children)}]`;
@@ -408,7 +412,7 @@ declareMethodList(
 	['${nStr}'],
 	'${rewrite.rewriteContext.packageName}',
 	${rewriteMethodListToCore(mn, mb)}
-);`
+);`;
 	},
 	TraitExtension(_p, t, _l, n, b, _r) {
 		return rewriteTypeOrTraitExtensionToCore(t, n, b);
@@ -428,7 +432,9 @@ declareMethodList(
 		const vStr = v.asSl;
 		const uStr = u.sourceString;
 		const hBoolStr = hStr === '!' ? 'true' : 'false';
-		const uOptStr = uStr === '' ? 'nil' : `'${rewrite.dropFirstAndLastLetters(uStr)}'`;
+		const uOptStr = uStr === ''
+			? 'nil'
+			: `'${rewrite.dropFirstAndLastLetters(uStr)}'`;
 		return `declareType(
 	'${nStr}',
 	${hBoolStr},
@@ -441,7 +447,7 @@ declareMethodList(
 	['${nStr}'],
 	'${rewrite.rewriteContext.packageName}',
 	${rewriteMethodListToCore(mn, mb)}
-);`
+);`;
 	},
 	TypeExtension(_p, t, _l, n, b, _r) {
 		return rewriteTypeOrTraitExtensionToCore(t, n, b);

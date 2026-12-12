@@ -3,7 +3,7 @@ Request! : [Object] {
 	url { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slString(a.url);
+		return _String(a.url);
 		>
 	}
 

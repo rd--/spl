@@ -165,7 +165,7 @@ const asJs: ohm.ActionDict<string> = {
 	},
 	largeIntegerLiteral(s, i, _letterL) {
 		const sStr = s.sourceString;
-		let iStr = i.sourceString;
+		const iStr = i.sourceString;
 		return `${sStr}${iStr}n`; // sl.slInteger()
 	},
 	lowercaseIdentifier(c0, c, ip) {

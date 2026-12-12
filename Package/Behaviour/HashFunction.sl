@@ -2,7 +2,7 @@
 
 	basicDigest { :self :algorithm |
 		<primitive:
-		return sl.slPromise(
+		return _Promise(
 			crypto.subtle.digest(_algorithm, _self)
 		);
 		>
@@ -56,7 +56,7 @@
 			h = mix(h, key[i]) | 0;
 		}
 		h ^= len & 0xffffffff; /* 0xffffffff === 4294967295 */
-		return sl.slFunction(
+		return _Function(
 			function () {
 				h = fmix(h) >>> 0;
 				return h;

@@ -5,7 +5,7 @@
 	arrayBuffer { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slPromise(a.arrayBuffer());
+		return _Promise(a.arrayBuffer());
 		>
 	}
 
@@ -20,7 +20,7 @@
 	size { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slInteger(BigInt(a.size));
+		return _Integer(BigInt(a.size));
 		>
 	}
 
@@ -41,14 +41,14 @@
 	text { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slPromise(a.text());
+		return _Promise(a.text());
 		>
 	}
 
 	type { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slString(a.type);
+		return _String(a.type);
 		>
 	}
 

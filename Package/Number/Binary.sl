@@ -269,7 +269,7 @@
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_littleEndian);
-		return sl.slByteArray(sc.encodeFloat32(a, b));
+		return _ByteArray(sc.encodeFloat32(a, b));
 		>
 	}
 
@@ -277,7 +277,7 @@
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_littleEndian);
-		return sl.slByteArray(sc.encodeFloat64(a, b));
+		return _ByteArray(sc.encodeFloat64(a, b));
 		>
 	}
 
@@ -289,7 +289,7 @@
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_littleEndian);
-		return sl.slByteArray(sc.encodeInt16(Number(a), b));
+		return _ByteArray(sc.encodeInt16(Number(a), b));
 		>
 	}
 
@@ -297,14 +297,14 @@
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_littleEndian);
-		return sl.slByteArray(sc.encodeInt32(Number(a), b));
+		return _ByteArray(sc.encodeInt32(Number(a), b));
 		>
 	}
 
 	encodeInt8 { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slByteArray(sc.encodeInt8(Number(a)));
+		return _ByteArray(sc.encodeInt8(Number(a)));
 		>
 	}
 

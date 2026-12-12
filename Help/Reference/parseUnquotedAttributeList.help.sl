@@ -29,6 +29,13 @@ Parse implicit boolean:
 (spl: 'true', svg: 'B', oeis: 'A007318')
 ```
 
+At empty string:
+
+```
+>>> ''.parseUnquotedAttributeList
+(:)
+```
+
 * * *
 
 See also: Record

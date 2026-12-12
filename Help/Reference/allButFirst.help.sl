@@ -25,6 +25,9 @@ At `String`:
 ```
 >>> 'Lermontov'.allButFirst(4)
 'ontov'
+
+>>> '123456'.allButFirst(6)
+''
 ```
 
 The unary form answers all but the first element:

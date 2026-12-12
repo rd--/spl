@@ -3,14 +3,14 @@ MethodInformation! : [Object] {
 	arity { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slInteger(a.arity);
+		return _Integer(a.arity);
 		>
 	}
 
 	name { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slString(a.name);
+		return _String(a.name);
 		>
 	}
 
@@ -24,7 +24,7 @@ MethodInformation! : [Object] {
 	packageName { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slString(a.packageName);
+		return _String(a.packageName);
 		>
 	}
 
@@ -42,7 +42,7 @@ MethodInformation! : [Object] {
 	sourceCode { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slString(a.sourceCode);
+		return _String(a.sourceCode);
 		>
 	}
 
@@ -57,7 +57,7 @@ Method! : [Object, Equal] {
 	compiledFunction { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slFunction(a.compiledFunction);
+		return _Function(a.compiledFunction);
 		>
 	}
 

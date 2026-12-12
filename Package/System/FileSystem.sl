@@ -19,7 +19,7 @@
 	fileInformation { :unused :aString |
 		<primitive:
 		const b = sl.primitiveValue(_aString);
-		return sl.slRecord(host.fileInformationSync(b));
+		return _Record(host.fileInformationSync(b));
 		>
 	}
 
@@ -36,14 +36,14 @@
 	modificationTime { :unused :fileName |
 		<primitive:
 		const b = sl.primitiveValue(_fileName);
-		return sl.slFloat(host.modificationTimeSync(b));
+		return _Float(host.modificationTimeSync(b));
 		>
 	}
 
 	readBinaryFile { :unused :fileName |
 		<primitive:
 		const b = sl.primitiveValue(_fileName);
-		return sl.slByteArray(host.readBinaryFileSync(b));
+		return _ByteArray(host.readBinaryFileSync(b));
 		>
 	}
 
@@ -57,7 +57,7 @@
 	readDirectoryAsync { :unused :fileName |
 		<primitive:
 		const b = sl.primitiveValue(_fileName);
-		return sl.slPromise(host.readDirectoryAsync(b));
+		return _Promise(host.readDirectoryAsync(b));
 		>
 	}
 
@@ -82,7 +82,7 @@
 	readTextFile { :unused :fileName |
 		<primitive:
 		const b = sl.primitiveValue(_fileName);
-		return sl.slString(host.readTextFileSync(b));
+		return _String(host.readTextFileSync(b));
 		>
 	}
 
@@ -114,7 +114,7 @@
 		<primitive:
 		const b = sl.primitiveValue(_prefix);
 		const c = sl.primitiveValue(_suffix);
-		return sl.slString(host.makeTemporaryFileSync(b, c));
+		return _String(host.makeTemporaryFileSync(b, c));
 		>
 	}
 

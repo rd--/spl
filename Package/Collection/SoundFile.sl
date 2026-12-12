@@ -34,14 +34,14 @@ SoundFile! : [Object, Equal] {
 	numberOfChannels { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slInteger(BigInt(a.numberOfChannels));
+		return _Integer(BigInt(a.numberOfChannels));
 		>
 	}
 
 	numberOfFrames { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slInteger(BigInt(a.numberOfFrames));
+		return _Integer(BigInt(a.numberOfFrames));
 		>
 	}
 
@@ -52,7 +52,7 @@ SoundFile! : [Object, Equal] {
 	sampleRate { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slFloat(a.sampleRate);
+		return _Float(a.sampleRate);
 		>
 	}
 

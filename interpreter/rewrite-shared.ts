@@ -90,13 +90,13 @@ export function simplifyIntegerDigits(x: string): string {
 
 export function encodeStringBase64(x: string): string {
 	const byteArray = new TextEncoder().encode(
-		x.normalize('NFC')
+		x.normalize('NFC'),
 	);
 	return byteArray.toBase64(
 		{
-			alphabet: "base64",
-			omitPadding: false
-		}
+			alphabet: 'base64',
+			omitPadding: false,
+		},
 	);
 }
 
@@ -104,9 +104,9 @@ export function decodeStringBase64(x: string): string {
 	const byteArray = Uint8Array.fromBase64(
 		x,
 		{
-			alphabet: "base64",
-			lastChunkHandling: "strict"
-		}
+			alphabet: 'base64',
+			lastChunkHandling: 'strict',
+		},
 	);
 	return new TextDecoder('utf-8')
 		.decode(byteArray)

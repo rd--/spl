@@ -8,7 +8,7 @@
 		<primitive:
 		const a = sl.primitiveValue(_self_0);
 		const b = sl.primitiveValue(_delay);
-		return sl.slOpaqueObject(setTimeout(a, b * 1000.0));
+		return sl.slOpaqueObject(setTimeout(a, b * 1000.0), 'uncheckedScheduleAfter');
 		>
 	}
 
@@ -21,7 +21,7 @@
 		const a = sl.primitiveValue(_self_0);
 		const b = sl.primitiveValue(_delay);
 		const c = sl.primitiveValue(_anObject);
-		return sl.slOpaqueObject(setTimeout(a, b * 1000.0, c));
+		return sl.slOpaqueObject(setTimeout(a, b * 1000.0, c), 'uncheckedScheduleAfterWith');
 		>
 	}
 
@@ -42,7 +42,7 @@
 		<primitive:
 		const a = sl.primitiveValue(_self_0);
 		const b = sl.primitiveValue(_delay);
-		return sl.slOpaqueObject(setInterval(a, b * 1000.0));
+		return sl.slOpaqueObject(setInterval(a, b * 1000.0), 'scheduleEvery');
 		>
 	}
 

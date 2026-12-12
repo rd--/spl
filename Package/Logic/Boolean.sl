@@ -20,7 +20,7 @@ Boolean! : [Object, Copy, Store, Equal, Compare, Json] {
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_aFunction_0);
-		return sl.slBoolean(a && b());
+		return _Boolean(a && b());
 		>
 	}
 
@@ -100,7 +100,7 @@ Boolean! : [Object, Copy, Store, Equal, Compare, Json] {
 	not { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return a ? sl.slFalse : sl.slTrue;
+		return a ? _false : _true;
 		>
 	}
 
@@ -121,7 +121,7 @@ Boolean! : [Object, Copy, Store, Equal, Compare, Json] {
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_aFunction_0);
-		return sl.slBoolean(a || b());
+		return _Boolean(a || b());
 		>
 	}
 

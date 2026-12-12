@@ -6,7 +6,7 @@ Headers! : [Object] {
 		const r = {};
 		a.forEach(
 			function(value, key) {
-				r[key] = sl.slString(value);
+				r[key] = _String(value);
 			}
 		);
 		return r;
@@ -48,7 +48,7 @@ Headers! : [Object] {
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_name);
 		const r = a.get(b);
-		return r ? sl.slString(r) : sl.slNil;
+		return r ? _String(r) : _nil;
 		>
 	}
 
@@ -56,7 +56,7 @@ Headers! : [Object] {
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_name);
-		return sl.slBoolean(a.has(b));
+		return _Boolean(a.has(b));
 		>
 	}
 

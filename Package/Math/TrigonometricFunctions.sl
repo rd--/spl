@@ -35,7 +35,7 @@
 	arcTan { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slFloat(Math.atan(a));
+		return _Float(Math.atan(a));
 		>
 	}
 
@@ -48,7 +48,7 @@
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_operand);
 		if(sl.isJsFloat(b)) {
-			return sl.slFloat(Math.atan2(a, b));
+			return _Float(Math.atan2(a, b));
 		}
 		>
 		operand.adaptToNumberAndApply(self, atan2/2)
@@ -57,7 +57,7 @@
 	cos { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slFloat(Math.cos(a));
+		return _Float(Math.cos(a));
 		>
 	}
 
@@ -76,28 +76,28 @@
 	sin { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slFloat(Math.sin(a));
+		return _Float(Math.sin(a));
 		>
 	}
 
 	tan { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slFloat(Math.tan(a));
+		return _Float(Math.tan(a));
 		>
 	}
 
 	uncheckedArcCos { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slFloat(Math.acos(a));
+		return _Float(Math.acos(a));
 		>
 	}
 
 	uncheckedArcSin { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slFloat(Math.asin(a));
+		return _Float(Math.asin(a));
 		>
 	}
 

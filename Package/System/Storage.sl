@@ -56,7 +56,7 @@ Storage! : [Object, Collection, Dictionary] {
 	size { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slInteger(BigInt(a.length));
+		return _Integer(BigInt(a.length));
 		>
 	}
 
@@ -84,7 +84,7 @@ Storage! : [Object, Collection, Dictionary] {
 		const b = sl.primitiveValue(_key);
 		const r = a.getItem(b);
 		a.removeItem(b);
-		return sl.slString(r);
+		return _String(r);
 		>
 	}
 

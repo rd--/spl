@@ -22,7 +22,7 @@ Package! : [Object, Equal, Compare] {
 	category { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slString(a.category);
+		return _String(a.category);
 		>
 	}
 
@@ -47,7 +47,7 @@ Package! : [Object, Equal, Compare] {
 	isLoaded { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slBoolean(a.isLoaded);
+		return _Boolean(a.isLoaded);
 		>
 	}
 
@@ -58,7 +58,7 @@ Package! : [Object, Equal, Compare] {
 	name { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slString(a.name);
+		return _String(a.name);
 		>
 	}
 
@@ -83,14 +83,14 @@ Package! : [Object, Equal, Compare] {
 	text { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slString(a.text);
+		return _String(a.text);
 		>
 	}
 
 	url { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slString(a.url);
+		return _String(a.url);
 		>
 	}
 

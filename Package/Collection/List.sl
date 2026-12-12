@@ -84,7 +84,7 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_aFunction_1);
 		const c = (item, _unusedIndex, _unusedArray) => b(item);
-		return sl.slList(a.map(c));
+		return _List(a.map(c));
 		>
 	}
 
@@ -163,7 +163,7 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_aFunction_1);
 		const index = a.findIndex(b);
-		return sl.slInteger(BigInt(index) + 1n);
+		return _Integer(BigInt(index) + 1n);
 		>
 	}
 
@@ -172,7 +172,7 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_aFunction_1);
 		const c = a.find(b);
-		return (c === undefined) ? sl.slNil : c;
+		return (c === undefined) ? _nil : c;
 		>
 	}
 
@@ -392,7 +392,7 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_count);
-		return sl.slList(a.splice(0.0, sl.jsIntegerToFloat(b)));
+		return _List(a.splice(0.0, sl.jsIntegerToFloat(b)));
 		>
 	}
 
@@ -408,7 +408,7 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_count);
 		const c = sl.jsIntegerToFloat(b);
-		return sl.slList(a.splice(a.length - c, c));
+		return _List(a.splice(a.length - c, c));
 		>
 	}
 
@@ -431,21 +431,21 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 		const c = function(item, _unusedIndex, _unusedArray) {
 			return b(item);
 		};
-		return sl.slList(a.filter(c));
+		return _List(a.filter(c));
 		>
 	}
 
 	shallowCopy { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slList(Array.from(a));
+		return _List(Array.from(a));
 		>
 	}
 
 	size { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slInteger(BigInt(a.length));
+		return _Integer(BigInt(a.length));
 		>
 	}
 
@@ -552,7 +552,7 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_compareFunction_2);
 		const c = (p, q) => Number(b(p, q));
-		return sl.slList(a.toSorted(c));
+		return _List(a.toSorted(c));
 		>
 	}
 
@@ -663,7 +663,7 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 
 	[List, emptyList] {
 		<primitive:
-		return sl.slList([]);
+		return _List([]);
 		>
 	}
 

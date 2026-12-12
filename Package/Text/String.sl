@@ -5,7 +5,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	[ByteArray, stringToByteArray, utf8ByteArray] { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slByteArray(new TextEncoder().encode(a.normalize('NFC')));
+		return _ByteArray(new TextEncoder().encode(a.normalize('NFC')));
 		>
 	}
 
@@ -38,7 +38,14 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	}
 
 	allButFirst { :self :n |
-		self.copyFromTo(n + 1L, self.size)
+		(n >= self.size).if {
+			''
+		} {
+			self.copyFromTo(
+				n + 1L,
+				self.size
+			)
+		}
 	}
 
 	allButLast { :self |
@@ -136,7 +143,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_aString);
 		if (sl.isJsString(b)) {
-			return sl.slBoolean(a.startsWith(b));
+			return _Boolean(a.startsWith(b));
 		}
 		>
 		self.error('String>>beginsWith: non string operand', [aString])
@@ -167,7 +174,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	capitalize { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slString(a[0.0].toUpperCase() + a.slice(1.0));
+		return _String(a[0.0].toUpperCase() + a.slice(1.0));
 		>
 	}
 
@@ -214,7 +221,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_index);
 		const zeroIndex = Number(b) - 1.0;
-		return sl.slInteger(BigInt(a.codePointAt(zeroIndex)));
+		return _Integer(BigInt(a.codePointAt(zeroIndex)));
 		>
 	}
 
@@ -272,12 +279,12 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		}
 	}
 
-	copyFromTo { :self :start :end |
+	copyFromTo { :self :start Integer :end Integer |
 		self.includesIndex(start).ifFalse {
-			self.error('copyFromTo: invalid start index')
+			self.error('copyFromTo: invalid start index', [start, end])
 		};
 		self.includesIndex(end).ifFalse {
-			self.error('copyFromTo: invalid end index')
+			self.error('copyFromTo: invalid end index', [start, end])
 		};
 		(start > end).if {
 			''
@@ -286,7 +293,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		}
 	}
 
-	copyReplaceFromToWith { :self :start :stop :replacement |
+	copyReplaceFromToWith { :self :start Integer :stop Integer :replacement String |
 		[
 			self.copyFromTo(1L, start - 1L),
 			replacement,
@@ -305,14 +312,14 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	countUtf16CodeUnits { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slInteger(BigInt(a.length));
+		return _Integer(BigInt(a.length));
 		>
 	}
 
 	decapitalize { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slString(a[0.0].toLowerCase() + a.slice(1.0)
+		return _String(a[0.0].toLowerCase() + a.slice(1.0)
 		);
 		>
 	}
@@ -358,7 +365,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_aString);
 		if (sl.isJsString(b)) {
-			return sl.slBoolean(a.endsWith(b));
+			return _Boolean(a.endsWith(b));
 		}
 		>
 		self.error('String>>endsWith: non string operand', [aString])
@@ -393,7 +400,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		const b = sl.primitiveValue(_subString);
 		const c = sl.primitiveValue(_start);
 		const zeroIndex = Number(c) - 1.0;
-		return sl.slInteger(BigInt(a.lastIndexOf(b, zeroIndex) + 1.0));
+		return _Integer(BigInt(a.lastIndexOf(b, zeroIndex) + 1.0));
 		>
 	}
 
@@ -541,7 +548,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	isAllWhiteSpace { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slBoolean(!/[^\t\n\r ]/.test(a));
+		return _Boolean(!/[^\t\n\r ]/.test(a));
 		>
 	}
 
@@ -605,7 +612,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	isLowerCase { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slBoolean(/^[a-z]+$/.test(a));
+		return _Boolean(/^[a-z]+$/.test(a));
 		>
 	}
 
@@ -630,7 +637,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	isPunctuation { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slBoolean(/\p{Punctuation}/u.test(a));
+		return _Boolean(/\p{Punctuation}/u.test(a));
 		>
 	}
 
@@ -655,14 +662,14 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	isUpperCase { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slBoolean(/^[A-Z]+$/.test(a));
+		return _Boolean(/^[A-Z]+$/.test(a));
 		>
 	}
 
 	isWellFormed { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slBoolean(a.isWellFormed());
+		return _Boolean(a.isWellFormed());
 		>
 	}
 
@@ -795,7 +802,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	normalizeWhitespace { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slString(a.replace(/\s+/g, ' ').trim());
+		return _String(a.replace(/\s+/g, ' ').trim());
 		>
 	}
 
@@ -847,7 +854,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_aList);
 		const c = sl.primitiveValue(_aString);
-		return sl.slString(a.padStart(Number(b[0.0]), c));
+		return _String(a.padStart(Number(b[0.0]), c));
 		>
 	}
 
@@ -856,7 +863,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_aList);
 		const c = sl.primitiveValue(_aString);
-		return sl.slString(a.padEnd(Number(b[0.0]), c));
+		return _String(a.padEnd(Number(b[0.0]), c));
 		>
 	}
 
@@ -971,28 +978,28 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	removeDiacritics { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slString(a.normalize("NFKD").replace(/[\u0300-\u036f]/g, ''));
+		return _String(a.normalize("NFKD").replace(/[\u0300-\u036f]/g, ''));
 		>
 	}
 
 	removePunctuation { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slString(a.replace(/\p{Punctuation}/gu, ''));
+		return _String(a.replace(/\p{Punctuation}/gu, ''));
 		>
 	}
 
 	removeQuotationMarks { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slString(a.replace(/[\u0022\u0027]/gu, ''));
+		return _String(a.replace(/[\u0022\u0027]/gu, ''));
 		>
 	}
 
 	replaceApostropheWithRightSingleQuotationMark { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slString(a.replace("\u{27}", "\u{2019}"));
+		return _String(a.replace("\u{27}", "\u{2019}"));
 		>
 	}
 
@@ -1071,7 +1078,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	storeString { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slString(`'${a}'`);
+		return _String(`'${a}'`);
 		>
 	}
 
@@ -1103,7 +1110,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_anInteger);
-		return sl.slString(a.repeat(Number(b)));
+		return _String(a.repeat(Number(b)));
 		>
 		/* List(n, self).stringCatenate */
 	}
@@ -1145,21 +1152,21 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	toLowerCase { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slString(a.toLowerCase());
+		return _String(a.toLowerCase());
 		>
 	}
 
 	toUpperCase { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slString(a.toUpperCase());
+		return _String(a.toUpperCase());
 		>
 	}
 
 	trim { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slString(a.trim());
+		return _String(a.trim());
 		>
 	}
 
@@ -1171,7 +1178,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_operand);
-		return sl.slInteger((a === b) ? 0n : ((a < b) ? -1n : 1n));
+		return _Integer((a === b) ? 0n : ((a < b) ? -1n : 1n));
 		>
 	}
 
@@ -1179,7 +1186,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_operand);
-		return sl.slString(a + b);
+		return _String(a + b);
 		>
 	}
 
@@ -1188,7 +1195,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_start);
 		const c = sl.primitiveValue(_end);
-		return sl.slString(a.substring(Number(b) - 1.0, Number(c)));
+		return _String(a.substring(Number(b) - 1.0, Number(c)));
 		>
 	}
 
@@ -1197,7 +1204,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_operand);
 		const n = a.localeCompare(b);
-		return sl.slInteger((n < 0.0) ? -1n : ((n === 0.0) ? 0n : 1n));
+		return _Integer((n < 0.0) ? -1n : ((n === 0.0) ? 0n : 1n));
 		>
 	}
 
@@ -1207,7 +1214,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		const b = sl.primitiveValue(_operand);
 		const c = sl.primitiveValue(_locale);
 		const n = a.localeCompare(b, c);
-		return sl.slInteger((n < 0.0) ? -1n : ((n === 0.0) ? 0n : 1n));
+		return _Integer((n < 0.0) ? -1n : ((n === 0.0) ? 0n : 1n));
 		>
 	}
 
@@ -1216,7 +1223,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_operand);
 		const n = a.localeCompare(b, undefined, { numeric: true });
-		return sl.slInteger((n < 0.0) ? -1n : ((n === 0.0) ? 0n : 1n));
+		return _Integer((n < 0.0) ? -1n : ((n === 0.0) ? 0n : 1n));
 		>
 	}
 
@@ -1225,7 +1232,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_stringToFind);
 		const c = sl.primitiveValue(_stringToReplaceWith);
-		return sl.slString(a.replace(b, c));
+		return _String(a.replace(b, c));
 		>
 	}
 
@@ -1234,7 +1241,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_stringToFind);
 		const c = sl.primitiveValue(_stringToReplaceWith);
-		return sl.slString(a.replaceAll(b, c));
+		return _String(a.replaceAll(b, c));
 		>
 	}
 
@@ -1247,7 +1254,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_index);
 		const zeroIndex = Number(b) - 1.0;
-		return sl.slInteger(BigInt(a.charCodeAt(zeroIndex)));
+		return _Integer(BigInt(a.charCodeAt(zeroIndex)));
 		>
 	}
 
@@ -1290,7 +1297,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	withoutLeadingBlanks { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slString(a.trimStart());
+		return _String(a.trimStart());
 		>
 	}
 
@@ -1314,7 +1321,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	withoutTrailingBlanks { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slString(a.trimEnd());
+		return _String(a.trimEnd());
 		>
 	}
 
@@ -1350,7 +1357,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	fromCodePoint { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slString(String.fromCodePoint(Number(a)));
+		return _String(String.fromCodePoint(Number(a)));
 		>
 	}
 
@@ -1502,7 +1509,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_operand);
-		return sl.slString(a.join(b));
+		return _String(a.join(b));
 		>
 	}
 
@@ -1704,7 +1711,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		if (firstCharacterWasLowerCaseY) {
 			result = 'y' + result.slice(1)
 		}
-		return sl.slString(result);
+		return _String(result);
 		>
 	}
 

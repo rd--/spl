@@ -8,7 +8,7 @@ The result fields are _exitCode_, _outputText_ and _errorText_.
 
 Test that a file exists:
 
-~~~spl
+```
 >>> system
 >>> .systemCommand(
 >>> 	'test',
@@ -18,11 +18,11 @@ Test that a file exists:
 >>> 	]
 >>> )
 (exitCode: 0.0, outputText: '', errorText: '')
-~~~
+```
 
 Count the words in a file:
 
-~~~spl
+```
 >>> system
 >>> .systemCommand(
 >>> 	'wc',
@@ -33,7 +33,7 @@ Count the words in a file:
 >>> ).at('outputText')
 >>> .withoutTrailingBlanks
 '62 /etc/passwd'
-~~~
+```
 
 If the system command does not exist an `error` is signaled:
 

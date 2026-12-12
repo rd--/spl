@@ -2,7 +2,7 @@
 
 	currentWorkingDirectory { :unused |
 		<primitive:
-		return sl.slString(host.currentWorkingDirectory());
+		return _String(host.currentWorkingDirectory());
 		>
 	}
 
@@ -18,7 +18,7 @@
 		<primitive:
 		const b = sl.primitiveValue(_name);
 		const r = host.environmentVariableGet(b);
-		return sl.isJsString(r) ? sl.slString(r) : sl.slNil;
+		return sl.isJsString(r) ? _String(r) : _nil;
 		>
 	}
 
@@ -32,7 +32,7 @@
 
 	environmentVariables { :unused |
 		<primitive:
-		return sl.slRecord(host.environmentVariables());
+		return _Record(host.environmentVariables());
 		>
 	}
 
@@ -46,19 +46,19 @@
 
 	hostName { :unused |
 		<primitive:
-		return sl.slString(host.hostName());
+		return _String(host.hostName());
 		>
 	}
 
 	instructionSetArchitecture { :unused |
 		<primitive:
-		return sl.slString(host.instructionSetArchitecture());
+		return _String(host.instructionSetArchitecture());
 		>
 	}
 
 	operatingSystem { :unused |
 		<primitive:
-		return sl.slString(host.operatingSystem());
+		return _String(host.operatingSystem());
 		>
 	}
 
@@ -66,7 +66,7 @@
 		<primitive:
 		const b = sl.primitiveValue(_commandName);
 		const c = sl.primitiveValue(_arguments);
-		return sl.slRecord(host.systemCommand(b, c));
+		return _Record(host.systemCommand(b, c));
 		>
 	}
 

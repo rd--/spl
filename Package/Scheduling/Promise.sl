@@ -4,7 +4,7 @@ Promise! : [Object] {
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_aFunction_0);
-		return sl.slPromise(a.finally(b));
+		return _Promise(a.finally(b));
 		>
 	}
 
@@ -12,7 +12,7 @@ Promise! : [Object] {
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_aFunction_1);
-		return sl.slPromise(a.catch(b));
+		return _Promise(a.catch(b));
 		>
 	}
 
@@ -20,7 +20,7 @@ Promise! : [Object] {
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_aFunction_1);
-		return sl.slPromise(a.then(b));
+		return _Promise(a.then(b));
 		>
 	}
 
@@ -29,7 +29,7 @@ Promise! : [Object] {
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_onResolve_1);
 		const c = sl.primitiveValue(_onReject_1);
-		return sl.slPromise(a.then(b, c));
+		return _Promise(a.then(b, c));
 		>
 	}
 
@@ -40,7 +40,7 @@ Promise! : [Object] {
 	Promise { :self/2 |
 		<primitive:
 		const a = sl.primitiveValue(_self_2);
-		return sl.slPromise(new Promise(a));
+		return _Promise(new Promise(a));
 		>
 	}
 
@@ -51,28 +51,28 @@ Promise! : [Object] {
 	allFulfilled { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slPromise(Promise.all(a));
+		return _Promise(Promise.all(a));
 		>
 	}
 
 	allSettled { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slPromise(Promise.allSettled(a));
+		return _Promise(Promise.allSettled(a));
 		>
 	}
 
 	anyFulfilled { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slPromise(Promise.any(a));
+		return _Promise(Promise.any(a));
 		>
 	}
 
 	anySettled { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slPromise(Promise.race(a));
+		return _Promise(Promise.race(a));
 		>
 	}
 
@@ -83,7 +83,7 @@ Promise! : [Object] {
 	rejectedPromise { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slPromise(Promise.reject(a));
+		return _Promise(Promise.reject(a));
 		>
 	}
 
@@ -94,7 +94,7 @@ Promise! : [Object] {
 	resolvedPromise { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slPromise(Promise.resolve(a));
+		return _Promise(Promise.resolve(a));
 		>
 	}
 

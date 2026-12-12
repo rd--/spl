@@ -175,7 +175,7 @@ Markdown : [Object, Equal, Cache, Do] {
 		const w = new commonmark.HtmlRenderer();
 		const t = _parseTree_1(_self);
 		const r = w.render(t);
-		return sl.slString(r);
+		return _String(r);
 		>
 	}
 

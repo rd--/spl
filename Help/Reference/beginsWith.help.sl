@@ -47,6 +47,13 @@ true
 true
 ```
 
+A string begins with itself:
+
+```
+>>> 'spl'.beginsWith('spl')
+true
+```
+
 Markdown code fences:
 
 ```

@@ -6,7 +6,7 @@ Float32Array! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put,
 		const b = sl.primitiveValue(_index);
 		const zeroIndex = sl.arrayCheckIndex(a, b);
 		if(zeroIndex != -1.0) {
-			return sl.slFloat(a[zeroIndex]);
+			return _Float(a[zeroIndex]);
 		}
 		>
 		ifAbsent()
@@ -23,8 +23,8 @@ Float32Array! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put,
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_aFunction_1);
-		const c = (item, _unusedIndex, _unusedArray) => b(sl.slFloat(item));
-		return sl.slByteArray(a.map(c));
+		const c = (item, _unusedIndex, _unusedArray) => b(_Float(item));
+		return _ByteArray(a.map(c));
 		>
 	}
 
@@ -32,7 +32,7 @@ Float32Array! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put,
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_aFunction_1);
-		const c = (item, _unusedIndex, _unusedArray) => b(sl.slFloat(item));
+		const c = (item, _unusedIndex, _unusedArray) => b(_Float(item));
 		a.forEach(c);
 		>
 		nil
@@ -42,7 +42,7 @@ Float32Array! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put,
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_littleEndian);
-		return sl.slByteArray(sc.encodeFloat32Array(a, b));
+		return _ByteArray(sc.encodeFloat32Array(a, b));
 		>
 	}
 
@@ -73,7 +73,7 @@ Float32Array! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put,
 	shallowCopy { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slByteArray(new Float32Array(a));
+		return _ByteArray(new Float32Array(a));
 		>
 	}
 

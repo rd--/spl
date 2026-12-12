@@ -16,6 +16,7 @@ import * as evaluate from './evaluate.ts';
 import * as predicate from './predicates.ts';
 import * as rewrite from './rewrite-shared.ts';
 import * as code from './code-generation.ts';
+import { splTypeName } from './type-name.ts';
 
 export { slGrammar, slParse, slSemantics } from './grammar.ts';
 
@@ -30,9 +31,13 @@ type QualifiedMethodName = string; // i.e. MethodName/Arity
 type MethodSourceCode = string;
 type Base64EncodedMethodSourceCode = string;
 type MethodOrigin = Trait | Type;
-type SplObject = object & { _splType: TypeName };
 type SplFunction = (...args: never) => unknown;
-type MethodDefinition = [MethodName[], ParameterNames, Base64EncodedMethodSourceCode, Function];
+type MethodDefinition = [
+	MethodName[],
+	ParameterNames,
+	Base64EncodedMethodSourceCode,
+	Function,
+];
 
 type QualifiedMethodDictionary = Map<QualifiedMethodName, Method>;
 type TraitDictionary = Map<TraitName, Trait>;
@@ -41,89 +46,6 @@ type TypeDictionary = Map<TypeName, Type>;
 type ByTypeMethodDictionary = Map<TypeName, Method>;
 type ByArityMethodDictionary = Map<Arity, ByTypeMethodDictionary>;
 type MethodDictionary = Map<MethodName, ByArityMethodDictionary>;
-
-function objectNameByConstructor(anObject: SplObject): TypeName {
-	const name = anObject.constructor.name;
-	if (name == 'Range') {
-		return 'DocumentRange';
-	}
-	if (name == 'Blob') {
-		return 'BinaryLargeObject';
-	}
-	return name;
-}
-
-function splObjectTypeName(anObject: SplObject): TypeName {
-	if (anObject instanceof Array) {
-		return 'List';
-	}
-	if (anObject instanceof Map) {
-		return 'Map';
-	}
-	if (anObject instanceof Set) {
-		return 'IdentitySet';
-	}
-	if (anObject instanceof Promise) {
-		return 'Promise';
-	}
-	if (anObject instanceof PriorityQueue) {
-		return 'PriorityQueue';
-	}
-	if (anObject instanceof Uint8Array) {
-		return 'ByteArray'; /* Rename */
-	}
-	if (anObject instanceof Float32Array) {
-		return 'Float32Array';
-	}
-	if (anObject instanceof Float64Array) {
-		return 'Float64Array';
-	}
-	if (anObject instanceof Error) {
-		return 'Error';
-	}
-	if (anObject instanceof WeakMap) {
-		return 'WeakMap';
-	}
-	const splType = anObject._splType;
-	if (splType !== undefined) {
-		return splType;
-	}
-	if (predicate.isJsRecord(anObject)) {
-		return 'Record';
-	}
-	return objectNameByConstructor(anObject);
-}
-
-/* This runs slower than the form above, is .constructor.name slow?
-function splObjectTypeName(anObject: SplObject): TypeName {
-	return anObject instanceof Uint8Array ? 'ByteArray' :
-		(anObject._splType ||
-			(isRecord(anObject) ? 'Record' : anObject.constructor.name));
-}
-*/
-
-export function splTypeName(anObject: unknown): TypeName {
-	// console.debug(`splTypeName: ${anObject}`);
-	if (anObject === null || anObject === undefined) {
-		return 'Nil';
-	}
-	switch (typeof anObject) {
-		case 'boolean':
-			return 'Boolean';
-		case 'function':
-			return 'Function';
-		case 'number':
-			return 'Float';
-		case 'string':
-			return 'String';
-		case 'bigint':
-			return 'Integer';
-		case 'object':
-			return splObjectTypeName(<SplObject> anObject);
-		default:
-			throw new Error(`splTypeName: unknown type: "${anObject}"`);
-	}
-}
 
 export class MethodInformation {
 	name: MethodName;
@@ -150,6 +72,9 @@ export class MethodInformation {
 		// console.debug(`MethodInformation>>qualifiedName: ${this.name}, ${this.arity}`);
 		return `${this.name}/${this.arity}`;
 	}
+	prefixedNameWithArity() {
+		return `_${this.name}_${this.arity}`;
+	}
 }
 
 export class Method {
@@ -161,6 +86,9 @@ export class Method {
 	}
 	qualifiedName() {
 		return this.information.qualifiedName();
+	}
+	prefixedNameWithArity() {
+		return this.information.prefixedNameWithArity();
 	}
 }
 
@@ -292,13 +220,16 @@ function getTrait(traitName: TraitName): Trait {
 	return system.traitDictionary.get(traitName)!;
 }
 
-export function declareTrait(traitName: TraitName, packageName: PackageName): void {
+export function declareTrait(
+	traitName: TraitName,
+	packageName: PackageName,
+): void {
 	if (traitExists(traitName)) {
 		throw new Error(`declareTrait: trait exists: ${traitName}`);
 	}
 	system.traitDictionary.set(
 		traitName,
-		new Trait(traitName, packageName)
+		new Trait(traitName, packageName),
 	);
 }
 
@@ -569,45 +500,49 @@ function isMoreSpecific(
 function defineFunctionProperties(x: Function, method: Method) {
 	Object.defineProperty(
 		x,
-		'name', {
+		'name',
+		{
 			value: method.qualifiedName(),
-		}
+		},
 	);
 	Object.defineProperty(
 		x,
 		'length',
 		{
 			value: method.information.arity,
-		}
+		},
 	);
 	Object.defineProperty(
 		x,
 		'parameterNames',
 		{
 			value: method.information.parameterNames,
-		}
+		},
 	);
 }
 
-function defineGlobalMethodIfRequired(method: Method): void {
+function defineDispatchMethod(method: Method): Function {
+	// NB. The method name is passed for error reporting only
 	const name = method.information.name;
 	const arity = method.information.arity;
-	const prefixedNameWithArity = `_${name}_${arity}`;
-	// console.debug(`addMethodFor: generate global: ${prefixedNameWithArity}`);
-	let globalFunctionWithArity = globalThis[prefixedNameWithArity];
-	if (globalFunctionWithArity === undefined) {
-		// NB. The method name is passed for error reporting only
-		const arityTable = system.methodDictionary.get(name)!;
-		const typeTable = arityTable.get(arity)!;
-		const voidFunction = function () {
-			return dispatchVoid(name, typeTable);
-		};
-		const typeFunction = function (...args: unknown[]) {
-			return dispatchByType(name, typeTable, args);
-		};
-		const dispatchFunction = (arity === 0n) ? voidFunction : typeFunction;
-		defineFunctionProperties(dispatchFunction, method);
-		globalThis[prefixedNameWithArity] = dispatchFunction;
+	const arityTable = system.methodDictionary.get(name)!;
+	const typeTable = arityTable.get(arity)!;
+	const voidFunction = function () {
+		return dispatchVoid(name, typeTable);
+	};
+	const typeFunction = function (...args: unknown[]) {
+		return dispatchByType(name, typeTable, args);
+	};
+	const dispatchFunction = (arity === 0n) ? voidFunction : typeFunction;
+	defineFunctionProperties(dispatchFunction, method);
+	return dispatchFunction;
+}
+
+function defineGlobalMethodIfRequired(method: Method): void {
+	const prefixedName = method.prefixedNameWithArity();
+	// console.debug(`defineGlobalMethodIfRequired: ${prefixedName}`);
+	if (globalThis[prefixedName] === undefined) {
+		globalThis[prefixedName] = defineDispatchMethod(method);
 	}
 }
 
@@ -632,7 +567,7 @@ export function addMethodFor(
 	if (!arityTable.has(arity)) {
 		// console.debug(`addMethodFor: new method arity`);
 		arityTable.set(arity, new Map());
-		defineGlobalMethodIfRequired(method)
+		defineGlobalMethodIfRequired(method);
 	}
 	const existingEntry = arityTable.get(arity)!.get(typeName);
 	if (existingEntry && isMoreSpecific(typeName, existingEntry, method)) {
@@ -703,38 +638,33 @@ export function declareType(
 			`declareType: type exists and is not pre-installed: ${typeName}`,
 		);
 	}
-	const defNewType =
-		isHostType
-		? ''
-		: code.generateNewMethod(
-			packageName,
-			typeName,
-			slotNameList
-		);
-	const defInitializeSlots =
-		isHostType
+	const defNewType = isHostType ? '' : code.generateNewMethod(
+		packageName,
+		typeName,
+		slotNameList,
+	);
+	const defInitializeSlots = isHostType
 		? ''
 		: code.generateInitializeSlotsMethod(
 			packageName,
 			typeName,
-			slotNameList
+			slotNameList,
 		);
-	const defUncheckedConstructor =
-		(uncheckedConstructorTypeOrTraitName === null)
+	const defUncheckedConstructor = (uncheckedConstructorTypeOrTraitName === null)
 		? ''
 		: code.generateUncheckedConstructor(
 			packageName,
 			typeName,
 			slotNameList,
-			uncheckedConstructorTypeOrTraitName
+			uncheckedConstructorTypeOrTraitName,
 		);
 	const defPredicateFalse = code.generateFalseTypePredicate(
-			packageName,
-			typeName,
+		packageName,
+		typeName,
 	);
 	const defPredicateTrue = code.generateTrueTypePredicate(
-			packageName,
-			typeName,
+		packageName,
+		typeName,
 	);
 	// console.debug(`declareType: ${typeName}, ${packageName}, ${slotNameList}`);
 	const methodDictionary = typeExists(typeName)
@@ -742,27 +672,36 @@ export function declareType(
 		: new Map();
 	system.typeDictionary.set(
 		typeName,
-		new Type(typeName, packageName, traitNameList, slotNameList, methodDictionary),
+		new Type(
+			typeName,
+			packageName,
+			traitNameList,
+			slotNameList,
+			methodDictionary,
+		),
 	);
 	const defSlotAccess = slotNameList.map(
-		(slotName) => code.generateSlotReader(
-			packageName,
-			typeName,
-			slotName
-		)
+		(slotName) =>
+			code.generateSlotReader(
+				packageName,
+				typeName,
+				slotName,
+			),
 	).join('; ');
 	const defSlotMutate = slotNameList.map(
-		(slotName) => code.generateSlotWriter(
-			packageName,
-			typeName,
-			slotName
-		)
+		(slotName) =>
+			code.generateSlotWriter(
+				packageName,
+				typeName,
+				slotName,
+			),
 	).join('; ');
 	const defCopyTraits = traitNameList.map(
-		(traitName) => code.generateTraitCopier(
-			traitName,
-			typeName
-		)
+		(traitName) =>
+			code.generateTraitCopier(
+				traitName,
+				typeName,
+			),
 	).join('; ');
 	const allDef = [
 		defNewType,
@@ -772,7 +711,7 @@ export function declareType(
 		defPredicateTrue,
 		defSlotAccess,
 		defSlotMutate,
-		defCopyTraits
+		defCopyTraits,
 	].filter((x) => x.trim() !== '').join(';');
 	// console.debug('declareType', allDef);
 	// Never use direct eval!
@@ -782,14 +721,14 @@ export function declareType(
 export function declareMethodList(
 	typeOrTraitNameList: TypeOrTraitName[],
 	packageName: PackageName,
-	methodDefinitionList: MethodDefinition[]
+	methodDefinitionList: MethodDefinition[],
 ): void {
 	// console.debug('declareMethodList', [typeOrTraitNameList, packageName]);
 	typeOrTraitNameList.forEach(
-		function(typeOrTraitName) {
+		function (typeOrTraitName) {
 			// console.debug('declareMethodList: typeOrTraitName', [typeOrTraitName]);
 			methodDefinitionList.forEach(
-				function(methodDefinition) {
+				function (methodDefinition) {
 					// console.debug('declareMethodList: methodDefinition', [methodDefinition[0], methodDefinition[1]]);
 					extendTypeOrTraitWithMethod(
 						typeOrTraitName,
@@ -798,12 +737,12 @@ export function declareMethodList(
 						methodDefinition[1], // ParameterNames
 						methodDefinition[3], // Function
 						rewrite.decodeStringBase64(
-							methodDefinition[2] // Base64MethodSourceCode
-						)
-					)
-				}
-			)
-		}
+							methodDefinition[2], // Base64MethodSourceCode
+						),
+					);
+				},
+			);
+		},
 	);
 }
 
@@ -959,7 +898,14 @@ export function addKernelBuiltinMethods(): void {
 		'String',
 		'Kernel',
 		['declareType'],
-		['typeName', 'isHostType', 'packageName', 'traitNameList', 'slotNameList', 'uncheckedConstructorTypeOrTraitName'],
+		[
+			'typeName',
+			'isHostType',
+			'packageName',
+			'traitNameList',
+			'slotNameList',
+			'uncheckedConstructorTypeOrTraitName',
+		],
 		declareType,
 		'<primitive: declare type>',
 	);

@@ -34,7 +34,7 @@ CacheStorage! : [Object] {
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_key);
-		return sl.slPromise(a.delete(b));
+		return _Promise(a.delete(b));
 		>
 	}
 
@@ -42,7 +42,7 @@ CacheStorage! : [Object] {
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_key);
-		return sl.slPromise(a.has(b));
+		return _Promise(a.has(b));
 		>
 	}
 
@@ -50,7 +50,7 @@ CacheStorage! : [Object] {
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_key);
-		return sl.slPromise(a.open(b));
+		return _Promise(a.open(b));
 		>
 	}
 

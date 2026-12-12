@@ -3,7 +3,7 @@ Response! : [Object] {
 	arrayBuffer { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slPromise(a.arrayBuffer());
+		return _Promise(a.arrayBuffer());
 		>
 	}
 
@@ -34,7 +34,7 @@ Response! : [Object] {
 	binaryLargeObject { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slPromise(a.blob());
+		return _Promise(a.blob());
 		>
 	}
 
@@ -53,7 +53,7 @@ Response! : [Object] {
 				return new Uint8Array(b);
 			}
 		);
-		return sl.slPromise(r);
+		return _Promise(r);
 		>
 	}
 
@@ -74,56 +74,56 @@ Response! : [Object] {
 	isBodyUsed { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slBoolean(a.bodyUsed);
+		return _Boolean(a.bodyUsed);
 		>
 	}
 
 	isOkay { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slBoolean(a.ok);
+		return _Boolean(a.ok);
 		>
 	}
 
 	json { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slPromise(a.json());
+		return _Promise(a.json());
 		>
 	}
 
 	status { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slInteger(BigInt(a.status));
+		return _Integer(BigInt(a.status));
 		>
 	}
 
 	statusText { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slString(a.statusText);
+		return _String(a.statusText);
 		>
 	}
 
 	text { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slPromise(a.text());
+		return _Promise(a.text());
 		>
 	}
 
 	type { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slString(a.type);
+		return _String(a.type);
 		>
 	}
 
 	url { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slString(a.url);
+		return _String(a.url);
 		>
 	}
 
