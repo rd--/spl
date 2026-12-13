@@ -3146,8 +3146,8 @@ let r = nil; 1.to(0).do { :each | r := each }; r = nil
 1:9999.select(isPrime/1).size = 1229
 60.divisors = [1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60]
 1729.divisors = [1, 7, 13, 19, 91, 133, 247, 1729]
-eulersNumber() = 1.exp /* eulers number */
-1.e = eulersNumber() /* e is a constant, like 1.pi */
+1.0.e = 1.0.eulersNumber /* e is a constant, like 1.pi */
+1.0.eulersNumber = 1.0.exp /* eulersNumber is an alias for e */
 system.floatEpsilon < (10 ^ -15) /* the difference between 1 and the smallest Float greater than 1 */
 system.floatEpsilon > (10 ^ -16)
 1 - system.floatEpsilon != 1 /* epsilon() is the difference between 1.0 and previous representable value */

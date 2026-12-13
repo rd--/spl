@@ -1359,11 +1359,3 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 	}
 
 }
-
-+Void {
-
-	eulersNumber {
-		1.0.exp
-	}
-
-}

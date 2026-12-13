@@ -574,6 +574,7 @@ export function addMethodFor(
 		// console.debug('addMethodFor: existing more specific entry');
 	} else {
 		arityTable.get(arity)!.set(typeName, method);
+		// setMethodAtTypeClass(typeName, method);
 	}
 	if (typeName === method.information.origin.name) {
 		system.typeDictionary.get(typeName)!.methodDictionary.set(
@@ -638,19 +639,39 @@ export function declareType(
 			`declareType: type exists and is not pre-installed: ${typeName}`,
 		);
 	}
-	const defNewType = isHostType ? '' : code.generateNewMethod(
-		packageName,
+	const methodDictionary =
+		typeExists(typeName)
+		? system.typeDictionary.get(typeName)!.methodDictionary
+		: new Map();
+	system.typeDictionary.set(
 		typeName,
-		slotNameList,
+		new Type(
+			typeName,
+			packageName,
+			traitNameList,
+			slotNameList,
+			methodDictionary,
+		),
 	);
-	const defInitializeSlots = isHostType
+	// const defTypeClass = code.generateTypeClass(typeName);
+	const defNewType =
+		isHostType
+		? ''
+		: code.generateNewMethod(
+			packageName,
+			typeName,
+			slotNameList,
+		);
+	const defInitializeSlots =
+		isHostType
 		? ''
 		: code.generateInitializeSlotsMethod(
 			packageName,
 			typeName,
 			slotNameList,
 		);
-	const defUncheckedConstructor = (uncheckedConstructorTypeOrTraitName === null)
+	const defUncheckedConstructor =
+		(uncheckedConstructorTypeOrTraitName === null)
 		? ''
 		: code.generateUncheckedConstructor(
 			packageName,
@@ -665,20 +686,6 @@ export function declareType(
 	const defPredicateTrue = code.generateTrueTypePredicate(
 		packageName,
 		typeName,
-	);
-	// console.debug(`declareType: ${typeName}, ${packageName}, ${slotNameList}`);
-	const methodDictionary = typeExists(typeName)
-		? system.typeDictionary.get(typeName)!.methodDictionary
-		: new Map();
-	system.typeDictionary.set(
-		typeName,
-		new Type(
-			typeName,
-			packageName,
-			traitNameList,
-			slotNameList,
-			methodDictionary,
-		),
 	);
 	const defSlotAccess = slotNameList.map(
 		(slotName) =>
@@ -704,6 +711,7 @@ export function declareType(
 			),
 	).join('; ');
 	const allDef = [
+		// defTypeClass,
 		defNewType,
 		defInitializeSlots,
 		defUncheckedConstructor,

@@ -1,16 +1,17 @@
-export function generateType(
+export function generateTypeClass(
 	typeName: string,
 ): string {
 	return `
-export class _${typeName}Type {
+class _${typeName}Type {
 	constructor(x) {
 		this.primitiveValue = x;
 		this.typeName = '${typeName}';
 	}
-	static _${typeName}(x) {
-		return new _${typeName}Type(x);
-	}
-}`;
+};
+function _${typeName}(x) {
+	return new _${typeName}Type(x);
+}
+`;
 }
 
 export function generateTypeBuiltin(
