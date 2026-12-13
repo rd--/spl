@@ -37,7 +37,7 @@ sl.addMethodToExistingType(
 	['new${typeName}'],
 	[],
 	function() {
-		return {_splType: '${typeName}', ${nilSlots} };
+		return {_typeName: '${typeName}', ${nilSlots} };
 	},
 	'<primitive: constructor>'
 )`;

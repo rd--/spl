@@ -125,18 +125,3 @@ globalThis._Map = slMap;
 globalThis._Promise = slPromise;
 globalThis._Record = slRecord;
 globalThis._String = slString;
-
-/***** Lower Sl to Js value ; Identity in dispatch table model ******/
-
-export function primitiveValue(x: unknown): unknown {
-	if (x === undefined) {
-		throw new Error('primitiveValue: undefined?');
-	}
-	if (x === null) {
-		return x;
-	}
-	if ((x as any)._splType === undefined) {
-		return x;
-	}
-	throw new Error(`primitiveValue: not primitive: ${x}: ${typeof x}, ${(x as any)._splType}`);
-}

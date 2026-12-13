@@ -267,7 +267,7 @@
 	typeName { :self |
 		<primitive:
 		/*const a = sl.primitiveValue(_self);*/
-		return _String(sl.splTypeName(_self));
+		return _String(sl.typeName(_self));
 		>
 	}
 

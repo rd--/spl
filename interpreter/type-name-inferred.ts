@@ -3,7 +3,7 @@ import { PriorityQueue } from './libraries/scsynth-wasm-builds/lib/ext/PriorityQ
 import { isJsRecord } from './predicates.ts';
 
 type TypeName = string;
-type SplObject = object & { _splType: TypeName };
+type SplObject = object & { _typeName: TypeName };
 
 function objectTypeNameByConstructor(x: object): TypeName {
 	const name = x.constructor.name;
@@ -16,7 +16,7 @@ function objectTypeNameByConstructor(x: object): TypeName {
 	return name;
 }
 
-function splObjectTypeName(x: SplObject): TypeName {
+function objectTypeName(x: SplObject): TypeName {
 	if (x instanceof Array) {
 		return 'List';
 	}
@@ -47,8 +47,8 @@ function splObjectTypeName(x: SplObject): TypeName {
 	if (x instanceof WeakMap) {
 		return 'WeakMap';
 	}
-	if (x._splType !== undefined) {
-		return x._splType;
+	if (x._typeName !== undefined) {
+		return x._typeName;
 	}
 	if (isJsRecord(x)) {
 		return 'Record';
@@ -57,15 +57,15 @@ function splObjectTypeName(x: SplObject): TypeName {
 }
 
 /* This runs slower than the form above, is .constructor.name slow?
-function splObjectTypeName(anObject: SplObject): TypeName {
+function objectTypeName(anObject: object | SplObject): TypeName {
 	return anObject instanceof Uint8Array ? 'ByteArray' :
-		(anObject._splType ||
+		(anObject._typeName ||
 			(isRecord(anObject) ? 'Record' : anObject.constructor.name));
 }
 */
 
-export function splTypeName(x: unknown): TypeName {
-	// console.debug(`splTypeName: ${x}`);
+export function typeName(x: unknown): TypeName {
+	// console.debug(`typeName: ${x}`);
 	if (x === null || x === undefined) {
 		return 'Nil';
 	}
@@ -81,8 +81,8 @@ export function splTypeName(x: unknown): TypeName {
 		case 'bigint':
 			return 'Integer';
 		case 'object':
-			return splObjectTypeName(<SplObject> x);
+			return objectTypeName(<SplObject> x);
 		default:
-			throw new Error(`splTypeName: unknown type: "${x}"`);
+			throw new Error(`typeName: unknown type: "${x}"`);
 	}
 }

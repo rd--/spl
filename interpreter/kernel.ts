@@ -16,7 +16,7 @@ import * as evaluate from './evaluate.ts';
 import * as predicate from './predicates.ts';
 import * as rewrite from './rewrite-shared.ts';
 import * as code from './code-generation.ts';
-import { splTypeName } from './type-name.ts';
+import { typeName } from './type-name-inferred.ts';
 
 export { slGrammar, slParse, slSemantics } from './grammar.ts';
 
@@ -441,7 +441,7 @@ export function dispatchByType(
 	parameterArray: unknown[],
 ) {
 	const receiver = parameterArray[0];
-	const receiverType = splTypeName(receiver);
+	const receiverType = typeName(receiver);
 	// console.debug(`dispatchByType: ${methodName}, ${typeTable.size}, ${parameterArray.length}, ${receiverType}`);
 	const typeMethod = typeTable.get(receiverType);
 	if (!typeMethod) {
