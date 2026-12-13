@@ -67,9 +67,8 @@ IdentitySet! : [Object, New, Copy, Store, Equal, Do, Collection, Add, Remove, Un
 
 	size { :self |
 		<primitive:
-		return sl.jsFloatToInteger(
-			_self.size
-		);
+		const a = sl.primitiveValue(_self);
+		return _Integer(BigInt(a.size));
 		>
 	}
 

@@ -2343,6 +2343,7 @@ Reference/isSymmetricMatrix.help.sl
 Reference/isTab.help.sl
 Reference/isTableau.help.sl
 Reference/isTimeString.help.sl
+Reference/isTraitName.help.sl
 Reference/isTriangularArray.help.sl
 Reference/isTuning.help.sl
 Reference/isUndirectedEdge.help.sl

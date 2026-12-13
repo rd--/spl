@@ -1,3 +1,19 @@
+/****** Sl predicates ******/
+
+export function isSlFloat(x: unknown): x is number {
+	return typeof x === 'number';
+}
+
+export function isSlInteger(x: unknown): x is bigint {
+	return typeof x === 'bigint';
+}
+
+export function isSlString(x: unknown): x is string {
+	return typeof x === 'string';
+}
+
+/****** Js predicates ******/
+
 export function isJsBitwiseFloat(x: number): boolean {
 	return isJsSmallInteger(x) &&
 		(x >= -2_147_483_648.0) &&

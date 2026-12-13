@@ -6,10 +6,9 @@ The required method is either:
 
 - `isEqualBy`
 
-or both of:
+or:
 
 - `isEqual`, `=`
-- `isUnequal`, `!=`
 
 The implemented methods are:
 

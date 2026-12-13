@@ -30,8 +30,8 @@ At `List`:
 ```
 >>> let c = 1:9;
 >>> let l = [];
->>> (l.addAll!(c), l.size)
-(c, 9)
+>>> (l.addAll!(c), l, l.size)
+(c, [1 .. 9], 9)
 ```
 
 At `Record`:

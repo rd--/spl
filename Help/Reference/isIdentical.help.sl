@@ -12,21 +12,31 @@ Equal strings are identical:
 ```
 >>> 'abc' == 'abc'
 true
+
+>>> 'abc' == `abc`
+false
 ```
 
 Equal integers are identical:
 
 ```
->>> 123 == 123
+>>> 123L == 123L
 true
+
+>>> 123L == 123.0
+false
 ```
 
 Equal complex numbers, fractions and lists are not identical.
+
 At `Complex`:
 
 ```
 >>> 1J1 == 1J1
 false
+
+>>> 1J1 = 1J1
+true
 ```
 
 At `Fraction`:
@@ -34,6 +44,9 @@ At `Fraction`:
 ```
 >>> 1/3 == 1/3
 false
+
+>>> 1/3 = 1/3
+true
 ```
 
 At `List`:
@@ -41,6 +54,9 @@ At `List`:
 ```
 >>> [1 2 3] == [1 2 3]
 false
+
+>>> [1 2 3] = [1 2 3]
+true
 ```
 
 At `Float`,

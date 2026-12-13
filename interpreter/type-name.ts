@@ -5,8 +5,8 @@ import { isJsRecord } from './predicates.ts';
 type TypeName = string;
 type SplObject = object & { _splType: TypeName };
 
-function objectNameByConstructor(anObject: SplObject): TypeName {
-	const name = anObject.constructor.name;
+function objectTypeNameByConstructor(x: object): TypeName {
+	const name = x.constructor.name;
 	if (name == 'Range') {
 		return 'DocumentRange';
 	}
@@ -16,45 +16,44 @@ function objectNameByConstructor(anObject: SplObject): TypeName {
 	return name;
 }
 
-function splObjectTypeName(anObject: SplObject): TypeName {
-	if (anObject instanceof Array) {
+function splObjectTypeName(x: SplObject): TypeName {
+	if (x instanceof Array) {
 		return 'List';
 	}
-	if (anObject instanceof Map) {
+	if (x instanceof Map) {
 		return 'Map';
 	}
-	if (anObject instanceof Set) {
+	if (x instanceof Set) {
 		return 'IdentitySet';
 	}
-	if (anObject instanceof Promise) {
+	if (x instanceof Promise) {
 		return 'Promise';
 	}
-	if (anObject instanceof PriorityQueue) {
+	if (x instanceof PriorityQueue) {
 		return 'PriorityQueue';
 	}
-	if (anObject instanceof Uint8Array) {
+	if (x instanceof Uint8Array) {
 		return 'ByteArray';
 	}
-	if (anObject instanceof Float32Array) {
+	if (x instanceof Float32Array) {
 		return 'Float32Array';
 	}
-	if (anObject instanceof Float64Array) {
+	if (x instanceof Float64Array) {
 		return 'Float64Array';
 	}
-	if (anObject instanceof Error) {
+	if (x instanceof Error) {
 		return 'Error';
 	}
-	if (anObject instanceof WeakMap) {
+	if (x instanceof WeakMap) {
 		return 'WeakMap';
 	}
-	const splType = anObject._splType;
-	if (splType !== undefined) {
-		return splType;
+	if (x._splType !== undefined) {
+		return x._splType;
 	}
-	if (isJsRecord(anObject)) {
+	if (isJsRecord(x)) {
 		return 'Record';
 	}
-	return objectNameByConstructor(anObject);
+	return objectTypeNameByConstructor(x);
 }
 
 /* This runs slower than the form above, is .constructor.name slow?
@@ -65,12 +64,12 @@ function splObjectTypeName(anObject: SplObject): TypeName {
 }
 */
 
-export function splTypeName(anObject: unknown): TypeName {
-	// console.debug(`splTypeName: ${anObject}`);
-	if (anObject === null || anObject === undefined) {
+export function splTypeName(x: unknown): TypeName {
+	// console.debug(`splTypeName: ${x}`);
+	if (x === null || x === undefined) {
 		return 'Nil';
 	}
-	switch (typeof anObject) {
+	switch (typeof x) {
 		case 'boolean':
 			return 'Boolean';
 		case 'function':
@@ -82,8 +81,8 @@ export function splTypeName(anObject: unknown): TypeName {
 		case 'bigint':
 			return 'Integer';
 		case 'object':
-			return splObjectTypeName(<SplObject> anObject);
+			return splObjectTypeName(<SplObject> x);
 		default:
-			throw new Error(`splTypeName: unknown type: "${anObject}"`);
+			throw new Error(`splTypeName: unknown type: "${x}"`);
 	}
 }

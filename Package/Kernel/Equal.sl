@@ -14,7 +14,7 @@
 		self.hasEqualSlots(anObject, isEqual/2)
 	}
 
-	isEqual { :y |
+	[isEqual, =] { :y |
 		{ :x |
 			isEqual(x, y)
 		}
@@ -29,13 +29,13 @@
 		self.hasEqualSlots(anObject, aFunction/2)
 	}
 
-	isEqualByAtNamedSlots { :self :anObject :slotNameList :aFunction/2 |
+	isEqualByAtNamedSlots { :self :operand :slotNameList :aFunction/2 |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_anObject);
+		/*const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_operand);*/
 		const c = sl.primitiveValue(_slotNameList);
 		const d = sl.primitiveValue(_aFunction_2);
-		return _Boolean(c.every((key) => d(a[key], b[key])));
+		return _Boolean(c.every((key) => d(_self[key], _operand[key])));
 		>
 	}
 

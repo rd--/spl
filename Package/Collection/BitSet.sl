@@ -134,7 +134,7 @@ BitSet : [Object, Copy, Store, Equal, Do, Collection, Add, Remove] {
 
 	[isEqual, =] { :self :anObject |
 		anObject.isBitSet & {
-			anObject.size = self.tally & {
+			anObject.tally = self.tally & {
 				anObject.bytes = self.bytes
 			}
 		}

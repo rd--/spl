@@ -4,6 +4,8 @@
 
 Answer the `Type` of the object _x_.
 
+At `List`:
+
 ```
 >>> [1 2 3].typeDefinition.name
 'List'
@@ -13,6 +15,13 @@ Answer the `Type` of the object _x_.
 
 >>> [1 2 3].typeDefinition.typeName
 'Type'
+```
+
+At `Fraction`:
+
+```
+>>> 2/3.typeDefinition.name
+'Fraction'
 ```
 
 This is not called `type` since that is a very commonly used word and might ordinarily be used to name a slot of a type,

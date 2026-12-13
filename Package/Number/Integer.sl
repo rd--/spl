@@ -34,14 +34,11 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 	}
 
 	bitAnd { :self :operand |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_operand);
-		if (sl.isJsInteger(b)) {
-			return _Integer(a & b);
-		};
-		>
-		operand.adaptToIntegerAndApply(self, bitAnd/2)
+		operand.isInteger.if {
+			uncheckedBitAnd(self, operand)
+		} {
+			operand.adaptToIntegerAndApply(self, bitAnd/2)
+		}
 	}
 
 	bitNot { :self |
@@ -52,49 +49,35 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 	}
 
 	bitOr { :self :operand |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_operand);
-		if(sl.isJsInteger(b)) {
-			return _Integer(a | b);
+		operand.isInteger.if {
+			uncheckedBitOr(self, operand)
+		} {
+			operand.adaptToIntegerAndApply(self, bitOr/2)
 		}
-		>
-		operand.adaptToIntegerAndApply(self, bitOr/2)
 	}
 
 	[bitShiftLeft, <<] { :self :operand |
-		/* Model: SmallInteger | Integer */
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_operand);
-		if(sl.isJsInteger(b)) {
-			return _Integer(a << b);
+		operand.isInteger.if {
+			uncheckedBitShiftLeft(self, operand)
+		} {
+			operand.adaptToNumberAndApply(self, bitShiftLeft/2)
 		}
-		>
-		operand.adaptToIntegerAndApply(self, bitShiftLeft/2)
 	}
 
 	[bitShiftRight, >>] { :self :operand |
-		/* Model: SmallInteger | Integer */
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_operand);
-		if(sl.isJsInteger(b)) {
-			return _Integer(a >> b);
+		operand.isInteger.if {
+			uncheckedBitShiftRight(self, operand)
+		} {
+			operand.adaptToNumberAndApply(self, bitShiftRight/2)
 		}
-		>
-		operand.adaptToIntegerAndApply(self, bitShiftRight/2)
 	}
 
 	bitXor { :self :operand |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_operand);
-		if(sl.isJsInteger(b)) {
-			return _Integer(a ^ b);
+		operand.isInteger.if {
+			uncheckedBitXor(self, operand)
+		} {
+			operand.adaptToNumberAndApply(self, bitXor/2)
 		}
-		>
-		operand.adaptToIntegerAndApply(self, bitXor/2)
 	}
 
 	ceiling { :self |
@@ -324,9 +307,9 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 
 	integerString { :self :operand |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_operand);
-		if (sl.isJsInteger(b)) {
+		if (sl.isSlInteger(_operand)) {
+			const a = sl.primitiveValue(_self);
+			const b = sl.primitiveValue(_operand);
 			return _String(a.toString(Number(b)).toUpperCase());
 		}
 		>
@@ -349,13 +332,14 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 		true
 	}
 
+
 	[isEqual, =] { :self :operand |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_operand);
-		if (sl.isJsInteger(b)) {
+		if (sl.isSlInteger(_operand)) {
+			const a = sl.primitiveValue(_self);
+			const b = sl.primitiveValue(_operand);
 			return _Boolean(a === b);
-		};
+		}
 		>
 		operand.isNumber & {
 			operand.adaptToIntegerAndApply(self, isEqual/2)
@@ -374,7 +358,23 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 		true
 	}
 
-	isImmediate { :unused |
+	[isIdentical, ==] { :self :operand |
+		/*
+		operand.isInteger & {
+			isIdenticalPrimitive(self, operand)
+		}
+		*/
+		<primitive:
+		if (sl.isSlInteger(_operand)) {
+			const a = sl.primitiveValue(_self);
+			const b = sl.primitiveValue(_operand);
+			return _Boolean(a === b);
+		}
+		>
+		false
+	}
+
+	[isImmediate, isPrimitive] { :unused |
 		/* Model: SmallInteger | Integer */
 		true
 	}
@@ -385,9 +385,9 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 
 	[isLess, <] { :self :operand |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_operand);
-		if (sl.isJsInteger(b)) {
+		if (sl.isSlInteger(_operand)) {
+			const a = sl.primitiveValue(_self);
+			const b = sl.primitiveValue(_operand);
 			return _Boolean(a < b);
 		}
 		>
@@ -396,9 +396,9 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 
 	[isLessOrEqual, <=] { :self :operand |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_operand);
-		if(sl.isJsInteger(b)) {
+		if (sl.isSlInteger(_operand)) {
+			const a = sl.primitiveValue(_self);
+			const b = sl.primitiveValue(_operand);
 			return _Boolean(a <= b);
 		}
 		>
@@ -452,9 +452,9 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 	[mod, %] { :self :operand |
 		<primitive:
 		/* Model: SmallInteger | Integer */
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_operand);
-		if (sl.isJsInteger(b)) {
+		if (sl.isSlInteger(_operand)) {
+			const a = sl.primitiveValue(_self);
+			const b = sl.primitiveValue(_operand);
 			return _Integer(((a % b) + b) % b);
 		}
 		>
@@ -480,9 +480,9 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 	[plus, +] { :self :operand |
 		<primitive:
 		/* Model: SmallInteger | Integer */
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_operand);
-		if (sl.isJsInteger(b)) {
+		if (sl.isSlInteger(_operand)) {
+			const a = sl.primitiveValue(_self);
+			const b = sl.primitiveValue(_operand);
 			return _Integer(a + b);
 		}
 		>
@@ -504,9 +504,9 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 	[quotient, truncateQuotient, //] { :self :operand |
 		<primitive:
 		/* Model: SmallInteger | Integer */
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_operand);
-		if (sl.isJsInteger(b)) {
+		if (sl.isSlInteger(_operand)) {
+			const a = sl.primitiveValue(_self);
+			const b = sl.primitiveValue(_operand);
 			return _Integer(a / b);
 		};
 		>
@@ -530,9 +530,9 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 
 	raisedToPositiveInteger { :self :operand |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_operand);
-		if (sl.isJsInteger(b)) {
+		if (sl.isSlInteger(_operand)) {
+			const a = sl.primitiveValue(_self);
+			const b = sl.primitiveValue(_operand);
 			return _Integer(a ** b);
 		};
 		>
@@ -542,9 +542,9 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 	[remainder, \\] { :self :operand |
 		<primitive:
 		/* Model: SmallInteger | Integer */
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_operand);
-		if (sl.isJsInteger(b)) {
+		if (sl.isSlInteger(_operand)) {
+			const a = sl.primitiveValue(_self);
+			const b = sl.primitiveValue(_operand);
 			return _Integer(a % b);
 		}
 		>
@@ -557,9 +557,9 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 
 	signedInteger { :self :operand |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_operand);
-		if (sl.isJsInteger(b)) {
+		if (sl.isSlInteger(_operand)) {
+			const a = sl.primitiveValue(_self);
+			const b = sl.primitiveValue(_operand);
 			return _Integer(BigInt.asIntN(Number(b), a));
 		}
 		>
@@ -577,9 +577,9 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 	[subtract, -] { :self :operand |
 		<primitive:
 		/* Model: SmallInteger | Integer */
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_operand);
-		if (sl.isJsInteger(b)) {
+		if (sl.isSlInteger(_operand)) {
+			const a = sl.primitiveValue(_self);
+			const b = sl.primitiveValue(_operand);
 			return _Integer(a - b);
 		}
 		>
@@ -589,9 +589,9 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 	[times, *] { :self :operand |
 		<primitive:
 		/* Model: SmallInteger | Integer */
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_operand);
-		if (sl.isJsInteger(b)) {
+		if (sl.isSlInteger(_operand)) {
+			const a = sl.primitiveValue(_self);
+			const b = sl.primitiveValue(_operand);
 			return _Integer(a * b);
 		}
 		>
@@ -602,11 +602,51 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 		self
 	}
 
-	unsignedInteger { :self :operand |
+	uncheckedBitAnd { :self :operand |
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_operand);
-		if (sl.isJsInteger(b)) {
+		return _Integer(a & b);
+		>
+	}
+
+	uncheckedBitOr { :self :operand |
+		<primitive:
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_operand);
+		return _Integer(a | b);
+		>
+	}
+
+	uncheckedBitShiftLeft { :self :operand |
+		<primitive:
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_operand);
+		return _Integer(a << b);
+		>
+	}
+
+	uncheckedBitShiftRight { :self :operand |
+		<primitive:
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_operand);
+		return _Integer(a >> b);
+		>
+	}
+
+	uncheckedBitXor { :self :operand |
+		<primitive:
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_operand);
+		return _Integer(a ^ b);
+		>
+	}
+
+	unsignedInteger { :self :operand |
+		<primitive:
+		if (sl.isSlInteger(_operand)) {
+			const a = sl.primitiveValue(_self);
+			const b = sl.primitiveValue(_operand);
 			return _Integer(BigInt.asUintN(Number(b), a));
 		}
 		>

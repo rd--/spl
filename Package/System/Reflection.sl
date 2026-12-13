@@ -42,7 +42,7 @@
 	}
 
 	isTraitName { :self :aString |
-		self.traitDictionary.includesIndex(aString)
+		self.traitDictionary.includesKey(aString)
 	}
 
 	isTraitOrTypeName { :self :aString |
@@ -279,7 +279,7 @@
 	typesImplementingTrait { :self :traitName |
 		system.typeDictionary.select { :each |
 			each.traitNameList.includes(traitName)
-		}.indices
+		}.keys
 	}
 
 	uncategorisedMethods { :self |

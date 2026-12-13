@@ -81,7 +81,7 @@ Sorted sets have the expected mathematical behavior in relation to scalars:
 SortedSet[5 10 15]
 
 >>> 15 / SortedSet[3 2 1]
-SortedSet[5 15/2 15]
+SortedSet[5/1 15/2 15/1]
 ```
 
 A sorted set of strings:

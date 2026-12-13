@@ -27,15 +27,19 @@ URLSearchParams! : [Object, Do, UrlQueryParameters] {
 		answer
 	}
 
-	at { :self :name |
+	at { :self :key |
 		<primitive:
-		return _self.get(_name);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_key);
+		return _String(a.get(b));
 		>
 	}
 
-	atAllEntries { :self :name |
+	atAllEntries { :self :keyList |
 		<primitive:
-		return _self.getAll(_name);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_keyList);
+		return sl.stringList(a.getAll(b));
 		>
 	}
 
@@ -45,19 +49,22 @@ URLSearchParams! : [Object, Do, UrlQueryParameters] {
 		}
 	}
 
-	includes { :self :name |
+	includes { :self :key |
 		<primitive:
-		return _self.has(_name);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_key);
+		return _Boolean(a.has(b));
 		>
 	}
 
 	[indices, keys] { :self |
 		<primitive:
-		const answer = [];
-		for(const key of _self.keys()) {
-			answer.push(key);
+		const a = sl.primitiveValue(_self);
+		const r = [];
+		for(const key of a.keys()) {
+			r.push(_String(key));
 		}
-		return answer;
+		return _List(r);
 		>
 	}
 
@@ -73,62 +80,72 @@ URLSearchParams! : [Object, Do, UrlQueryParameters] {
 
 	keysAndValuesDo { :self :aFunction/2 |
 		<primitive:
-		_self.forEach(
-			function(value, key, _myself) {
-				_aFunction_2(key, value);
-			}
-		);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_aFunction_2);
+		a.forEach((value, key, _myself) => b(_String(key), _String(value)));
 		>
 		nil
 	}
 
-	put! { :self :name :value |
+	put! { :self :key :value |
 		<primitive:
-		return _self.set(_name, _value);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_key);
+		const c = sl.primitiveValue(_value);
+		a.set(b, c);
 		>
+		value
 	}
 
 	queryString { :self |
 		<primitive:
-		return _self.toString();
+		const a = sl.primitiveValue(_self);
+		return _String(a.toString());
 		>
 	}
 
-	removeKey! { :self :name |
+	removeKey! { :self :key |
 		<primitive:
-		_self.delete(_name);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_key);
+		a.delete(b);
 		>
 		nil
 	}
 
-	size { :self :name |
+	size { :self |
 		<primitive:
-		return sl.jsFloatToInteger(
-			_self.size
-		);
+		const a = sl.primitiveValue(_self);
+		return _Integer(BigInt(a.size));
 		>
 	}
 
 	sort! { :self |
 		<primitive:
-		_self.sort();
-		return null;
+		const a = sl.primitiveValue(_self);
+		a.sort();
 		>
+		nil
 	}
 
-	uncheckedAppend { :self :name :value |
+	uncheckedAppend { :self :key :value |
 		<primitive:
-		return _self.append(_name, _value);
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_key);
+		const c = sl.primitiveValue(_value);
+		a.append(b, c);
 		>
+		value
 	}
 
 	values { :self |
 		<primitive:
-		const answer = [];
-		for(const value of _self.values()) {
-			answer.push(value);
+		const a = sl.primitiveValue(_self);
+		const r = [];
+		for(const value of a.values()) {
+			r.push(_String(value));
 		}
-		return answer;
+		return _List(r);
 		>
 	}
 

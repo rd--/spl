@@ -62,14 +62,6 @@
 		>
 	}
 
-	uncheckedSystemCommand { :unused :commandName :arguments |
-		<primitive:
-		const b = sl.primitiveValue(_commandName);
-		const c = sl.primitiveValue(_arguments);
-		return _Record(host.systemCommand(b, c));
-		>
-	}
-
 	scriptArguments { :unused |
 		<primitive:
 		return sl.slStringList(Deno.args);
@@ -78,6 +70,14 @@
 
 	systemCommand { :self :commandName String :arguments List |
 		self.uncheckedSystemCommand(commandName, arguments)
+	}
+
+	uncheckedSystemCommand { :unused :commandName :arguments |
+		<primitive:
+		const b = sl.primitiveValue(_commandName);
+		const c = sl.primitiveValue(_arguments);
+		return _Record(host.systemCommand(b, c));
+		>
 	}
 
 }

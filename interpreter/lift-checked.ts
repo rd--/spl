@@ -141,6 +141,40 @@ export function slStringList(x: string[]): string[] {
 	throw new Error(`stringList: ${x}`);
 }
 
+/****** Export lifting functions to globalThis ******/
+
+declare global {
+	var _nil: null;
+	var _true: true;
+	var _false: false;
+	var _ByteArray: (x: Uint8Array) => Uint8Array;
+	var _Boolean: (x: boolean) => boolean;
+	var _Error: (x: Error) => Error;
+	var _Float: (x: number) => number;
+	var _Function: (x: FunctionType) => FunctionType;
+	var _Integer: (x: bigint) => bigint;
+	var _List: (x: Array<unknown>) => Array<unknown>;
+	var _Map: (x: Map<unknown, unknown>) => Map<unknown, unknown>;
+	var _Promise: (x: Promise<unknown>) => Promise<unknown>;
+	var _Record: (x: Record<string, unknown>) => Record<string, unknown>;
+	var _String: (x: string) => string;
+}
+
+globalThis._nil = slNil;
+globalThis._true = slTrue;
+globalThis._false = slFalse;
+globalThis._ByteArray = slByteArray;
+globalThis._Boolean = slBoolean;
+globalThis._Error = slError;
+globalThis._Float = slFloat;
+globalThis._Function = slFunction;
+globalThis._Integer = slInteger;
+globalThis._List = slList;
+globalThis._Map = slMap;
+globalThis._Promise = slPromise;
+globalThis._Record = slRecord;
+globalThis._String = slString;
+
 /***** Lift Js to Sl value ; Infer Sl Type for Json values ; Identity in dispatch table model ******/
 
 export type Json =
@@ -216,38 +250,9 @@ export function opaqueValue<T>(x: T): T {
 
 /***** Lower Sl to Js value ; Identity in dispatch table model ******/
 
-export function primitiveValue<T>(x: T): T {
-	return x;
+export function primitiveValue(x: unknown): unknown {
+	if (x === null || x._splType === undefined) {
+		return x;
+	}
+	throw new Error(`primitiveValue: not primitive: ${x}: ${typeof x}, ${x._splType}`);
 }
-
-declare global {
-	var _nil: null;
-	var _true: true;
-	var _false: false;
-	var _ByteArray: (x: Uint8Array) => Uint8Array;
-	var _Boolean: (x: boolean) => boolean;
-	var _Error: (x: Error) => Error;
-	var _Float: (x: number) => number;
-	var _Function: (x: FunctionType) => FunctionType;
-	var _Integer: (x: bigint) => bigint;
-	var _List: (x: Array<unknown>) => Array<unknown>;
-	var _Map: (x: Map<unknown, unknown>) => Map<unknown, unknown>;
-	var _Promise: (x: Promise<unknown>) => Promise<unknown>;
-	var _Record: (x: Record<string, unknown>) => Record<string, unknown>;
-	var _String: (x: string) => string;
-}
-
-globalThis._nil = slNil;
-globalThis._true = slTrue;
-globalThis._false = slFalse;
-globalThis._ByteArray = slByteArray;
-globalThis._Boolean = slBoolean;
-globalThis._Error = slError;
-globalThis._Float = slFloat;
-globalThis._Function = slFunction;
-globalThis._Integer = slInteger;
-globalThis._List = slList;
-globalThis._Map = slMap;
-globalThis._Promise = slPromise;
-globalThis._Record = slRecord;
-globalThis._String = slString;

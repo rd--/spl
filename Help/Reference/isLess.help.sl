@@ -9,14 +9,20 @@ The operator form is `<`.
 At `Integer`:
 
 ```
->>> 3 < 5
+>>> 3L < 5L
+true
+
+>>> 3L < 3.141
 true
 ```
 
 At `Float`:
 
 ```
->>> 3.4 < 5.6
+>>> 3.141 < 4.0
+true
+
+>>> 3.141 < 4L
 true
 ```
 
@@ -29,14 +35,15 @@ true
 >>> 3/4 < [1/2 5/6]
 [false true]
 
->>> 1 < 4/3
+>>> 1L < 4/3
 true
 
->>> 2/3 < 1
+>>> 2/3 < 1L
 true
 ```
 
-At `Complex`, inequalities are defined only for real numbers:
+At `Complex`,
+inequalities are defined only for real numbers:
 
 ```
 >>> { 3J3 < 5J5 }.hasError

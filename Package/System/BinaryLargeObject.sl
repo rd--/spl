@@ -28,16 +28,6 @@
 		self.uncheckedSlice(start, end, contentType)
 	}
 
-	uncheckedSlice { :self :start :end :contentType |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_start);
-		const c = sl.primitiveValue(_end);
-		const d = sl.primitiveValue(_contentType);
-		return a.slice(Number(b), Number(c),	d);
-		>
-	}
-
 	text { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
@@ -49,6 +39,16 @@
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		return _String(a.type);
+		>
+	}
+
+	uncheckedSlice { :self :start :end :contentType |
+		<primitive:
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_start);
+		const c = sl.primitiveValue(_end);
+		const d = sl.primitiveValue(_contentType);
+		return a.slice(Number(b), Number(c),	d);
 		>
 	}
 

@@ -6,6 +6,15 @@ Answer `true` if the objects _x₁_ and _x₂_ have the same `Type`,
 and if each of the slots of _x₁_ equal the corresponding slot of _x₂_,
 according to the equality function _f_.
 
+At `Complex`:
+
+```
+>>> 2J3.hasEqualSlots(2J3, =)
+true
+```
+
+At `Fraction`:
+
 ```
 >>> 2/3.hasEqualSlots(2/3, =)
 true

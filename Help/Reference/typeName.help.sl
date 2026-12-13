@@ -12,6 +12,20 @@ At `Float`:
 'Float'
 ```
 
+At `Fraction`:
+
+```
+>>> 2/3.typeName
+'Fraction'
+```
+
+At `Complex`:
+
+```
+>>> 2J3.typeName
+'Complex'
+```
+
 At `Boolean`:
 
 ```

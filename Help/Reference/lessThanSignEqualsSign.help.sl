@@ -2,7 +2,7 @@
 
 - _x <= y_
 
-The operator form of `lessEqual`:
+The operator form of `isLessOrEqual`:
 
 ```
 >>> 1.e <= 1.pi
@@ -15,7 +15,7 @@ The name of this operator is `lessThanSignEqualsSign`.
 
 * * *
 
-See also: <, =, >, >=, lessEqual
+See also: <, =, >, >=, isLessOrEqual
 
 Guides: Comparison Functions
 

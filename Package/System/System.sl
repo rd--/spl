@@ -370,8 +370,8 @@ System! : [Object, Cache, RandomNumberGenerator] {
 
 	typeDictionary { :self |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _Map(a.typeDictionary);
+		/*const a = sl.primitiveValue(_self);*/
+		return _Map(_self.typeDictionary);
 		>
 	}
 

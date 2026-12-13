@@ -530,9 +530,9 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 	uncheckedInsertAt! { :self :anObject :index |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_anObject);
+		/*const b = sl.primitiveValue(_anObject);*/
 		const c = sl.primitiveValue(_index);
-		a.splice(Number(c) - 1.0, 0.0, b);
+		a.splice(Number(c) - 1.0, 0.0, _anObject);
 		>
 		anObject
 	}
@@ -541,8 +541,8 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_index);
-		const c = sl.primitiveValue(_anObject);
-		a[Number(b) - 1.0] = c;
+		/*const c = sl.primitiveValue(_anObject);*/
+		a[Number(b) - 1.0] = _anObject;
 		>
 		anObject
 	}

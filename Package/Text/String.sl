@@ -14,7 +14,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	}
 
 	[List, characters] { :self |
-		self.primitiveCollectInto!(identity/1, [])
+		self.collectInto!(identity/1, [])
 	}
 
 	[Set, stringToSet] { :self |
@@ -197,7 +197,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	}
 
 	characterList { :self |
-		self.collectInto!(identity/1, [])
+		self.collectInto!(Character/1, [])
 	}
 
 	characterString { :self |
@@ -238,12 +238,10 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	}
 
 	collectInto! { :self :aFunction/1 :aCollection |
-		self.primitiveCollectInto!(
-			{ :each |
-				aFunction(each.Character)
-			},
-			[]
-		)
+		self.do { :each |
+			aCollection.add!(aFunction(each))
+		};
+		aCollection
 	}
 
 	[compare, localeCompare] { :self :operand |
@@ -335,9 +333,14 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	}
 
 	do { :self :aFunction/1 |
-		self.primitiveDo { :each |
-			aFunction(each)
-		}
+		<primitive:
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_aFunction_1);
+		for(const each of a) {
+			b(each);
+		};
+		>
+		nil
 	}
 
 	drop { :self :anInteger |
@@ -592,7 +595,23 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		isIdentical(self, anObject)
 	}
 
-	isImmediate { :unused |
+	[isIdentical, ==] { :self :operand |
+		/*
+		operand.isString & {
+			isIdenticalPrimitive(self, operand)
+		}
+		*/
+		<primitive:
+		if (sl.isSlString(_operand)) {
+			const a = sl.primitiveValue(_self);
+			const b = sl.primitiveValue(_operand);
+			return _Boolean(a === b);
+		}
+		>
+		false
+	}
+
+	[isImmediate, isPrimitive] { :unused |
 		true
 	}
 
@@ -947,24 +966,6 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	prefixes { :self |
 		self.List.prefixes.collect(String/1)
-	}
-
-	primitiveCollectInto! { :self :aFunction/1 :aCollection |
-		self.primitiveDo { :each |
-			aCollection.add!(aFunction(each))
-		};
-		aCollection
-	}
-
-	primitiveDo { :self :aFunction/1 |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_aFunction_1);
-		for(const each of a) {
-			b(each);
-		};
-		>
-		nil
 	}
 
 	[printLine, postLine] { :self |

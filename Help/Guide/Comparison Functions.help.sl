@@ -17,10 +17,10 @@ Inequation:
 
 Inequalities:
 
-- `less`, `<`
-- `lessEqual`, `<=`
-- `greater`, `>`
-- `greaterEqual`, `>=`
+- `isLess`, `<`
+- `isLessOrEqual`, `<=`
+- `isGreater`, `>`
+- `isGreaterOrEqual`, `>=`
 - `strictCompare`, `<=>`
 
 Ordering:

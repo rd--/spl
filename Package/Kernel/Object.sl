@@ -131,13 +131,19 @@
 
 	[isIdentical, ==] { :self :operand |
 		<primitive:
+		return _Boolean(_self === _operand);
+		>
+	}
+
+	isIdenticalPrimitive { :self :operand |
+		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_operand);
 		return _Boolean(a === b);
 		>
 	}
 
-	isImmediate { :unused |
+	[isImmediate, isPrimitive] { :unused |
 		false
 	}
 
@@ -150,6 +156,10 @@
 	}
 
 	[isNonidentical, !==] { :self :operand |
+		(self == operand).not
+	}
+
+	isNonidenticalPrimitive { :self :operand |
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_operand);
@@ -188,15 +198,15 @@
 
 	primitiveObjectDeepCopy { :self |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		return structuredClone(a);
+		/*const a = sl.primitiveValue(_self);*/
+		return structuredClone(_self);
 		>
 	}
 
 	primitiveObjectShallowCopy { :self |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		return Object.assign({}, a);
+		/*const a = sl.primitiveValue(_self);*/
+		return Object.assign({}, _self);
 		>
 	}
 
@@ -256,33 +266,33 @@
 
 	typeName { :self |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(sl.splTypeName(a));
+		/*const a = sl.primitiveValue(_self);*/
+		return _String(sl.splTypeName(_self));
 		>
 	}
 
 	uncheckedSlotRead { :self :key |
 		<primitive:
-		const a = sl.primitiveValue(_self);
+		/*const a = sl.primitiveValue(_self);*/
 		const b = sl.primitiveValue(_key);
-		return a[b];
+		return _self[b];
 		>
 	}
 
 	uncheckedSlotReadList { :self :keyList |
 		<primitive:
-		const a = sl.primitiveValue(_self);
+		/*const a = sl.primitiveValue(_self);*/
 		const b = sl.primitiveValue(_keyList);
-		return _List(b.map((key) => a[key]));
+		return _List(b.map((key) => _self[key]));
 		>
 	}
 
 	uncheckedSlotWrite { :self :key :value |
 		<primitive:
-		const a = sl.primitiveValue(_self);
+		/*const a = sl.primitiveValue(_self);*/
 		const b = sl.primitiveValue(_key);
-		const c = sl.primitiveValue(_value);
-		a[b] = c;
+		/*const c = sl.primitiveValue(_value);*/
+		_self[b] = _value;
 		>
 		nil
 	}

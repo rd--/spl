@@ -47,12 +47,6 @@ nil
 
 >>> [1.0 .. 9.0].uncheckedAt(1.0.pi)
 nil
-
->>> [1.0 .. 9.0].uncheckedAt(1/1)
-nil
-
->>> [1.0 .. 9.0].uncheckedAt(1J0)
-nil
 ```
 
 At `List`,
@@ -61,6 +55,20 @@ non-numeric indices answer `nil`:
 ```
 >>> [1.0 .. 9.0].uncheckedAt('x')
 nil
+```
+
+It is an error if the index is not a primitive type:
+
+```
+>>> {
+>>> 	[1.0 .. 9.0].uncheckedAt(1/1)
+>>> }.hasError
+true
+
+>>> {
+>>> 	[1.0 .. 9.0].uncheckedAt(1J0)
+>>> }.hasError
+true
 ```
 
 * * *

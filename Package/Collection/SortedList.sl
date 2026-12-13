@@ -16,7 +16,9 @@ SortedList : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Collect
 	}
 
 	addAll! { :self :aCollection |
-		(aCollection.size > (self.collection.size // 3)).if {
+		(
+			aCollection.size > (self.collection.size // 3L)
+		).if {
 			self.collection.addAll!(aCollection);
 			self.collection.sortBy!(self.sortFunction)
 		} {

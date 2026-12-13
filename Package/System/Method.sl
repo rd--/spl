@@ -147,14 +147,6 @@ Method! : [Object, Equal] {
 
 +String {
 
-	resolveMethodName { :self |
-		self.isSplOperatorToken.if {
-			self.splOperatorTokenName
-		} {
-			self
-		}
-	}
-
 	parseMethodSignature { :self |
 		let parts = self.splitOn('>>');
 		(parts.size = 2L).if {
@@ -173,6 +165,14 @@ Method! : [Object, Equal] {
 			]
 		} {
 			self.error('parseQualifiedMethodName')
+		}
+	}
+
+	resolveMethodName { :self |
+		self.isSplOperatorToken.if {
+			self.splOperatorTokenName
+		} {
+			self
 		}
 	}
 

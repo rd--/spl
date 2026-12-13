@@ -85,11 +85,17 @@ Boolean! : [Object, Copy, Store, Equal, Compare, Json] {
 		p.not | { q() }
 	}
 
-	isEqualBy { :self :anObject :aFunction/2 |
-		self == anObject
+	[isEqual, =] { :self :anObject |
+		self.isIdentical(anObject)
 	}
 
-	isImmediate { :unused |
+	[isIdentical, ==] { :self :anObject |
+		anObject.isBoolean & {
+			self.isIdenticalPrimitive(anObject)
+		}
+	}
+
+	[isImmediate, isPrimitive] { :unused |
 		true
 	}
 
