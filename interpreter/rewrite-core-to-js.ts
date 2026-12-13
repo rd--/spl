@@ -82,7 +82,7 @@ const asJs: ohm.ActionDict<string> = {
 		return arityCheckInitializer(name.asJs, blk.asJs);
 	},
 	EmptyListSyntax(_l, _r) {
-		return '[]'; // sl.slList([])
+		return '_List([])';
 	},
 	ExpressionInitializer(name, _equals, exp) {
 		return arityCheckInitializer(name.asJs, exp.asJs);
@@ -94,7 +94,7 @@ const asJs: ohm.ActionDict<string> = {
 		return `let ${tmp.asJs}`;
 	},
 	NonEmptyListSyntax(_leftBracket, items, _rightBracket) {
-		return `[${rewrite.commaListJs(items.asIteration().children)}]`;
+		return `_List([${rewrite.commaListJs(items.asIteration().children)}])`;
 	},
 	NonEmptyParameterList(_l, sq, _r) {
 		return rewrite.commaListJs(sq.asIteration().children);
@@ -124,7 +124,7 @@ const asJs: ohm.ActionDict<string> = {
 	VectorSyntax(_l, items, _r) {
 		const c = items.children;
 		if (c.length === 1) {
-			return `[${c[0].asJs}]`; // sl.slList()
+			return `_List([${c[0].asJs}])`;
 		}
 		throw new Error(`VectorSyntax: ${c.length}`);
 	},
@@ -146,12 +146,12 @@ const asJs: ohm.ActionDict<string> = {
 		const sStr = s.sourceString;
 		const iStr = i.sourceString;
 		const fStr = f.sourceString;
-		return `${sStr}${iStr}.${fStr}`; // sl.slFloat()
+		return `_Float(${sStr}${iStr}.${fStr})`;
 	},
 	infinityLiteral(s, i) {
 		const sStr = s.sourceString;
 		const iStr = i.sourceString;
-		return `${sStr}${iStr}`; // sl.slFloat()
+		return `_Float(${sStr}${iStr})`;
 	},
 	lowercaseArityQualifiedIdentifier(c0, c, ip, _solidus, a) {
 		const c0Str = c0.sourceString;
@@ -166,7 +166,7 @@ const asJs: ohm.ActionDict<string> = {
 	largeIntegerLiteral(s, i, _letterL) {
 		const sStr = s.sourceString;
 		const iStr = i.sourceString;
-		return `${sStr}${iStr}n`; // sl.slInteger()
+		return `_Integer(${sStr}${iStr}n)`;
 	},
 	lowercaseIdentifier(c0, c, ip) {
 		const c0Str = c0.sourceString;
@@ -180,17 +180,17 @@ const asJs: ohm.ActionDict<string> = {
 	reservedIdentifier(id) {
 		switch (id.sourceString) {
 			case 'nil':
-				return 'null'; // _nil
+				return '_nil';
 			case 'true':
-				return 'true'; // _true
+				return '_true';
 			case 'false':
-				return 'false'; // _false
+				return '_false';
 			default:
 				throw new Error('rewrite_core_js: reservedIdentifier?');
 		}
 	},
 	singleQuotedStringLiteral(_l, s, _r) {
-		return `'${quoteNewLines(s.sourceString)}'`;
+		return `_String('${quoteNewLines(s.sourceString)}')`;
 	},
 	systemVariableIdentifier(p, k) {
 		return p.sourceString + k.sourceString;

@@ -521,7 +521,7 @@ function defineFunctionProperties(x: Function, method: Method) {
 	);
 }
 
-function defineDispatchMethod(method: Method): Function {
+function defineTableDispatchFunction(method: Method): Function {
 	// NB. The method name is passed for error reporting only
 	const name = method.information.name;
 	const arity = method.information.arity;
@@ -542,7 +542,16 @@ function defineGlobalMethodIfRequired(method: Method): void {
 	const prefixedName = method.prefixedNameWithArity();
 	// console.debug(`defineGlobalMethodIfRequired: ${prefixedName}`);
 	if (globalThis[prefixedName] === undefined) {
-		globalThis[prefixedName] = defineDispatchMethod(method);
+		globalThis[prefixedName] = defineTableDispatchFunction(method);
+		/*
+		const dispatchFunction = code.generateTypedDispatchFunction(
+			method.information.name,
+			method.information.arity,
+			method.information.parameterNames
+		);
+		console.log(prefixedName, dispatchFunction);
+		eval?.(`"use strict"; ${dispatchFunction}`);
+		*/
 	}
 }
 
@@ -574,7 +583,7 @@ export function addMethodFor(
 		// console.debug('addMethodFor: existing more specific entry');
 	} else {
 		arityTable.get(arity)!.set(typeName, method);
-		// setMethodAtTypeClass(typeName, method);
+		// setMethodAtTypedType(typeName, method);
 	}
 	if (typeName === method.information.origin.name) {
 		system.typeDictionary.get(typeName)!.methodDictionary.set(
@@ -653,7 +662,7 @@ export function declareType(
 			methodDictionary,
 		),
 	);
-	// const defTypeClass = code.generateTypeClass(typeName);
+	// const defTypedType = code.generateTypedType(typeName);
 	const defNewType =
 		isHostType
 		? ''
@@ -711,7 +720,7 @@ export function declareType(
 			),
 	).join('; ');
 	const allDef = [
-		// defTypeClass,
+		// defTypedType,
 		defNewType,
 		defInitializeSlots,
 		defUncheckedConstructor,

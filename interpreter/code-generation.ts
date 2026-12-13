@@ -1,4 +1,4 @@
-export function generateTypeClass(
+export function generateTypedType(
 	typeName: string,
 ): string {
 	return `
@@ -14,11 +14,27 @@ function _${typeName}(x) {
 `;
 }
 
-export function generateTypeBuiltin(
-	typeName: string,
+export function generateTypedDispatchFunction(
+	name: string,
+	arity: bigint,
+	parameterNameList: string[],
 ): string {
+	const prefixedName = `_${name}_${arity}`;
+	const receiver = parameterNameList[0];
+	const commaSeparated = parameterNameList.join(', ');
+/*
 	return `
-globalThis[_${typeName}] = (x) => x;
+function ${prefixedName}(${commaSeparated}) {
+	return ${receiver}.${prefixedName}.call(null, ${commaSeparated});
+}
+`;
+*/
+	return `
+globalThis['${prefixedName}'] = function(${commaSeparated}) {
+	const method = ${receiver}.${prefixedName};
+	console.log(['${name}', ${arity}, '${commaSeparated}', ${receiver}, method]);
+	return method.call(null, ${commaSeparated});
+}
 `;
 }
 
