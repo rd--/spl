@@ -37,11 +37,13 @@ export class _ListType {
 			qualifiedPackageNameList.primitiveValue
 		);
 	}
+	/*
 	_readLocalBinaryFile_1(fileName) {
 		return fileio.readLocalBinaryFile(
 			fileName.primitiveValue
 		);
 	}
+	*/
 	_loadPackageSequence_1(packageNameList) {
 		return kernel.loadPackageSequence(
 			packageNameList.primitiveValue
@@ -58,6 +60,7 @@ export class _ListType {
 
 export function _List(x) { return new _ListType(x); }
 
+globalThis['_ListType'] = _ListType;
 globalThis['_List'] = _List;
 
 export class _StringType {

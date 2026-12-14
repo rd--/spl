@@ -48,12 +48,12 @@ The empty function answers `nil`:
 nil
 ```
 
-The names of the arguments can be retrieved using `argumentNames`:
+The names of the arguments can be retrieved using `parameterNames`:
 
 ```
 >>> { :x :y |
 >>> 	(x * x) + (y * y)
->>> }.argumentNames
+>>> }.parameterNames
 ['x' 'y']
 ```
 

@@ -6,13 +6,11 @@ type SlCoreProgramText = string; // Post spl->core rewrite
 export const rewriteContext = {
 	packageName: '*UnknownPackage*',
 	packageSymCounter: 0,
-	methodBodyInitialSourceTable: new Map<SlCoreProgramText, SlProgramText>(),
 };
 
 export function initializeRewriteContext(name: string): void {
 	rewriteContext.packageName = name;
 	rewriteContext.packageSymCounter = 0;
-	rewriteContext.methodBodyInitialSourceTable.clear();
 }
 
 export function genPackageSym(prefix: string): string {

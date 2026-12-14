@@ -29,13 +29,13 @@ type MethodName = string;
 type ParameterName = string;
 type QualifiedMethodName = string; // i.e. MethodName/Arity
 type MethodSourceCode = string;
+type MethodOrigin = Trait | Type;
 type MethodImplementationCode = string;
 type Base64String = string;
-type MethodOrigin = Trait | Type;
 type SplFunction = (...args: never) => unknown;
 type CoreMethodDefinition = [
 	MethodName[],
-    ParameterNames,
+    ParameterName[],
 	Base64String,
     Function
 ];
@@ -97,17 +97,6 @@ export class MethodDefinition {
 		/*this.implementationCode = implementationCode;*/
 		this.compiledFunction = compiledFunction;
 	}
-}
-
-function fromCoreMethodDefinition(
-	coreMethodDefinition: CoreMethodDefinition
-): MethodDefinition {
-	return new MethodDefinition(
-		coreMethodDefinition[0],
-		coreMethodDefinition[1],
-		rewrite.decodeStringBase64(coreMethodDefinition[2]),
-		coreMethodDefinition[3]
-	)
 }
 
 export class Method {
@@ -187,6 +176,17 @@ export class Package {
 		this.preCompiled = preCompiled;
 		this.isLoaded = isLoaded;
 	}
+}
+
+function fromCoreMethodDefinition(
+	coreMethodDefinition: CoreMethodDefinition
+): MethodDefinition {
+	return new MethodDefinition(
+		coreMethodDefinition[0],
+		coreMethodDefinition[1],
+		rewrite.decodeStringBase64(coreMethodDefinition[2]),
+		coreMethodDefinition[3]
+	)
 }
 
 export function parsePackageRequires(text: string): string[] {
@@ -363,10 +363,10 @@ export function typesImplementingTrait(traitName: TraitName): TypeName[] {
 // Attach argument names to function
 export function annotateFunction(
 	f: SplFunction,
-	argumentNames: string[],
+	parameterNameList: string[],
 ): SplFunction {
-	// console.debug(`annotateFunction: ${f} ${argumentNames}`);
-	f.argumentNames = argumentNames;
+	// console.debug(`annotateFunction: ${f} ${parameterNameList}`);
+	f.parameterNameList = parameterNameList;
 	return f;
 }
 
@@ -410,40 +410,6 @@ export function extendTypeOrTraitWithMethod(
 		packageName,
 		methodDefinition
 	);
-}
-
-// Only for Ugen>>adaptToNumberAndApply.
-export function lookupGeneric(
-	methodName: MethodName,
-	methodArity: Arity,
-	receiverType: TypeName,
-): Method {
-	const byArity = system.methodDictionary.get(methodName)!;
-	const byType = byArity.get(methodArity)!;
-	return byType.get(receiverType)!;
-}
-
-// Only for Ugen>>adaptToNumberAndApply.
-export function nameWithoutArity(methodName: MethodName) {
-	return methodName.split('/')[0];
-}
-
-// Only for Ugen>>adaptToNumberAndApply.
-export function applyGenericAt(
-	methodName: MethodName,
-	parameterArray: unknown[],
-	receiverType: TypeName,
-) {
-	// console.debug(`applyGenericAt: ${methodName}, ${parameterArray.length}, ${receiverType}`);
-	const genericMethod = lookupGeneric(
-		methodName,
-		BigInt(parameterArray.length),
-		receiverType,
-	);
-	if (!genericMethod) {
-		throw new Error(`applyGenericAt: ${methodName}: lookup failed`);
-	}
-	return genericMethod.compiledFunction.apply(null, parameterArray);
 }
 
 // The typeTable for zero arity methods always has exactly one entry, for Void.
@@ -579,6 +545,15 @@ function defineGlobalMethodIfRequired(method: Method): void {
 		eval?.(`"use strict"; ${dispatchFunction}`);
 		*/
 	}
+}
+
+export function setMethodAtTypedType(
+	typeName: string,
+	method: Method
+): void {
+	const a = globalThis[`_${typeName}Type`];
+	const b = a.prototype;
+	b[`_{$method.information.name}_{$method.information.arity}`] = method.compiledFunction;
 }
 
 export function addMethodFor(

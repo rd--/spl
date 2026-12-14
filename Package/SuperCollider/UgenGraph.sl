@@ -1,19 +1,31 @@
 UgenGraph! : [Object] {
 
 	constantList { :self |
-		<primitive: return _self.constantArray>
+		<primitive:
+		const p1 = sl.primitiveValue(_self);
+		return sl.slFloatList(p1.constantArray);
+		>
 	}
 
 	controlList { :self |
-		<primitive: return _self.controlArray>
+		<primitive:
+		const p1 = sl.primitiveValue(_self);
+		return p1.controlArray; /* _List _LocalControl */
+		>
 	}
 
 	encode { :self |
-		<primitive: return sc.graphEncodeSyndef(_self);>
+		<primitive:
+		const p1 = sl.primitiveValue(_self);
+		return sc.graphEncodeSyndef(p1); /* _ByteArray */
+		>
 	}
 
 	name { :self |
-		<primitive: return _self.name>
+		<primitive:
+		const p1 = sl.primitiveValue(_self);
+		return _String(p1.name);
+		>
 	}
 
 	pseudoSlotNameList { :self |
@@ -26,7 +38,10 @@ UgenGraph! : [Object] {
 	}
 
 	ugenList { :self |
-		<primitive: return _self.ugenArray>
+		<primitive:
+		const p1 = sl.primitiveValue(_self);
+		return p1.ugenArray; /* _List _Ugen */
+		>
 	}
 
 }
@@ -41,7 +56,12 @@ UgenGraph! : [Object] {
 	}
 
 	ugenGraphAt { :self :bus :ugen |
-		<primitive: return sc.makeUgenGraph(_self, sc.wrapOut(_bus, _ugen));>
+		<primitive:
+		const p1 = sl.primitiveValue(_self);
+		const p2 = sl.primitiveValue(_bus);
+		const p3 = sl.primitiveValue(_ugen);
+		return sc.makeUgenGraph(p1, sc.wrapOut(p2, p3)); /* _UgenGraph */
+		>
 	}
 
 }

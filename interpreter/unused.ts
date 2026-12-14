@@ -1,3 +1,37 @@
+// Only for Ugen>>adaptToNumberAndApply.
+export function lookupGeneric(
+	methodName: MethodName,
+	methodArity: Arity,
+	receiverType: TypeName,
+): Method {
+	const byArity = system.methodDictionary.get(methodName)!;
+	const byType = byArity.get(methodArity)!;
+	return byType.get(receiverType)!;
+}
+
+// Only for Ugen>>adaptToNumberAndApply.
+export function nameWithoutArity(methodName: MethodName) {
+	return methodName.split('/')[0];
+}
+
+// Only for Ugen>>adaptToNumberAndApply.
+export function applyGenericAt(
+	methodName: MethodName,
+	parameterArray: unknown[],
+	receiverType: TypeName,
+) {
+	// console.debug(`applyGenericAt: ${methodName}, ${parameterArray.length}, ${receiverType}`);
+	const genericMethod = lookupGeneric(
+		methodName,
+		BigInt(parameterArray.length),
+		receiverType,
+	);
+	if (!genericMethod) {
+		throw new Error(`applyGenericAt: ${methodName}: lookup failed`);
+	}
+	return genericMethod.compiledFunction.apply(null, parameterArray);
+}
+
 export function jsAssertIsFloat(x: unknown): number {
 	if (predicate.isJsFloat(x)) {
 		return x;

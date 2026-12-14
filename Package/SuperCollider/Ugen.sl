@@ -9,13 +9,14 @@ Ugen! : [Object, Number] {
 	}
 
 	adaptToNumberAndApply { :self :operand :aFunction/2 |
-		<primitive:
-		return sl.applyGenericAt(
-			sl.nameWithoutArity(_aFunction_2.name),
-			[_operand, _self],
+		let methodName = aFunction/2.name;
+		let methodNameWithoutArity = methodName.allButLast(2);
+		let method = system.methodLookupAtType(
+			methodNameWithoutArity,
+			2L,
 			'Ugen'
 		);
-		>
+		method.compiledFunction.binaryApply(operand, self)
 	}
 
 	isScalar { :self |
@@ -23,7 +24,10 @@ Ugen! : [Object, Number] {
 	}
 
 	port { :self |
-		<primitive: return _self.port>
+		<primitive:
+		let p1 = sl.primitiveValue(_self);
+		return p1.port;
+		>
 	}
 
 	printString { :self |
@@ -38,7 +42,10 @@ Ugen! : [Object, Number] {
 	}
 
 	scUgen { :self |
-		<primitive: return _self.scUgen>
+		<primitive:
+		let p1 = sl.primitiveValue(_self);
+		return p1.scUgen;
+		>
 	}
 
 }
@@ -53,7 +60,12 @@ Ugen! : [Object, Number] {
 	}
 
 	encodeUgenAt { :self :bus :ugen |
-		<primitive: return sc.encodeUgen(_self, sc.wrapOut(_bus, _ugen));>
+		<primitive:
+		let p1 = sl.primitiveValue(_self);
+		let p2 = sl.primitiveValue(_bus);
+		let p3 = sl.primitiveValue(_ugen);
+		return sc.encodeUgen(p1, sc.wrapOut(p2, p3));
+		>
 	}
 
 	kr { :self :defaultValue |
@@ -61,7 +73,11 @@ Ugen! : [Object, Number] {
 	}
 
 	namedControl { :self :defaultValue |
-		<primitive: return sc.localControlInput(_self, -1, _defaultValue);>
+		<primitive:
+		let p1 = sl.primitiveValue(_self);
+		let p2 = sl.primitiveValue(_defaultValue);
+		return sc.localControlInput(p1, -1, p2);
+		>
 	}
 
 }
@@ -97,7 +113,11 @@ Ugen! : [Object, Number] {
 +[Ugen, List] {
 
 	printUgenGraph { :self |
-		<primitive: return sc.printSyndefOfAt(_self, _self.busOffset);>
+		<primitive:
+		let p1 = sl.primitiveValue(_self);
+		sc.printSyndefOfAt(p1, p1.busOffset);
+		>
+		nil
 	}
 
 }

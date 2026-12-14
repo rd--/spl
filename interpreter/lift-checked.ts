@@ -1,11 +1,11 @@
-/***** Lift Js to Sl value ; Identity in dispatch table model ; Here includes type checks ******/
+/***** Lift Js to Sl value ; Checked identity function ******/
 
 import './builtin-type-constructors.ts';
 
 import * as predicate from './predicates.ts';
 
-export const slTrue = true; // new _Boolean(true)
-export const slFalse = false; // new _Boolean(false)
+export const slTrue = true;
+export const slFalse = false;
 
 export function slBoolean(x: boolean): boolean {
 	if (predicate.isJsBoolean(x)) {
@@ -104,12 +104,12 @@ export function slRecord(x: Record<string, unknown>): Record<string, unknown> {
 
 export function slString(x: string): string {
 	if (predicate.isJsString(x)) {
-		return x; // _String(x);
+		return x;
 	}
 	throw new Error(`string: ${typeof x}, ${x}`);
 }
 
-/****** Export lifting functions to globalThis ******/
+/****** Export lifting constants and functions to globalThis ******/
 
 globalThis._nil = slNil;
 globalThis._true = slTrue;

@@ -4,11 +4,15 @@
 
 Answer the name of the object _x_, if it has one.
 
-At `Function`:
+At a named `Function`,
+named methods are named functions:
 
 ```
 >>> +.name
 'plusSign/2'
+
+>>> +.isFunction
+true
 
 >>> sqrt/1.name
 'sqrt/1'
@@ -32,6 +36,10 @@ The name of an anonymous function is the empty `String`:
 
 ```
 >>> { }.name
+''
+
+>>> let f = { :x | x };
+>>> f/1.name
 ''
 ```
 

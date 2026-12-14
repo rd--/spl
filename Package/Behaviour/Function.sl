@@ -48,10 +48,10 @@ Function! : [Object, Equal] {
 		>
 	}
 
-	argumentNames { :self |
+	parameterNames { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return sl.slStringList(a.argumentNames);
+		return sl.slStringList(a.parameterNameList);
 		>
 	}
 

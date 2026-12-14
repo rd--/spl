@@ -802,7 +802,6 @@ Reference (a-z):
 - `area`
 - `arg`
 - `argumentCount`
-- `argumentNames`
 - `arithmeticDerivative`
 - `arithmeticGeometricMean`
 - `arithmeticMean`

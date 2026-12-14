@@ -28,23 +28,32 @@ At a `MethodInformation` value:
 ['self', 'aFunction/1']
 ```
 
-Note that literal `Function` values do not store their parameter names,
-see instead `argumentNames`,
-noting also that literal functions do not store parameter names:
+Literal `Function` also store their parameter names:
 
 ```
+>>> { }.parameterNames
+[]
+
 >>> { :x | x }.parameterNames
-nil
+['x']
+
+>>> { :x :y | x + y }.parameterNames
+['x' 'y']
 
 >>> let f = { :x | x };
 >>> f/1.parameterNames
-nil
-
->>> { :x | x }.argumentNames
 ['x']
+```
 
->>> { :x | x }.parameterNames
-nil
+At the function implementing a method:
+
+```
+>>> system.methodLookupAtType(
+>>> 	'collect',
+>>> 	2L,
+>>> 	'List'
+>>> ).compiledFunction.parameterNames
+['self' 'aFunction/1']
 ```
 
 _Note:_
@@ -53,6 +62,6 @@ The parameter names reported can be for any one of the defined methods.
 
 * * *
 
-See also: Function, Method, argumentNames
+See also: Function, Method, argumentCount
 
 Guides: Function Functions, Reflection Functions

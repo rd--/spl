@@ -89,7 +89,6 @@ function rewriteMethodListToCore(
 		const bInitialEncoded = rewrite.encodeStringBase64(b.sourceString);
 		const bCore = b.asSl;
 		// console.log('rewriteMethodListToCore', [nUnresolved, nResolved]);
-		// rewrite.rewriteContext.methodBodyInitialSourceTable.set(bCore, bInitial);
 		answer.push(
 			`\t\t[${nResolved}, [${bParameters}], '${bInitialEncoded}', ${bCore}]`,
 		);

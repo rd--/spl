@@ -34,22 +34,27 @@ Collect names of `LocalControl` and `ScUgen` values:
 >>> let c = g.constantList;
 >>> let k = g.controlList;
 >>> let u = g.ugenList;
+>>> let b = g.encode;
 >>> (
 >>> 	g.name,
 >>> 	c,
 >>> 	k.collect(name/1),
->>> 	u.collect(displayName/1)
+>>> 	u.collect(displayName/1),
+>>> 	b.isByteArray,
+>>> 	b.size
 >>> )
 (
 	'sin',
-	[0 0.1],
+	[0.0 0.1],
 	['freq'],
-	['Control' 'SinOsc' 'Mul' 'Out']
+	['Control' 'SinOsc' 'Mul' 'Out'],
+	true,
+	180
 )
 ```
 
 * * *
 
-See also: Graph, ScUgen, Ugen, name
+See also: ByteArray, Graph, ScUgen, Ugen, encode, name
 
 Guides: SuperCollider Functions, Unit Generators

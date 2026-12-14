@@ -11,6 +11,8 @@ class _${typeName}Type {
 function _${typeName}(x) {
 	return new _${typeName}Type(x);
 }
+globalThis['_${typeName}Type'] = _${typeName}Type;
+globalThis['_${typeName}'] = _${typeName};
 `;
 }
 
@@ -35,16 +37,6 @@ globalThis['${prefixedName}'] = function(${commaSeparated}) {
 	console.log(['${name}', ${arity}, '${commaSeparated}', ${receiver}, method]);
 	return method.call(null, ${commaSeparated});
 }
-`;
-}
-
-export function generateTypedMethod(
-	typeName: string,
-	methodName: string,
-	methodArity: bigint,
-): string {
-	return `
-${typeName}.prototype._{$methodName}_{$methodArity} = ;
 `;
 }
 

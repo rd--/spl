@@ -25,7 +25,7 @@ Lookup the `+` method at `Float`:
 ```
 >>> let m = system.methodLookupAtType(
 >>> 	'plusSign',
->>> 	2.0,
+>>> 	2L,
 >>> 	'Float'
 >>> );
 >>> let f/2 = m.compiledFunction;
