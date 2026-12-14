@@ -1,10 +1,13 @@
 // @ts-nocheck
 
+/****** NB. Care must be taken not to end a line with return, else the format/lint process will insert a semicolon. ******/
+
 import ohm from 'https://unpkg.com/ohm-js@17.1.0/dist/ohm.esm.js';
 
 import { slParse, slSemantics } from './grammar.ts';
 
 import * as rewrite from './rewrite-shared.ts';
+import * as utility from './utilities.ts';
 
 import { rewriteSlToCore } from './rewrite-spl-to-core.ts';
 
@@ -29,15 +32,18 @@ function genName(name: string, arity: number): string {
 	return jsName;
 }
 
-function genArityChecks(argJs: string, arityCheckContextLabel: string): string {
+function genArityChecks(
+	argJs: string,
+	arityCheckContextLabel: string
+): string {
 	const argList = argJs.split(', ');
 	const checks = argList.map(
 		function (nm) {
 			if (isJsArityQualifiedName(nm)) {
 				return `sl.splArityCheck(
-\t${nm},
-\t${jsArityQualifiedNameParseArityAsNumber(nm)},
-\t'${arityCheckContextLabel}'
+	${nm},
+	${jsArityQualifiedNameParseArityAsNumber(nm)},
+	'${arityCheckContextLabel}'
 );`;
 			}
 			return '';
@@ -70,13 +76,18 @@ const asJs: ohm.ActionDict<string> = {
 		const prmJs = prm.asJs;
 		const stmJs = stm.asJs;
 		const arityCheck = genArityChecks(argJs, 'Function definition: ' + argJs);
-		return [
-			`sl.annotateFunction(function(${argJs}) {\n`,
-			arityCheck,
-			(prmJs.length > 0.0) ? ('/* Primitive */\n' + prmJs + '\n') : '',
-			(stmJs.length > 0.0) ? ('/* Statements */\n' + stmJs + '\n') : '',
-			`}, ${JSON.stringify(arg.parametersOf)})`,
-		].join('');
+		const prmDef = (prmJs.length > 0.0) ? prmJs : '';
+		const stmDef = (stmJs.length > 0.0) ? stmJs : '';
+		const fnDef = `function(${argJs}) {
+	${arityCheck}
+	${prmDef}
+	${stmDef}
+}`;
+		const _fnDefEncoded = utility.encodeStringBase64(fnDef);
+		return `sl.annotateFunction(
+	${fnDef},
+	${JSON.stringify(arg.parametersOf)}
+)`;
 	},
 	FunctionLiteralInitializer(name, _equals, blk) {
 		return arityCheckInitializer(name.asJs, blk.asJs);

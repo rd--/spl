@@ -1,5 +1,6 @@
 import * as evaluate from './evaluate.ts';
 import * as kernel from './kernel.ts';
+import * as utility from './utilities.ts';
 
 export const loader: { splDir: string } = {
 	splDir: '',
@@ -72,7 +73,7 @@ export async function readLocalPackages(
 	const fetchedTextArray = await readLocalTextFileArray(fileNameArray);
 	fetchedTextArray.map(function (text, index) {
 		packageArray[index].text = text;
-		packageArray[index].requires = kernel.parsePackageRequires(text);
+		packageArray[index].requires = kernel.Package.parseRequires(text);
 	});
 }
 
@@ -83,7 +84,7 @@ export function addLoadUrlBuiltinMethods(): void {
 		new kernel.MethodDefinition(
 			['readLocalPackages'],
 			['qualifiedPackageNameList'],
-			rewrite.encodeStringBase64('<primitive: package reader>'),
+			utility.encodeStringBase64('<primitive: package reader>'),
 			readLocalPackages,
 		)
 	);

@@ -25,8 +25,7 @@ export function generateTypedDispatchFunction(
 	const receiver = parameterNameList[0];
 	const commaSeparated = parameterNameList.join(', ');
 /*
-	return `
-function ${prefixedName}(${commaSeparated}) {
+	return `function ${prefixedName}(${commaSeparated}) {
 	return ${receiver}.${prefixedName}.call(null, ${commaSeparated});
 }
 `;

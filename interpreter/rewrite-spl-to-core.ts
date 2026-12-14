@@ -6,10 +6,7 @@ import { slParse, slSemantics } from './grammar.ts';
 import { resolveMethodName } from './operator.ts';
 
 import * as rewrite from './rewrite-shared.ts';
-
-function isSplArityQualifiedName(s: string): boolean {
-	return s.includes('/');
-}
+import * as utility from './utilities.ts';
 
 function rewriteInPlaceUnqualified(
 	c0: ohm.Node,
@@ -86,7 +83,7 @@ function rewriteMethodListToCore(
 			: `['${nUnresolved}']`;
 		const b = bArray[i];
 		const bParameters = b.parametersOf.map((x) => `'${x}'`).join(', ');
-		const bInitialEncoded = rewrite.encodeStringBase64(b.sourceString);
+		const bInitialEncoded = utility.encodeStringBase64(b.sourceString);
 		const bCore = b.asSl;
 		// console.log('rewriteMethodListToCore', [nUnresolved, nResolved]);
 		answer.push(
@@ -166,7 +163,7 @@ const asSl: ohm.ActionDict<string> = {
 	},
 	FunctionLiteralInitializer(name, _equals, blk) {
 		const nameStr = name.asSl;
-		if (isSplArityQualifiedName(nameStr)) {
+		if (utility.isSplArityQualifiedName(nameStr)) {
 			return `${nameStr} = ${blk.asSl}`;
 		} else {
 			const blkArity = blk.parametersOf.length;
@@ -272,14 +269,14 @@ const asSl: ohm.ActionDict<string> = {
 		return `[${rewrite.commaListSl(items.children)}]`;
 	},
 	MethodNameList(_l, items, _r) {
-		const quotedItems = rewrite.commaList(
+		const quotedItems = utility.commaList(
 			items.asIteration().children,
 			(x) => `'${x.asSl}'`,
 		);
 		return `[${quotedItems}]`;
 	},
 	MethodDefinitions(_p, _l, n, _r, _lc, mn, mb, _rc) {
-		const nStr = rewrite.commaList(
+		const nStr = utility.commaList(
 			n.asIteration().children,
 			(x) => `'${x.sourceString}'`,
 		);
@@ -433,7 +430,7 @@ declareMethodList(
 		const hBoolStr = hStr === '!' ? 'true' : 'false';
 		const uOptStr = uStr === ''
 			? 'nil'
-			: `'${rewrite.dropFirstAndLastLetters(uStr)}'`;
+			: `'${utility.dropFirstAndLastLetters(uStr)}'`;
 		return `declareType(
 	'${nStr}',
 	${hBoolStr},
@@ -499,7 +496,7 @@ declareMethodList(
 		let kStr = k.sourceString;
 		const e = 10n ** BigInt(fStr.length);
 		const eStr = e.toString(10);
-		const uStr = rewrite.simplifyIntegerDigits(iStr + fStr);
+		const uStr = utility.simplifyIntegerDigits(iStr + fStr);
 		if (kStr.length === 0) {
 			kStr = fStr.length;
 		}
@@ -507,7 +504,7 @@ declareMethodList(
 	},
 	floatLiteral(s, i, _dot, f, _f) {
 		const sStr = s.sourceString;
-		const iStr = rewrite.simplifyIntegerDigits(i.sourceString);
+		const iStr = utility.simplifyIntegerDigits(i.sourceString);
 		const fStr = f.sourceString;
 		return `${sStr}${iStr}.${fStr}`;
 	},
@@ -537,7 +534,7 @@ declareMethodList(
 	},
 	unqualifiedIntegerLiteral(s, i) {
 		const sStr = validateSign(s.sourceString);
-		const iStr = rewrite.simplifyIntegerDigits(i.sourceString);
+		const iStr = utility.simplifyIntegerDigits(i.sourceString);
 		const iValue = parseInt(sStr + iStr);
 		if (Number.isSafeInteger(iValue)) {
 			/* SmallInteger: Integer | Float */
@@ -554,7 +551,7 @@ declareMethodList(
 	largeIntegerLiteral(s, i, _l) {
 		const sStr = s.sourceString;
 		const iStr = i.sourceString;
-		return validateSign(sStr) + rewrite.simplifyIntegerDigits(iStr) + 'L';
+		return validateSign(sStr) + utility.simplifyIntegerDigits(iStr) + 'L';
 	},
 	lowercaseIdentifier(c0, c, ip) {
 		return `${rewriteInPlaceUnqualified(c0, c, ip)}`;
@@ -598,7 +595,7 @@ declareMethodList(
 	radixIntegerLiteral(s, b, _letterB, i) {
 		const sStr = s.sourceString;
 		const bStr = b.sourceString;
-		const iStr = rewrite.simplifyIntegerDigits(i.sourceString);
+		const iStr = utility.simplifyIntegerDigits(i.sourceString);
 		const iValue = Number.parseInt(
 			sStr + iStr,
 			Number.parseInt(bStr, 10),
@@ -687,12 +684,12 @@ slSemantics.addAttribute(
 const parametersOf: ohm.ActionDict<string[]> = {
 	ArgumentsWithAnnotations(names, _types, _verticalLine) {
 		return names.children.map(
-			(each) => rewrite.dropFirstLetter(each.sourceString),
+			(each) => utility.dropFirstLetter(each.sourceString),
 		);
 	},
 	ArgumentsWithoutAnnotations(names, _verticalLine) {
 		return names.children.map(
-			(each) => rewrite.dropFirstLetter(each.sourceString),
+			(each) => utility.dropFirstLetter(each.sourceString),
 		);
 	},
 	FunctionWithAnnotations(_l, arg, _prm, _stm, _r) {
@@ -703,7 +700,7 @@ const parametersOf: ohm.ActionDict<string[]> = {
 	},
 	RecordInitializerItem(lhs, rhs) {
 		return [
-			rewrite.dropLastLetter(lhs.sourceString),
+			utility.dropLastLetter(lhs.sourceString),
 			rhs.sourceString,
 		];
 	},

@@ -17,8 +17,11 @@ import * as predicate from './predicates.ts';
 import * as rewrite from './rewrite-shared.ts';
 import * as code from './code-generation.ts';
 import { typeName } from './type-name-inferred.ts';
+import * as utility from './utilities.ts';
 
 export { slGrammar, slParse, slSemantics } from './grammar.ts';
+
+/****** Types ******/
 
 type Arity = bigint;
 type PackageName = string;
@@ -47,6 +50,8 @@ type TypeDictionary = Map<TypeName, Type>;
 type ByTypeMethodDictionary = Map<TypeName, Method>;
 type ByArityMethodDictionary = Map<Arity, ByTypeMethodDictionary>;
 type MethodDictionary = Map<MethodName, ByArityMethodDictionary>;
+
+/****** Classes ******/
 
 export class MethodInformation {
 	name: MethodName;
@@ -97,6 +102,16 @@ export class MethodDefinition {
 		/*this.implementationCode = implementationCode;*/
 		this.compiledFunction = compiledFunction;
 	}
+	static fromCoreMethodDefinition(
+		coreMethodDefinition: CoreMethodDefinition
+	): MethodDefinition {
+		return new MethodDefinition(
+			coreMethodDefinition[0],
+			coreMethodDefinition[1],
+			utility.decodeStringBase64(coreMethodDefinition[2]),
+			coreMethodDefinition[3]
+		);
+	}
 }
 
 export class Method {
@@ -115,6 +130,32 @@ export class Method {
 	get prefixedNameWithArity() {
 		return this.information.prefixedNameWithArity;
 	}
+	defineFunctionProperties(x: Function) {
+		Object.defineProperty(
+			x,
+			'name',
+			{
+				value: this.qualifiedName,
+			},
+		);
+		Object.defineProperty(
+			x,
+			'length',
+			{
+				value: this.information.arity,
+			},
+		);
+		Object.defineProperty(
+			x,
+			'parameterNameList',
+			{
+				value: this.information.parameterNameList,
+			},
+		);
+	}
+	static exists(methodName: MethodName): boolean {
+		return system.methodDictionary.has(methodName);
+	}
 }
 
 export class Trait {
@@ -125,6 +166,24 @@ export class Trait {
 		this.name = name;
 		this.packageName = packageName;
 		this.methodDictionary = new Map();
+	}
+	static exists(traitName: TraitName): boolean {
+		return system.traitDictionary.has(traitName);
+	}
+	static lookup(traitName: TraitName): Trait {
+		if (!Trait.exists(traitName)) {
+			throw new Error(`Trait>>lookup: does not exist: ${traitName}`);
+		}
+		return system.traitDictionary.get(traitName)!;
+	}
+	static typesImplementingTrait(traitName: TraitName): TypeName[] {
+		const answer = [];
+		for (const [typeName, typeValue] of system.typeDictionary) {
+			if (typeValue.traitNameArray.includes(traitName)) {
+				answer.push(typeName);
+			}
+		}
+		return answer;
 	}
 }
 
@@ -146,6 +205,15 @@ export class Type {
 		this.traitNameArray = traitNameArray;
 		this.slotNameArray = slotNameArray;
 		this.methodDictionary = methodDictionary;
+	}
+	static exists(typeName: TypeName): boolean {
+		return system.typeDictionary.has(typeName);
+	}
+	static lookup(typeName: TypeName): Type {
+		if (!Type.exists(typeName)) {
+			throw new Error(`Type>>lookup: does not exist: ${typeName}`);
+		}
+		return system.typeDictionary.get(typeName)!;
 	}
 }
 
@@ -176,53 +244,32 @@ export class Package {
 		this.preCompiled = preCompiled;
 		this.isLoaded = isLoaded;
 	}
-}
-
-function fromCoreMethodDefinition(
-	coreMethodDefinition: CoreMethodDefinition
-): MethodDefinition {
-	return new MethodDefinition(
-		coreMethodDefinition[0],
-		coreMethodDefinition[1],
-		rewrite.decodeStringBase64(coreMethodDefinition[2]),
-		coreMethodDefinition[3]
-	)
-}
-
-export function parsePackageRequires(text: string): string[] {
-	const firstLine = text.split('\n', 1)[0];
-	const packageNames = firstLine.match(/Requires: (.*)\*\//);
-	if (packageNames == null) {
-		return [];
-	}
-	return packageNames[1].trim().split(' ');
-}
-
-function evaluatePackage(pkg: Package): unknown {
-	// console.debug(`evaluatePackage: ${pkg.name}, ${pkg.url}, ${pkg.preCompiled}`);
-	if (pkg.preCompiled) {
-		try {
-			// console.debug(`evaluatePackage: preCompiled: ${pkg.text}`);
-			// Never use direct eval!
-			return eval?.(`"use strict"; ${pkg.text}`);
-		} catch (err) {
-			throw new Error(`Error loading package: ${pkg.name} ${err}`);
+	static parseRequires(text: string): string[] {
+		const firstLine = text.split('\n', 1)[0];
+		const packageNames = firstLine.match(/Requires: (.*)\*\//);
+		if (packageNames == null) {
+			return [];
 		}
+		return packageNames[1].trim().split(' ');
 	}
-	return evaluate.evaluateFor(pkg.name, pkg.text);
-}
-
-async function evaluatePackageArrayInSequence(pkgArray: Package[]) {
-	// console.debug(`evaluatePackageArrayInSequence: '${pkgArray}'`);
-	for (const pkg of pkgArray) {
-		await evaluatePackage(pkg);
+	evaluate(): unknown {
+		// console.debug(`Package>>evaluate: ${this.name}, ${this.url}, ${this.preCompiled}`);
+		if (this.preCompiled) {
+			try {
+				// Never use direct eval!
+				return eval?.(`"use strict"; ${this.text}`);
+			} catch (err) {
+				throw new Error(`Error loading package: ${this.name} ${err}`);
+			}
+		}
+		return evaluate.evaluateFor(this.name, this.text);
 	}
 }
 
 // Required if methods are added before type definition.
 // This should all be cleared up.
 // Void is not an ordinary type, it names the place in the method table for no-argument functions.
-const preinstalledTypes = ['List', 'Float', 'Integer', 'String', 'Void'];
+const systemPreinstalledTypes = ['List', 'Float', 'Integer', 'String', 'Void'];
 
 export class System {
 	methodDictionary: MethodDictionary;
@@ -235,10 +282,11 @@ export class System {
 		this.methodDictionary = new Map();
 		this.traitDictionary = new Map();
 		this.typeDictionary = new Map(
-			preinstalledTypes.map(
-				function (each) {
-					return [each, new Type(each, 'Kernel', [], [], new Map())];
-				}
+			systemPreinstalledTypes.map(
+				(typeName) => [
+					typeName,
+					new Type(typeName, 'Kernel', [], [], new Map())
+				]
 			)
 		);
 		this.window = globalThis; // ech...
@@ -249,22 +297,20 @@ export class System {
 
 export const system: System = new System();
 
-function traitExists(traitName: TraitName): boolean {
-	return system.traitDictionary.has(traitName);
-}
+/****** Kernel ******/
 
-function getTrait(traitName: TraitName): Trait {
-	if (!traitExists(traitName)) {
-		throw new Error(`getTrait: does not exist: ${traitName}`);
+async function evaluatePackageArrayInSequence(pkgArray: Package[]) {
+	// console.debug(`evaluatePackageArrayInSequence: '${pkgArray}'`);
+	for (const pkg of pkgArray) {
+		await pkg.evaluate();
 	}
-	return system.traitDictionary.get(traitName)!;
 }
 
 export function declareTrait(
 	traitName: TraitName,
 	packageName: PackageName,
 ): void {
-	if (traitExists(traitName)) {
+	if (Trait.exists(traitName)) {
 		throw new Error(`declareTrait: trait exists: ${traitName}`);
 	}
 	system.traitDictionary.set(
@@ -273,34 +319,18 @@ export function declareTrait(
 	);
 }
 
-function typeExists(typeName: TypeName): boolean {
-	return system.typeDictionary.has(typeName);
-}
-
-function getType(typeName: TypeName): Type {
-	if (!typeExists(typeName)) {
-		throw new Error(`getType: does not exist: ${typeName}`);
-	}
-	return system.typeDictionary.get(typeName)!;
-}
-
-function methodExists(methodName: MethodName): boolean {
-	return system.methodDictionary.has(methodName);
-}
-
-// CF. rewrite/makeMethodList
 export function addMethodToExistingTrait(
 	traitName: TraitName,
 	packageName: PackageName,
 	methodDefinition: MethodDefinition
 ): Method[] {
 	// console.debug(`addMethodToExistingTrait: ${traitName}, ${packageName}`);
-	if (!traitExists(traitName)) {
+	if (!Trait.exists(traitName)) {
 		throw new Error(
 			`addMethodToExistingTrait: trait does not exist: ${traitName}`,
 		);
 	}
-	const trait = getTrait(traitName);
+	const trait = Trait.lookup(traitName);
 	// console.log('addMethodToExistingTrait', methodDefinition.nameList);
 	const methodList = methodDefinition.nameList.map(
 		(methodName) =>
@@ -331,17 +361,17 @@ export function copyTraitMethodsToType(
 	typeName: TypeName,
 ): void {
 	// console.debug(`copyTraitMethodsToType: ${traitName}, ${typeName}`);
-	if (!traitExists(traitName)) {
+	if (!Trait.exists(traitName)) {
 		throw new Error(
 			`copyTraitMethodsToType: trait does not exist: ${traitName}`,
 		);
 	}
-	if (!typeExists(typeName)) {
+	if (!Type.exists(typeName)) {
 		throw new Error(
 			`copyTraitMethodsToType: type does not exist: ${typeName}`,
 		);
 	}
-	const trait = getTrait(traitName);
+	const trait = Trait.lookup(traitName);
 	const methodDictionary = trait.methodDictionary;
 	for (const [_unusedName, method] of methodDictionary) {
 		// console.debug(`copyTraitMethodsToType: ${name}, ${method.information.arity}`);
@@ -349,28 +379,18 @@ export function copyTraitMethodsToType(
 	}
 }
 
-// List of names of types that implement named trait.
-export function typesImplementingTrait(traitName: TraitName): TypeName[] {
-	const answer = [];
-	for (const [typeName, typeValue] of system.typeDictionary) {
-		if (typeValue.traitNameArray.includes(traitName)) {
-			answer.push(typeName);
-		}
-	}
-	return answer;
-}
-
-// Attach argument names to function
+// Attach parameter names to function
 export function annotateFunction(
 	f: SplFunction,
 	parameterNameList: string[],
+	// encodedFunctionSource: string
 ): SplFunction {
 	// console.debug(`annotateFunction: ${f} ${parameterNameList}`);
 	f.parameterNameList = parameterNameList;
+	// f.encodedFunctionSource = encodedFunctionSource;
 	return f;
 }
 
-// CF. rewrite/makeMethodList
 export function extendTraitWithMethod(
 	traitName: TraitName,
 	packageName: PackageName,
@@ -381,7 +401,7 @@ export function extendTraitWithMethod(
 		packageName,
 		methodDefinition
 	);
-	typesImplementingTrait(traitName).forEach(
+	Trait.typesImplementingTrait(traitName).forEach(
 		(typeName) =>
 			methodList.forEach(
 				(method) => addMethodFor(typeName, method, true),
@@ -390,19 +410,13 @@ export function extendTraitWithMethod(
 	return methodList;
 }
 
-// Trait names being with an ampersand (@T)
-function isTraitName(x: string): boolean {
-	return x.startsWith('@');
-}
-
-// CF. rewrite/makeMethodList
 export function extendTypeOrTraitWithMethod(
 	typeOrTraitName: TypeOrTraitName,
 	packageName: PackageName,
 	methodDefinition: MethodDefinition
 ): Method[] {
 	// console.debug('extendTypeOrTraitWithMethod', [typeOrTraitName, packageName]);
-	const builderFunction = isTraitName(typeOrTraitName)
+	const builderFunction = utility.isSplTraitName(typeOrTraitName)
 		? extendTraitWithMethod
 		: addMethodToExistingType;
 	return builderFunction(
@@ -466,7 +480,7 @@ function isMoreSpecific(
 	if (existingIsAtType && !methodIsAtType) {
 		return true;
 	}
-	const typeValue = getType(typeName);
+	const typeValue = Type.lookup(typeName);
 	const existingTraitIndex = typeValue.traitNameArray.findIndex(
 		(item) => item === existingOrigin.name,
 	);
@@ -489,30 +503,6 @@ function isMoreSpecific(
 	return (existingTraitIndex > methodTraitIndex);
 }
 
-function defineFunctionProperties(x: Function, method: Method) {
-	Object.defineProperty(
-		x,
-		'name',
-		{
-			value: method.qualifiedName,
-		},
-	);
-	Object.defineProperty(
-		x,
-		'length',
-		{
-			value: method.information.arity,
-		},
-	);
-	Object.defineProperty(
-		x,
-		'parameterNameList',
-		{
-			value: method.information.parameterNameList,
-		},
-	);
-}
-
 function defineTableDispatchFunction(method: Method): Function {
 	// NB. The method name is passed for error reporting only
 	const name = method.information.name;
@@ -526,7 +516,7 @@ function defineTableDispatchFunction(method: Method): Function {
 		return dispatchByType(name, typeTable, args);
 	};
 	const dispatchFunction = (arity === 0n) ? voidFunction : typeFunction;
-	defineFunctionProperties(dispatchFunction, method);
+	method.defineFunctionProperties(dispatchFunction);
 	return dispatchFunction;
 }
 
@@ -561,14 +551,14 @@ export function addMethodFor(
 	method: Method,
 	requireTypeExists: boolean,
 ): Method {
-	if (requireTypeExists && !typeExists(typeName)) {
+	if (requireTypeExists && !Type.exists(typeName)) {
 		throw new Error(
 			`addMethodFor: type does not exist: ${typeName} (${method})`,
 		);
 	}
 	const name = method.information.name;
 	// console.debug(`addMethodFor: ${typeName}, ${method.qualifiedName}, ${requireTypeExists}`);
-	if (!methodExists(name)) {
+	if (!Method.exists(name)) {
 		// console.debug(`addMethodFor: new method name`);
 		system.methodDictionary.set(name, new Map());
 	}
@@ -595,14 +585,13 @@ export function addMethodFor(
 	return method;
 }
 
-// CF. rewrite/makeMethodList
 export function addMethodToExistingType(
 	typeName: TypeName,
 	packageName: PackageName,
 	methodDefinition: MethodDefinition
 ): Method[] {
 	// console.debug(`addMethodToExistingType: ${typeName}, ${packageName}`);
-	if (!typeExists(typeName)) {
+	if (!Type.exists(typeName)) {
 		throw new Error(
 			`addMethodToExistingType: type does not exist: ${typeName}`,
 		);
@@ -641,13 +630,13 @@ export function declareType(
 	uncheckedConstructorTypeOrTraitName: TypeOrTraitName | null,
 ): void {
 	// console.debug('declareType', [typeName, isHostType, packageName, traitNameList, slotNameList, uncheckedConstructorTypeOrTraitName]);
-	if (typeExists(typeName) && !preinstalledTypes.includes(typeName)) {
+	if (Type.exists(typeName) && !systemPreinstalledTypes.includes(typeName)) {
 		throw new Error(
 			`declareType: type exists and is not pre-installed: ${typeName}`,
 		);
 	}
 	const methodDictionary =
-		typeExists(typeName)
+		Type.exists(typeName)
 		? system.typeDictionary.get(typeName)!.methodDictionary
 		: new Map();
 	system.typeDictionary.set(
@@ -748,7 +737,7 @@ export function declareMethodList(
 					extendTypeOrTraitWithMethod(
 						typeOrTraitName,
 						packageName,
-						fromCoreMethodDefinition(coreMethodDefinition)
+						MethodDefinition.fromCoreMethodDefinition(coreMethodDefinition)
 					);
 				},
 			);
