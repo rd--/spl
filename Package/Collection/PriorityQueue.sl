@@ -6,19 +6,22 @@ PriorityQueue! : [Object] {
 
 	peek { :self |
 		<primitive:
-		return _self.peek() || null;
+		const p1 = sl.primitiveValue(_self);
+		return p1.peek() || _nil;
 		>
 	}
 
 	peekPriority { :self |
 		<primitive:
-		return _self.peekValue() || null;
+		const p1 = sl.primitiveValue(_self);
+		return p1.peekValue() || _nil;
 		>
 	}
 
 	pop! { :self |
 		<primitive:
-		return _self.pop();
+		const p1 = sl.primitiveValue(_self);
+		return p1.pop() || _nil
 		>
 	}
 
@@ -32,18 +35,24 @@ PriorityQueue! : [Object] {
 		}
 	}
 
-	pushWithPriority! { :self :item :priority |
+	pushWithPriority! { :self :item :priority Float |
+		self.uncheckedPushWithPriority!(item, priority)
+	}
+
+	uncheckedPushWithPriority! { :self :item :priority |
 		<primitive:
-		return _self.push(
-			_item,
-			sl.jsIntegerOrFloatToFloat(_priority)
-		);
+		const p1 = sl.primitiveValue(_self);
+		const p2 = sl.primitiveValue(_item);
+		const p3 = sl.primitiveValue(_priority);
+		p1.push(p2, p3);
 		>
+		nil
 	}
 
 	removeAll! { :self |
 		<primitive:
-		_self.clear();
+		const p1 = sl.primitiveValue(_self);
+		p1.clear();
 		>
 		nil
 	}
@@ -55,15 +64,16 @@ PriorityQueue! : [Object] {
 
 	shrink! { :self |
 		<primitive:
-		return _self.shrink();
+		const p1 = sl.primitiveValue(_self);
+		p1.shrink();
 		>
+		nil
 	}
 
 	size { :self |
 		<primitive:
-		return sl.jsFloatToInteger(
-			_self.length
-		);
+		const p1 = sl.primitiveValue(_self);
+		return _Integer(BigInt(p1.length));
 		>
 	}
 
@@ -73,7 +83,7 @@ PriorityQueue! : [Object] {
 
 	PriorityQueue {
 		<primitive:
-		return new sl.PriorityQueue();
+		return new sl.PriorityQueue(); /* _PriorityQueue */
 		>
 	}
 

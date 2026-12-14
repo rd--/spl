@@ -30,6 +30,14 @@
 		}
 	}
 
+	IntegerMatrix { :self |
+		self.isMatrix.if {
+			Integer(self)
+		} {
+			self.error('IntegerMatrix')
+		}
+	}
+
 	IntegerVector { :self |
 		self.isVector.if {
 			Integer(self)

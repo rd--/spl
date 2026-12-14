@@ -350,7 +350,8 @@
 
 	'Apl'
 
-].loadPackageSequence.thenElse { :unused |
+].loadPackageSequence
+/*thenElse { :unused |
 	'data/config/preferences.json'.readLocalBinaryFile
 } { :reason |
 	system.error('Failed to load package sequence?: ', [reason])
@@ -360,3 +361,4 @@
 } { :reason |
 	system.error('Failed to load preferences?', [reason])
 }
+*/

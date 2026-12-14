@@ -2,31 +2,30 @@
 
 	declareTrait { :traitName :packageName |
 		<primitive:
-		return sl.declareTrait(
-			traitName,
-			packageName
-		);
+		const p1 = sl.primitiveValue(_traitName);
+		const p2 = sl.primitiveValue(_packageName);
+		sl.declareTrait(p1, p2);
 		>
+		nil
 	}
 
 	declareType { :typeName :isHostType :packageName :traitNameList :slotNameList :uncheckedConstructorTypeOrTraitName |
 		<primitive:
-		return sl.declareType(
-			typeName,
-			isHostType,
-			packageName,
-			traitNameList,
-			slotNameList,
-			uncheckedConstructorTypeOrTraitName
-		);
+		const p1 = sl.primitiveValue(_typeName);
+		const p2 = sl.primitiveValue(_isHostType);
+		const p3 = sl.primitiveValue(_packageName);
+		const p4 = sl.primitiveValue(_traitNameList);
+		const p5 = sl.primitiveValue(_slotNameList);
+		const p6 = sl.primitiveValue(_uncheckedConstructorTypeOrTraitName);
+		sl.declareType(p1, p2, p3, p4, p5, p6);
 		>
+		nil
 	}
 
 	readLocalBinaryFile { :fileName |
 		<primitive:
-		return sl.readLocalBinaryFile(
-			fileName
-		)
+		const p1 = sl.primitiveValue(_fileName);
+		return _Promise(sl.readLocalBinaryFile(p1));
 		>
 	}
 
@@ -36,27 +35,25 @@
 
 	declareMethodList { :typeOrTraitNameList :packageName :methodDefinitionList |
 		<primitive:
-		return sl.declareMethodList(
-			typeOrTraitNameList,
-			packageName,
-			methodDefinitionList
-		)
+		const p1 = sl.primitiveValue(_typeOrTraitNameList);
+		const p2 = sl.primitiveValue(_packageName);
+		const p3 = sl.primitiveValue(_methodDefinitionList);
+		sl.declareMethodList(p1, p2, p3);
 		>
+		nil
 	}
 
 	loadPackageSequence { :packageNameList |
 		<primitive:
-		return sl.loadPackageSequence(
-			packageNameList
-		)
+		const p1 = sl.primitiveValue(_packageNameList);
+		return _Promise(sl.loadPackageSequence(p1));
 		>
 	}
 
 	readLocalPackages { :qualifiedPackageNameList |
 		<primitive:
-		return sl.readLocalPackages(
-			qualifiedPackageNameList
-		)
+		const p1 = sl.primitiveValue(_qualifiedPackageNameList);
+		return _Promise(sl.readLocalPackages(p1));
 		>
 	}
 

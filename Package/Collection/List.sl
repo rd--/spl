@@ -392,7 +392,7 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_count);
-		return _List(a.splice(0.0, sl.jsIntegerToFloat(b)));
+		return _List(a.splice(0.0, Number(b)));
 		>
 	}
 
@@ -407,7 +407,7 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_count);
-		const c = sl.jsIntegerToFloat(b);
+		const c = Number(b);
 		return _List(a.splice(a.length - c, c));
 		>
 	}
@@ -591,13 +591,10 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 
 +[Integer, @SmallInteger] {
 
-	[List, constantList] { :size :anObject |
+	[List, constantList] { :self :anObject |
 		<primitive:
-		return Array(
-			sl.jsIntegerToFloat(_size)
-		).fill(
-			_anObject
-		);
+		const p1 = sl.primitiveValue(_self);
+		return _List(Array(Number(p1)).fill(_anObject));
 		>
 	}
 

@@ -2,7 +2,7 @@
 
 - _necklaces(n, k)_
 
-Answer all necklaces of length _n_ from the alphabet _0,1…k_.
+Answer all necklaces of length _n_ from the alphabet _0…k-1_.
 Algorithm due to Fredricksen, Kessler and Maiorana.
 
 List of _4,2_ necklaces:

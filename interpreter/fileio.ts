@@ -2,7 +2,8 @@ import * as evaluate from './evaluate.ts';
 import * as host from './host.ts';
 import * as kernel from './kernel.ts';
 import * as load from './load.ts';
-import * as rewrite from './rewrite.ts';
+import * as rewrite from './rewrite-shared.ts';
+import * as rewriteCore from './rewrite-core-to-js.ts';
 
 export function evaluateFile(
 	fileName: string,
@@ -19,7 +20,7 @@ export function evaluateFile(
 export function rewriteFile(fileName: string): Promise<string> {
 	// console.debug(`rewriteFile: ${fileName}`);
 	return host.readTextFileAsync(fileName).then(
-		rewrite.rewriteSlToJs,
+		rewriteCore.rewriteSlToJs,
 	);
 }
 
@@ -59,11 +60,14 @@ export function addLoadFileBuiltinMethods(): void {
 	kernel.addMethodToExistingType(
 		'List',
 		'Kernel',
-		['readLocalPackages'],
-		['qualifiedPackageNameList'],
-		readLocalPackages,
-		'<primitive: package reader>',
+		new kernel.MethodDefinition(
+			['readLocalPackages'],
+			['qualifiedPackageNameList'],
+			rewrite.encodeStringBase64('<primitive: package reader>'),
+			readLocalPackages,
+		)
 	);
+	/*
 	kernel.addMethodToExistingType(
 		'String',
 		'Kernel',
@@ -72,4 +76,5 @@ export function addLoadFileBuiltinMethods(): void {
 		readLocalBinaryFile,
 		'<primitive: file reader>',
 	);
+	*/
 }

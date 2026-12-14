@@ -26,17 +26,18 @@ type TypeName = string;
 type TraitName = string; // Qualified (@T)
 type TypeOrTraitName = string;
 type MethodName = string;
-type ParameterNames = string[];
+type ParameterName = string;
 type QualifiedMethodName = string; // i.e. MethodName/Arity
 type MethodSourceCode = string;
-type Base64EncodedMethodSourceCode = string;
+type MethodImplementationCode = string;
+type Base64String = string;
 type MethodOrigin = Trait | Type;
 type SplFunction = (...args: never) => unknown;
-type MethodDefinition = [
+type CoreMethodDefinition = [
 	MethodName[],
-	ParameterNames,
-	Base64EncodedMethodSourceCode,
-	Function,
+    ParameterNames,
+	Base64String,
+    Function
 ];
 
 type QualifiedMethodDictionary = Map<QualifiedMethodName, Method>;
@@ -50,45 +51,80 @@ type MethodDictionary = Map<MethodName, ByArityMethodDictionary>;
 export class MethodInformation {
 	name: MethodName;
 	packageName: PackageName;
-	parameterNames: ParameterNames;
+	parameterNameList: ParameterName[];
 	sourceCode: MethodSourceCode;
 	origin: MethodOrigin;
 	arity: Arity;
 	constructor(
 		name: MethodName,
 		packageName: PackageName,
-		parameterNames: ParameterNames,
+		parameterNameList: ParameterName[],
 		sourceCode: MethodSourceCode,
 		origin: MethodOrigin,
 	) {
 		this.name = name;
 		this.packageName = packageName;
-		this.parameterNames = parameterNames;
+		this.parameterNameList = parameterNameList;
 		this.sourceCode = sourceCode;
 		this.origin = origin;
-		this.arity = BigInt(parameterNames.length); // derived
+		this.arity = BigInt(parameterNameList.length); // derived
 	}
-	qualifiedName() {
+	get qualifiedName() {
 		// console.debug(`MethodInformation>>qualifiedName: ${this.name}, ${this.arity}`);
 		return `${this.name}/${this.arity}`;
 	}
-	prefixedNameWithArity() {
+	get prefixedNameWithArity() {
 		return `_${this.name}_${this.arity}`;
 	}
+}
+
+export class MethodDefinition {
+	nameList: MethodName[];
+	parameterNameList: ParameterName[];
+	sourceCode: MethodSourceCode;
+	/*implementationCode: MethodImplementationCode;*/
+	compiledFunction: Function;
+	constructor(
+		nameList: MethodName[],
+		parameterNameList: ParameterName[],
+		sourceCode: MethodSourceCode,
+		/*implementationCode: MethodImplementationCode,*/
+		compiledFunction: Function
+	) {
+		this.nameList = nameList;
+		this.parameterNameList = parameterNameList;
+		this.sourceCode = sourceCode;
+		/*this.implementationCode = implementationCode;*/
+		this.compiledFunction = compiledFunction;
+	}
+}
+
+function fromCoreMethodDefinition(
+	coreMethodDefinition: CoreMethodDefinition
+): MethodDefinition {
+	return new MethodDefinition(
+		coreMethodDefinition[0],
+		coreMethodDefinition[1],
+		rewrite.decodeStringBase64(coreMethodDefinition[2]),
+		coreMethodDefinition[3]
+	)
 }
 
 export class Method {
 	compiledFunction: Function;
 	information: MethodInformation;
-	constructor(compiledFunction: Function, information: MethodInformation) {
+	constructor(
+		compiledFunction: Function,
+		information: MethodInformation
+	) {
 		this.compiledFunction = compiledFunction;
 		this.information = information;
 	}
-	qualifiedName() {
-		return this.information.qualifiedName();
+	get qualifiedName() {
+		return this.information.qualifiedName;
 	}
-	prefixedNameWithArity() {
-		return this.information.prefixedNameWithArity();
+	get prefixedNameWithArity() {
+		return this.information.prefixedNameWithArity;
 	}
 }
 
@@ -198,9 +234,13 @@ export class System {
 	constructor() {
 		this.methodDictionary = new Map();
 		this.traitDictionary = new Map();
-		this.typeDictionary = new Map(preinstalledTypes.map(function (each) {
-			return [each, new Type(each, 'Kernel', [], [], new Map())];
-		}));
+		this.typeDictionary = new Map(
+			preinstalledTypes.map(
+				function (each) {
+					return [each, new Type(each, 'Kernel', [], [], new Map())];
+				}
+			)
+		);
 		this.window = globalThis; // ech...
 		this.packageDictionary = new Map();
 		this.cache = new Map();
@@ -252,27 +292,25 @@ function methodExists(methodName: MethodName): boolean {
 export function addMethodToExistingTrait(
 	traitName: TraitName,
 	packageName: PackageName,
-	methodNameList: MethodName[],
-	parameterNames: ParameterNames,
-	compiledFunction: Function,
-	sourceCode: MethodSourceCode,
+	methodDefinition: MethodDefinition
 ): Method[] {
-	// console.debug(`addMethodToExistingTrait: ${traitName}, ${packageName}, ${methodNameList}, ${parameterNames}`);
+	// console.debug(`addMethodToExistingTrait: ${traitName}, ${packageName}`);
 	if (!traitExists(traitName)) {
 		throw new Error(
-			`addMethodToExistingTrait: trait does not exist: ${traitName}, ${methodNameList}, ${parameterNames.length}`,
+			`addMethodToExistingTrait: trait does not exist: ${traitName}`,
 		);
 	}
 	const trait = getTrait(traitName);
-	const methodList = methodNameList.map(
+	// console.log('addMethodToExistingTrait', methodDefinition.nameList);
+	const methodList = methodDefinition.nameList.map(
 		(methodName) =>
 			new Method(
-				compiledFunction,
+				methodDefinition.compiledFunction,
 				new MethodInformation(
 					methodName,
 					packageName,
-					parameterNames,
-					sourceCode,
+					methodDefinition.parameterNameList,
+					methodDefinition.sourceCode,
 					trait,
 				),
 			),
@@ -280,7 +318,7 @@ export function addMethodToExistingTrait(
 	methodList.forEach(
 		(method) =>
 			trait.methodDictionary.set(
-				method.qualifiedName(),
+				method.qualifiedName,
 				method,
 			),
 	);
@@ -336,18 +374,12 @@ export function annotateFunction(
 export function extendTraitWithMethod(
 	traitName: TraitName,
 	packageName: PackageName,
-	methodNameList: MethodName[],
-	parameterNames: ParameterNames,
-	compiledFunction: Function,
-	sourceCode: MethodSourceCode,
+	methodDefinition: MethodDefinition,
 ): Method[] {
 	const methodList = addMethodToExistingTrait(
 		traitName,
 		packageName,
-		methodNameList,
-		parameterNames,
-		compiledFunction,
-		sourceCode,
+		methodDefinition
 	);
 	typesImplementingTrait(traitName).forEach(
 		(typeName) =>
@@ -367,22 +399,16 @@ function isTraitName(x: string): boolean {
 export function extendTypeOrTraitWithMethod(
 	typeOrTraitName: TypeOrTraitName,
 	packageName: PackageName,
-	methodNameList: MethodName[],
-	parameterNames: ParameterNames,
-	compiledFunction: Function,
-	sourceCode: MethodSourceCode,
+	methodDefinition: MethodDefinition
 ): Method[] {
-	// console.debug('extendTypeOrTraitWithMethod', [typeOrTraitName, packageName, methodNameList, parameterNames]);
+	// console.debug('extendTypeOrTraitWithMethod', [typeOrTraitName, packageName]);
 	const builderFunction = isTraitName(typeOrTraitName)
 		? extendTraitWithMethod
 		: addMethodToExistingType;
 	return builderFunction(
 		typeOrTraitName,
 		packageName,
-		methodNameList,
-		parameterNames,
-		compiledFunction,
-		sourceCode,
+		methodDefinition
 	);
 }
 
@@ -502,7 +528,7 @@ function defineFunctionProperties(x: Function, method: Method) {
 		x,
 		'name',
 		{
-			value: method.qualifiedName(),
+			value: method.qualifiedName,
 		},
 	);
 	Object.defineProperty(
@@ -514,9 +540,9 @@ function defineFunctionProperties(x: Function, method: Method) {
 	);
 	Object.defineProperty(
 		x,
-		'parameterNames',
+		'parameterNameList',
 		{
-			value: method.information.parameterNames,
+			value: method.information.parameterNameList,
 		},
 	);
 }
@@ -539,7 +565,7 @@ function defineTableDispatchFunction(method: Method): Function {
 }
 
 function defineGlobalMethodIfRequired(method: Method): void {
-	const prefixedName = method.prefixedNameWithArity();
+	const prefixedName = method.prefixedNameWithArity;
 	// console.debug(`defineGlobalMethodIfRequired: ${prefixedName}`);
 	if (globalThis[prefixedName] === undefined) {
 		globalThis[prefixedName] = defineTableDispatchFunction(method);
@@ -547,7 +573,7 @@ function defineGlobalMethodIfRequired(method: Method): void {
 		const dispatchFunction = code.generateTypedDispatchFunction(
 			method.information.name,
 			method.information.arity,
-			method.information.parameterNames
+			method.information.parameterNameList
 		);
 		console.log(prefixedName, dispatchFunction);
 		eval?.(`"use strict"; ${dispatchFunction}`);
@@ -566,7 +592,7 @@ export function addMethodFor(
 		);
 	}
 	const name = method.information.name;
-	// console.debug(`addMethodFor: ${typeName}, ${method.qualifiedName()}, ${requireTypeExists}`);
+	// console.debug(`addMethodFor: ${typeName}, ${method.qualifiedName}, ${requireTypeExists}`);
 	if (!methodExists(name)) {
 		// console.debug(`addMethodFor: new method name`);
 		system.methodDictionary.set(name, new Map());
@@ -587,7 +613,7 @@ export function addMethodFor(
 	}
 	if (typeName === method.information.origin.name) {
 		system.typeDictionary.get(typeName)!.methodDictionary.set(
-			method.qualifiedName(),
+			method.qualifiedName,
 			method,
 		);
 	}
@@ -598,27 +624,24 @@ export function addMethodFor(
 export function addMethodToExistingType(
 	typeName: TypeName,
 	packageName: PackageName,
-	methodNameList: MethodName[],
-	parameterNames: ParameterNames,
-	compiledFunction: Function,
-	sourceCode: MethodSourceCode,
+	methodDefinition: MethodDefinition
 ): Method[] {
-	// console.debug(`addMethod: ${typeName}, ${packageName}, ${methodNameList}, ${parameterNames}`);
+	// console.debug(`addMethodToExistingType: ${typeName}, ${packageName}`);
 	if (!typeExists(typeName)) {
 		throw new Error(
-			`addMethod: type does not exist: ${typeName}, ${methodNameList}, ${parameterNames.length}`,
+			`addMethodToExistingType: type does not exist: ${typeName}`,
 		);
 	}
 	const typeValue = system.typeDictionary.get(typeName)!;
-	const methodList = methodNameList.map(
+	const methodList = methodDefinition.nameList.map(
 		(methodName) =>
 			new Method(
-				compiledFunction,
+				methodDefinition.compiledFunction,
 				new MethodInformation(
 					methodName,
 					packageName,
-					parameterNames,
-					sourceCode,
+					methodDefinition.parameterNameList,
+					methodDefinition.sourceCode,
 					typeValue,
 				),
 			),
@@ -738,24 +761,19 @@ export function declareType(
 export function declareMethodList(
 	typeOrTraitNameList: TypeOrTraitName[],
 	packageName: PackageName,
-	methodDefinitionList: MethodDefinition[],
+	coreMethodDefinitionList: CoreMethodDefinition[],
 ): void {
 	// console.debug('declareMethodList', [typeOrTraitNameList, packageName]);
 	typeOrTraitNameList.forEach(
 		function (typeOrTraitName) {
 			// console.debug('declareMethodList: typeOrTraitName', [typeOrTraitName]);
-			methodDefinitionList.forEach(
-				function (methodDefinition) {
-					// console.debug('declareMethodList: methodDefinition', [methodDefinition[0], methodDefinition[1]]);
+			coreMethodDefinitionList.forEach(
+				function (coreMethodDefinition) {
+					// console.debug('declareMethodList: methodDefinition', methodDefinition.nameList);
 					extendTypeOrTraitWithMethod(
 						typeOrTraitName,
 						packageName,
-						methodDefinition[0], // MethodName[]
-						methodDefinition[1], // ParameterNames
-						methodDefinition[3], // Function
-						rewrite.decodeStringBase64(
-							methodDefinition[2], // Base64MethodSourceCode
-						),
+						fromCoreMethodDefinition(coreMethodDefinition)
 					);
 				},
 			);
@@ -840,8 +858,8 @@ declare global {
 }
 
 export function assignGlobals() {
-	globalThis._system = system;
-	globalThis._workspace = {};
+	globalThis['_system'] = system;
+	globalThis['_workspace'] = {};
 }
 
 /* https://regex101.com/r/Awcj1k/1 */
@@ -864,54 +882,18 @@ export function splArityCheck(f: Function, n: number, c: string): void {
 	}
 }
 
-export function jsAssertIsFloat(x: unknown): number {
-	if (predicate.isJsFloat(x)) {
-		return x;
-	}
-	throw new Error(`jsAssertIsFloat: not Float: ${x}`);
-}
-
-export function jsAssertIsInteger(x: unknown): bigint {
-	if (predicate.isJsInteger(x)) {
-		return x;
-	}
-	throw new Error(`jsAssertIsInteger: not Float: ${x}`);
-}
-
-export function jsIntegerOrFloatToFloat(x: bigint): number {
-	if (predicate.isJsFloat(x)) {
-		return x;
-	}
-	if (predicate.isJsInteger(x)) {
-		return Number(x);
-	}
-	throw new Error(`jsIntegerOrFloatToFloat: not Integer or Float: ${x}`);
-}
-
-export function jsIntegerToFloat(x: bigint): number {
-	if (predicate.isJsInteger(x)) {
-		return Number(x);
-	}
-	throw new Error(`jsIntegerToFloat: not Integer: ${x}`);
-}
-
-export function jsFloatToInteger(x: number): bigint {
-	if (predicate.isJsFloat(x)) {
-		return BigInt(x);
-	}
-	throw new Error(`jsFloatToInteger: not Float: ${x}`);
-}
-
 export function addKernelBuiltinMethods(): void {
 	addMethodToExistingType(
 		'List',
 		'Kernel',
-		['loadPackageSequence'],
-		['packageNameList'],
-		loadPackageSequence,
-		'<primitive: package loader>',
+		new MethodDefinition(
+			['loadPackageSequence'],
+			['packageNameList'],
+			'<primitive: package loader>',
+			loadPackageSequence
+		)
 	);
-	addMethodToExistingType(
+	/*addMethodToExistingType(
 		'String',
 		'Kernel',
 		['declareType'],
@@ -933,13 +915,15 @@ export function addKernelBuiltinMethods(): void {
 		['traitName', 'packageName'],
 		declareTrait,
 		'<primitive: declare trait>',
-	);
+	);*/
 	addMethodToExistingType(
 		'List',
 		'Kernel',
-		['declareMethodList'],
-		['typeOrTraitNameList', 'packageName', 'methodDefinitionList'],
-		declareMethodList,
-		'<primitive: declare method list>',
+		new MethodDefinition(
+			['declareMethodList'],
+			['typeOrTraitNameList', 'packageName', 'methodDefinitionList'],
+			'<primitive: declare method list>',
+			declareMethodList
+		)
 	);
 }

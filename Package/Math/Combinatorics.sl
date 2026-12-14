@@ -129,19 +129,23 @@
 		}
 	}
 
-	bracelets { :n :k |
+	bracelets { :n Integer :k Integer |
 		let answer = [];
-		braceletsDo(n, k) { :each |
-			answer.add!(each)
+		braceletsDo(n, k) { :v IntegerVector |
+			answer.add!(v)
 		};
 		answer
 	}
 
-	braceletsDo { :n :k :receive/1 |
+	braceletsDo { :self :anInteger :aFunction/1 |
 		/* https://www.jasondavies.com/necklaces/necklaces.js */
 		<primitive:
-		let n = sl.jsIntegerToFloat(_n);
-		let k = sl.jsIntegerToFloat(_k);
+		const p1 = sl.primitiveValue(_self);
+		const p2 = sl.primitiveValue(_anInteger);
+		const p3 = sl.primitiveValue(_aFunction_1);
+		const n = Number(p1);
+		const k = Number(p2);
+		function f(x) { p3(_List(x.map((y) => _Integer(BigInt(y))))); }
 		let a = [];
 		let i = -1;
 		function checkRev(t, i) {
@@ -165,7 +169,7 @@
 			}
 			if (t > n) {
 				if (!rs && n % p === 0) {
-					_receive_1(a.slice(1));
+					f(a.slice(1));
 				}
 			} else {
 				a[t] = a[t - p];
@@ -197,8 +201,9 @@
 		while (++i < n) {
 			a[i] = 0;
 		}
-		return genBracelets(1, 1, 1, -1, 0, false);
+		genBracelets(1, 1, 1, -1, 0, false);
 		>
+		nil
 	}
 
 	catalanStrings { :n :k |
@@ -214,7 +219,9 @@
 		let focus = (n + 1).iota;
 		let start = List(n, 0);
 		receive(word);
-		{ focus[1] < n }.whileTrue {
+		{
+			focus[1] < n
+		}.whileTrue {
 			let index = focus[1];
 			focus[1] := 1;
 			(word[index] = start[index]).if {
@@ -410,8 +417,10 @@
 		}
 	}
 
-	necklaces { :n SmallInteger :k SmallInteger |
-		uncheckedNecklaces(n, k).L
+	necklaces { :n Integer :k Integer |
+		IntegerMatrix(
+			uncheckedNecklaces(Float(n), Float(k))
+		)
 	}
 
 	polygonalNumber { :r |
@@ -577,6 +586,8 @@
 	uncheckedNecklaces { :n :k |
 		/* https://www.jasondavies.com/necklaces/necklaces.js */
 		<primitive:
+		const p1 = sl.primitiveValue(_n);
+		const p2 = sl.primitiveValue(_k);
 		function fkm(n, k) {
 			let necklaces = [];
 			let a = [];
@@ -606,7 +617,7 @@
 			}
 			return necklaces;
 		};
-		return fkm(_n, _k)
+		return _List(fkm(p1, p2).map(sl.slFloatList));
 		>
 	}
 

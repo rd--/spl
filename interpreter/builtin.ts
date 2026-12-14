@@ -58,7 +58,7 @@ export class _ListType {
 
 export function _List(x) { return new _ListType(x); }
 
-globalThis._List = _List;
+globalThis['_List'] = _List;
 
 export class _StringType {
 	primitiveValue: null;
@@ -67,7 +67,7 @@ export class _StringType {
 		this.primitiveValue = x;
 		this.typeName = 'String';
 	}
-	_declareType_6(p1, p2, p3, p4, p5, p6) {
+	/*_declareType_6(p1, p2, p3, p4, p5, p6) {
 		return kernel.declareType(
 			p1.primitiveValue,
 			p2.primitiveValue,
@@ -82,9 +82,9 @@ export class _StringType {
 			p1.primitiveValue,
 			p2.primitiveValue
 		);
-	}
+	}*/
 }
 
 export function _String(x) { return new _StringType(x); }
 
-globalThis._String = _String;
+globalThis['_String'] = _String;

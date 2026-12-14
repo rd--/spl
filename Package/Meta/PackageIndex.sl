@@ -408,6 +408,7 @@
 	'SuperCollider-UgenBindings'
 	'SuperCollider-UgenGraph'
 	'System-BinaryLargeObject'
+	'System-BuiltinMethods'
 	'System-CacheStorage'
 	'System-Event'
 	'System-EventTarget'

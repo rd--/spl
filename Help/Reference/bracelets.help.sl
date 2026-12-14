@@ -2,7 +2,7 @@
 
 - _bracelets(n, k)_
 
-Answer all bracelets of length _n_ from the alphabet _0,1…k_.
+Answer all bracelets of length _n_ from the alphabet _0…k-1_.
 
 Enumerate _6,2_ bracelets:
 

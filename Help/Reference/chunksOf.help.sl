@@ -42,7 +42,10 @@ Compare to `partition`:
 
 ```
 >>> 1:11.partition(4)
-[1 2 3 4; 5 6 7 8]
+[
+	1 2 3 4;
+	5 6 7 8
+]
 ```
 
 At the empty `List`:

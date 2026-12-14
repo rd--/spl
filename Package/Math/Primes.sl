@@ -1485,14 +1485,16 @@
 +Integer {
 
 	brentPollardAlgorithm { :self |
-		self.uncheckedBrentPollardAlgorithm(2 ^ 20)
+		self.uncheckedBrentPollardAlgorithm(2L ^ 20L)
 	}
 
 	uncheckedBrentPollardAlgorithm { :self :limit |
 		<primitive:
+		const p1 = sl.primitiveValue(_self);
+		const p2 = sl.primitiveValue(_limit);
 		/* https://github.com/Yaffle/PollardsRho/blob/main/PollardsRho.js */
-		const n = _self;
-		const maxSteps = sl.jsIntegerToFloat(_limit);
+		const n = p1;
+		const maxSteps = Number(p2);
 		function gcd(a, b) {
 			while (b !== 0n) {
 				const r = a % b;

@@ -23,7 +23,9 @@
 
 	murmurHashGenerator { :self :seed |
 		<primitive:
-		let h = sl.jsIntegerToFloat(_seed) >>> 0;
+		const p1 = sl.primitiveValue(_self);
+		const p2 = sl.primitiveValue(_seed);
+		let h = Number(p2) >>> 0;
 		function rotateLeft(n, r) {
 			return (n << r) | (n >>> (32 - r));
 		}
@@ -50,7 +52,7 @@
 			h ^= h >>> 16;
 			return h;
 		};
-		const key = _self;
+		const key = p1;
 		const len = key.length;
 		for (let i = 0; i < len; i++) {
 			h = mix(h, key[i]) | 0;

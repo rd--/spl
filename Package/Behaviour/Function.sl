@@ -559,7 +559,7 @@ Function! : [Object, Equal] {
 	parameterNames { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		let x = a.parameterNames;
+		let x = a.parameterNameList;
 		return x ? sl.slStringList(x) : _nil;
 		>
 	}

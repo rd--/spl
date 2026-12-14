@@ -18,7 +18,8 @@ Date! : [Object, Store, Equal, Compare] {
 
 	absoluteTime { :self |
 		<primitive:
-		return _self.getTime() / 1000.0;
+		const p1 = sl.primitiveValue(_self);
+		return _Float(p1.getTime() / 1000.0);
 		>
 	}
 
@@ -40,17 +41,15 @@ Date! : [Object, Store, Equal, Compare] {
 
 	dayOfMonth { :self |
 		<primitive:
-		return sl.jsFloatToInteger(
-			_self.getUTCDate()
-		);
+		const p1 = sl.primitiveValue(_self);
+		return _Integer(BigInt(p1.getUTCDate()));
 		>
 	}
 
 	dayOfWeek { :self |
 		<primitive:
-		return sl.jsFloatToInteger(
-			_self.getUTCDay()
-		) + 1n;
+		const p1 = sl.primitiveValue(_self);
+		return _Integer(BigInt(p1.getUTCDay() + 1.0));
 		>
 	}
 
@@ -87,9 +86,8 @@ Date! : [Object, Store, Equal, Compare] {
 
 	month { :self |
 		<primitive:
-		return sl.jsFloatToInteger(
-			_self.getUTCMonth()
-		) + 1n;
+		const p1 = sl.primitiveValue(_self);
+		return _Integer(BigInt(p1.getUTCMonth() + 1.0));
 		>
 	}
 
@@ -112,9 +110,8 @@ Date! : [Object, Store, Equal, Compare] {
 
 	year { :self |
 		<primitive:
-		return sl.jsFloatToInteger(
-			_self.getUTCFullYear()
-		);
+		const p1 = sl.primitiveValue(_self);
+		return _Integer(BigInt(p1.getUTCFullYear()));
 		>
 	}
 
@@ -151,25 +148,29 @@ Date! : [Object, Store, Equal, Compare] {
 
 	uncheckedDate { :secondsFromEpoch |
 		<primitive:
-		return new Date(_secondsFromEpoch * 1000.0);
+		const p1 = sl.primitiveValue(_secondsFromEpoch);
+		return new Date(p1 * 1000.0); /* _Date */
 		>
 	}
 
 	uncheckedDate { :year :month :dayOfMonth |
 		<primitive:
+		const p1 = sl.primitiveValue(_year);
+		const p2 = sl.primitiveValue(_month);
+		const p3 = sl.primitiveValue(_dayOfMonth);
 		const d = new Date(
 			Date.UTC(
-				_year,
-				_month - 1,
-				_dayOfMonth,
-				0,
-				0,
-				0,
-				0
+				Number(p1),
+				Number(p2) - 1.0,
+				Number(p3),
+				0.0,
+				0.0,
+				0.0,
+				0.0
 			)
 		);
-		d.setFullYear(_year);
-		return d;
+		d.setFullYear(Number(p1));
+		return d; /* _Date */
 		>
 	}
 
@@ -212,7 +213,8 @@ Date! : [Object, Store, Equal, Compare] {
 
 	uncheckedParseDate { :self |
 		<primitive:
-		return new Date(_self);
+		const p1 = sl.primitiveValue(_self);
+		return new Date(p1); /* _Date */
 		>
 	}
 
@@ -222,7 +224,7 @@ Date! : [Object, Store, Equal, Compare] {
 
 	currentDate { :unused |
 		<primitive:
-		return new Date();
+		return new Date();  /* _Date */
 		>
 	}
 
@@ -307,7 +309,8 @@ Date! : [Object, Store, Equal, Compare] {
 	uncheckedJulianDayToGregorian { :self |
 		/* https://www.fourmilab.ch/documents/calendar/calendar.js */
 		<primitive:
-		let jd = _self;
+		const p1 = sl.primitiveValue(_self);
+		let jd = p1;
 		function mod(a, b) {
 			return a - (b * Math.floor(a / b));
 		}
@@ -340,7 +343,8 @@ Date! : [Object, Store, Equal, Compare] {
 	uncheckedJulianDayToJulian { :self |
 		/* https://www.fourmilab.ch/documents/calendar/calendar.js */
 		<primitive:
-		let td = _self + 0.5;
+		const p1 = sl.primitiveValue(_self);
+		let td = p1 + 0.5;
 		let z = Math.floor(td);
 		let a = z;
 		let b = a + 1524;

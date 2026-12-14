@@ -2860,7 +2860,7 @@
 		self.tuplesCollect(copy/1)
 	}
 
-	tuples { :self :count |
+	tuples { :self :count Integer |
 		List(count, self).tuples
 	}
 

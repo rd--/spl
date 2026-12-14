@@ -14,7 +14,7 @@ export function resolveFileName(fileName: string): string {
 	const resolvedFileName = fileName[0] === '/'
 		? fileName
 		: `${loader.splDir}/${fileName}`;
-	console.log(`resolveFileName: ${resolvedFileName}`);
+	console.log(`load>>resolveFileName: ${resolvedFileName}`);
 	return resolvedFileName;
 }
 
@@ -29,6 +29,7 @@ export function readLocalBinaryFile(
 	fileName: string,
 ): Promise<Uint8Array> {
 	const resolvedFileName = resolveFileName(fileName);
+	console.log('load>>readLocalBinaryFile', [fileName, resolvedFileName]);
 	return fetch(resolvedFileName).then(
 		function (response) {
 			return response.arrayBuffer().then(
@@ -65,7 +66,7 @@ export async function readLocalPackages(
 	);
 	const fileNameArray: string[] = [];
 	packageArray.forEach(function (pkg: kernel.Package) {
-		// console.debug('readLocalPackages', pkg.url);
+		// console.debug('load>>readLocalPackages', pkg.url);
 		return fileNameArray.push(packageFileName(pkg));
 	});
 	const fetchedTextArray = await readLocalTextFileArray(fileNameArray);
@@ -79,11 +80,14 @@ export function addLoadUrlBuiltinMethods(): void {
 	kernel.addMethodToExistingType(
 		'List',
 		'Kernel',
-		['readLocalPackages'],
-		['self'],
-		readLocalPackages,
-		'<primitive: package reader>',
+		new kernel.MethodDefinition(
+			['readLocalPackages'],
+			['qualifiedPackageNameList'],
+			rewrite.encodeStringBase64('<primitive: package reader>'),
+			readLocalPackages,
+		)
 	);
+	/*
 	kernel.addMethodToExistingType(
 		'String',
 		'Kernel',
@@ -92,6 +96,7 @@ export function addLoadUrlBuiltinMethods(): void {
 		readLocalBinaryFile,
 		'<primitive: file reader>',
 	);
+	*/
 }
 
 export async function loadUrl(

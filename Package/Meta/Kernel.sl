@@ -1,6 +1,9 @@
 /* Meta: Kernel */
 
 [
+	/* Builtin */
+	'BuiltinMethods'
+
 	/* Kernel Traits */
 	'Object'
 	'Cache'

@@ -30,8 +30,8 @@ MethodInformation! : [Object] {
 
 	parameterNames { :self |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		return sl.slStringList(a.parameterNames);
+		const p1 = sl.primitiveValue(_self);
+		return sl.slStringList(p1.parameterNameList);
 		>
 	}
 

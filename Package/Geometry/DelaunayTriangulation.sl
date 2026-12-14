@@ -35,9 +35,8 @@ DelaunayTriangulation : [Object] {
 
 	faceCount { :self |
 		<primitive:
-		return sl.jsFloatToInteger(
-			_self.triangulation.triangles.length / 3.0
-		);
+		const d = _self.triangulation;
+		return _Integer(BigInt(d.triangles.length / 3.0));
 		>
 	}
 
@@ -71,55 +70,59 @@ DelaunayTriangulation : [Object] {
 
 	uncheckedConvexHullIndices { :self |
 		<primitive:
-		return Array.from(_self.triangulation.hull);
+		const d = _self.triangulation;
+		return sl.slFloatList(Array.from(d.hull));
 		>
 	}
 
 	uncheckedCoordinates { :self |
 		<primitive:
-		return _self.triangulation.coords;
+		const d = _self.triangulation;
+		return sl.slFloatList(d.coords);
 		>
 	}
 
 	uncheckedEdgeList { :self |
 		<primitive:
-		const delauny = _self.triangulation;
-		const answer = [];
-		for (let e = 0; e < delauny.triangles.length; e++) {
-			if (e > delauny.halfedges[e]) {
-				const p = delauny.triangles[e];
-				const q = delauny.triangles[(e % 3 === 2) ? e - 2 : e + 1];
-				answer.push([p, q]);
+		const d = _self.triangulation;
+		const r = [];
+		for (let e = 0.0; e < d.triangles.length; e++) {
+			if (e > d.halfedges[e]) {
+				const p = d.triangles[e];
+				const q = d.triangles[(e % 3.0 === 2.0) ? e - 2.0 : e + 1.0];
+				r.push(_List[_Float(p), _Float(q)]);
 			};
 		};
-		return answer;
+		return _List(r);
 		>
 	}
 
 	uncheckedFaceIndices { :self |
 		<primitive:
-		return Array.from(_self.triangulation.triangles);
+		const d = _self.triangulation;
+		return sl.slFloatList(Array.from(d.triangles));
 		>
 	}
 
 	uncheckedHalfEdges { :self |
 		<primitive:
-		return Array.from(_self.triangulation.halfedges);
+		const d = _self.triangulation;
+		return sl.slFloatList(Array.from(d.halfedges));
 		>
 	}
 
 	uncheckedVoronoiEdgeList { :self |
 		<primitive:
-		const delaunay = _self.triangulation;
-		const answer = [];
-		for (let e = 0; e < delaunay.triangles.length; e++) {
-			if (e < delaunay.halfedges[e]) {
+		const d = _self.triangulation;
+		const r = [];
+		for (let e = 0; e < d.triangles.length; e++) {
+			if (e < d.halfedges[e]) {
 				const p = Math.floor(e / 3);;
-				const q = Math.floor(delaunay.halfedges[e] / 3);
-				answer.push([p, q]);
+				const q = Math.floor(d.halfedges[e] / 3);
+				r.push(_List([_Float(p), _Float(q)]));
 			}
 		};
-		return answer;
+		return _List(r);
 		>
 	}
 
@@ -211,7 +214,8 @@ DelaunayTriangulation : [Object] {
 
 	primitiveDelaunayTriangulation { :self |
 		<primitive:
-		return new sl.Delaunator(_self);
+		const p1 = sl.primitiveValue(_self);
+		return sl.slOpaqueObject(new sl.Delaunator(p1));
 		>
 	}
 

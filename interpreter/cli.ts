@@ -175,7 +175,7 @@ async function scSynthFromPreferences(
 async function loadSpl(opt: Args, lib: string[]): Promise<void> {
 	const splDir = opt.dir || getSplDirectory() || '../';
 	console.log(
-		`loadSpl: opt.dir=${opt.dir}`,
+		`cli>>loadSpl: opt.dir=${opt.dir}`,
 		`getSplDirectory=${getSplDirectory()}`,
 		`splDir=${splDir}`,
 	);

@@ -4,56 +4,68 @@ WebSocket! : [Object, EventTarget] {
 
 	binaryType { :self |
 		<primitive:
-		return _self.binaryType;
+		const p1 = sl.primitiveValue(_self);
+		return _String(p1.binaryType);
 		>
 	}
 
-	binaryType { :self :value |
+	binaryType { :self :aString |
 		<primitive:
-		_self.binaryType = _value;
-		return _self;
+		const p1 = sl.primitiveValue(_self);
+		const p2 = sl.primitiveValue(_aString);
+		p1.binaryType = p2;
 		>
+		self
 	}
 
 	bufferedAmount { :self |
 		<primitive:
-		return _self.bufferedAmount;
+		const p1 = sl.primitiveValue(_self);
+		return _Integer(BigInt(p1.bufferedAmount));
 		>
 	}
 
 	close { :self |
 		<primitive:
-		return _self.close();
+		const p1 = sl.primitiveValue(_self);
+		p1.close();
 		>
+		nil
 	}
 
 	close { :self :code :reason |
 		<primitive:
-		return _self.close(
-			sl.jsIntegerToFloat(_code),
-			_reason
-		);
+		const p1 = sl.primitiveValue(_self);
+		const p2 = sl.primitiveValue(_code);
+		const p3 = sl.primitiveValue(_reason);
+		p1.close(Number(p2), p3);
 		>
+		nil
 	}
 
 	extensions { :self |
 		<primitive:
-		return _self.extensions;
+		const p1 = sl.primitiveValue(_self);
+		return _String(p1.extensions);
 		>
 	}
 
 	onClose { :self :aFunction/1 |
 		<primitive:
-		_self.onclose = _aFunction_1;
-		return _self;
+		const p1 = sl.primitiveValue(_self);
+		const p2 = sl.primitiveValue(_aFunction_1);
+		p1.onclose = p2;
 		>
+		self
 	}
 
 	onMessage { :self :aFunction/1 |
 		<primitive:
-		_self.onmessage = _aFunction_1;
-		return _self;
+		const p1 = sl.primitiveValue(_self);
+		const p2 = sl.primitiveValue(_aFunction_1);
+		p1.onmessage = p2;
 		>
+		self
 	}
 
 	onOpen { :self :aFunction |
@@ -64,32 +76,40 @@ WebSocket! : [Object, EventTarget] {
 
 	protocol { :self |
 		<primitive:
-		return _self.protocol;
+		const p1 = sl.primitiveValue(_self);
+		return _String(p1.protocol);
 		>
 	}
 
 	readyState { :self |
 		<primitive:
-		return _self.readyState;
+		const p1 = sl.primitiveValue(_self);
+		return _Integer(BigInt(p1.readyState));
 		>
 	}
 
 	send { :self :data |
 		<primitive:
-		return _self.send(_data);
+		const p1 = sl.primitiveValue(_self);
+		const p2 = sl.primitiveValue(_data);
+		p1.send(p2);
 		>
+		nil
 	}
 
 	uncheckedOnOpen { :self :aFunction/1 |
 		<primitive:
-		_self.onopen = _aFunction_1;
-		return _self;
+		const p1 = sl.primitiveValue(_self);
+		const p2 = sl.primitiveValue(_aFunction_1);
+		p1.onopen = p2;
 		>
+		nil
 	}
 
 	url { :self |
 		<primitive:
-		return _self.url;
+		const p1 = sl.primitiveValue(_self);
+		return _String(p1.url);
 		>
 	}
 
@@ -99,13 +119,16 @@ WebSocket! : [Object, EventTarget] {
 
 	WebSocket { :self |
 		<primitive:
-		return new WebSocket(_self);
+		const p1 = sl.primitiveValue(_self);
+		return new WebSocket(p1); /* _WebSocket */
 		>
 	}
 
 	WebSocket { :self :protocols |
 		<primitive:
-		return new WebSocket(_self, _protocols);
+		const p1 = sl.primitiveValue(_self);
+		const p2 = sl.primitiveValue(_protocols);
+		return new WebSocket(p1, p2); /* _WebSocket */
 		>
 	}
 

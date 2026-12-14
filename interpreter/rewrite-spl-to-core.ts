@@ -86,12 +86,12 @@ function rewriteMethodListToCore(
 			: `['${nUnresolved}']`;
 		const b = bArray[i];
 		const bParameters = b.parametersOf.map((x) => `'${x}'`).join(', ');
-		const bInitial = rewrite.encodeStringBase64(b.sourceString);
+		const bInitialEncoded = rewrite.encodeStringBase64(b.sourceString);
 		const bCore = b.asSl;
 		// console.log('rewriteMethodListToCore', [nUnresolved, nResolved]);
-		rewrite.rewriteContext.methodBodyInitialSourceTable.set(bCore, bInitial);
+		// rewrite.rewriteContext.methodBodyInitialSourceTable.set(bCore, bInitial);
 		answer.push(
-			`\t\t[${nResolved}, [${bParameters}], '${bInitial}', ${bCore}]`,
+			`\t\t[${nResolved}, [${bParameters}], '${bInitialEncoded}', ${bCore}]`,
 		);
 	}
 	return `[\n${answer.join(',\n')}\n\t]`;

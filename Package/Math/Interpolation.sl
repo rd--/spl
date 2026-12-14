@@ -429,15 +429,14 @@
 		self.downsample(n, 0)
 	}
 
-	downsampleSteinarsson { :self :threshold |
-		let floatData = Float(self);
-		floatData.isVector.if {
+	downsampleSteinarsson { :self FloatArray :threshold Integer |
+		self.isVector.if {
 			[
-				Float(floatData.indices),
-				floatData
+				[1.0 .. self.size],
+				self
 			].transpose.uncheckedDownsampleSteinarsson(threshold)
 		} {
-			floatData.uncheckedDownsampleSteinarsson(threshold)
+			self.uncheckedDownsampleSteinarsson(threshold)
 		}
 	}
 
@@ -460,10 +459,9 @@
 
 	uncheckedDownsampleSteinarsson { :self :threshold |
 		<primitive:
-		return sc.downsampleSteinarsson(
-			_self,
-			sl.jsIntegerToFloat(_threshold)
-		);
+		const p1 = sl.primitiveValue(_self);
+		const p2 = sl.primitiveValue(_threshold);
+		return sc.downsampleSteinarsson(p1, Number(p2));
 		>
 	}
 

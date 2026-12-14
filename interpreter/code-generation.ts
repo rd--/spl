@@ -38,6 +38,16 @@ globalThis['${prefixedName}'] = function(${commaSeparated}) {
 `;
 }
 
+export function generateTypedMethod(
+	typeName: string,
+	methodName: string,
+	methodArity: bigint,
+): string {
+	return `
+${typeName}.prototype._{$methodName}_{$methodArity} = ;
+`;
+}
+
 export function generateNewMethod(
 	packageName: string,
 	typeName: string,
@@ -50,12 +60,14 @@ export function generateNewMethod(
 sl.addMethodToExistingType(
 	'Void',
 	'${packageName}',
-	['new${typeName}'],
-	[],
-	function() {
-		return {_typeName: '${typeName}', ${nilSlots} };
-	},
-	'<primitive: constructor>'
+	new sl.MethodDefinition(
+		['new${typeName}'],
+		[],
+		'<primitive: constructor>',
+		function() {
+			return {_typeName: '${typeName}', ${nilSlots} };
+		}
+	)
 )`;
 }
 
@@ -71,13 +83,15 @@ export function generateInitializeSlotsMethod(
 sl.addMethodToExistingType(
 	'${typeName}',
 	'${packageName}',
-	['initializeSlots'],
-	${JSON.stringify(['self'].concat(slotNameList))},
-	function(anInstance, ${slotNameList.join(', ')}) {
-		${assignSlots};
-		return anInstance;
-	},
-	'<primitive: initializer>'
+	new sl.MethodDefinition(
+		['initializeSlots'],
+		${JSON.stringify(['self'].concat(slotNameList))},
+		'<primitive: initializer>',
+		function(anInstance, ${slotNameList.join(', ')}) {
+			${assignSlots};
+			return anInstance;
+		},
+	)
 )`;
 }
 
@@ -91,15 +105,17 @@ export function generateUncheckedConstructor(
 sl.extendTypeOrTraitWithMethod(
 	'${uncheckedConstructorTypeOrTraitName}',
 	'${packageName}',
-	['unchecked${typeName}', '${typeName}'],
-	${JSON.stringify(slotNameList)},
-	function(${slotNameList.join(', ')}) {
-		return _initializeSlots_${1 + slotNameList.length}(
-			_new${typeName}_0(),
-			${slotNameList.join(', ')}
-		);
-	},
-	'<primitive: unchecked constructor>'
+	new sl.MethodDefinition(
+		['unchecked${typeName}', '${typeName}'],
+		${JSON.stringify(slotNameList)},
+		'<primitive: unchecked constructor>',
+		function(${slotNameList.join(', ')}) {
+			return _initializeSlots_${1 + slotNameList.length}(
+				_new${typeName}_0(),
+				${slotNameList.join(', ')}
+			);
+		}
+	)
 )`;
 }
 
@@ -111,10 +127,12 @@ export function generateFalseTypePredicate(
 sl.extendTraitWithMethod(
 	'@Object',
 	'${packageName}',
-	['is${typeName}'],
-	['self'],
-	function(anObject) { return false; },
-	'<primitive: type predicate>'
+	new sl.MethodDefinition(
+		['is${typeName}'],
+		['self'],
+		'<primitive: type predicate>',
+		function(anObject) { return false; }
+	)
 )`;
 }
 
@@ -126,10 +144,12 @@ export function generateTrueTypePredicate(
 sl.addMethodToExistingType(
 	'${typeName}',
 	'${packageName}',
-	['is${typeName}'],
-	['self'],
-	function(anInstance) { return true; },
-	'<primitive: type predicate>'
+	new sl.MethodDefinition(
+		['is${typeName}'],
+		['self'],
+		'<primitive: type predicate>',
+		function(anInstance) { return true; }
+	)
 )`;
 }
 
@@ -142,10 +162,12 @@ export function generateSlotReader(
 sl.addMethodToExistingType(
 	'${typeName}',
 	'${packageName}',
-	['${slotName}'],
-	['self'],
-	function(anInstance) { return anInstance.${slotName} },
-	'<primitive: accessor>'
+	new sl.MethodDefinition(
+		['${slotName}'],
+		['self'],
+		'<primitive: accessor>',
+		function(anInstance) { return anInstance.${slotName} }
+	)
 )`;
 }
 
@@ -158,13 +180,15 @@ export function generateSlotWriter(
 sl.addMethodToExistingType(
 	'${typeName}',
 	'${packageName}',
-	['${slotName}MutateInPlace'],
-	['self', 'anObject'],
-	function(anInstance, anObject) {
-		anInstance.${slotName} = anObject;
-		return anObject;
-	},
-	'<primitive: mutator>'
+	new sl.MethodDefinition(
+		['${slotName}MutateInPlace'],
+		['self', 'anObject'],
+		'<primitive: mutator>',
+		function(anInstance, anObject) {
+			anInstance.${slotName} = anObject;
+			return anObject;
+		}
+	)
 )`;
 }
 

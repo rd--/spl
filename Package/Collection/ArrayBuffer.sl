@@ -4,47 +4,50 @@ ArrayBuffer! : [Object] {
 
 	[ByteArray, arrayBufferToByteArray] { :self |
 		<primitive:
-		return new Uint8Array(_self);
+		const p1 = sl.primitiveValue(_self);
+		return _ByteArray(new Uint8Array(p1));
 		>
 	}
 
 	[Float32Array, arrayBufferToFloat32Array] { :self |
 		<primitive:
-		return new Float32Array(_self);
+		const p1 = sl.primitiveValue(_self);
+		return new Float32Array(p1); /* _Float32Array */
 		>
 	}
 
 	[Float64Array, arrayBufferToFloat64Array] { :self |
 		<primitive:
-		return new Float64Array(_self);
+		const p1 = sl.primitiveValue(_self);
+		return new Float64Array(p1); /* _Float64Array */
 		>
 	}
 
 	byteSize { :self |
 		<primitive:
-		return sl.jsFloatToInteger(
-			_self.byteLength
-		);
+		const p1 = sl.primitiveValue(_self);
+		return _Integer(BigInt(p1.byteLength));
 		>
 	}
 
 	isDetached { :self |
 		<primitive:
-		return _self.detached;
+		const p1 = sl.primitiveValue(_self);
+		return _Boolean(p1.detached);
 		>
 	}
 
 	isResizable { :self |
 		<primitive:
-		return _self.resizable;
+		const p1 = sl.primitiveValue(_self);
+		return _Boolean(p1.resizable);
 		>
 	}
 
-	maxByteSize { :self |
+	maximumByteSize { :self |
 		<primitive:
-		return sl.jsFloatToInteger(
-			_self.maxByteLength
-		);
+		const p1 = sl.primitiveValue(_self);
+		return _Integer(BigInt(p1.maxByteLength));
 		>
 	}
 
@@ -58,9 +61,8 @@ ArrayBuffer! : [Object] {
 
 	ArrayBuffer { :self |
 		<primitive:
-		return new ArrayBuffer(
-			sl.jsIntegerToFloat(_self)
-		);
+		const p1 = sl.primitiveValue(_self);
+		return new ArrayBuffer(Number(p1)); /* _ArrayBuffer */
 		>
 	}
 

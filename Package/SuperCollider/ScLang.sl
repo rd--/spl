@@ -618,19 +618,6 @@
 
 }
 
-+List {
-
-	clump { :self :groupSize |
-		<primitive:
-		return sc.clump(
-			_self,
-			sl.jsIntegerToFloat(_groupSize)
-		);
-		>
-	}
-
-}
-
 +Function {
 
 	<> { :self/1 :aFunction/1 |
