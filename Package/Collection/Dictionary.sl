@@ -28,7 +28,7 @@
 
 	associationAt { :self :key |
 		self.associationAtIfAbsent(key) {
-			self.error('@Dictionary>>associationAt: no such key')
+			self.error('@Dictionary>>associationAt: no such key', [key])
 		}
 	}
 
@@ -96,7 +96,7 @@
 		answer
 	}
 
-	at { :self :key |
+	[at, atKey] { :self :key |
 		self.atIfAbsent(key) {
 			self.error('@Dictionary>>at: unknown key', [key])
 		}

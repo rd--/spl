@@ -512,6 +512,7 @@ Reference/atIfAbsent.help.sl
 Reference/atIfAbsentPut.help.sl
 Reference/atIfPresent.help.sl
 Reference/atIfPresentIfAbsent.help.sl
+Reference/atKey.help.sl
 Reference/atLevelCollect.help.sl
 Reference/atMod.help.sl
 Reference/atModify.help.sl

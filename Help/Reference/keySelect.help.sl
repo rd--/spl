@@ -21,7 +21,8 @@ At `Map`, select keys that are even:
 Map[2 -> 'b']
 ```
 
-At `List`, select keys that odd:
+At an association `List`,
+select keys that are odd:
 
 ```
 >>> [1 -> 'a', 2 -> 'b', 3 -> 'c']

@@ -18,6 +18,12 @@
 		self.assertIsAssociationList.do(aFunction/1)
 	}
 
+	atKey { :self :key |
+		self.assertIsAssociationList.detectLast { :each |
+			each.key = key
+		}.value
+	}
+
 	includesKey { :self :key |
 		self.assertIsAssociationList.keys.includes(key)
 	}

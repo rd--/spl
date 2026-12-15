@@ -4,7 +4,7 @@
 
 Answer the `Float` that is equal to the number _x_,
 which must be an integer value.
-`SmallInteger` is a trait and a pseudo-type,
+`SmallInteger` is a pseudo-type,
 it has a pseudo-type predicate `isSmallInteger`.
 
 At `Float`:
@@ -53,7 +53,7 @@ the value must be an integer:
 
 ```
 >>> SmallInteger(23/1)
-23
+23.0
 
 >>> {
 >>> 	SmallInteger(22/7)
@@ -66,10 +66,10 @@ the value must be an integer:
 
 ```
 >>> SmallInteger(23D)
-23
+23.0
 
 >>> SmallInteger(23.000D)
-23
+23.0
 
 >>> {
 >>> 	SmallInteger(3.141D)
@@ -80,8 +80,11 @@ true
 Arithmetic at small integers does not overflow to `Integer`:
 
 ```
->>> Float(17L ^ 17L)
+>>> 17.0 ^ 17.0
 827240261886336800000.0
+
+>>> 17L ^ 17L
+827240261886336764177L
 
 >>> let a = 2L ^ 49L;
 >>> let b = a.square;
@@ -97,8 +100,8 @@ One reason small integer overflow is not implemented is because integers are era
 including small integers:
 
 ```
->>> 23L ^ 11
-952809757913927
+>>> 23L ^ 11.0
+952809757913927.0
 
 >>> let a = 2L ^ 49L;
 >>> let b = a * 17L;
@@ -128,25 +131,6 @@ which is not an `Integer`:
 
 >>> 11L / 4L
 11/4
-```
-
-`SmallInteger` is a `Trait`:
-
-```
->>> system
->>> .traitDictionary['@SmallInteger']
->>> .isTrait
-true
-```
-
-Types implementing `SmallInteger`:
-
-```
->>> system
->>> .traitTypes('@SmallInteger')
->>> .sort!
-[
-]
 ```
 
 _Rationale_:
