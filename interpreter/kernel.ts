@@ -540,7 +540,7 @@ function defineGlobalMethodIfRequired(method: Method): void {
 	// console.debug(`defineGlobalMethodIfRequired: ${prefixedName}`);
 	if (globalThis[prefixedName] === undefined) {
 		globalThis[prefixedName] = defineTableDispatchFunction(method);
-		// generateTypedDispatchFunction(method);
+		// setTypedDispatchFunction(method);
 	}
 }
 

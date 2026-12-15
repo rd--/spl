@@ -14,9 +14,34 @@ Calculate the `vertexCount`, `faceCount` and `edgeCount` of the `DelaunayTriangu
 >>> (
 >>> 	d.vertexCount,
 >>> 	d.faceCount,
->>> 	d.edgeCount
+>>> 	d.edgeCount,
+>>> 	d.vertexCoordinates,
+>>> 	d.edgeList
 >>> )
-(6L, 4L, 9L)
+(
+	6L,
+	4L,
+	9L,
+	[
+		 0.5 -0.866;
+		 1.0  0.000;
+		 0.5  0.866;
+		-0.5  0.866;
+		-1.0  0.000;
+		-0.5 -0.866
+	],
+	[
+		5 4;
+		6 5;
+		5 2;
+		2 1;
+		1 6;
+		6 2;
+		4 3;
+		3 2;
+		2 4
+	]
+)
 ```
 
 Draw the `polygonMesh` of the Delaunay triangulation of a hexagon:

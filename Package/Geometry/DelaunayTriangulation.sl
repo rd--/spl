@@ -4,12 +4,12 @@ DelaunayTriangulation : [Object] {
 
 	LineDrawing { :self |
 		let v = self.vertexCoordinates;
-		[
-			v.PointCloud,
+		LineDrawing[
+			PointSet(v),
 			self.edgeList.collect { :each |
-				v.atAll(each).Line
+				Line(v.atAll(each))
 			}
-		].LineDrawing
+		]
 	}
 
 	convexHull { :self |
@@ -90,7 +90,7 @@ DelaunayTriangulation : [Object] {
 			if (e > d.halfedges[e]) {
 				const p = d.triangles[e];
 				const q = d.triangles[(e % 3.0 === 2.0) ? e - 2.0 : e + 1.0];
-				r.push(_List[_Float(p), _Float(q)]);
+				r.push(_List([_Float(p), _Float(q)]));
 			};
 		};
 		return _List(r);
