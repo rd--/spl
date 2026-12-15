@@ -893,7 +893,7 @@ Triangle : [Object, Store, Equal, Geometry] {
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	kimberlingCenter { :n |
 		{ :t |

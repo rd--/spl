@@ -65,7 +65,7 @@ BinomialDistribution : [Object, Equal, ProbabilityDistribution] {
 
 }
 
-+[Integer, @SmallInteger, Symbol] {
++[Integer, Symbol] {
 
 	BinomialDistribution { :n :p |
 		newBinomialDistribution().initializeSlots(n, p)

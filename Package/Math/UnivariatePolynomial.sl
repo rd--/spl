@@ -407,7 +407,7 @@ UnivariatePolynomial : [Object, Copy, Store, Equal] {
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	bellB { :self |
 		let f/1 = { :n |

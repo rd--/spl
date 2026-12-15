@@ -611,7 +611,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		false
 	}
 
-	[isImmediate, isPrimitive] { :unused |
+	isImmediate { :unused |
 		true
 	}
 
@@ -1373,7 +1373,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	emptyString { :self |
 		String(self, ' ')

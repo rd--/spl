@@ -613,7 +613,7 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	[List, constantList] { :self :anObject |
 		<primitive:

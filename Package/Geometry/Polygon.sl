@@ -343,7 +343,7 @@ Polygon : [Object, Store, Equal, Geometry] {
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	regularPolygon { :self :center :radius :theta |
 		Polygon(

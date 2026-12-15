@@ -406,7 +406,7 @@
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	hammingWindowTable { :n |
 		n.windowTable(hammingWindow/1)

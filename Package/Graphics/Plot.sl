@@ -1137,7 +1137,7 @@ Plot : [Object] {
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	residueDesignPlot { :m :n |
 		let p = m.circlePoints([0.0 0.0], 1.0, 0.5.pi);
@@ -1408,7 +1408,7 @@ Plot : [Object] {
 	}
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	fareyDiagram { :n :kind |
 		kind.caseOf(
@@ -1486,7 +1486,7 @@ Plot : [Object] {
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	spokePlot { :n :x |
 		let p = n.circlePoints([0.0, 0.0], 1.0, (2.0 / 3.0).pi);

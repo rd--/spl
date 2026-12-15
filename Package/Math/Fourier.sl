@@ -169,7 +169,7 @@
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	dirichletKernel { :n Float |
 		{ :x |

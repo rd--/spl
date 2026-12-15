@@ -691,7 +691,7 @@ Complex : [Object, Copy, Store, Equal, Compare, Number] {
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	polyominoes { :n |
 		let rot = { :p |

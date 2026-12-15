@@ -55,7 +55,7 @@
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	siteswapStateAllowedTransitions { :sigma :h |
 		sigma.integerDigits(2L, h)

@@ -118,7 +118,7 @@
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	barlowIndigestibility { :p |
 		p.isOne.if {
@@ -250,7 +250,7 @@
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	tonalityDiamond { :self |
 		let n = [1L, 3L .. self];
@@ -265,7 +265,7 @@
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	yunikSwiftConsonanceTable { :self :operand |
 		2L.toCollect(self) { :n |

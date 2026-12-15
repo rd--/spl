@@ -1324,7 +1324,7 @@
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	atIntegerOrElementwise { :self :aFunction/1 |
 		aFunction(self)

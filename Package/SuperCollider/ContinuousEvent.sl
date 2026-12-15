@@ -80,7 +80,7 @@ ContinuousEvent : [Object] {
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	voicer { :part :voice :voiceFunction/1 |
 		1L.toCollect(voice) { :each |
@@ -102,7 +102,7 @@ ContinuousEvent : [Object] {
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	voiceWriter { :part :numVoices :voiceFunction/0 |
 		1L.toCollect(numVoices) { :voice |
@@ -117,7 +117,7 @@ ContinuousEvent : [Object] {
 
 }
 
-+[Integer, @SmallInteger, List] {
++[Integer, List] {
 
 	keyDown { :voiceNumber |
 		<primitive: return sc.KeyDown(_voiceNumber);>

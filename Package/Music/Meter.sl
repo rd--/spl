@@ -1,4 +1,4 @@
-+[Integer, @SmallInteger] {
++Integer {
 
 	barlowBasicIndispensability { :p :n |
 		p.isPrime.if {

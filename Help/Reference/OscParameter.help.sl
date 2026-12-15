@@ -11,6 +11,10 @@ The type letters are:
 - _s_: string
 
 ```
+>>> OscParameter('i', 23L)
+>>> .encodeRecord
+(type: 'i', value: 23.0)
+
 >>> OscParameter('i', 23.0)
 >>> .encodeRecord
 (type: 'i', value: 23.0)

@@ -273,7 +273,7 @@ Date! : [Object, Store, Equal, Compare] {
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	julianDayToGregorian { :self Float |
 		uncheckedJulianDayToGregorian(self).round

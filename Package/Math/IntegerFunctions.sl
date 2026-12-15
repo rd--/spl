@@ -1,6 +1,6 @@
 /* Requires: List String */
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	additivePersistence { :x :b |
 		x.digitalRootSet(b, sum/1).second.size - 1L
@@ -1769,7 +1769,7 @@
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	digitAt { :self :n |
 		(n = 1L).if {
@@ -1901,7 +1901,7 @@
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	figurateNumber { :self :k |
 		let f/1 = k.figurateNumber;
@@ -1927,7 +1927,7 @@
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	akiyamaTanigawaNumber { :n Integer :m Integer |
 		let f/2 = system.akiyamaTanigawaFunction;

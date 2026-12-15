@@ -87,7 +87,7 @@ Float32Array! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put,
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	[Float32Array, constantFloat32Array] { :self :aFloat |
 		<primitive:

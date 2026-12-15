@@ -780,7 +780,7 @@ Graph : [Object, Graph] {
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	balancedCayleyTree { :n :k |
 		let gapList = [1L] ++ 0L.toCollect(k - 1L) { :i |

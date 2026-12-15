@@ -1012,7 +1012,7 @@ Permutation : [Object, Store, Equal] {
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	bitReversalPermutation { :k |
 		let n = 2L ^ k - 1L;

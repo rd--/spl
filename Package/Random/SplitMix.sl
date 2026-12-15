@@ -34,7 +34,7 @@ SplitMix : [Object, Equal, Iterator, RandomNumberGenerator, Stream] {
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	SplitMix { :seed SmallInteger |
 		uncheckedSplitMix(

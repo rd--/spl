@@ -1,5 +1,9 @@
 ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Collection, Sequence] {
 
+	[ByteArray, identity] { :self |
+		self
+	}
+
 	[String, utf8String] { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
@@ -211,7 +215,7 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	[ByteArray, constantByteArray] { :n :x |
 		x.isByte.ifFalse {

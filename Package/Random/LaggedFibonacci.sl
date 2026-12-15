@@ -41,7 +41,7 @@ LaggedFibonacci : [Object, Equal, Iterator, RandomNumberGenerator, Stream] {
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	LaggedFibonacci { :s :r :k :m |
 		let p = [s, r, Integer(m)];

@@ -93,7 +93,7 @@ UndirectedEdge : [Object, Store, Equal, Compare, At, Indices] {
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	[UndirectedEdge, ---] { :self Integer :anInteger Integer |
 		uncheckedUndirectedEdge(

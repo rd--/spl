@@ -36,7 +36,7 @@ Nil! : [Object, Copy, Store, Equal, Compare, Json] {
 		anObject.isNil
 	}
 
-	[isImmediate, isPrimitive] { :unused |
+	isImmediate { :unused |
 		true
 	}
 

@@ -51,7 +51,6 @@ Decimal : [Object, Store, Equal, Compare, Number] {
 	}
 
 	adaptToNumberAndApply { :self :aNumber :aFunction/2 |
-		/* Model: SmallInteger | Integer */
 		aNumber.isInteger.if {
 			aFunction(
 				Decimal(aNumber, 0L),
@@ -203,7 +202,6 @@ Decimal : [Object, Store, Equal, Compare, Number] {
 	}
 
 	[power, ^] { :self :aNumber |
-		/* Model: SmallInteger | Integer */
 		aNumber.isInteger.if {
 			self.raisedToInteger(aNumber)
 		} {
@@ -399,7 +397,6 @@ Decimal : [Object, Store, Equal, Compare, Number] {
 				Decimal(self, each)
 			}
 		} {
-			/* Model: SmallInteger | Integer */
 			self.isInteger.if {
 				uncheckedDecimal(
 					Fraction(self, 1L),
@@ -417,7 +414,6 @@ Decimal : [Object, Store, Equal, Compare, Number] {
 	}
 
 	adaptToDecimalAndApply { :self :receiver :aFunction/2 |
-		/* Model: SmallInteger | Integer */
 		aFunction(
 			Float(receiver),
 			self

@@ -38,7 +38,7 @@
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	gen03 { :self :xMin :xMax :coefficients |
 		let k = coefficients.size;

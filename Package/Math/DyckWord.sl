@@ -201,7 +201,7 @@ DyckWord : [Object, Store] {
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	dyckWords { :t :letters |
 		let r = [];

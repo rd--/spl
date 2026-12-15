@@ -442,7 +442,7 @@ System! : [Object, Cache, RandomNumberGenerator] {
 
 }
 
-+[Integer, @SmallInteger, String] {
++[Integer, String] {
 
 	seedRandom { :self |
 		system.seedRandom(self)

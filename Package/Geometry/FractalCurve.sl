@@ -28,7 +28,7 @@
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	blancmangeCurve { :d |
 		let k = 2L ^ d;

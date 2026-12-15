@@ -324,7 +324,7 @@ Tree : [Object, Store, Equal, Do, At, Indices] {
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	calkinWilfTree { :n :r |
 		n.unfoldTree(r) { :each |

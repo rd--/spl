@@ -139,7 +139,7 @@ DateAndTime : [Object, Store, Equal, Compare] {
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	DateAndTime { :year :month :dayOfMonth :hour :minute :second |
 		DateAndTime(

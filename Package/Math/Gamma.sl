@@ -442,7 +442,7 @@
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	pochhammer { :a :n |
 		(a + 0L.to(n - 1L)).product

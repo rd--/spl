@@ -96,7 +96,7 @@ DirectedEdge : [Object, Store, Equal, Compare, At, Indices] {
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	[DirectedEdge, -->] { :self Integer :anInteger Integer |
 		uncheckedDirectedEdge([self, anInteger])

@@ -335,7 +335,7 @@ Point : [Object, Store, Equal, Geometry, CartesianCoordinates] {
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	circlePoints { :n :o :r :theta |
 		let m = 2.0.pi / n;

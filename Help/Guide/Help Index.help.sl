@@ -1430,7 +1430,6 @@ Reference (a-z):
 - `deLongchampsPoint`
 - `demand`
 - `demandEnvGen`
-- `demoteInteger`
 - `denominator`
 - `denseScatterPlot`
 - `densityHistogramPlot`

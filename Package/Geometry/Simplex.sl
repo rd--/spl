@@ -16,7 +16,7 @@ Simplex : [Object, Equal] {
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	kuhnTriangulation { :self |
 		let basisVector = { :n :m |

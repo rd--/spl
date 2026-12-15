@@ -1438,7 +1438,7 @@
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	exchangeMatrix { :self |
 		let answer = [self, self].zeroMatrix;

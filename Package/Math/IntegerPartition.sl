@@ -1,4 +1,4 @@
-+[Integer, @SmallInteger] {
++Integer {
 
 	integerPartitionUnrank { :n :method |
 		method.caseOf(

@@ -242,7 +242,7 @@ Line : [Object, Store, Equal, Geometry] {
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	spirangle { :n :m :center :radii :initialAngle |
 		let [radiusIncrement, initialRadial] = radii;

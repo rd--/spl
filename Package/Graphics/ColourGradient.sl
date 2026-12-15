@@ -156,7 +156,7 @@ ColourGradient : [Object, Store] {
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	parula { :self |
 		system

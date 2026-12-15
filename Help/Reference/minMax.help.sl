@@ -60,6 +60,9 @@ At `Interval`:
 ```
 >>> (1.0 -- 9.0).minMax
 [1.0 9.0]
+
+>>> (1L -- 9L).minMax
+[1L 9L]
 ```
 
 Relation to `quantile`:

@@ -86,7 +86,7 @@
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	bernoulliPolynomial { :n |
 		let b = (n + 1L).bernoulliSequence;

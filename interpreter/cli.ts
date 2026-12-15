@@ -117,7 +117,7 @@ function cacheRewriteFile(slFileName: string): void {
 	const jsMtime = host.modificationTimeSync(jsFileName);
 	if (jsMtime < slMtime) {
 		const slText = host.readTextFileSync(slFileName);
-		// console.debug('cli.ts>>cacheRewriteFile', slFileName, packageName, jsFileName);
+		 console.log('cli.ts>>cacheRewriteFile', slFileName, packageName, jsFileName);
 		const jsText = rewrite.rewriteSlToJsFor(packageName, slText);
 		host.writeTextFileSync(jsFileName, jsText);
 	}

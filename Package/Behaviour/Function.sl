@@ -400,7 +400,7 @@ Function! : [Object, Equal] {
 		false
 	}
 
-	[isImmediate, isPrimitive] { :unused |
+	isImmediate { :unused |
 		true
 	}
 

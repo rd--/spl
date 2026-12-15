@@ -67,7 +67,7 @@ ChordDiagram : [Object, Store] {
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	chordDiagramCount { :n |
 		(n = 0L).if {

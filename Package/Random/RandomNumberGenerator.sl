@@ -65,7 +65,7 @@
 	}
 
 	randomInteger { :self :range :shape |
-		let [a, b] = range;
+		let [a, b] = range.minMax;
 		(
 			a.isSmallIntegerValuedNumber & {
 				b.isSmallIntegerValuedNumber

@@ -69,7 +69,7 @@ AsciiString : [Object, New, Store, Copy, Equal, Do, At, Indices, Put, Collection
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	zeroAsciiString { :self |
 		uncheckedAsciiString(

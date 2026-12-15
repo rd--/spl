@@ -14,7 +14,6 @@
 	'Number' /* @Object */
 	'ImplicitFloat'
 	'ImplicitInteger'
-	'SmallInteger'
 	'RandomNumberGenerator' /* @Object */
 	'Store' /* @Object */
 	'Binary' /* @Cache */

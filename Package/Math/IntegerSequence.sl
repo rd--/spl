@@ -1,4 +1,4 @@
-+[Integer, @SmallInteger] {
++Integer {
 
 	decimalSelvageNumber { :k :d |
 		k.caseOf(
@@ -127,7 +127,7 @@
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	aliquotSequence { :n :k |
 		let a = n;
@@ -1577,7 +1577,7 @@
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	faurePermutation { :n |
 		(n = 1L).if {
@@ -1679,7 +1679,7 @@
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	isMarkovNumber { :self |
 		let u = 100L.markovNumberSequence;
@@ -1807,7 +1807,7 @@
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	runLengthTransform { :n :f/1 |
 		runLengthTransform(Range(0L, n - 1L, 1L), f/1)
@@ -2072,7 +2072,7 @@
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	langtonsAntPath { :n :c :b :d |
 		let steps = [1L 0L; 0L 1L; -1L 0L; 0L -1L];
@@ -2100,7 +2100,7 @@
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	cantorPairingFunction { :x :y |
 		x.square + x + (2L * x * y) + (3L * y) + y.square // 2L
@@ -2188,7 +2188,7 @@
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	rationalOrderingFibonacci { :self |
 		{ :r |

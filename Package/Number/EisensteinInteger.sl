@@ -65,7 +65,7 @@ EisensteinInteger : [Object, Store, Equal] {
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	EisensteinInteger { :a :b |
 		b.isIntegerValuedNumber.if {

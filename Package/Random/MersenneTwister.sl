@@ -15,7 +15,7 @@ MersenneTwister : [Object, Equal, Iterator, RandomNumberGenerator, Stream] {
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	MersenneTwister { :seed SmallInteger |
 		uncheckedMersenneTwister(

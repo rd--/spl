@@ -1,4 +1,4 @@
-+[Integer, @SmallInteger] {
++Integer {
 
 	squeakBenchFib { :self |
 		(self < 2L).if {

@@ -1,4 +1,4 @@
-+[Integer, @SmallInteger] {
++Integer {
 
 	bellNumber { :self |
 		(self < 0L).if {
@@ -671,7 +671,7 @@
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	[factorial, !] { :self |
 		(self >= 0L).if {
@@ -811,7 +811,7 @@
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	deBruijnSequenceCount { :k :n |
 		(k.factorial ^ (k ^ (n - 1L))) // (k ^ n)

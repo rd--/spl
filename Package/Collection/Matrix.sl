@@ -747,7 +747,7 @@
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	antidiagonalRank { :y :x |
 		(x + y - 2L) * (x + y - 1L) // 2L + y
@@ -793,7 +793,7 @@
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	antidiagonalIndices { :k |
 		let answer = [];

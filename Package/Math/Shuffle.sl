@@ -193,7 +193,7 @@
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	milkShuffleIndices { :n |
 		let m = n // 2;

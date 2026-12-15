@@ -32,7 +32,7 @@ the number of arguments that must be used to evaluate the _n_-ary function _f_.
 
 * * *
 
-See also: apply, argumentCount, parameterNames, cull
+See also: apply, argumentCount, cull, parameterNames
 
 Guides: Function Functions, Function Semantics, Reflection Functions
 

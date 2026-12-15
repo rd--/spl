@@ -29,7 +29,6 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 	}
 
 	adaptToNumberAndApply { :self :aNumber :aFunction/2 |
-		/* Model: SmallInteger | Integer */
 		aFunction(aNumber, Float(self))
 	}
 
@@ -110,20 +109,11 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 		0L
 	}
 
-	demoteInteger { :self |
-		self.isSmallIntegerValuedNumber.if {
-			Float(self)
-		} {
-			self
-		}
-	}
-
 	denominator { :self |
 		1L
 	}
 
 	[divide, /] { :self :operand |
-		/* Model: SmallInteger | Integer */
 		operand.isInteger.if {
 			Fraction(
 				self,
@@ -397,8 +387,7 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 		false
 	}
 
-	[isImmediate, isPrimitive] { :unused |
-		/* Model: SmallInteger | Integer */
+	isImmediate { :unused |
 		true
 	}
 
@@ -474,7 +463,6 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 
 	[mod, %] { :self :operand |
 		<primitive:
-		/* Model: SmallInteger | Integer */
 		if (sl.isSlInteger(_operand)) {
 			const a = sl.primitiveValue(_self);
 			const b = sl.primitiveValue(_operand);
@@ -502,7 +490,6 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 
 	[plus, +] { :self :operand |
 		<primitive:
-		/* Model: SmallInteger | Integer */
 		if (sl.isSlInteger(_operand)) {
 			const a = sl.primitiveValue(_self);
 			const b = sl.primitiveValue(_operand);
@@ -526,7 +513,6 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 
 	[quotient, truncateQuotient, //] { :self :operand |
 		<primitive:
-		/* Model: SmallInteger | Integer */
 		if (sl.isSlInteger(_operand)) {
 			const a = sl.primitiveValue(_self);
 			const b = sl.primitiveValue(_operand);
@@ -564,7 +550,6 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 
 	[remainder, \\] { :self :operand |
 		<primitive:
-		/* Model: SmallInteger | Integer */
 		if (sl.isSlInteger(_operand)) {
 			const a = sl.primitiveValue(_self);
 			const b = sl.primitiveValue(_operand);
@@ -599,7 +584,6 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 
 	[subtract, -] { :self :operand |
 		<primitive:
-		/* Model: SmallInteger | Integer */
 		if (sl.isSlInteger(_operand)) {
 			const a = sl.primitiveValue(_self);
 			const b = sl.primitiveValue(_operand);
@@ -611,7 +595,6 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 
 	[times, *] { :self :operand |
 		<primitive:
-		/* Model: SmallInteger | Integer */
 		if (sl.isSlInteger(_operand)) {
 			const a = sl.primitiveValue(_self);
 			const b = sl.primitiveValue(_operand);
@@ -725,7 +708,9 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 		(radix = 10L).if {
 			self.parseDecimalInteger(elseClause/0)
 		} {
-			let answer = self.parseSmallInteger(radix, { nil });
+			let answer = self.parseSmallInteger(radix) {
+				nil
+			};
 			answer.ifNil {
 				elseClause()
 			} {

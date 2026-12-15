@@ -428,7 +428,7 @@
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	cosDerivative { :self |
 		(self % 4L).caseOf(

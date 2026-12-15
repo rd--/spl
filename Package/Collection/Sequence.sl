@@ -3126,7 +3126,7 @@
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	binaryDetectIndex { :self :aFunction/1 |
 		withReturn { :return/1 |

@@ -218,7 +218,7 @@
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	binaryDigits { :self :numDigits |
 		let answer = [];

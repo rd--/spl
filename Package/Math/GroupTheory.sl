@@ -1,4 +1,4 @@
-+[Integer, @SmallInteger] {
++Integer {
 
 	finiteAbelianGroupCount { :n |
 		n.factorInteger

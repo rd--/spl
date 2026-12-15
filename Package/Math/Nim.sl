@@ -32,7 +32,7 @@
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	nimMultiplication { :x Integer :y |
 		y.isIntegerValuedNumber.if {

@@ -9,20 +9,20 @@ the answer is a valid Sᴘʟ expression.
 At `Float`:
 
 ```
->>> 33.0.radixString(2)
+>>> 33.0.radixString(2L)
 '2b100001'
 
->>> 254.0.radixString(16)
+>>> 254.0.radixString(16L)
 '16bFE'
 
->>> -42.0.radixString(16)
+>>> -42.0.radixString(16L)
 '-16b2A'
 
 >>> system.evaluate('-16b2A')
--42.0
+-42L
 
 >>> {
->>> 	1.pi.radixString(3)
+>>> 	1.0.pi.radixString(3L)
 >>> }.hasError
 true
 ```

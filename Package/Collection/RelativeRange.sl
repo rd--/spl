@@ -36,7 +36,7 @@ RelativeRange : [Object, New, Store, Equal, Compare] {
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	RelativeRange { :start :stop :step |
 		(

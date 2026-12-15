@@ -1,4 +1,4 @@
-+[Integer, @SmallInteger] {
++Integer {
 
 	[modularDistance, modDif] { :i :j :m |
 		let p = i % m;

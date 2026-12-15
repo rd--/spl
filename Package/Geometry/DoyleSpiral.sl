@@ -1,4 +1,4 @@
-+[Integer, @SmallInteger] {
++Integer {
 
 	doyleSpiral { :p :q :l |
 		let [a, b, r] = doyleSpiralParameters(p, q);

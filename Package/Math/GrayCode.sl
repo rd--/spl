@@ -166,7 +166,7 @@ GrayCode : [Object, Equal] {
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	savageWinklerAlgorithm { :n |
 		(n < 0L).ifTrue {
@@ -241,7 +241,7 @@ GrayCode : [Object, Equal] {
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	binaryReflectedGrayCode { :n |
 		0L.to((2L ^ n) - 1L).collect { :i |

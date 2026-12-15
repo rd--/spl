@@ -57,7 +57,7 @@ ArrayBuffer! : [Object] {
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	ArrayBuffer { :self |
 		<primitive:

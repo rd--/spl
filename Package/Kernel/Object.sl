@@ -143,7 +143,7 @@
 		>
 	}
 
-	[isImmediate, isPrimitive] { :unused |
+	isImmediate { :unused |
 		false
 	}
 

@@ -1,6 +1,6 @@
 /* Requires: Cache Collection Fraction Integer */
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	assertIsPrime { :self |
 		self.assert {
@@ -1315,7 +1315,7 @@
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	erdosTuranConstruction { :n |
 		(
@@ -1403,7 +1403,7 @@
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	ellipticCurveOverFiniteField { :a :b :q |
 		let p = UnivariatePolynomial([b, a, 0L, 1L]);
@@ -1440,7 +1440,7 @@
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	primeBounds { :n |
 		(n.primeLowerBound -- n.primeUpperBound)
@@ -1462,7 +1462,7 @@
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	primePiBounds { :x |
 		(x.primePiLowerBound -- x.primePiUpperBound)
@@ -1574,7 +1574,7 @@
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	isLucasProbablePrime { :n :d |
 		let p = 1L;

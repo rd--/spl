@@ -1,6 +1,6 @@
 /* Requires: RegularExpression String */
 
-Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInteger/*, SmallInteger*/] {
+Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInteger] {
 
 	[Float, F] { :self |
 		self
@@ -35,7 +35,7 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 		}
 	}
 
-	[assertIsInteger, assertIsSmallInteger] { :self :message |
+	assertIsSmallInteger { :self :message |
 		self.assert(message) {
 			self.isSmallInteger
 		}
@@ -562,7 +562,7 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 		>
 	}
 
-	[isImmediate, isPrimitive] { :unused |
+	isImmediate { :unused |
 		true
 	}
 
@@ -876,10 +876,8 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 		'Float>>raisedToFloat: not Float'.error
 	}
 
-	raisedToPositiveInteger { :self :operand |
-		self.uncheckedPower(
-			SmallInteger(operand)
-		)
+	raisedToPositiveInteger { :self :operand SmallInteger |
+		self.uncheckedPower(operand)
 	}
 
 	randomReal { :max :shape |

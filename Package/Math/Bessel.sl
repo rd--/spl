@@ -385,7 +385,7 @@
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	besselI { :n SmallInteger :x Float |
 		uncheckedBesselI(n, x)

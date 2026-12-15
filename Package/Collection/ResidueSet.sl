@@ -94,7 +94,7 @@ ResidueSet : [Object, New, Store, Equal, Do, Collection, Add, Remove] {
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	leastResidueSystem { :modulus |
 		ResidueSet(

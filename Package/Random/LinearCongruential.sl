@@ -31,7 +31,7 @@ LinearCongruential : [Object, Equal, Iterator, RandomNumberGenerator, Stream] {
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	numericalRecipesLinearCongruential { :self |
 		LinearCongruential(

@@ -195,7 +195,7 @@
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	hammingDistance { :p :q |
 		p.bitXor(q).hammingWeight

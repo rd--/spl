@@ -95,7 +95,7 @@ Boolean! : [Object, Copy, Store, Equal, Compare, Json] {
 		}
 	}
 
-	[isImmediate, isPrimitive] { :unused |
+	isImmediate { :unused |
 		true
 	}
 
@@ -157,7 +157,7 @@ Boolean! : [Object, Copy, Store, Equal, Compare, Json] {
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	Boolean { :self |
 		(self = 0L).if {

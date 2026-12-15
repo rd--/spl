@@ -318,7 +318,7 @@ UnitCircle : [Object] {
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	annularSteinerChain { :n :c :r |
 		let theta = 1.0.pi / n;

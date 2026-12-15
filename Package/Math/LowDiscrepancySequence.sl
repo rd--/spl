@@ -1,6 +1,6 @@
 /* Requires: LibraryItem */
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	sobolSequence { :n :d |
 		let l = n.bitLength;

@@ -2,7 +2,7 @@
 
 - _randomSmallIntegerBipolar(n)_
 
-Generate a random integer between negative and positive _n_,
+Generate a random `Integer` between negative and positive _n_,
 inclusive.
 
 Draw enough random numbers to form complete set:

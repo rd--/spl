@@ -122,7 +122,7 @@
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	oddLimitSet { :self |
 		let n = 1L.toBy(self, 2L);

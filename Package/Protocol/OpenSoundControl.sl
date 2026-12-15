@@ -28,11 +28,7 @@ OscParameter : [Object, Store] {
 +Float {
 
 	[OscParameter, floatToOscParameter] { :self |
-		self.isSmallIntegerValuedNumber.if {
-			OscParameter('i', self)
-		} {
-			OscParameter('f', self)
-		}
+		OscParameter('f', self)
 	}
 
 }
@@ -52,7 +48,22 @@ OscParameter : [Object, Store] {
 	}
 
 	OscParameter { :self :anObject |
-		uncheckedOscParameter(self, anObject)
+		self.caseOf(
+			[
+				'b' -> {
+					uncheckedOscParameter(self, ByteArray(anObject))
+				},
+				'f' -> {
+					uncheckedOscParameter(self, Float(anObject))
+				},
+				'i' -> {
+					uncheckedOscParameter(self, SmallInteger(anObject))
+				},
+				's' -> {
+					uncheckedOscParameter(self, String(anObject))
+				}
+			]
+		)
 	}
 
 }

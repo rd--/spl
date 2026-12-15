@@ -1,4 +1,4 @@
-+[Integer, @SmallInteger] {
++Integer {
 
 	dualZeckendorfRepresentation { :n |
 		(n = 0L).if {
@@ -118,7 +118,7 @@
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	binetsFormula { :n |
 		let z = 5.0.sqrt;
@@ -401,7 +401,7 @@
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	pisanoPeriod { :n |
 		n.isPrime.if {

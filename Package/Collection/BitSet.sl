@@ -217,7 +217,7 @@ BitSet : [Object, Copy, Store, Equal, Do, Collection, Add, Remove] {
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	BitSet { :capacity |
 		let byteCount = capacity.min(capacity // 8L + 1L);

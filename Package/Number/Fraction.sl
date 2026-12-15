@@ -45,7 +45,6 @@ Fraction : [Object, Store, Copy, Equal, Compare, Number, ImplicitFloat, Implicit
 	}
 
 	adaptToNumberAndApply { :self :operand :aFunction/2 |
-		/* Model: SmallInteger | Integer */
 		aFunction(
 			operand,
 			Float(self)
@@ -798,7 +797,7 @@ Fraction : [Object, Store, Copy, Equal, Compare, Number, ImplicitFloat, Implicit
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	arithmeticDerivative { :self Integer |
 		uncheckedFraction(self, 1L)
@@ -861,7 +860,6 @@ Fraction : [Object, Store, Copy, Equal, Compare, Number, ImplicitFloat, Implicit
 +Float {
 
 	adaptToFractionAndApply { :self :operand :aFunction/2 |
-		/* Model: SmallInteger | Integer */
 		aFunction(
 			Float(operand),
 			self

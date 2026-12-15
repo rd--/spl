@@ -1,6 +1,6 @@
 /* Requires: LibraryItem */
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	oeisA001317 { :n |
 		{ :x |
@@ -295,7 +295,7 @@
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	oeisA004001Terms { :k |
 		let a = Map { :n |
@@ -698,7 +698,7 @@ OeisSequenceFile : [Object, Equal, OeisSequence] {
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	OeisEntry { :self |
 		OeisEntry(self.oeisIdentifier)

@@ -87,7 +87,7 @@
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	diamondSpiral { :self |
 		let f = { :n |

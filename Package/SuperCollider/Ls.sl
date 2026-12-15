@@ -42,7 +42,7 @@
 
 }
 
-+[Integer, @SmallInteger] {
++Integer {
 
 	lsFin { :count :input |
 		input.take(count)
