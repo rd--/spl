@@ -9,9 +9,10 @@ Types:
 Converting:
 
 - `htmlString`
-- `asTree`
 - `markdownToHtml`
+- `markdownToTree`
 
 Analysis:
 
+- `porterStemmer`
 - `wordCount`

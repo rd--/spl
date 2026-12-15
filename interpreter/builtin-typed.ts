@@ -1,5 +1,6 @@
 import * as fileio from './fileio.ts';
 import * as kernel from './kernel.ts';
+import * as predicate from './predicates.ts';
 
 /****** Boolean ******/
 
@@ -12,9 +13,19 @@ export class _BooleanType {
 	}
 }
 
-export function _Boolean(x) { return new _BooleanType(x); }
+export function slBoolean(x) {
+	if (predicate.isJsBoolean(x)) {
+		return new _BooleanType(x);
+	}
+	throw new Error(`slBoolean: ${x} ${typeof x}`);
+}
+
+globalThis['_BooleanType'] = _BooleanType;
+globalThis['_Boolean'] = slBoolean;
+
 export const _true = new _BooleanType(true);
 export const _false = new _BooleanType(false);
+
 globalThis['_true'] = _true;
 globalThis['_false'] = _false;
 
@@ -29,7 +40,10 @@ export class _NilType {
 	}
 }
 
+globalThis['_NilType'] = _NilType;
+
 export const _nil = new _NilType(null);
+
 globalThis['_nil'] = _nil;
 
 /****** Float ******/
@@ -43,10 +57,10 @@ export class _FloatType {
 	}
 }
 
-export function _Float(x: number): _FloatType { return new _FloatType(x); }
+export function slFloat(x: number): _FloatType { return new _FloatType(x); }
 
 globalThis['_FloatType'] = _FloatType;
-globalThis['_Float'] = _Float;
+globalThis['_Float'] = slFloat;
 
 /****** Integer ******/
 
@@ -59,10 +73,10 @@ export class _IntegerType {
 	}
 }
 
-export function _Integer(x: bigint): _IntegerType { return new _IntegerType(x); }
+export function slInteger(x: bigint): _IntegerType { return new _IntegerType(x); }
 
 globalThis['_IntegerType'] = _IntegerType;
-globalThis['_Integer'] = _Integer;
+globalThis['_Integer'] = slInteger;
 
 /****** Promise ******/
 
@@ -75,10 +89,17 @@ export class _PromiseType<T> {
 	}
 }
 
-export function _Promise(x) { return new _PromiseType(x); }
+export function slPromise(x) {
+	if (predicate.isJsPromise(x)) {
+		return new _PromiseType(x);
+	}
+	throw new Error(`slPromise: ${x} ${typeof x}`);
+}
 
 globalThis['_PromiseType'] = _PromiseType;
-globalThis['_Promise'] = _Promise;
+globalThis['_Promise'] = slPromise;
+
+/****** List ******/
 
 export class _ListType<T> {
 	primitiveValue: Array<T>;
@@ -87,12 +108,16 @@ export class _ListType<T> {
 		this.primitiveValue = x;
 		this.typeName = 'List';
 	}
-	_readLocalPackages_1(qualifiedPackageNameList) {
-		// console.debug('builtin-typed.ts>>readLocalPackages');
-		return fileio.readLocalPackages(
-			qualifiedPackageNameList.primitiveValue.map((y) => y.primitiveValue)
-		);
-	}
+	_readLocalPackages_1 = slFunction(
+		function(qualifiedPackageNameList) {
+			console.debug('builtin-typed.ts>>readLocalPackages');
+			return slPromise(
+				fileio.readLocalPackages(
+					qualifiedPackageNameList.primitiveValue.map((y) => y.primitiveValue)
+				)
+			);
+		}
+	);
 	/*
 	_readLocalBinaryFile_1(fileName) {
 		return fileio.readLocalBinaryFile(
@@ -100,44 +125,44 @@ export class _ListType<T> {
 		);
 	}
 	*/
-	_loadPackageSequence_1(packageNameList) {
-		// console.debug('builtin-typed.ts>>loadPackageSequence');
-		return _Promise(
+	_loadPackageSequence_1 = slFunction(
+		function(packageNameList) {
+			// console.debug('builtin-typed.ts>>loadPackageSequence');
 			kernel.loadPackageSequence(
 				packageNameList.primitiveValue.map((y) => y.primitiveValue)
-			)
-		);
-	}
-	_declareMethodList_3(p1, p2, p3) {
-		const p3Unpacked = p3.primitiveValue.map(
-			function(x) {
-				const [q1, q2, q3, q4] = x.primitiveValue;
-				return [
-					q1.primitiveValue.map((x) => x.primitiveValue),
-					q2.primitiveValue.map((x) => x.primitiveValue),
-					q3.primitiveValue,
-					q4
-				];
-			}
-		);
-		// console.debug('builtin-typed.ts>>declareMethodList');
-		return kernel.declareMethodList(
-			p1.primitiveValue.map((y) => y.primitiveValue),
-			p2.primitiveValue,
-			p3Unpacked
-		);
-	}
+			);
+			return _nil;
+		}
+	);
+	_declareMethodList_3 = slFunction(
+		function(p1, p2, p3) {
+			const p3Unpacked = p3.primitiveValue.map(
+				function(x) {
+					const [q1, q2, q3, q4] = x.primitiveValue;
+					return [
+						q1.primitiveValue.map((x) => x.primitiveValue),
+						q2.primitiveValue.map((x) => x.primitiveValue),
+						q3.primitiveValue,
+						q4.primitiveValue
+					];
+				}
+			);
+			// console.debug('builtin-typed.ts>>declareMethodList');
+			kernel.declareMethodList(
+				p1.primitiveValue.map((y) => y.primitiveValue),
+				p2.primitiveValue,
+				p3Unpacked
+			);
+		}
+	);
 }
 
-export function _List(x) { return new _ListType(x); }
+export function slList(x) { return new _ListType(x); }
 
 globalThis['_ListType'] = _ListType;
-globalThis['_List'] = _List;
-globalThis['_loadPackageSequence_1'] = (p1) => p1._loadPackageSequence_1.call(null, p1);
-globalThis['_readLocalPackages_1'] = (p1) => p1._readLocalPackages_1.call(null, p1);
-globalThis['_declareMethodList_3'] = (p1, p2, p3) => p1._declareMethodList_3.call(null, p1, p2, p3);
-globalThis['_declareType_6'] = (p1, p2, p3, p4, p5, p6) => p1._declareType_6.call(null, p1, p2, p3, p4, p5, p6);
-globalThis['_declareTrait_2'] = (p1, p2) => p1._declareTrait_2.call(null, p1, p2);
+globalThis['_List'] = slList;
+
+/****** String ******/
 
 export class _StringType {
 	primitiveValue: null;
@@ -164,7 +189,39 @@ export class _StringType {
 	}*/
 }
 
-export function _String(x) { return new _StringType(x); }
+export function slString(x) { return new _StringType(x); }
 
 globalThis['_StringType'] = _StringType;
-globalThis['_String'] = _String;
+globalThis['_String'] = slString;
+
+/****** Function ******/
+
+export class _FunctionType {
+	primitiveValue: Function;
+	typeName: string;
+	constructor(x: Function) {
+		this.primitiveValue = x;
+		this.typeName = 'Function';
+	}
+}
+
+export function slFunction(x) { return new _FunctionType(x); }
+
+globalThis['_FunctionType'] = _FunctionType;
+globalThis['_Function'] = slFunction;
+
+/****** Built methods ******/
+
+function checkUndefined(x, r, s) {
+	// console.debug('checkUndefined', [x, r, s]);
+	if (!x) {
+		throw new Error(`checkUndefined: '${r.typeName}', '${s}'`);
+	}
+	return x;
+}
+
+globalThis['_loadPackageSequence_1'] = slFunction((p1) => checkUndefined(p1._loadPackageSequence_1, p1, 'loadPackageSequence').primitiveValue.call(null, p1));
+globalThis['_readLocalPackages_1'] = slFunction((p1) => checkUndefined(p1._readLocalPackages_1, p1, 'readLocalPackages').primitiveValue.call(null, p1));
+globalThis['_declareMethodList_3'] = slFunction((p1, p2, p3) => checkUndefined(p1._declareMethodList_3, p1, 'declareMethodList').primitiveValue.call(null, p1, p2, p3));
+globalThis['_declareType_6'] = slFunction((p1, p2, p3, p4, p5, p6) => checkUndefined(p1._declareType_6, p1, 'declareType').primitiveValue.call(null, p1, p2, p3, p4, p5, p6));
+globalThis['_declareTrait_2'] = slFunction((p1, p2) => checkUndefined(p1._declareTrait_2, p1, 'declareTrait').primitiveValue.call(null, p1, p2));

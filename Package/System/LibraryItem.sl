@@ -12,8 +12,8 @@ LibraryItem : [Object] {
 			self.unparsedContents := answer;
 			self
 		} { :reason |
-			[self, reason].printLine;
-			self.error('LibraryItem>>cachedFetch', [reason])
+			['LibraryItem>>cachedFetch', reason].printLine;
+			self.error('LibraryItem>>cachedFetch', [self, reason])
 		}
 	}
 

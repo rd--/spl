@@ -10,7 +10,7 @@ export function evaluateForSignalling(
 	packageName: string,
 	slText: string,
 ): unknown {
-	// console.debug(`evaluateForSignalling: ${packageName}, ${slText}`);
+	// console.debug(`evaluate.ts>>evaluateForSignalling: ${packageName}, ${slText}`);
 	if (onlyBlanks(slText)) {
 		throw new Error('Empty string');
 	} else {
@@ -19,7 +19,7 @@ export function evaluateForSignalling(
 			throw new Error(`Empty string after rewrite: ${slText}`);
 		} else {
 			try {
-				// console.debug(`eval: ${jsText}`);
+				// console.debug(`evaluate.ts>>evaluateForSignalling: ${jsText}`);
 				// <https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/eval#never_use_direct_eval!>
 				return eval?.(`"use strict"; ${jsText}`);
 			} catch (err) {

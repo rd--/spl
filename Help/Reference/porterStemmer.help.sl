@@ -60,6 +60,8 @@ The Porter stemmer does not always stem a word:
 
 See also: RegularExpression, String
 
+Guides: Text Functions
+
 References:
 _Mathematica_
 [1](https://reference.wolfram.com/language/ref/WordStem.html),

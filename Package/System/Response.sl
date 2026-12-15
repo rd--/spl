@@ -9,7 +9,7 @@ Response! : [Object] {
 		>
 	}
 
-	asMimeType { :self :mimeType :onError/0 |
+	toMimeType { :self :mimeType :onError/0 |
 		mimeType.caseOf(
 			[
 				'application/json' -> {
@@ -27,9 +27,9 @@ Response! : [Object] {
 		}
 	}
 
-	asMimeType { :self :mimeType |
-		self.asMimeType(mimeType) {
-			self.error('Response>>asMimeType: unknown mimeType: ' ++ mimeType)
+	toMimeType { :self :mimeType |
+		self.toMimeType(mimeType) {
+			self.error('Response>>toMimeType: unknown mimeType', [mimeType])
 		}
 	}
 

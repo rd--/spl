@@ -66,7 +66,7 @@ function quoteNewLines(input: string): string {
 
 const asJs: ohm.ActionDict<string> = {
 	ApplySyntax(rcv, arg) {
-		return `${genName(rcv.asJs, arg.arityOf)}(${arg.asJs})`;
+		return `sl.primitiveValue(${genName(rcv.asJs, arg.arityOf)}).call(null, ${arg.asJs})`;
 	},
 	ArgumentsWithoutAnnotations(arg, _vb) {
 		return rewrite.commaListJs(arg.children);
@@ -78,11 +78,13 @@ const asJs: ohm.ActionDict<string> = {
 		const arityCheck = genArityChecks(argJs, 'Function definition: ' + argJs);
 		const prmDef = (prmJs.length > 0.0) ? prmJs : '';
 		const stmDef = (stmJs.length > 0.0) ? stmJs : '';
-		const fnDef = `function(${argJs}) {
-	${arityCheck}
-	${prmDef}
-	${stmDef}
-}`;
+		const fnDef = `_Function(
+	function(${argJs}) {
+		${arityCheck}
+		${prmDef}
+		${stmDef}
+	}
+)`;
 		const _fnDefEncoded = utility.encodeStringBase64(fnDef);
 		return `sl.annotateFunction(
 	${fnDef},

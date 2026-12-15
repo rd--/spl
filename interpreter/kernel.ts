@@ -18,6 +18,7 @@ import * as rewrite from './rewrite-shared.ts';
 import * as code from './code-generation.ts';
 import { typeName } from './type-name-inferred.ts';
 import * as utility from './utilities.ts';
+//import * as builtin from './builtin-typed.ts'; // +typed
 
 export { slGrammar, slParse, slSemantics } from './grammar.ts';
 
@@ -256,6 +257,7 @@ export class Package {
 		if (this.preCompiled) {
 			try {
 				// Never use direct eval!
+				// console.debug(`kernel.ts>>Package.evaluate: preCompiled: ${this.text}`);
 				return eval?.(`"use strict"; ${this.text}`);
 			} catch (err) {
 				throw new Error(`Error loading package: name=${this.category}-${this.name} error=${err}`);
@@ -426,33 +428,33 @@ export function extendTypeOrTraitWithMethod(
 
 // The typeTable for zero arity methods always has exactly one entry, for Void.
 // NB. methodName is for error reporting only.
-export function dispatchVoid(
+export function tableDispatchVoid(
 	methodName: string,
 	typeTable: ByTypeMethodDictionary,
 ) {
-	// console.debug(`dispatchVoid: ${methodName}, ${typeTable.size}`);
+	// console.debug(`tableDispatchVoid: ${methodName}, ${typeTable.size}`);
 	const voidMethod = typeTable.get('Void');
 	if (!voidMethod) {
-		throw new Error(`dispatchVoid: ${methodName}: method lookup failed`);
+		throw new Error(`tableDispatchVoid: ${methodName}: method lookup failed`);
 	}
 	return voidMethod.compiledFunction.call(null);
 }
 
 // NB. methodName is for error reporting only.
-export function dispatchByType(
+export function tableDispatchByType(
 	methodName: string,
 	typeTable: ByTypeMethodDictionary,
 	parameterArray: unknown[],
 ) {
 	const receiver = parameterArray[0];
 	const receiverType = typeName(receiver);
-	// console.debug(`dispatchByType: ${methodName}, ${typeTable.size}, ${parameterArray.length}, ${receiverType}`);
+	// console.debug(`tableDispatchByType: ${methodName}, ${typeTable.size}, ${parameterArray.length}, ${receiverType}`);
 	const typeMethod = typeTable.get(receiverType);
 	if (!typeMethod) {
 		const arity = BigInt(parameterArray.length);
 		const qualifiedName = `${methodName}/${arity}`;
 		throw new Error(
-			`dispatchByType: no method "${qualifiedName}" for "${receiverType}"`,
+			`tableDispatchByType: no method "${qualifiedName}" for "${receiverType}"`,
 		);
 	}
 	return typeMethod.compiledFunction.apply(null, parameterArray);
@@ -508,10 +510,10 @@ function defineTableDispatchFunction(method: Method): Function {
 	const arityTable = system.methodDictionary.get(name)!;
 	const typeTable = arityTable.get(arity)!;
 	const voidFunction = function () {
-		return dispatchVoid(name, typeTable);
+		return tableDispatchVoid(name, typeTable);
 	};
 	const typeFunction = function (...args: unknown[]) {
-		return dispatchByType(name, typeTable, args);
+		return tableDispatchByType(name, typeTable, args);
 	};
 	const dispatchFunction = (arity === 0n) ? voidFunction : typeFunction;
 	method.defineFunctionProperties(dispatchFunction);
@@ -523,14 +525,14 @@ function setTypedDispatchFunction(method: Method): void {
 	const arity = method.information.arity;
 	if (arity === 0n) {
 		// console.debug('kernel.ts>>generateTypedDispatchFunction: void', [name, arity]);
-		globalThis[`_${name}_${arity}`] = method.compiledFuntion;
+		globalThis[`_${name}_${arity}`] = sl.slFunction(method.compiledFuntion);
 	} {
 		const dispatchFunction = code.generateTypedDispatchFunction(
 			name,
 			arity,
 			method.information.enumeratedParameterNameList
 		);
-		console.debug('kernel.ts>>generateTypedDispatchFunction', [name, arity]);
+		// console.debug('kernel.ts>>generateTypedDispatchFunction', [name, arity]);
 		eval?.(`"use strict"; ${dispatchFunction}`);
 	}
 }
@@ -539,8 +541,8 @@ function defineGlobalMethodIfRequired(method: Method): void {
 	const prefixedName = method.prefixedNameWithArity;
 	// console.debug(`defineGlobalMethodIfRequired: ${prefixedName}`);
 	if (globalThis[prefixedName] === undefined) {
-		globalThis[prefixedName] = defineTableDispatchFunction(method);
-		// setTypedDispatchFunction(method);
+		globalThis[prefixedName] = defineTableDispatchFunction(method); // +checked
+		// setTypedDispatchFunction(method); // +typed
 	}
 }
 
@@ -587,7 +589,7 @@ export function addMethodFor(
 		// console.debug('kernel.ts>>addMethodFor: existing more specific entry');
 	} else {
 		arityTable.get(arity)!.set(typeName, method);
-		// setMethodAtTypedType(typeName, method);
+		// setMethodAtTypedType(typeName, method); // +typed
 	}
 	if (typeName === method.information.origin.name) {
 		system.typeDictionary.get(typeName)!.methodDictionary.set(
@@ -628,6 +630,8 @@ export function addMethodToExistingType(
 	);
 }
 
+const preinstalledTypedTypes = ['Boolean', 'Nil', 'Float', 'Integer', 'String', 'Promise', 'List'];
+
 // Allows methods to be added to 'pre-installed' types before the type is added.
 // CF. load &etc. (& parseSmallInteger ...).
 // It'd be possible to only allow this for the 'pre-installed' methods, which might be saner.
@@ -662,7 +666,10 @@ export function declareType(
 			methodDictionary,
 		),
 	);
-	// const defTypedType = code.generateTypedType(typeName);
+	const defTypedType =
+		preinstalledTypedTypes.includes(typeName)
+		? ''
+		: code.generateTypedType(typeName); // +typed
 	const defNewType =
 		isHostType
 		? ''
@@ -720,7 +727,7 @@ export function declareType(
 			),
 	).join('; ');
 	const allDef = [
-		// defTypedType,
+		// defTypedType, // +typed
 		defNewType,
 		defInitializeSlots,
 		defUncheckedConstructor,
@@ -784,7 +791,7 @@ export function initializeLocalPackages(
 	qualifiedPackageNameList: string[],
 ): Package[] {
 	const packageArray: Package[] = [];
-	// console.log('initializeLocalPackages', qualifiedPackageNameList);
+	// console.log('kernel.ts>>initializeLocalPackages', qualifiedPackageNameList);
 	qualifiedPackageNameList.forEach(
 		(qualifiedPackageName) => {
 			const parts = qualifiedPackageName.split('-');
@@ -813,7 +820,7 @@ export function initializeLocalPackages(
 export function loadPackageSequence(
 	packageNameList: string[],
 ): void {
-	 // console.debug('kernel.ts>>loadPackageSequence', [packageNameList.length]);
+	// console.debug('kernel.ts>>loadPackageSequence', [packageNameList.length]);
 	const packageArray: Package[] = [];
 	packageNameList.forEach(
 		(name) => {
@@ -848,10 +855,11 @@ export function stringToSentences(str: string): Array<string> {
 	) || [];
 }
 
-export function splArityCheck(f: Function, n: number, c: string): void {
-	// console.debug('splArityCheck', f, n, c);
+export function splArityCheck(splFunction: Function, n: number, c: string): void {
+	// console.debug('splArityCheck', splFunction, n, c);
+	const f = splFunction; // +typed .primitiveValue
 	if (typeof f !== 'function') {
-		throw new Error(`splArityCheck: not function: context=${c}`);
+		throw new Error(`splArityCheck: not function: context=${c} (${typeof splFunction}; ${typeof f})`);
 	}
 	const k = f.length;
 	if (k != n) {

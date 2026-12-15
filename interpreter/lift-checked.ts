@@ -1,6 +1,6 @@
 /***** Lift Js to Sl value ; Checked identity function ******/
 
-import './builtin-type-constructors.ts';
+import './declare-builtin.ts';
 
 import * as predicate from './predicates.ts';
 

@@ -32,10 +32,10 @@ Function! : [Object, Equal] {
 
 	applyList { :self :aList |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_aList);
-		if(sl.isJsList(b) && (BigInt(a.length) === BigInt(b.length))) {
-			return a(... b);
+		const p1 = sl.primitiveValue(_self);
+		const p2 = sl.primitiveValue(_aList);
+		if(sl.isJsList(p2) && (BigInt(p1.length) === BigInt(p2.length))) {
+			return p1(... p2);
 		}
 		>
 		self.error('applyList: argument is not a list or not of required size')
@@ -43,8 +43,8 @@ Function! : [Object, Equal] {
 
 	[argumentCount, arity] { :self |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _Integer(BigInt(a.length));
+		const p1 = sl.primitiveValue(_self);
+		return _Integer(BigInt(p1.length));
 		>
 	}
 
@@ -278,13 +278,13 @@ Function! : [Object, Equal] {
 
 	ensure { :self/0 :aFunction/0 |
 		<primitive:
-		const a = sl.primitiveValue(_self_0);
-		const b = sl.primitiveValue(_aFunction_0);
-		let returnValue;
+		const p1 = sl.primitiveValue(_self_0);
+		const p2 = sl.primitiveValue(_aFunction_0);
+		let returnValue = null;
 		try {
-			returnValue = a();
+			returnValue = p1();
 		} finally {
-			b();
+			p2();
 		};
 		return returnValue;
 		>
@@ -338,13 +338,13 @@ Function! : [Object, Equal] {
 
 	ifError { :self/0 :errorHandlerFunction/1 |
 		<primitive:
-		const a = sl.primitiveValue(_self_0);
-		const b = sl.primitiveValue(_errorHandlerFunction_1);
+		const p1 = sl.primitiveValue(_self_0);
+		const p2 = sl.primitiveValue(_errorHandlerFunction_1);
 		try {
-			return a();
+			return p1();
 		} catch (caughtValue) {
 			if(caughtValue instanceof Error) {
-				return b(_Error(caughtValue))
+				return p2(_Error(caughtValue))
 			} {
 				throw caughtValue;
 			}
@@ -518,8 +518,8 @@ Function! : [Object, Equal] {
 
 	name { :self |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a.name);
+		const p1 = sl.primitiveValue(_self);
+		return _String(p1.name);
 		>
 	}
 
@@ -551,15 +551,15 @@ Function! : [Object, Equal] {
 
 	parameterNames { :self |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		return sl.slStringList(a.parameterNameList);
+		const p1 = sl.primitiveValue(_self);
+		return sl.slStringList(p1.parameterNameList);
 		>
 	}
 
 	parameterNames { :self |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		let x = a.parameterNameList;
+		const p1 = sl.primitiveValue(_self);
+		let x = p1.parameterNameList;
 		return x ? sl.slStringList(x) : _nil;
 		>
 	}
@@ -588,11 +588,11 @@ Function! : [Object, Equal] {
 
 	sortFunctionToTypeCheckedCompareFunction { :sortFunction/2 |
 		<primitive:
-		const a = sl.primitiveValue(_sortFunction_2);
-		const r = function(p, q) {
-			const c = a(p, q);
-			if (sl.isJsBoolean(c)) {
-				return _Integer(c ? -1n : 1n);
+		const p1 = sl.primitiveValue(_sortFunction_2);
+		const r = function(x, y) {
+			const z = p1(x, y);
+			if (sl.isJsBoolean(z)) {
+				return _Integer(z ? -1n : 1n);
 			} {
 				throw new Error('Non-boolean sort function');
 			}
@@ -603,8 +603,8 @@ Function! : [Object, Equal] {
 
 	sourceCode { :self |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a.sourceCode);
+		const p1 = sl.primitiveValue(_self);
+		return _String(p1.sourceCode);
 		>
 	}
 
@@ -669,17 +669,15 @@ Function! : [Object, Equal] {
 
 	uncheckedApplyList { :self :argumentsList |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_argumentsList);
-		return a.apply(null, b);
+		const p1 = sl.primitiveValue(_self);
+		const p2 = sl.primitiveValue(_argumentsList);
+		return p1.apply(null, p2);
 		>
 	}
 
 	unqualifiedName { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a.name.split('/')[0]);
-		>
+		let [x, _] = self.name.stringSplit('/');
+		x
 	}
 
 	whileFalse { :self/0 |
@@ -691,10 +689,10 @@ Function! : [Object, Equal] {
 
 	whileFalse { :self/0 :aFunction/0 |
 		<primitive:
-		const a = sl.primitiveValue(_self_0);
-		const b = sl.primitiveValue(_aFunction_0);
-		while(!a()) {
-			b();
+		const p1 = sl.primitiveValue(_self_0);
+		const p2 = sl.primitiveValue(_aFunction_0);
+		while(!p1()) {
+			p2();
 		};
 		>
 		nil
@@ -718,10 +716,10 @@ Function! : [Object, Equal] {
 
 	whileTrue { :self/0 :aFunction/0 |
 		<primitive:
-		const a = sl.primitiveValue(_self_0);
-		const b = sl.primitiveValue(_aFunction_0);
-		while(a()) {
-			b();
+		const p1 = sl.primitiveValue(_self_0);
+		const p2 = sl.primitiveValue(_aFunction_0);
+		while(p1()) {
+			p2();
 		};
 		>
 		nil
@@ -729,12 +727,12 @@ Function! : [Object, Equal] {
 
 	withReturn { :self/1 |
 		<primitive:
-		const a = sl.primitiveValue(_self_1);
+		const p1 = sl.primitiveValue(_self_1);
 		const returnFunction = function(returnValue) {
 			throw returnValue;
 		};
 		try {
-			return a(returnFunction);
+			return p1(_Function(returnFunction));
 		} catch (returnedValue) {
 			if(returnedValue instanceof Error) {
 				throw returnedValue;

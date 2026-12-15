@@ -12,7 +12,10 @@ Promise! : [Object] {
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_aFunction_1);
-		return _Promise(a.catch(b));
+		const f = function(x) {
+			return b(_Error(x));
+		};
+		return _Promise(a.catch(f));
 		>
 	}
 
@@ -20,7 +23,11 @@ Promise! : [Object] {
 		<primitive:
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_aFunction_1);
-		return _Promise(a.then(b));
+		const f = function(x) {
+			/* const y = sl.slInferType(x, 'Promise>>then'); */
+			return b(x);
+		};
+		return _Promise(a.then(f));
 		>
 	}
 
@@ -29,7 +36,14 @@ Promise! : [Object] {
 		const a = sl.primitiveValue(_self);
 		const b = sl.primitiveValue(_onResolve_1);
 		const c = sl.primitiveValue(_onReject_1);
-		return _Promise(a.then(b, c));
+		const f = function(x) {
+			/* const y = sl.slInferType(x, 'Promise>>thenElse'); */
+			return b(x);
+		};
+		const g = function(x) {
+			return c(_Error(x));
+		};
+		return _Promise(a.then(f, g));
 		>
 	}
 
@@ -51,28 +65,44 @@ Promise! : [Object] {
 	allFulfilled { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return _Promise(Promise.all(a));
+		const f = function(x) {
+			/* const y = sl.slInferType(x, 'Promise>>allFulfilled'); */
+			return x;
+		};
+		return _Promise(Promise.all(a).then(f));
 		>
 	}
 
 	allSettled { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return _Promise(Promise.allSettled(a));
+		const f = function(x) {
+			/* const y = sl.slInferType(x, 'Promise>>allSettled'); */
+			return x;
+		};
+		return _Promise(Promise.allSettled(a).then(f));
 		>
 	}
 
 	anyFulfilled { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return _Promise(Promise.any(a));
+		const f = function(x) {
+			/* const y = sl.slInferType(x, 'Promise>>anyFulfilled'); */
+			return x;
+		};
+		return _Promise(Promise.any(a).then(f));
 		>
 	}
 
 	anySettled { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
-		return _Promise(Promise.race(a));
+		const f = function(x) {
+			/* const y = sl.slInferType(x, 'Promise>>anySettled'); */
+			return x;
+		};
+		return _Promise(Promise.race(a).then(f));
 		>
 	}
 

@@ -47,16 +47,21 @@ export async function readLocalPackages(
 			resolvedFileNameArray.push(resolvedFileName);
 		}
 	);
+	// console.debug('fileio.ts>>readLocalPackages', [resolvedFileNameArray]);
 	const fetchedTextArray = await Promise.all(
 		resolvedFileNameArray.map(
 			(fileName: string) => host.readTextFileAsync(fileName)
 		),
 	);
-	fetchedTextArray.map(function (text, index) {
-		packageArray[index].text = text;
-		// Note: requires will be empty for pre-compiled
-		packageArray[index].requires = kernel.Package.parseRequires(text);
-	});
+	// console.debug('fileio.ts>>readLocalPackages', [fetchedTextArray]);
+	fetchedTextArray.forEach(
+		function (text, index) {
+			packageArray[index].text = text;
+			// Note: requires will be empty for pre-compiled
+			packageArray[index].requires = kernel.Package.parseRequires(text);
+		}
+	);
+	return fetchedTextArray;
 }
 
 export function addLoadFileBuiltinMethods(): void {

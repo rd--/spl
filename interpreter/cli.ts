@@ -117,7 +117,7 @@ function cacheRewriteFile(slFileName: string): void {
 	const jsMtime = host.modificationTimeSync(jsFileName);
 	if (jsMtime < slMtime) {
 		const slText = host.readTextFileSync(slFileName);
-		 console.log('cli.ts>>cacheRewriteFile', slFileName, packageName, jsFileName);
+		// console.log('cli.ts>>cacheRewriteFile', slFileName, packageName, jsFileName);
 		const jsText = rewrite.rewriteSlToJsFor(packageName, slText);
 		host.writeTextFileSync(jsFileName, jsText);
 	}
@@ -179,17 +179,16 @@ async function loadSpl(opt: Args, lib: string[]): Promise<void> {
 		`getSplDirectory=${getSplDirectory()}`,
 		`splDir=${splDir}`,
 	);
-	fileio.addLoadFileBuiltinMethods();
-	kernel.addKernelBuiltinMethods();
+	fileio.addLoadFileBuiltinMethods(); // +checked
+	kernel.addKernelBuiltinMethods(); // +checked
 	sl.assignGlobals();
 	load.setSplDir(splDir);
 	await fileio.evaluateFile(
 		splDir + '/Package/Meta/PackageIndex.sl',
 		'LoadSpl',
 	);
-	// console.debug('cli.ts>>loadPackageSequence');
-	await kernel.loadPackageSequence(['Kernel'].concat(lib));
-	// _loadPackageSequence_1(_List(['Kernel'].concat(lib).map(_String)));
+	kernel.loadPackageSequence(['Kernel'].concat(lib)); // +checked
+	// _loadPackageSequence_1.primitiveValue.call(null, _List(['Kernel'].concat(lib).map(_String))).primitiveValue; // +typed
 	if (lib.includes('SuperColliderLibrary')) {
 		globalThis.sc = sc;
 		const cliScSynth = await scSynthFromPreferences(cliPreferences);

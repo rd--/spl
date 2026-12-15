@@ -202,8 +202,11 @@ URL! : [Object, Store, Equal, Url] {
 
 	fetch { :self |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _Promise(fetch(a));
+		const p1 = sl.primitiveValue(_self);
+		const f = function(x) {
+			return _Response(x);
+		};
+		return _Promise(fetch(p1).then(f));
 		>
 	}
 
@@ -227,7 +230,7 @@ URL! : [Object, Store, Equal, Url] {
 
 	fetchMimeType { :self :mimeType |
 		self.fetchThen { :response |
-			response.asMimeType(mimeType)
+			response.toMimeType(mimeType)
 		}
 	}
 
@@ -282,7 +285,7 @@ URL! : [Object, Store, Equal, Url] {
 
 	cachedFetchMimeType { :self :cacheName :mimeType |
 		self.cachedFetch(cacheName).thenElse { :response |
-			response.asMimeType(mimeType)
+			response.toMimeType(mimeType)
 		} { :reason |
 			self.error('Url>>cachedFetchMimeType', [reason])
 		}

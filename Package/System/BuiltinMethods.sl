@@ -52,7 +52,7 @@
 						sl.primitiveValue(q1).map((y) => sl.primitiveValue(y)),
 						sl.primitiveValue(q2).map((y) => sl.primitiveValue(y)),
 						sl.primitiveValue(q3),
-						q4
+						sl.primitiveValue(q4)
 					];
 				}
 			)

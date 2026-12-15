@@ -1,4 +1,4 @@
-/***** Lift Js to Sl value ; Infer Sl Type for Json values ; Identity in dispatch table model ******/
+/***** Lift Js to Sl value ; Infer Sl Type for Json values ******/
 
 import * as predicate from './predicates.ts';
 

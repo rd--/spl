@@ -9,7 +9,7 @@
 	[allFalse, noneTrue, noneSatisfy] { :self :aFunction/1 |
 		withReturn { :return/1 |
 			self.do { :each |
-				each.aFunction.ifTrue {
+				aFunction(each).ifTrue {
 					false.return
 				}
 			};
@@ -24,7 +24,7 @@
 	[allTrue, allSatisfy] { :self :aFunction/1 |
 		withReturn { :return/1 |
 			self.do { :each |
-				each.aFunction.ifFalse {
+				aFunction(each).ifFalse {
 					false.return
 				}
 			};
@@ -52,7 +52,7 @@
 	[anyTrue, anySatisfy] { :self :aFunction/1 |
 		withReturn { :return/1 |
 			self.do { :each |
-				each.aFunction.ifTrue {
+				aFunction(each).ifTrue {
 					true.return
 				}
 			};
@@ -136,7 +136,7 @@
 	[deepAllTrue, deepAllSatisfy] { :self :aFunction/1 |
 		withReturn { :return/1 |
 			self.deepDo { :each |
-				each.aFunction.ifFalse {
+				aFunction(each).ifFalse {
 					false.return
 				}
 			};

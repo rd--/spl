@@ -1,6 +1,7 @@
 export function generateTypedType(
 	typeName: string,
 ): string {
+	// console.debug('code-generation.ts>>generateTypedType', [typeName]);
 	return `
 class _${typeName}Type {
 	constructor(x) {
@@ -30,12 +31,21 @@ export function generateTypedDispatchFunction(
 }
 `;
 */
+	// console.debug('code-generation.ts>>generateTypedDispatchFunction', [name, arity]);
 	return `
-globalThis['${prefixedName}'] = function(${commaSeparated}) {
-	/* console.debug('code-generation.ts>>generateTypedDispatchFunction', ['${name}', ${arity}]); */
-	const method = ${receiver}.${prefixedName};
-	return method.call(null, ${commaSeparated});
-}
+globalThis['${prefixedName}'] = _Function(
+	function(${commaSeparated}) {
+		// console.debug('dispatch: ${prefixedName}');
+		const method = ${receiver}.${prefixedName};
+		if (!method) {
+			const receiverString = ${receiver}.toString();
+			const receiverTypeName = typeof ${receiver};
+			const errorMessage = '${prefixedName}: method not defined: ' + receiverString + '(' + receiverTypeName + ')';
+			throw new Error(errorMessage);
+		}
+		return method.call(null, ${commaSeparated});
+	}
+);
 `;
 }
 
