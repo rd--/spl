@@ -117,7 +117,7 @@ function cacheRewriteFile(slFileName: string): void {
 	const jsMtime = host.modificationTimeSync(jsFileName);
 	if (jsMtime < slMtime) {
 		const slText = host.readTextFileSync(slFileName);
-		console.debug('cacheRewriteFile', slFileName, packageName, jsFileName);
+		// console.debug('cli.ts>>cacheRewriteFile', slFileName, packageName, jsFileName);
 		const jsText = rewrite.rewriteSlToJsFor(packageName, slText);
 		host.writeTextFileSync(jsFileName, jsText);
 	}
@@ -127,7 +127,7 @@ function cacheRewriteFileSequence(
 	fileNameSequence: string[],
 ): void {
 	for (const fileName of fileNameSequence) {
-		// console.debug(`cacheRewriteFileSequence: ${fileName}`);
+		// console.debug(`cls.ts>>cacheRewriteFileSequence: ${fileName}`);
 		cacheRewriteFile(fileName);
 	}
 }
@@ -175,7 +175,7 @@ async function scSynthFromPreferences(
 async function loadSpl(opt: Args, lib: string[]): Promise<void> {
 	const splDir = opt.dir || getSplDirectory() || '../';
 	console.log(
-		`cli>>loadSpl: opt.dir=${opt.dir}`,
+		`cli.ts>>loadSpl: opt.dir=${opt.dir}`,
 		`getSplDirectory=${getSplDirectory()}`,
 		`splDir=${splDir}`,
 	);
@@ -187,7 +187,9 @@ async function loadSpl(opt: Args, lib: string[]): Promise<void> {
 		splDir + '/Package/Meta/PackageIndex.sl',
 		'LoadSpl',
 	);
+	// console.debug('cli.ts>>loadPackageSequence');
 	await kernel.loadPackageSequence(['Kernel'].concat(lib));
+	// _loadPackageSequence_1(_List(['Kernel'].concat(lib).map(_String)));
 	if (lib.includes('SuperColliderLibrary')) {
 		globalThis.sc = sc;
 		const cliScSynth = await scSynthFromPreferences(cliPreferences);
@@ -238,19 +240,19 @@ echo '{"command": "playFile", "fileName": "/home/rohan/sw/jssc3/help/graph/jmcc-
 */
 
 function scTcpServer(portNumber: number): void {
-	// console.debug(`scTcpServer: ${portNumber}`);
+	// console.debug(`cls.ts>>scTcpServer: ${portNumber}`);
 	const hostname = '0.0.0.0'; /* 127.0.0.1 */
 	tcp.tcpServer(
 		hostname,
 		portNumber,
 		function (_unusedConnection, _unusedAddress, datagram) {
-			// console.debug(`scTcpServer: ${datagram}`);
+			// console.debug(`cls.ts>>scTcpServer: ${datagram}`);
 			const datagramText = new TextDecoder().decode(datagram);
 			if (datagramText.trim().length > 0) {
-				// console.debug(`scTcpServer: datagramText: '${datagramText}`);
+				// console.debug(`cls.ts>>scTcpServer: datagramText: '${datagramText}`);
 				try {
 					const message = JSON.parse(datagramText);
-					// console.debug(`scTcpServer: recv: ${datagram}: ${message}`);
+					// console.debug(`cls.ts>>scTcpServer: recv: ${datagram}: ${message}`);
 					switch (message.command) {
 						case 'evalText':
 							scEvalText(message.text);

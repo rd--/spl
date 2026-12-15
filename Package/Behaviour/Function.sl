@@ -48,13 +48,6 @@ Function! : [Object, Equal] {
 		>
 	}
 
-	parameterNames { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return sl.slStringList(a.parameterNameList);
-		>
-	}
-
 	array { :aFunction :shape |
 		shape.size.caseOf(
 			[
@@ -554,6 +547,13 @@ Function! : [Object, Equal] {
 
 	outer { :self :aList :anotherList |
 		(self.outer).binaryApply(aList, anotherList)
+	}
+
+	parameterNames { :self |
+		<primitive:
+		const a = sl.primitiveValue(_self);
+		return sl.slStringList(a.parameterNameList);
+		>
 	}
 
 	parameterNames { :self |

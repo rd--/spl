@@ -15,7 +15,7 @@ export function resolveFileName(fileName: string): string {
 	const resolvedFileName = fileName[0] === '/'
 		? fileName
 		: `${loader.splDir}/${fileName}`;
-	console.log(`load>>resolveFileName: ${resolvedFileName}`);
+	// console.debug('load>>resolveFileName', [resolvedFileName]);
 	return resolvedFileName;
 }
 
@@ -30,7 +30,7 @@ export function readLocalBinaryFile(
 	fileName: string,
 ): Promise<Uint8Array> {
 	const resolvedFileName = resolveFileName(fileName);
-	console.log('load>>readLocalBinaryFile', [fileName, resolvedFileName]);
+	// console.debug('load>>readLocalBinaryFile', [fileName, resolvedFileName]);
 	return fetch(resolvedFileName).then(
 		function (response) {
 			return response.arrayBuffer().then(
@@ -60,10 +60,11 @@ export function readLocalTextFileArray(
 
 // Fetch files asynchronously, store at packageIndex
 export async function readLocalPackages(
-	qualifiedPackageNames: string[],
+	qualifiedPackageNameList: string[],
 ): Promise<void> {
+	// console.debug('load>>readLocalPackages', [qualifiedPackageNameList.length]);
 	const packageArray = await kernel.initializeLocalPackages(
-		qualifiedPackageNames,
+		qualifiedPackageNameList,
 	);
 	const fileNameArray: string[] = [];
 	packageArray.forEach(function (pkg: kernel.Package) {

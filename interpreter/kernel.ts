@@ -33,7 +33,6 @@ type ParameterName = string;
 type QualifiedMethodName = string; // i.e. MethodName/Arity
 type MethodSourceCode = string;
 type MethodOrigin = Trait | Type;
-type MethodImplementationCode = string;
 type Base64String = string;
 type SplFunction = (...args: never) => unknown;
 type CoreMethodDefinition = [
@@ -81,25 +80,25 @@ export class MethodInformation {
 	get prefixedNameWithArity() {
 		return `_${this.name}_${this.arity}`;
 	}
+	get enumeratedParameterNameList() {
+		return this.parameterNameList.map((_x, i) => `p${i + 1.0}`);
+	}
 }
 
 export class MethodDefinition {
 	nameList: MethodName[];
 	parameterNameList: ParameterName[];
 	sourceCode: MethodSourceCode;
-	/*implementationCode: MethodImplementationCode;*/
 	compiledFunction: Function;
 	constructor(
 		nameList: MethodName[],
 		parameterNameList: ParameterName[],
 		sourceCode: MethodSourceCode,
-		/*implementationCode: MethodImplementationCode,*/
 		compiledFunction: Function
 	) {
 		this.nameList = nameList;
 		this.parameterNameList = parameterNameList;
 		this.sourceCode = sourceCode;
-		/*this.implementationCode = implementationCode;*/
 		this.compiledFunction = compiledFunction;
 	}
 	static fromCoreMethodDefinition(
@@ -253,13 +252,13 @@ export class Package {
 		return packageNames[1].trim().split(' ');
 	}
 	evaluate(): unknown {
-		// console.debug(`Package>>evaluate: ${this.name}, ${this.url}, ${this.preCompiled}`);
+		// console.debug(`kernel.ts>>Package.evaluate: ${this.name}, ${this.url}, ${this.preCompiled}`);
 		if (this.preCompiled) {
 			try {
 				// Never use direct eval!
 				return eval?.(`"use strict"; ${this.text}`);
 			} catch (err) {
-				throw new Error(`Error loading package: ${this.name} ${err}`);
+				throw new Error(`Error loading package: name=${this.category}-${this.name} error=${err}`);
 			}
 		}
 		return evaluate.evaluateFor(this.name, this.text);
@@ -299,10 +298,10 @@ export const system: System = new System();
 
 /****** Kernel ******/
 
-async function evaluatePackageArrayInSequence(pkgArray: Package[]) {
-	// console.debug(`evaluatePackageArrayInSequence: '${pkgArray}'`);
+function evaluatePackageArrayInSequence(pkgArray: Package[]) {
+	// console.debug(`kernel.ts>>evaluatePackageArrayInSequence: '${pkgArray.map((x) => x.name)}'`);
 	for (const pkg of pkgArray) {
-		await pkg.evaluate();
+		pkg.evaluate();
 	}
 }
 
@@ -310,6 +309,7 @@ export function declareTrait(
 	traitName: TraitName,
 	packageName: PackageName,
 ): void {
+	// console.debug('kernel.ts>>declareTrait', [traitName, packageName]);
 	if (Trait.exists(traitName)) {
 		throw new Error(`declareTrait: trait exists: ${traitName}`);
 	}
@@ -360,34 +360,32 @@ export function copyTraitMethodsToType(
 	traitName: TraitName,
 	typeName: TypeName,
 ): void {
-	// console.debug(`copyTraitMethodsToType: ${traitName}, ${typeName}`);
+	// console.debug(`kernel.ts>>copyTraitMethodsToType: ${traitName}, ${typeName}`);
 	if (!Trait.exists(traitName)) {
 		throw new Error(
-			`copyTraitMethodsToType: trait does not exist: ${traitName}`,
+			`kernel.ts>>copyTraitMethodsToType: trait does not exist: ${traitName}`,
 		);
 	}
 	if (!Type.exists(typeName)) {
 		throw new Error(
-			`copyTraitMethodsToType: type does not exist: ${typeName}`,
+			`kernel.ts>>copyTraitMethodsToType: type does not exist: ${typeName}`,
 		);
 	}
 	const trait = Trait.lookup(traitName);
 	const methodDictionary = trait.methodDictionary;
 	for (const [_unusedName, method] of methodDictionary) {
-		// console.debug(`copyTraitMethodsToType: ${name}, ${method.information.arity}`);
+		// console.debug(`kernel.ts>>copyTraitMethodsToType: ${name}, ${method.information.arity}`);
 		addMethodFor(typeName, method, true);
 	}
 }
 
-// Attach parameter names to function
+// Attach parameter names to function.  Is this necessary?
 export function annotateFunction(
 	f: SplFunction,
 	parameterNameList: string[],
-	// encodedFunctionSource: string
 ): SplFunction {
 	// console.debug(`annotateFunction: ${f} ${parameterNameList}`);
 	f.parameterNameList = parameterNameList;
-	// f.encodedFunctionSource = encodedFunctionSource;
 	return f;
 }
 
@@ -437,7 +435,7 @@ export function dispatchVoid(
 	if (!voidMethod) {
 		throw new Error(`dispatchVoid: ${methodName}: method lookup failed`);
 	}
-	return voidMethod.compiledFunction.apply(null, []);
+	return voidMethod.compiledFunction.call(null);
 }
 
 // NB. methodName is for error reporting only.
@@ -520,20 +518,29 @@ function defineTableDispatchFunction(method: Method): Function {
 	return dispatchFunction;
 }
 
+function setTypedDispatchFunction(method: Method): void {
+	const name = method.information.name;
+	const arity = method.information.arity;
+	if (arity === 0n) {
+		// console.debug('kernel.ts>>generateTypedDispatchFunction: void', [name, arity]);
+		globalThis[`_${name}_${arity}`] = method.compiledFuntion;
+	} {
+		const dispatchFunction = code.generateTypedDispatchFunction(
+			name,
+			arity,
+			method.information.enumeratedParameterNameList
+		);
+		console.debug('kernel.ts>>generateTypedDispatchFunction', [name, arity]);
+		eval?.(`"use strict"; ${dispatchFunction}`);
+	}
+}
+
 function defineGlobalMethodIfRequired(method: Method): void {
 	const prefixedName = method.prefixedNameWithArity;
 	// console.debug(`defineGlobalMethodIfRequired: ${prefixedName}`);
 	if (globalThis[prefixedName] === undefined) {
 		globalThis[prefixedName] = defineTableDispatchFunction(method);
-		/*
-		const dispatchFunction = code.generateTypedDispatchFunction(
-			method.information.name,
-			method.information.arity,
-			method.information.parameterNameList
-		);
-		console.log(prefixedName, dispatchFunction);
-		eval?.(`"use strict"; ${dispatchFunction}`);
-		*/
+		// generateTypedDispatchFunction(method);
 	}
 }
 
@@ -541,9 +548,15 @@ export function setMethodAtTypedType(
 	typeName: string,
 	method: Method
 ): void {
-	const a = globalThis[`_${typeName}Type`];
-	const b = a.prototype;
-	b[`_{$method.information.name}_{$method.information.arity}`] = method.compiledFunction;
+	if (method.information.arity === 0n) {
+		return;
+	}
+	const jsTypeName = `_${typeName}Type`;
+	const jsMethodName = `_${method.information.name}_${method.information.arity}`;
+	const jsType = globalThis[jsTypeName];
+	// console.debug('kernel.ts>>setMethodAtTypedType', [jsTypeName, jsMethodName, jsType]);
+	const jsTypePrototype = jsType.prototype;
+	jsTypePrototype[jsMethodName] = method.compiledFunction;
 }
 
 export function addMethodFor(
@@ -557,21 +570,21 @@ export function addMethodFor(
 		);
 	}
 	const name = method.information.name;
-	// console.debug(`addMethodFor: ${typeName}, ${method.qualifiedName}, ${requireTypeExists}`);
+	// console.debug(`kernel.ts>>addMethodFor: ${typeName}, ${method.qualifiedName}, ${requireTypeExists}`);
 	if (!Method.exists(name)) {
-		// console.debug(`addMethodFor: new method name`);
+		// console.debug(`kernel.ts>>addMethodFor: new method name`);
 		system.methodDictionary.set(name, new Map());
 	}
 	const arity = method.information.arity;
 	const arityTable = system.methodDictionary.get(name)!;
 	if (!arityTable.has(arity)) {
-		// console.debug(`addMethodFor: new method arity`);
+		// console.debug(`kernel.ts>>addMethodFor: new method arity`);
 		arityTable.set(arity, new Map());
 		defineGlobalMethodIfRequired(method);
 	}
 	const existingEntry = arityTable.get(arity)!.get(typeName);
 	if (existingEntry && isMoreSpecific(typeName, existingEntry, method)) {
-		// console.debug('addMethodFor: existing more specific entry');
+		// console.debug('kernel.ts>>addMethodFor: existing more specific entry');
 	} else {
 		arityTable.get(arity)!.set(typeName, method);
 		// setMethodAtTypedType(typeName, method);
@@ -629,10 +642,10 @@ export function declareType(
 	slotNameList: string[],
 	uncheckedConstructorTypeOrTraitName: TypeOrTraitName | null,
 ): void {
-	// console.debug('declareType', [typeName, isHostType, packageName, traitNameList, slotNameList, uncheckedConstructorTypeOrTraitName]);
+	// console.debug('kernel.ts>>declareType', [typeName, isHostType, packageName, traitNameList, slotNameList, uncheckedConstructorTypeOrTraitName]);
 	if (Type.exists(typeName) && !systemPreinstalledTypes.includes(typeName)) {
 		throw new Error(
-			`declareType: type exists and is not pre-installed: ${typeName}`,
+			`kernel.ts>>declareType: type exists and is not pre-installed: ${typeName}`,
 		);
 	}
 	const methodDictionary =
@@ -717,7 +730,7 @@ export function declareType(
 		defSlotMutate,
 		defCopyTraits,
 	].filter((x) => x.trim() !== '').join(';');
-	// console.debug('declareType', allDef);
+	// console.debug('kernel.ts>>declareType', allDef);
 	// Never use direct eval!
 	eval?.(`"use strict"; ${allDef}`);
 }
@@ -727,13 +740,13 @@ export function declareMethodList(
 	packageName: PackageName,
 	coreMethodDefinitionList: CoreMethodDefinition[],
 ): void {
-	// console.debug('declareMethodList', [typeOrTraitNameList, packageName]);
+	// console.debug('kernel.ts>>declareMethodList', [typeOrTraitNameList, packageName]);
 	typeOrTraitNameList.forEach(
 		function (typeOrTraitName) {
-			// console.debug('declareMethodList: typeOrTraitName', [typeOrTraitName]);
+			// console.debug('kernel.ts>>declareMethodList: typeOrTraitName', [typeOrTraitName]);
 			coreMethodDefinitionList.forEach(
 				function (coreMethodDefinition) {
-					// console.debug('declareMethodList: methodDefinition', methodDefinition.nameList);
+					// console.debug('kernel.ts>>declareMethodList: methodDefinition', coreMethodDefinition[1]);
 					extendTypeOrTraitWithMethod(
 						typeOrTraitName,
 						packageName,
@@ -771,6 +784,7 @@ export function initializeLocalPackages(
 	qualifiedPackageNameList: string[],
 ): Package[] {
 	const packageArray: Package[] = [];
+	// console.log('initializeLocalPackages', qualifiedPackageNameList);
 	qualifiedPackageNameList.forEach(
 		(qualifiedPackageName) => {
 			const parts = qualifiedPackageName.split('-');
@@ -796,24 +810,25 @@ export function initializeLocalPackages(
 }
 
 /* Evaluate already fetched packages in sequence. */
-export async function loadPackageSequence(
+export function loadPackageSequence(
 	packageNameList: string[],
-): Promise<void> {
-	// console.debug(`loadPackageSequence: '${packageNameList}'`);
+): void {
+	 // console.debug('kernel.ts>>loadPackageSequence', [packageNameList.length]);
 	const packageArray: Package[] = [];
 	packageNameList.forEach(
 		(name) => {
+			// console.log('kernel.ts>>loadPackageSequence', [name]);
 			const pkg = system.packageDictionary.get(name);
 			if (pkg == undefined) {
 				throw new Error(
-					`loadPackageSequence: no such package: ${name}, ${pkg}, ${packageNameList.length}, [${packageNameList}]`,
+					`kernel.ts>>loadPackageSequence: no such package: ${name}, ${pkg}, ${packageNameList.length}`,
 				);
 			}
 			pkg.isLoaded = true;
 			packageArray.push(pkg);
 		},
 	);
-	await evaluatePackageArrayInSequence(packageArray);
+	evaluatePackageArrayInSequence(packageArray);
 }
 
 declare global {

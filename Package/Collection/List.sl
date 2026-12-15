@@ -66,6 +66,12 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 		ifAbsent()
 	}
 
+	betaContraction { :self :base |
+		let [d, p] = self;
+		let e = (p - d.indicesOf(1L)).reverse;
+		(base ^ e).sum
+	}
+
 	centerList { :self :anInteger :anObject |
 		let n = self.size;
 		let m = anInteger;
@@ -412,6 +418,14 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 		>
 	}
 
+	rescaleFunction { :a :b |
+		let [min, max] = a;
+		let [yMin, yMax] = b;
+		{ :x |
+			((x - min) / (max - min)) * (yMax - yMin) + yMin
+		}
+	}
+
 	reverse! { :self |
 		<primitive:
 		const a = sl.primitiveValue(_self);
@@ -584,6 +598,16 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 				each.reverse!
 			};
 			each.foldRight(aFunction/2)
+		}
+	}
+
+	xorShift32 { :self |
+		let [a, b, c] = self;
+		{ :n |
+			n := n.bitXor(n.bitShiftLeft(a));
+			n := n.bitXor(n.bitShiftRightUnsigned(b));
+			n := n.bitXor(n.bitShiftLeft(c));
+			n
 		}
 	}
 

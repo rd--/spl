@@ -1297,21 +1297,3 @@
 	}
 
 }
-
-+List {
-
-	betaContraction { :self :base |
-		let [d, p] = self;
-		let e = (p - d.indicesOf(1L)).reverse;
-		(base ^ e).sum
-	}
-
-	rescaleFunction { :a :b |
-		let [min, max] = a;
-		let [yMin, yMax] = b;
-		{ :x |
-			((x - min) / (max - min)) * (yMax - yMin) + yMin
-		}
-	}
-
-}

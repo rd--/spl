@@ -2,22 +2,23 @@
 
 [
 	/* Builtin */
-	'BuiltinMethods'
+	'BuiltinMethods' /* List String */
 
 	/* Kernel Traits */
 	'Object'
 	'Cache'
-	'Compare'
+	'Compare' /* @Object */
 	'Copy'
 	'Equal'
 	'Json'
-	'Number'
+	'Number' /* @Object */
 	'ImplicitFloat'
 	'ImplicitInteger'
 	'SmallInteger'
-	'RandomNumberGenerator'
-	'Store'
-	'Binary' /* > Cache */
+	'RandomNumberGenerator' /* @Object */
+	'Store' /* @Object */
+	'Binary' /* @Cache */
+	'BinaryLargeObject' /* @Object List */
 
 	/* Collection Traits */
 	'Add'
@@ -65,11 +66,9 @@
 	'Float32Array'
 	'Float64Array'
 
-	'BinaryLargeObject' /* ByteArray, Float64Array */
-
 	'PrimitiveArray' /* ByteArray, Float32Array, Float64Array, List */
 	'PrimitiveMap' /* Map, WeakMap */
 
-	'Response'
+	'Response' /* BinaryLargeObject */
 
 ].loadPackageSequence

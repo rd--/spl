@@ -1,4 +1,4 @@
-/* Requires: Object */
+/* Requires: List Object */
 
 @BinaryLargeObject {
 
@@ -74,18 +74,6 @@ BinaryLargeObject! : [Object, Equal, BinaryLargeObject] {
 		const b = sl.primitiveValue(_options);
 		return new Blob(a, b); /* BinaryLargeObject */
 		>
-	}
-
-}
-
-+[ByteArray, Float64Array] {
-
-	BinaryLargeObject { :self :options |
-		BinaryLargeObject([self], options)
-	}
-
-	BinaryLargeObject { :self |
-		BinaryLargeObject([self], Record())
 	}
 
 }

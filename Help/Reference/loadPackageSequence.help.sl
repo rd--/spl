@@ -2,8 +2,8 @@
 
 - _loadPackageSequence([p₁ p₂ …])_
 
-Initiates loading the sequence of packages specified in the `List` _p_.
-Answers a `Promise` that will resolve when the operation is complete.
+Synchronously load the sequence of pre-fetched `Package` values specified in the `List` _p_.
+Answers `nil`.
 
 _Implementation Note:_
 This method is the part of the basic system initialization.

@@ -9,7 +9,7 @@ export function evaluateFile(
 	fileName: string,
 	packageName: string,
 ): Promise<unknown> {
-	// console.debug(`evaluateFile: ${fileName} ${packageName}`);
+	// console.debug(`fileio.ts>>evaluateFile: ${fileName} ${packageName}`);
 	return host.readTextFileAsync(fileName).then(
 		function (text) {
 			return evaluate.evaluateFor(packageName, text);
@@ -18,7 +18,7 @@ export function evaluateFile(
 }
 
 export function rewriteFile(fileName: string): Promise<string> {
-	// console.debug(`rewriteFile: ${fileName}`);
+	// console.debug(`fileio.ts>>rewriteFile: ${fileName}`);
 	return host.readTextFileAsync(fileName).then(
 		rewrite.rewriteSlToJs,
 	);
@@ -28,7 +28,7 @@ export function readLocalBinaryFile(
 	fileName: string,
 ): Promise<Uint8Array> {
 	const resolvedFileName = load.resolveFileName(fileName);
-	// console.debug('readLocalBinaryFile', fileName, resolvedFileName);
+	// console.debug('filio.ts>>readLocalBinaryFile', fileName, resolvedFileName);
 	return host.readBinaryFileAsync(resolvedFileName);
 }
 
@@ -36,18 +36,21 @@ export function readLocalBinaryFile(
 export async function readLocalPackages(
 	qualifiedPackageNameList: string[],
 ): Promise<void> {
+	// console.debug('fileio.ts>>readLocalPackages');
 	const packageArray = await kernel.initializeLocalPackages(
 		qualifiedPackageNameList,
 	);
 	const resolvedFileNameArray: string[] = [];
-	packageArray.forEach((pkg) => {
-		const resolvedFileName = load.resolveFileName(load.packageFileName(pkg));
-		resolvedFileNameArray.push(resolvedFileName);
-	});
+	packageArray.forEach(
+		(pkg) => {
+			const resolvedFileName = load.resolveFileName(load.packageFileName(pkg));
+			resolvedFileNameArray.push(resolvedFileName);
+		}
+	);
 	const fetchedTextArray = await Promise.all(
-		resolvedFileNameArray.map(function (fileName: string) {
-			return host.readTextFileAsync(fileName);
-		}),
+		resolvedFileNameArray.map(
+			(fileName: string) => host.readTextFileAsync(fileName)
+		),
 	);
 	fetchedTextArray.map(function (text, index) {
 		packageArray[index].text = text;

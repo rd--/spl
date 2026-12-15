@@ -1,3 +1,5 @@
+/* Requires: ArrayBuffer BinaryLargeObject ByteArray Float32Array Float64Array String */
+
 Response! : [Object] {
 
 	arrayBuffer { :self |

@@ -134,6 +134,29 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 		}
 	}
 
+	encodeInt16 { :self :littleEndian |
+		<primitive:
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_littleEndian);
+		return _ByteArray(sc.encodeInt16(Number(a), b));
+		>
+	}
+
+	encodeInt32 { :self :littleEndian |
+		<primitive:
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_littleEndian);
+		return _ByteArray(sc.encodeInt32(Number(a), b));
+		>
+	}
+
+	encodeInt8 { :self |
+		<primitive:
+		const a = sl.primitiveValue(_self);
+		return _ByteArray(sc.encodeInt8(Number(a)));
+		>
+	}
+
 	[encodeJson, integerToJson] { :self |
 		self.uncheckedEncodeJson
 	}

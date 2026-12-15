@@ -32,8 +32,8 @@ export function generateTypedDispatchFunction(
 */
 	return `
 globalThis['${prefixedName}'] = function(${commaSeparated}) {
+	/* console.debug('code-generation.ts>>generateTypedDispatchFunction', ['${name}', ${arity}]); */
 	const method = ${receiver}.${prefixedName};
-	console.log(['${name}', ${arity}, '${commaSeparated}', ${receiver}, method]);
 	return method.call(null, ${commaSeparated});
 }
 `;

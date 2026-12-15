@@ -69,24 +69,35 @@ Cache! : [Object] {
 
 	uncheckedDelete { :self :key |
 		<primitive:
-		return _self.delete(_key);
+		const p1 = sl.primitiveValue(_self);
+		const p2 = sl.primitiveValue(_key);
+		return _Promise(p1.delete(p2));
 		>
 	}
 
 	uncheckedMatch { :self :key |
 		<primitive:
-		return _self.match(_key);
+		const p1 = sl.primitiveValue(_self);
+		const p2 = sl.primitiveValue(_key);
+		return _Promise(p1.match(p2));
 		>
 	}
 
 	uncheckedPut! { :self :key :value |
 		<primitive:
-		return _self.put(_key, _value);
+		const p1 = sl.primitiveValue(_self);
+		const p2 = sl.primitiveValue(_key);
+		const p3 = sl.primitiveValue(_value);
+		return _Promise(p1.put(p2, p3));
 		>
 	}
 
 	validateKey { :self :key |
-		(key.isUrl | { key.isRequest }).if {
+		(
+			key.isUrl | {
+				key.isRequest
+			}
+		).if {
 			key
 		} {
 			self.error('Cache>>validateKey: key not Url or Request')

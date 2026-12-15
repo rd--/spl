@@ -140,10 +140,10 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	beginsWith { :self :aString |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_aString);
-		if (sl.isJsString(b)) {
-			return _Boolean(a.startsWith(b));
+		const p1 = sl.primitiveValue(_self);
+		const p2 = sl.primitiveValue(_aString);
+		if (sl.isJsString(p2)) {
+			return _Boolean(p1.startsWith(p2));
 		}
 		>
 		self.error('String>>beginsWith: non string operand', [aString])

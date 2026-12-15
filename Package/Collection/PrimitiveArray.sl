@@ -2,6 +2,14 @@
 
 +[ByteArray, Float32Array, Float64Array] {
 
+	BinaryLargeObject { :self :options |
+		BinaryLargeObject([self], options)
+	}
+
+	BinaryLargeObject { :self |
+		BinaryLargeObject([self], Record())
+	}
+
 	[List, arrayToList] { :self |
 		List(self.size, nil).fillFrom!(self)
 	}

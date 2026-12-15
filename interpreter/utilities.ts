@@ -68,5 +68,6 @@ export function isSplArityQualifiedName(s: string): boolean {
 
 // Trait names being with an ampersand (@T)
 export function isSplTraitName(x: string): boolean {
+	// console.debug('utilities.ts>>isSplTraitName', [x]);
 	return x.startsWith('@');
 }

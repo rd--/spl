@@ -281,6 +281,22 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 		operand.adaptToNumberAndApply(self, divideFraction/2)
 	}
 
+	encodeFloat32 { :self :littleEndian |
+		<primitive:
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_littleEndian);
+		return _ByteArray(sc.encodeFloat32(a, b));
+		>
+	}
+
+	encodeFloat64 { :self :littleEndian |
+		<primitive:
+		const a = sl.primitiveValue(_self);
+		const b = sl.primitiveValue(_littleEndian);
+		return _ByteArray(sc.encodeFloat64(a, b));
+		>
+	}
+
 	[encodeJson, floatToJson] { :self |
 		self.uncheckedEncodeJson
 	}
@@ -866,6 +882,22 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 		)
 	}
 
+	randomReal { :max :shape |
+		system.randomReal([0, max], shape)
+	}
+
+	randomReal { :max |
+		system.randomReal([0, max], [])
+	}
+
+	randomRealBipolar { :max |
+		system.randomReal([max.negate, max], [])
+	}
+
+	randomSmallIntegerBipolar { :max |
+		system.randomSmallInteger([max.negate, max], [])
+	}
+
 	realDigits { :self :base :size |
 		(base != 10).if {
 			self.error('Float>>realDigits: not implemented unless base=10')
@@ -1198,6 +1230,11 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 		f64[0] = a;
 		return sl.slFloatList([u32[0], u32[1]]);
 		>
+	}
+
+	xorShift32 { :n :shape |
+		let k = shape.product;
+		[13L, 17L, 5L].xorShift32.nestList(n, k).reshape(shape)
 	}
 
 	zero { :unused |

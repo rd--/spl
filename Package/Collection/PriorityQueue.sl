@@ -39,16 +39,6 @@ PriorityQueue! : [Object] {
 		self.uncheckedPushWithPriority!(item, priority)
 	}
 
-	uncheckedPushWithPriority! { :self :item :priority |
-		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		const p2 = sl.primitiveValue(_item);
-		const p3 = sl.primitiveValue(_priority);
-		p1.push(p2, p3);
-		>
-		nil
-	}
-
 	removeAll! { :self |
 		<primitive:
 		const p1 = sl.primitiveValue(_self);
@@ -75,6 +65,16 @@ PriorityQueue! : [Object] {
 		const p1 = sl.primitiveValue(_self);
 		return _Integer(BigInt(p1.length));
 		>
+	}
+
+	uncheckedPushWithPriority! { :self :item :priority |
+		<primitive:
+		const p1 = sl.primitiveValue(_self);
+		const p2 = sl.primitiveValue(_item);
+		const p3 = sl.primitiveValue(_priority);
+		p1.push(p2, p3);
+		>
+		nil
 	}
 
 }

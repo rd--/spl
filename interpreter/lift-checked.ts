@@ -25,28 +25,28 @@ export function slError(x: Error): Error {
 	if (predicate.isJsError(x)) {
 		return x;
 	}
-	throw new Error(`error: ${x}`);
+	throw new Error(`slError: ${x}`);
 }
 
 export function slFloat(x: number): number {
 	if (predicate.isJsFloat(x)) {
 		return x;
 	}
-	throw new Error(`float: ${x}`);
+	throw new Error(`slFloat: ${x}`);
 }
 
 export function slFloat32Array(x: Float32Array): Float32Array {
 	if (predicate.isJsFloat32Array(x)) {
 		return x;
 	}
-	throw new Error(`float32Array: ${x}`);
+	throw new Error(`slFloat32Array: ${x}`);
 }
 
 export function slFloat64Array(x: Float64Array): Float64Array {
 	if (predicate.isJsFloat64Array(x)) {
 		return x;
 	}
-	throw new Error(`float64Array: ${x}`);
+	throw new Error(`slFloat64Array: ${x}`);
 }
 
 type FunctionType = (...args: unknown[]) => unknown;
@@ -55,35 +55,35 @@ export function slFunction(x: FunctionType): FunctionType {
 	if (predicate.isJsFunction(x)) {
 		return x;
 	}
-	throw new Error(`procedure: ${x}`);
+	throw new Error(`slFunction: ${x}`);
 }
 
 export function slIdentitySet<T>(x: Set<T>): Set<T> {
 	if (predicate.isJsSet(x)) {
 		return x;
 	}
-	throw new Error(`identitySet: ${x}`);
+	throw new Error(`slIdentitySet: ${x}`);
 }
 
 export function slInteger(x: number | bigint): bigint {
 	if (predicate.isJsInteger(x)) {
 		return x;
 	}
-	throw new Error(`integer: ${x} (${typeof x})`);
+	throw new Error(`slInteger: ${x} (${typeof x})`);
 }
 
 export function slList<T>(x: Array<T>): Array<T> {
 	if (predicate.isJsList(x)) {
 		return x;
 	}
-	throw new Error(`list: ${x}`);
+	throw new Error(`slList: ${x}`);
 }
 
 export function slMap(x: Map<unknown, unknown>): Map<unknown, unknown> {
 	if (predicate.isJsMap(x)) {
 		return x;
 	}
-	throw new Error(`map: ${x}`);
+	throw new Error(`slMap: ${x}`);
 }
 
 export const slNil = null;
@@ -92,21 +92,21 @@ export function slPromise<T>(x: Promise<T>): Promise<T> {
 	if (predicate.isJsPromise(x)) {
 		return x;
 	}
-	throw new Error(`promise: ${x} ${typeof x}`);
+	throw new Error(`slPromise: ${x} ${typeof x}`);
 }
 
 export function slRecord(x: Record<string, unknown>): Record<string, unknown> {
 	if (predicate.isJsRecord(x)) {
 		return x;
 	}
-	throw new Error(`record: ${x}`);
+	throw new Error(`slRecord: ${x}`);
 }
 
 export function slString(x: string): string {
 	if (predicate.isJsString(x)) {
 		return x;
 	}
-	throw new Error(`string: ${typeof x}, ${x}`);
+	throw new Error(`slString: ${typeof x}, ${x}`);
 }
 
 /****** Export lifting constants and functions to globalThis ******/

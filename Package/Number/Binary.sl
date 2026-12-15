@@ -1,4 +1,4 @@
-/* Requires: List Float */
+/* Requires: Cache */
 
 @Binary {
 
@@ -144,6 +144,12 @@
 		bitNo + shifted.highBitOfByte
 	}
 
+	isPowerOfTwo { :self |
+		self != 0L & {
+			self.bitAnd(self - 1L) = 0L
+		}
+	}
+
 	lowBit { :self |
 		(self = 0L).if {
 			0L
@@ -159,6 +165,32 @@
 				n := n.bitShift(-8L)
 			};
 			result + system.lowBitPerByteTable[lastByte]
+		}
+	}
+
+	nextPowerOfTwo { :self |
+		self.isPowerOfTwo.if {
+			self
+		} {
+			self.isNonNegative.if {
+				self.one.bitShiftLeft(self.highBitOfPositiveInteger)
+			} {
+				self.error('@Binary>>nextPowerOfTwo: non-positive')
+			}
+		}
+	}
+
+	previousPowerOfTwo { :self |
+		self.isPowerOfTwo.if {
+			self
+		} {
+			self.isNonNegative.if {
+				self.one.bitShiftLeft(
+					self.highBitOfPositiveInteger - 1L
+				)
+			} {
+				self.error('@Binary>>previousPowerOfTwo: non-positive')
+			}
 		}
 	}
 
@@ -200,112 +232,6 @@
 				prefix ++ lowBits
 			}.allButFirst
 		}
-	}
-
-}
-
-+List {
-
-	xorShift32 { :self |
-		let [a, b, c] = self;
-		{ :n |
-			n := n.bitXor(n.bitShiftLeft(a));
-			n := n.bitXor(n.bitShiftRightUnsigned(b));
-			n := n.bitXor(n.bitShiftLeft(c));
-			n
-		}
-	}
-
-}
-
-+Float {
-
-	xorShift32 { :n :shape |
-		let k = shape.product;
-		[13L, 17L, 5L].xorShift32.nestList(n, k).reshape(shape)
-	}
-
-}
-
-+@Binary {
-
-	isPowerOfTwo { :self |
-		self != 0L & {
-			self.bitAnd(self - 1L) = 0L
-		}
-	}
-
-	nextPowerOfTwo { :self |
-		self.isPowerOfTwo.if {
-			self
-		} {
-			self.isNonNegative.if {
-				self.one.bitShiftLeft(self.highBitOfPositiveInteger)
-			} {
-				self.error('@Binary>>nextPowerOfTwo: non-positive')
-			}
-		}
-	}
-
-	previousPowerOfTwo { :self |
-		self.isPowerOfTwo.if {
-			self
-		} {
-			self.isNonNegative.if {
-				self.one.bitShiftLeft(
-					self.highBitOfPositiveInteger - 1L
-				)
-			} {
-				self.error('@Binary>>previousPowerOfTwo: non-positive')
-			}
-		}
-	}
-
-}
-
-+Float {
-
-	encodeFloat32 { :self :littleEndian |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_littleEndian);
-		return _ByteArray(sc.encodeFloat32(a, b));
-		>
-	}
-
-	encodeFloat64 { :self :littleEndian |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_littleEndian);
-		return _ByteArray(sc.encodeFloat64(a, b));
-		>
-	}
-
-}
-
-+Integer {
-
-	encodeInt16 { :self :littleEndian |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_littleEndian);
-		return _ByteArray(sc.encodeInt16(Number(a), b));
-		>
-	}
-
-	encodeInt32 { :self :littleEndian |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_littleEndian);
-		return _ByteArray(sc.encodeInt32(Number(a), b));
-		>
-	}
-
-	encodeInt8 { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _ByteArray(sc.encodeInt8(Number(a)));
-		>
 	}
 
 }

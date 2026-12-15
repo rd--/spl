@@ -249,23 +249,3 @@
 	}
 
 }
-
-+Float {
-
-	randomReal { :max :shape |
-		system.randomReal([0, max], shape)
-	}
-
-	randomReal { :max |
-		system.randomReal([0, max], [])
-	}
-
-	randomRealBipolar { :max |
-		system.randomReal([max.negate, max], [])
-	}
-
-	randomSmallIntegerBipolar { :max |
-		system.randomSmallInteger([max.negate, max], [])
-	}
-
-}

@@ -1,3 +1,5 @@
+/* Requires: Function Integer String */
+
 System! : [Object, Cache, RandomNumberGenerator] {
 
 	absoluteTime { :unused |

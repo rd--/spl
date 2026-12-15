@@ -1,13 +1,5 @@
 @Compare {
 
-	[isLess, <] { :self :operand |
-		self.typeResponsibility('@Compare>><')
-	}
-
-}
-
-+@Compare {
-
 	compare { :self :operand |
 		self.strictCompare(operand)
 	}
@@ -29,7 +21,6 @@
 	}
 
 	[isLess, <] { :self :operand |
-		/* self.compare(operand) = -1 */
 		self.typeResponsibility('@Compare>><')
 	}
 
