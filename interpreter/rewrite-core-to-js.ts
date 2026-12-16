@@ -281,7 +281,10 @@ export function rewriteSlToJs(slText: string): string {
 	}
 }
 
-export function rewriteSlToJsFor(packageName: string, slText: string): string {
+export function rewriteSlToJsFor(
+	packageName: string,
+	slText: string
+): string {
 	let jsText: string;
 	rewrite.initializeRewriteContext(packageName);
 	try {

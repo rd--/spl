@@ -1505,7 +1505,7 @@ let k = { :n |
 
 See also: %, /, //, \\, commonResidue, minimalResidue, modularInverse, positiveResidue, quotient, remainder
 
-Guides: Arithemtic Functions, Integer Functions, Modular Arithmetic Functions
+Guides: Arithemtic Functions, Division Functions, Integer Functions, Modular Arithmetic Functions
 
 References:
 _Mathematica_

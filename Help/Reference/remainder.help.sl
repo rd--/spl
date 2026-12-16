@@ -141,7 +141,7 @@ Compare to `ieeeRemainder`:
 
 See also: //, \\, quotient, quotientRemainder, remainderBy
 
-Guides: Mathematical Functions
+Guides: Division Functions, Mathematical Functions
 
 References:
 _Haskell_:

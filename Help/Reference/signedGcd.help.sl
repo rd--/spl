@@ -13,10 +13,13 @@ and it’s idempotency, commutative, associative, absorption laws.
 >>> -1024.signedGcd(-256)
 -256
 
->>> -1024.signedGcd(-1024.signedLcm(-256))
+>>> -1024.signedGcd(
+>>> 	-1024.signedLcm(-256)
+>>> )
 -1024
 
->>> signedGcd(66, 54) * signedLcm(66, 54)
+>>> signedGcd(66, 54)
+>>> * signedLcm(66, 54)
 66 * 54
 ```
 

@@ -5,30 +5,29 @@ Types:
 - `Residue`
 - `ResidueSet`
 
-Operators:
-
-- `%`
-- `//`
-
-Functions:
+Modulo Functions:
 
 - `chineseRemainder`
+- `modularInverse`
+- `modulo`, `mod`, `%`
+- `multiplicativeOrder`
+- `powerMod`
+
+Residue Functions:
+
 - `commonResidue`
-- `eulerPhi`
 - `minimalResidue`
-- `mod`
+- `positiveResidue`
+- `quadraticResidues`
+
+Distance Functions:
+
 - `modularDistanceMultiset`
 - `modularDistance`
-- `modularInverse`
-- `multiplicativeOrder`
-- `positiveResidue`
-- `powerMod`
-- `quadraticResidues`
-- `quotient`
-- `quotientRemainder`
-- `remainder`
 
 * * *
+
+Guides: Division Functions, Integer Functions
 
 References:
 _Mathematica_

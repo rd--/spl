@@ -178,7 +178,7 @@ OEIS [A117967](https://oeis.org/A117967):
 
 See also: //, \\, quotient, remainder
 
-Guides: Integer Functions, Mathematical Functions
+Guides: Division Functions, Integer Functions, Mathematical Functions
 
 References:
 _Haskell_:

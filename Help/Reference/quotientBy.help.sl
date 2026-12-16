@@ -10,6 +10,9 @@ Integer quotient defined by division with rounding defered to _f_.
 
 >>> -8.quotientBy(7, floor/1)
 -2
+
+>>> -8.quotientBy(7, ceiling/1)
+-1
 ```
 
 `quotient` is `quotientBy` of `truncate`:
@@ -26,4 +29,4 @@ Integer quotient defined by division with rounding defered to _f_.
 
 See also: //, quotient, remainderBy
 
-Categories: Math, Arithmetic
+Guides: Division Functions, Integer Functions, Mathematical Funtions

@@ -16,7 +16,7 @@ import * as evaluate from './evaluate.ts';
 import * as predicate from './predicates.ts';
 import * as rewrite from './rewrite-shared.ts';
 import * as code from './code-generation.ts';
-import { typeName } from './type-name-inferred.ts';
+import { typeName } from './type-name.ts'; /* -tracing */
 import * as utility from './utilities.ts';
 
 export { slGrammar, slParse, slSemantics } from './grammar.ts';

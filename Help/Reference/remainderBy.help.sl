@@ -10,6 +10,9 @@ Integer remainder defined by division with rounding defered to the unary functio
 
 >>> -8.remainderBy(7, floor/1)
 6
+
+>>> -8.remainderBy(7, ceiling/1)
+-1
 ```
 
 `remainder` is `remainderBy` of `truncate` (rounds toward `zero`).
@@ -23,13 +26,11 @@ Integer remainder defined by division with rounding defered to the unary functio
 ```
 
 _Rationale_:
-J implements remainder as using the `floor` form.
+J implements remainder using the `floor` form.
 Julia implements remainder with an optional parameter to set the rounding mode.
 
 * * *
 
 See also: \\, quotientBy, remainder
 
-Guides: Mathematical Functions
-
-Categories: Math, Arithmetic
+Guides: Division Functions, Integer Functions, Mathematical Funtions

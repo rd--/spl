@@ -4,8 +4,8 @@
 
 Signed least common multiple.
 
-This definition extends the usual definition.
-It returns a negative number if any of the operands is negative.
+An extension of the usual definition,
+returning a negative number if any of the operands is negative.
 This makes it consistent with the lattice-theoretical interpretation
 and it’s idempotency, commutative, associative, absorption laws.
 

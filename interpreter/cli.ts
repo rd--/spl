@@ -189,9 +189,9 @@ async function loadSpl(opt: Args, lib: string[]): Promise<void> {
 	);
 	kernel.loadPackageSequence(['Kernel'].concat(lib));
 	if (lib.includes('SuperColliderLibrary')) {
-		globalThis.sc = sc;
+		globalThis['sc'] = sc;
 		const cliScSynth = await scSynthFromPreferences(cliPreferences);
-		globalThis.globalScSynth = cliScSynth;
+		globalThis['globalScSynth'] = cliScSynth;
 	}
 }
 
@@ -283,8 +283,8 @@ declare global {
 }
 
 async function scCmd(cmd: string, opt: Args): Promise<void> {
-	globalThis.osc = osc;
-	globalThis.fft = FFT;
+	globalThis['osc'] = osc;
+	globalThis['fft'] = FFT;
 	await loadSpl(opt, ['StandardLibrary', 'SuperColliderLibrary']);
 	switch (cmd) {
 		case 'playFile':
@@ -339,11 +339,11 @@ declare global {
 	var sl: Record<string, any>;
 }
 
-globalThis.commonmark = commonmark;
-globalThis.osc = osc;
-globalThis.fft = FFT;
-globalThis.sl = sl;
-globalThis.sc = sc;
-globalThis.host = host;
+globalThis['commonmark'] = commonmark;
+globalThis['osc'] = osc;
+globalThis['fft'] = FFT;
+globalThis['sl'] = sl;
+globalThis['sc'] = sc;
+globalThis['host'] = host;
 
 await cli();

@@ -18,22 +18,9 @@ Combinatorial Functions:
 
 - `Combinatorial Functions`: Guide
 
-Division-Related Functions:
+Division Functions:
 
-- `divisible`
-- `euclideanAlgorithm`
-- `gcd`
-- `isComposite`
-- `isCoprime`
-- `isEven`
-- `isOdd`
-- `isPrime`
-- `lcm`
-- `mod`
-- `modularInverse`
-- `powerMod`
-- `quotientRemainder`
-- `quotient`
+- `Division Functions`: Guide
 
 Modular Arithmetic Functions:
 

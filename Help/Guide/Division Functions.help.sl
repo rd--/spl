@@ -2,34 +2,56 @@
 
 Division:
 
-- `divide`
+- `divide`, `/`
 
 Integer Division:
 
-- `modulo`
-- `quotient`
-- `remainder`
+- `modulo`, `mod`, `%`
+- `quotient`, `//`
+- `remainder`, `\\`
+- `quotientRemainder`
 
-```
->>> (modulo(13, 4), remainder(13, 4))
-(1, 1)
+Generalised Quotient and Remainder:
 
->>> (modulo(-13, 4), remainder(-13, 4))
-(3, -1)
+- `quotientBy`
+- `remainderBy`
 
->>> (modulo(13, -4), remainder(13, -4))
-(-3, 1)
+Specific Quotients:
 
->>> (modulo(-13, -4), remainder(-13, -4))
-(-1, -1)
+- `ceilingQuotient`
+- `floorQuotient`
+- `truncateQuotient`
 
->>> remainder(-13.0, -4.0)
--1.0
-```
+Greates Common Divisor and Least Common Multiple:
+
+- `euclideanAlgorithm`
+- `extendedEuclideanAlgorithm`
+- `extendedGcd`
+- `gcd`
+- `lcm`
+- `signedGcd`
+- `signedLcm`
+
+Predicate Functions:
+
+- `divisible`
+- `isComposite`
+- `isCoprime`
+- `isEven`
+- `isOdd`
+- `isPrime`
+
+Modulo Functions:
+
+- `chineseRemainder`
+- `modularInverse`
+- `modulo`, `mod`, `%`
+- `multiplicativeOrder`
+- `powerMod`
 
 * * *
 
-Guides: Rounding Functions
+Guides: Integer Functions, Mathematical Functions, Modular Arithmetic Functions, Rounding Functions
 
 References:
 _Scheme_

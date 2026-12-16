@@ -358,7 +358,7 @@ At `Symbol`:
 
 See also: //, quotientBy, quotientRemainder, remainder
 
-Guides: Integer Functions, Mathematical Functions
+Guides: Division Functions, Integer Functions, Mathematical Functions
 
 References:
 _Haskell_:

@@ -246,7 +246,7 @@ OEIS [A127093](https://oeis.org/A127093):
 
 See also: *, +, -, /, //, solidus, times
 
-Guides: Arithmetic Functions, Binary Operators, Mathematical Functions
+Guides: Arithmetic Functions, Binary Operators, Division Functions, Mathematical Functions
 
 References:
 _Apl_

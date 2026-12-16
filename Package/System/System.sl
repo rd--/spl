@@ -73,6 +73,13 @@ System! : [Object, Cache, RandomNumberGenerator] {
 		}
 	}
 
+	evaluateHostLanguage { :self :aString |
+		<primitive:
+		const p1 = _aString;
+		return eval?.(`"use strict"; ${p1}`);
+		>
+	}
+
 	evaluateNotifying { :self :aString :aFunction/1 |
 		{
 			self.evaluateOrSignalError(aString)

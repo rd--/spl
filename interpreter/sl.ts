@@ -5,4 +5,4 @@ export * from './operator.ts';
 export * from './predicates.ts';
 export * from './preferences.ts';
 export * from './rewrite.ts';
-export * from './type-name-inferred.ts';
+export * from './type-name.ts';
