@@ -807,7 +807,7 @@ export function stringToSentences(str: string): Array<string> {
 export function splArityCheck(f: Function, n: number, c: string): void {
 	// console.debug('splArityCheck', splFunction, n, c);
 	if (typeof f !== 'function') {
-		throw new Error(`splArityCheck: not function: context=${c} (${typeof splFunction}; ${typeof f})`);
+		throw new Error(`splArityCheck: not function: context=${c} (${typeof f})`);
 	}
 	const k = f.length;
 	if (k != n) {

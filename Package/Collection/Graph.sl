@@ -1355,8 +1355,8 @@ Graph : [Object, Graph] {
 		{
 			e.size < m
 		}.whileTrue {
-			let a = r.nextRandomSmallInteger(1L, n);
-			let b = r.nextRandomSmallInteger(1L, n);
+			let a = r.nextRandomInteger(1L, n);
+			let b = r.nextRandomInteger(1L, n);
 			let c = [a, b].sort;
 			(
 				a != b & {
@@ -1380,7 +1380,7 @@ Graph : [Object, Graph] {
 					{
 						z.isNil
 					}.whileTrue {
-						let y = r.randomSmallInteger([1L n], []);
+						let y = r.nextRandomInteger(1L, n);
 						z := i --- y;
 						(
 							z.isSelfLoop | {

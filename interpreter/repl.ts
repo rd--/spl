@@ -2,6 +2,10 @@ import { TextLineStream } from 'https://deno.land/std/streams/text_line_stream.t
 
 import * as evaluate from './evaluate.ts';
 
+declare global {
+	var _printString_1: (x: unknown) => string;
+}
+
 const stdinStream: ReadableStream = Deno.stdin.readable;
 
 const lineStream: ReadableStream = stdinStream.pipeThrough(

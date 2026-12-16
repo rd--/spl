@@ -5,7 +5,7 @@ import * as load from './load.ts';
 import * as rewrite from './rewrite-core-to-js.ts';
 import * as utility from './utilities.ts';
 
-export function evaluateFile(
+export async function evaluateFile(
 	fileName: string,
 	packageName: string,
 ): Promise<unknown> {
@@ -17,14 +17,14 @@ export function evaluateFile(
 	);
 }
 
-export function rewriteFile(fileName: string): Promise<string> {
+export async function rewriteFile(fileName: string): Promise<string> {
 	// console.debug(`fileio.ts>>rewriteFile: ${fileName}`);
 	return host.readTextFileAsync(fileName).then(
 		rewrite.rewriteSlToJs,
 	);
 }
 
-export function readLocalBinaryFile(
+export async function readLocalBinaryFile(
 	fileName: string,
 ): Promise<Uint8Array> {
 	const resolvedFileName = load.resolveFileName(fileName);
@@ -35,7 +35,7 @@ export function readLocalBinaryFile(
 // Fetch files asynchronously, store at packageIndex
 export async function readLocalPackages(
 	qualifiedPackageNameList: string[],
-): Promise<void> {
+): Promise<string[]> {
 	// console.debug('fileio.ts>>readLocalPackages');
 	const packageArray = await kernel.initializeLocalPackages(
 		qualifiedPackageNameList,

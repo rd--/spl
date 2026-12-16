@@ -507,7 +507,7 @@
 			high,
 			step,
 			randomNumberGenerator,
-			randomSmallIntegerExcludingZero/3
+			randomIntegerExcludingZero/3
 		).take(length)
 	}
 

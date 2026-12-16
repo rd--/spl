@@ -1,11 +1,11 @@
-import * as rewrite from './rewrite.ts';
+import * as rewrite from './rewrite-core-to-js.ts';
 
 // True if the input string contains only blanks.
 function onlyBlanks(text: string): boolean {
 	return text.trim().length == 0;
 }
 
-// Evaluate for named context, signals error conditions.
+// Evaluate for named context (packageName).  Signals error conditions.
 export function evaluateForSignalling(
 	packageName: string,
 	slText: string,
@@ -29,14 +29,19 @@ export function evaluateForSignalling(
 	}
 }
 
-// Evaluate for named context, traps error conditions and answers error values.
-export function evaluateFor(packageName: string, slText: string): unknown {
+// Evaluate for named context (packageName).
+// Traps error conditions and answers error values.
+export function evaluateFor(
+	packageName: string,
+	slText: string
+): unknown {
 	// console.debug(`evaluateFor: ${packageName}, ${slText}`);
 	try {
 		return evaluateForSignalling(packageName, slText);
-	} catch (err) {
+	} catch (err: unknown) {
 		const errStr = err.toString();
-		const errMsg = (err instanceof Error)
+		const errMsg =
+			(err instanceof Error)
 			? `${errStr} -> ${err.cause}`
 			: errStr;
 		console.error(

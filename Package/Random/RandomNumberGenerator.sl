@@ -18,39 +18,38 @@
 		self.error('@RandomNumberGenerator>>nextRandomFloat: type responsibility')
 	}
 
-	nextRandomFloat { :self :min :max |
+	nextRandomFloat { :self :min Float :max Float |
 		self.nextRandomFloat * (max - min) + min
 	}
 
-	nextRandomInteger { :self :min :max |
+	nextRandomInteger { :self :min SmallInteger :max SmallInteger |
 		self.nextRandomSmallInteger(min, max).L
 	}
 
-	nextRandomSmallInteger { :self :min :max |
-		self.nextRandomFloat(
-			SmallInteger(min),
-			SmallInteger(max) + 1.0
-		).floorFloat
+	nextRandomSmallInteger { :self :min SmallInteger :max SmallInteger |
+		self.nextRandomFloat(min, max + 1.0).floorFloat
 	}
 
-	randomBit { :self :probablity :shape |
+	randomBit { :self :probablity Float :shape |
 		self.randomBoolean(probablity, shape).boole
 	}
 
-	randomBoolean { :self :probablity :shape |
+	randomBoolean { :self :probablity Float :shape |
 		{
 			(self.nextRandomFloat < probablity)
 		} ! shape
 	}
 
 	randomByteArray { :self :n |
-		self.randomSmallInteger([0L, 255L], n).L.ByteArray
+		ByteArray(
+			self.randomInteger([0L, 255L], n)
+		)
 	}
 
 	randomColour { :self :shape |
 		{
 			RgbColour(
-				self.randomReal([0.0, 1.0], [3]),
+				self.randomReal([0.0, 1.0], [3L]),
 				self.randomReal([0.0, 1.0], [])
 			)
 		} ! shape
@@ -81,6 +80,19 @@
 		}
 	}
 
+	randomIntegerExcluding { :self :range :rejectFunction/1 :shape |
+		self.randomNumberExcluding(
+			nextRandomInteger/3,
+			range,
+			rejectFunction/1,
+			shape
+		)
+	}
+
+	randomIntegerExcludingZero { :self :range :shape |
+		self.randomIntegerExcluding(range, isZero/1, shape)
+	}
+
 	randomLargeInteger { :self :range :shape |
 		let [a, b] = range;
 		{
@@ -99,6 +111,20 @@
 			x <= 0L || (x > u)
 		}.whileTrue;
 		x
+	}
+
+	randomNumberExcluding { :self :nextFunction/3 :range :rejectFunction/1 :shape |
+		let min = range.min;
+		let max = range.max;
+		{
+			let x = nil;
+			{
+				x := nextFunction(self, min, max)
+			}.doWhileTrue {
+				rejectFunction(x)
+			};
+			x
+		} ! shape
 	}
 
 	randomPermutation { :self :anInteger :shape |
@@ -173,18 +199,13 @@
 		} ! shape
 	}
 
-	randomSmallIntegerExcluding { :self :range :aFunction/1 :shape |
-		let min = SmallInteger(range.min);
-		let max = SmallInteger(range.max) + 1.0;
-		{
-			let x = nil;
-			{
-				x := self.nextRandomFloat(min, max).floorFloat
-			}.doWhileTrue {
-				aFunction(x)
-			};
-			x
-		} ! shape
+	randomSmallIntegerExcluding { :self :range :rejectFunction/1 :shape |
+		self.randomNumberExcluding(
+			nextRandomSmallInteger/3,
+			range,
+			rejectFunction/1,
+			shape
+		)
 	}
 
 	randomSmallIntegerExcludingZero { :self :range :shape |

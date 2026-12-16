@@ -75,3 +75,12 @@ export function annotateFunction(
 	// f.parameterNameList = parameterNameList;
 	return f;
 }
+
+
+/* This runs slower than the kernel form, is .constructor.name slow?
+function objectTypeName(anObject: object | SplObject): TypeName {
+	return anObject instanceof Uint8Array ? 'ByteArray' :
+		(anObject._typeName ||
+			(isRecord(anObject) ? 'Record' : anObject.constructor.name));
+}
+*/

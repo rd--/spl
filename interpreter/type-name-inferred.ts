@@ -1,12 +1,17 @@
 import { PriorityQueue } from './libraries/scsynth-wasm-builds/lib/ext/PriorityQueue.js';
 
-import { isJsRecord } from './predicates.ts';
-
 type TypeName = string;
 type SplObject = object & { _typeName: TypeName };
 
 function objectTypeNameByConstructor(x: object): TypeName {
-	const name = x.constructor.name;
+	const c = x.constructor;
+	if (c === undefined) {
+		return 'Record';
+	};
+	const name = c.name;
+	if (name === 'Object') {
+		return 'Record';
+	}
 	if (name == 'Range') {
 		return 'DocumentRange';
 	}
@@ -17,9 +22,6 @@ function objectTypeNameByConstructor(x: object): TypeName {
 }
 
 function objectTypeName(x: SplObject): TypeName {
-	if (x instanceof Array) {
-		return 'List';
-	}
 	if (x instanceof Map) {
 		return 'Map';
 	}
@@ -47,42 +49,42 @@ function objectTypeName(x: SplObject): TypeName {
 	if (x instanceof WeakMap) {
 		return 'WeakMap';
 	}
-	if (x._typeName !== undefined) {
-		return x._typeName;
-	}
-	if (isJsRecord(x)) {
-		return 'Record';
+	const typeName = x._typeName;
+	if (typeName !== undefined) {
+		return typeName;
 	}
 	return objectTypeNameByConstructor(x);
 }
 
-/* This runs slower than the form above, is .constructor.name slow?
-function objectTypeName(anObject: object | SplObject): TypeName {
-	return anObject instanceof Uint8Array ? 'ByteArray' :
-		(anObject._typeName ||
-			(isRecord(anObject) ? 'Record' : anObject.constructor.name));
-}
-*/
-
 export function typeName(x: unknown): TypeName {
 	// console.debug(`typeName: ${x}`);
-	if (x === null || x === undefined) {
+	const y = typeof x;
+	if (y === 'boolean') {
+		return 'Boolean';
+	}
+	if (y === 'number') {
+		return 'Float';
+	}
+	if (y === 'string') {
+		return 'String';
+	}
+	if (y === 'bigint') {
+		return 'Integer';
+	}
+	if (y === 'function') {
+		return 'Function';
+	}
+	if (Array.isArray(x)) {
+		return 'List';
+	}
+	if (x === null) {
 		return 'Nil';
 	}
-	switch (typeof x) {
-		case 'boolean':
-			return 'Boolean';
-		case 'function':
-			return 'Function';
-		case 'number':
-			return 'Float';
-		case 'string':
-			return 'String';
-		case 'bigint':
-			return 'Integer';
-		case 'object':
-			return objectTypeName(<SplObject> x);
-		default:
-			throw new Error(`typeName: unknown type: "${x}"`);
+	if (x === undefined) {
+		return 'Nil';
 	}
+	if (y === 'object') {
+		return objectTypeName(<SplObject> x);
+	}
+	throw new Error(`typeName: unknown type: "${x}"`);
 }
