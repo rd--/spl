@@ -138,14 +138,14 @@
 	}
 
 	braceletsDo { :self :anInteger :aFunction/1 |
-		/* https://www.jasondavies.com/necklaces/necklaces.js */
 		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		const p2 = sl.primitiveValue(_anInteger);
-		const p3 = sl.primitiveValue(_aFunction_1);
+		const p1 = _self;
+		const p2 = _anInteger;
+		const p3 = _aFunction_1;
+		/* https://www.jasondavies.com/necklaces/necklaces.js */
 		const n = Number(p1);
 		const k = Number(p2);
-		function f(x) { p3(_List(x.map((y) => _Integer(BigInt(y))))); }
+		const f = p3;
 		let a = [];
 		let i = -1;
 		function checkRev(t, i) {
@@ -583,11 +583,11 @@
 
 +Float {
 
-	uncheckedNecklaces { :n :k |
-		/* https://www.jasondavies.com/necklaces/necklaces.js */
+	uncheckedNecklaces { :self :aSmallInteger |
 		<primitive:
-		const p1 = sl.primitiveValue(_n);
-		const p2 = sl.primitiveValue(_k);
+		const p1 = _self;
+		const p2 = _aSmallInteger;
+		/* https://www.jasondavies.com/necklaces/necklaces.js */
 		function fkm(n, k) {
 			let necklaces = [];
 			let a = [];
@@ -617,7 +617,7 @@
 			}
 			return necklaces;
 		};
-		return _List(fkm(p1, p2).map(sl.slFloatList));
+		return fkm(p1, p2);
 		>
 	}
 

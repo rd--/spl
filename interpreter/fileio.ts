@@ -57,7 +57,7 @@ export async function readLocalPackages(
 	fetchedTextArray.forEach(
 		function (text, index) {
 			packageArray[index].text = text;
-			// Note: requires will be empty for pre-compiled
+			// NB. requires will be empty for pre-compiled
 			packageArray[index].requires = kernel.Package.parseRequires(text);
 		}
 	);
@@ -75,14 +75,4 @@ export function addLoadFileBuiltinMethods(): void {
 			readLocalPackages,
 		)
 	);
-	/*
-	kernel.addMethodToExistingType(
-		'String',
-		'Kernel',
-		['readLocalBinaryFile'],
-		['fileName'],
-		readLocalBinaryFile,
-		'<primitive: file reader>',
-	);
-	*/
 }

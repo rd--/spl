@@ -14,5 +14,6 @@ declare global {
 	var _Map: (x: Map<any, any>) => Map<any, any>;
 	var _Promise: (x: Promise<any>) => Promise<any>;
 	var _Record: (x: Record<string, any>) => Record<string, any>;
+	var _Response: (x: Response) => Response;
 	var _String: (x: string) => string;
 }

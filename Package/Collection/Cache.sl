@@ -68,27 +68,27 @@ Cache! : [Object] {
 	}
 
 	uncheckedDelete { :self :key |
-		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		const p2 = sl.primitiveValue(_key);
-		return _Promise(p1.delete(p2));
+		<primitive:	/* (Cache, String) -> Promise */
+		const p1 = _self;
+		const p2 = _key;
+		return p1.delete(p2);
 		>
 	}
 
 	uncheckedMatch { :self :key |
-		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		const p2 = sl.primitiveValue(_key);
-		return _Promise(p1.match(p2));
+		<primitive:	/* (Cache, String) -> Promise */
+		const p1 = _self;
+		const p2 = _key;
+		return p1.match(p2);
 		>
 	}
 
 	uncheckedPut! { :self :key :value |
-		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		const p2 = sl.primitiveValue(_key);
-		const p3 = sl.primitiveValue(_value);
-		return _Promise(p1.put(p2, p3));
+		<primitive:	/* (Cache, String, Response) -> Promise */
+		const p1 = _self;
+		const p2 = _key;
+		const p3 = _value;
+		return p1.put(p2, p3);
 		>
 	}
 

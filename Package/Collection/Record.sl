@@ -10,10 +10,10 @@ Record! : [Object, New, Copy, Store, Equal, Json, Do, At, Indices, Put, Collecti
 
 	atIfAbsent { :self :key :ifAbsent/0 |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_key);
-		if(Object.hasOwn(a, b)) {
-			return a[b];
+		const p1 = _self;
+		const p2 = _key;
+		if(Object.hasOwn(p1, p2)) {
+			return p1[p2];
 		}
 		>
 		ifAbsent()
@@ -28,9 +28,9 @@ Record! : [Object, New, Copy, Store, Equal, Json, Do, At, Indices, Put, Collecti
 	}
 
 	encodeIni { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(sl.encodeIni(a));
+		<primitive:	/* (Record) -> String */
+		const p1 = _self;
+		return sl.encodeIni(p1);
 		>
 	}
 
@@ -43,10 +43,10 @@ Record! : [Object, New, Copy, Store, Equal, Json, Do, At, Indices, Put, Collecti
 	}
 
 	includesKey { :self :key |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_key);
-		return _Boolean(Object.hasOwn(a, b));
+		<primitive:	/* (Record) -> Boolean */
+		const p1 = _self;
+		const p2 = _key;
+		return Object.hasOwn(p1, p2);
 		>
 	}
 
@@ -63,18 +63,18 @@ Record! : [Object, New, Copy, Store, Equal, Json, Do, At, Indices, Put, Collecti
 	}
 
 	[keys, indices] { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return sl.slStringList(Object.keys(a));
+		<primitive:	/* (Record) -> String[] */
+		const p1 = _self;
+		return Object.keys(p1);
 		>
 	}
 
 	keysAndValuesDo { :self :aFunction/2 |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_aFunction_2);
-		const c = (item) => b(_String(item[0.0]), item[1.0]);
-		Object.entries(a).forEach(c);
+		const p1 = _self;
+		const p2 = _aFunction_2;
+		const f = (item) => p2(item[0.0], item[1.0]);
+		Object.entries(p1).forEach(f);
 		>
 		nil
 	}
@@ -85,28 +85,30 @@ Record! : [Object, New, Copy, Store, Equal, Json, Do, At, Indices, Put, Collecti
 
 	propertyRead { :self :key |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_key);
-		return a[b];
+		const p1 = _self;
+		const p2 = _key;
+		return p1[p2];
 		>
 	}
 
 	propertyWrite { :self :key :value |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_key);
-		a[b] = _value;
+		const p1 = _self;
+		const p2 = _key;
+		const p3 = _value;
+		p1[p2] = p3;
 		>
 		value
 	}
 
 	put! { :self :key :value |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_key);
-		if(sl.isJsString(b)) {
-			a[b] = _value;
-			return _value;
+		const p1 = _self;
+		const p2 = _key;
+		const p3 = _value;
+		if(sl.isJsString(p2)) {
+			p1[p2] = p3;
+			return p3;
 		}
 		>
 		self.error('put!: key not a string', [key, key.typeName])
@@ -114,11 +116,11 @@ Record! : [Object, New, Copy, Store, Equal, Json, Do, At, Indices, Put, Collecti
 
 	removeKeyIfAbsent! { :self :key :aFunction/0 |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_key);
-		if(Object.hasOwn(a, b)) {
-			const removed = a[b];
-			delete a[b];
+		const p1 = _self;
+		const p2 = _key;
+		if(Object.hasOwn(p1, p2)) {
+			const removed = p1[p2];
+			delete p1[p2];
 			return removed;
 		}
 		>
@@ -126,9 +128,9 @@ Record! : [Object, New, Copy, Store, Equal, Json, Do, At, Indices, Put, Collecti
 	}
 
 	size { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _Integer(BigInt(Object.keys(a).length));
+		<primitive:	/* (Record) -> Integer */
+		const p1 = _self;
+		return BigInt(Object.keys(p1).length);
 		>
 	}
 
@@ -157,24 +159,26 @@ Record! : [Object, New, Copy, Store, Equal, Json, Do, At, Indices, Put, Collecti
 
 	uncheckedAt { :self :key |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_key);
-		return a[b];
+		const p1 = _self;
+		const p2 = _key;
+		return p1[p2];
 		>
 	}
 
 	uncheckedPut! { :self :key :value |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_key);
-		a[b] = _value;
+		const p1 = _self;
+		const p2 = _key;
+		const p3 = _value;
+		p1[p2] = p3;
 		>
 		value
 	}
 
 	values { :self |
 		<primitive:
-		return Object.values(_self);
+		const p1 = _self;
+		return Object.values(p1);
 		>
 	}
 
@@ -205,11 +209,9 @@ Record! : [Object, New, Copy, Store, Equal, Json, Do, At, Indices, Put, Collecti
 	}
 
 	uncheckedMatrixToRecord { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = (item) => [sl.primitiveValue(item[0]), item[1]];
-		const c = a.map(b);
-		return _Record(Object.fromEntries(c));
+		<primitive:	/* (List) -> Record */
+		const p1 = _self;
+		return Object.fromEntries(p1);
 		>
 	}
 
@@ -218,8 +220,8 @@ Record! : [Object, New, Copy, Store, Equal, Json, Do, At, Indices, Put, Collecti
 +Void {
 
 	Record {
-		<primitive:
-		return _Record(Object.create(null));
+		<primitive:	/* () -> Record */
+		return Object.create(null);
 		>
 	}
 

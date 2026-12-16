@@ -69,9 +69,9 @@
 	}
 
 	debugString { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a.toString());
+		<primitive:	/* @Object -> String */
+		const p1 = _self;
+		return p1.toString();
 		>
 	}
 
@@ -130,16 +130,10 @@
 	}
 
 	[isIdentical, ==] { :self :operand |
-		<primitive:
-		return _Boolean(_self === _operand);
-		>
-	}
-
-	isIdenticalPrimitive { :self :operand |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_operand);
-		return _Boolean(a === b);
+		<primitive:	/* (@Object, @Object) -> Boolean */
+		const p1 = _self;
+		const p2 = _operand;
+		return p1 === p2;
 		>
 	}
 
@@ -157,14 +151,6 @@
 
 	[isNonidentical, !==] { :self :operand |
 		(self == operand).not
-	}
-
-	isNonidenticalPrimitive { :self :operand |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_operand);
-		return _Boolean(a !== b);
-		>
 	}
 
 	leftIdentity { :self :anObject |
@@ -197,16 +183,16 @@
 	}
 
 	primitiveObjectDeepCopy { :self |
-		<primitive:
-		/*const a = sl.primitiveValue(_self);*/
-		return structuredClone(_self);
+		<primitive:	/* (@Object) -> @Object */
+		const p1 = _self;
+		return structuredClone(p1);
 		>
 	}
 
 	primitiveObjectShallowCopy { :self |
-		<primitive:
-		/*const a = sl.primitiveValue(_self);*/
-		return Object.assign({}, _self);
+		<primitive:	/* (@Object) -> @Object */
+		const p1 = _self;
+		return Object.assign({}, p1);
 		>
 	}
 
@@ -265,34 +251,34 @@
 	}
 
 	typeName { :self |
-		<primitive:
-		/*const a = sl.primitiveValue(_self);*/
-		return _String(sl.typeName(_self));
+		<primitive:	/* (@Object) -> String */
+		const p1 = _self;
+		return sl.typeName(p1);
 		>
 	}
 
 	uncheckedSlotRead { :self :key |
 		<primitive:
-		/*const a = sl.primitiveValue(_self);*/
-		const b = sl.primitiveValue(_key);
-		return _self[b];
+		const p1 = _self;
+		const p2 = _key;
+		return p1[p2];
 		>
 	}
 
 	uncheckedSlotReadList { :self :keyList |
 		<primitive:
-		/*const a = sl.primitiveValue(_self);*/
-		const b = sl.primitiveValue(_keyList);
-		return _List(b.map((key) => _self[key]));
+		const p1 = _self;
+		const p2 = _keyList;
+		return p2.map((key) => p1[key]);
 		>
 	}
 
 	uncheckedSlotWrite { :self :key :value |
 		<primitive:
-		/*const a = sl.primitiveValue(_self);*/
-		const b = sl.primitiveValue(_key);
-		/*const c = sl.primitiveValue(_value);*/
-		_self[b] = _value;
+		const p1 = _self;
+		const p2 = _key;
+		const p3 = _value;
+		p1[p2] = p3;
 		>
 		nil
 	}

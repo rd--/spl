@@ -11,7 +11,7 @@ The stochastic matrix of two sequences of uniformly distributed random integers:
 
 ```
 >>> let r = Sfc32(167821);
->>> let o = r.randomSmallInteger([1 5], [2 10]);
+>>> let o = r.randomInteger([1L 5L], [2L 10L]);
 >>> (o, o.stochasticMatrix)
 (
 	[
@@ -32,7 +32,7 @@ The stochastic matrix of two sequences of uniformly distributed random integers:
 
 ~~~spl svg=A
 let r = Sfc32(167821);
-let o = r.randomSmallInteger([1 20], [2 100]);
+let o = r.randomInteger([1L 20L], [2L 100L]);
 o.stochasticMatrix
 .matrixPlot
 ~~~

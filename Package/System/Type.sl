@@ -22,9 +22,9 @@ Type! : [Object, Equal] {
 	}
 
 	methodDictionary { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _Map(a.methodDictionary);
+		<primitive:	/* (Type) -> Map */
+		const p1 = _self;
+		return p1.methodDictionary;
 		>
 	}
 
@@ -33,16 +33,16 @@ Type! : [Object, Equal] {
 	}
 
 	name { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a.name);
+		<primitive:	/* (Type) -> String */
+		const p1 = _self;
+		return p1.name;
 		>
 	}
 
 	packageName { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a.packageName);
+		<primitive:	/* (Type) -> String */
+		const p1 = _self;
+		return p1.packageName;
 		>
 	}
 
@@ -55,9 +55,9 @@ Type! : [Object, Equal] {
 	}
 
 	slotNameList { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return sl.slStringList(a.slotNameArray);
+		<primitive:	/* (Type) -> String[] */
+		const p1 = _self;
+		return p1.slotNameArray;
 		>
 	}
 
@@ -68,9 +68,9 @@ Type! : [Object, Equal] {
 	}
 
 	traitNameList { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return sl.slStringList(a.traitNameArray);
+		<primitive:	/* (Type) -> String[] */
+		const p1 = _self;
+		return p1.traitNameArray;
 		>
 	}
 

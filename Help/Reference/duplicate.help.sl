@@ -101,7 +101,7 @@ With external state:
 
 >>> let r = Sfc32(12345);
 >>> {
->>> 	r.nextRandomSmallInteger(1L, 9L)
+>>> 	r.nextRandomInteger(1L, 9L)
 >>> } ! [5L]
 [8L 5L 9L 9L 4L]
 ```

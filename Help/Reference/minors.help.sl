@@ -113,7 +113,7 @@ Matrix plot of _k=3_ minors of a random boolean matrix:
 
 ~~~spl svg=A
 Sfc32(683714)
-.randomSmallInteger([0 1], [6 6])
+.randomInteger([0L 1L], [6L 6L])
 .minors(3)
 .matrixPlot
 ~~~

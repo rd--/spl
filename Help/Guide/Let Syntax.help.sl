@@ -42,7 +42,6 @@ Write a statement within a `let` binding sequence:
 (1853020188851841, 1853020188851840)
 ```
 
-
 Initialising a value to a `Function` literal rewrites the bound name to its arity qualified form,
 unless it is already arity qualified:
 

@@ -236,8 +236,9 @@ ScSynth! : [Object] {
 +Record {
 
 	localControls { :self |
-		<primitive:
-		return _Record_1(sc.localControls(_self));
+		<primitive:	/* (Record) -> Record */
+		const p1 = _self;
+		return sc.localControls(p1);
 		>
 	}
 

@@ -3,9 +3,9 @@
 @BinaryLargeObject {
 
 	arrayBuffer { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _Promise(a.arrayBuffer());
+		<primitive:	/* (BinaryLargeObject) -> Promise<ArrayBuffer> */
+		const p1 = _self;
+		return p1.arrayBuffer();
 		>
 	}
 
@@ -18,9 +18,9 @@
 	}
 
 	size { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _Integer(BigInt(a.size));
+		<primitive:	/* (BinaryLargeObject) -> Integer */
+		const p1 = _self;
+		return BigInt(p1.size);
 		>
 	}
 
@@ -28,27 +28,27 @@
 		self.uncheckedSlice(start, end, contentType)
 	}
 
-	text { :self |
+	text { :self |	/* (BinaryLargeObject) -> Promise<String> */
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _Promise(a.text());
+		const p1 = _self;
+		return p1.text();
 		>
 	}
 
 	type { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a.type);
+		<primitive:	/* (BinaryLargeObject) -> String */
+		const p1 = _self;
+		return p1.type;
 		>
 	}
 
 	uncheckedSlice { :self :start :end :contentType |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_start);
-		const c = sl.primitiveValue(_end);
-		const d = sl.primitiveValue(_contentType);
-		return a.slice(Number(b), Number(c),	d);
+		const p1 = _self;
+		const p2 = _start;
+		const p3 = _end;
+		const p4 = _contentType;
+		return p1.slice(Number(p2), Number(p3), p4);
 		>
 	}
 
@@ -70,9 +70,9 @@ BinaryLargeObject! : [Object, Equal, BinaryLargeObject] {
 
 	BinaryLargeObject { :self :options |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_options);
-		return new Blob(a, b); /* BinaryLargeObject */
+		const p1 = _self;
+		const p2 = _options;
+		return new Blob(p1, p2);
 		>
 	}
 

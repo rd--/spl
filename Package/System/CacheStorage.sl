@@ -31,26 +31,26 @@ CacheStorage! : [Object] {
 	}
 
 	uncheckedDelete { :self :key |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_key);
-		return _Promise(a.delete(b));
+		<primitive:	/* CacheStorage -> Promise */
+		const p1 = _self;
+		const p2 = _key;
+		return p1.delete(p2);
 		>
 	}
 
 	uncheckedHas { :self :key |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_key);
-		return _Promise(a.has(b));
+		<primitive:	/* CacheStorage -> Promise<Boolean> */
+		const p1 = _self;
+		const p2 = _key;
+		return p1.has(p2);
 		>
 	}
 
 	uncheckedOpen { :self :key |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_key);
-		return _Promise(a.open(b));
+		<primitive:	/* CacheStorage -> Promise */
+		const p1 = _self;
+		const p2 = _key;
+		return p1.open(p2);
 		>
 	}
 

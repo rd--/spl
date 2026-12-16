@@ -519,13 +519,13 @@
 	}
 
 	powerSetDo { :self :aFunction/1 |
-		let size = 2 ^ self.size;
-		let powersOfTwo = 2 ^ 0.to(self.size - 1);
+		let size = 2L ^ self.size;
+		let powersOfTwo = 2L ^ 0L.to(self.size - 1L);
 		let list = self.List;
-		0.toDo(size - 1) { :i |
+		0L.toDo(size - 1L) { :i |
 			let subset = self.new;
 			powersOfTwo.withIndexDo { :each :j |
-				(i // each % 2 != 0).ifTrue {
+				(i // each % 2L != 0L).ifTrue {
 					subset.include!(list[j])
 				}
 			};
@@ -539,7 +539,7 @@
 
 	randomChoice { :self :r :shape |
 		{
-			let randomIndex = r.nextRandomSmallInteger(1L, self.size);
+			let randomIndex = r.nextRandomInteger(1L, self.size);
 			let index = 1L;
 			withReturn { :return/1 |
 				self.do { :each |
@@ -557,16 +557,16 @@
 	}
 
 	rankedMax { :self :n |
-		(n < 0).if {
+		(n < 0L).if {
 			self.rankedMin(n.negate)
 		} {
 			let m = self.size;
-			self.quantile((m - n + 1) / m)
+			self.quantile((m - n + 1L) / m)
 		}
 	}
 
 	rankedMin { :self :n |
-		(n < 0).if {
+		(n < 0L).if {
 			self.rankedMax(n.negate)
 		} {
 			self.quantile(n / self.size)

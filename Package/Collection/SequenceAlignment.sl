@@ -383,40 +383,6 @@
 		)
 	}
 
-	includesSubstring { :self :aString |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_aString);
-		return _Boolean(a.includes(b));
-		>
-	}
-
-	indexOfSubstring { :self :aString |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_aString);
-		return _Integer(BigInt(a.indexOf(b) + 1.0));
-		>
-	}
-
-	indexOfSubstringStartingAt { :self :aString :anInteger |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_aString);
-		const c = sl.primitiveValue(_anInteger);
-		const zeroIndex = Number(c) - 1.0;
-		return _Integer(BigInt(a.indexOf(b, zeroIndex) + 1.0));
-		>
-	}
-
-	lastIndexOfSubstring { :self :aString |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_aString);
-		return _Integer(BigInt(a.lastIndexOf(b) + 1.0));
-		>
-	}
-
 	longestCommonSubsequence { :self :aString |
 		self.onCharacters { :c |
 			c.longestCommonSubsequence(

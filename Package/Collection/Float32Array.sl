@@ -1,12 +1,12 @@
 Float32Array! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Collection, Sequence] {
 
 	atIfAbsent { :self :index :ifAbsent/0 |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_index);
-		const zeroIndex = sl.arrayCheckIndex(a, b);
+		<primitive:	/* (Float32Array, Integer, Function) -> Float */
+		const p1 = _self;
+		const p2 = _index;
+		const zeroIndex = sl.arrayCheckIndex(p1, p2);
 		if(zeroIndex != -1.0) {
-			return _Float(a[zeroIndex]);
+			return p1[zeroIndex];
 		}
 		>
 		ifAbsent()
@@ -14,48 +14,48 @@ Float32Array! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put,
 
 	buffer { :self |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		return a.buffer;
+		const p1 = _self;
+		return p1.buffer;
 		>
 	}
 
 	collect { :self :aFunction/1 |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_aFunction_1);
-		const c = (item, _unusedIndex, _unusedArray) => b(_Float(item));
-		return _ByteArray(a.map(c));
+		const p1 = _self;
+		const p2 = _aFunction_1;
+		const f = (item, _unusedIndex, _unusedArray) => p2(item);
+		return p1.map(f);
 		>
 	}
 
 	do { :self :aFunction/1 |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_aFunction_1);
-		const c = (item, _unusedIndex, _unusedArray) => b(_Float(item));
-		a.forEach(c);
+		const p1 = _self;
+		const p2 = _aFunction_1;
+		const f = (item, _unusedIndex, _unusedArray) => p2(item);
+		p1.forEach(f);
 		>
 		nil
 	}
 
 	encode { :self :littleEndian |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_littleEndian);
-		return _ByteArray(sc.encodeFloat32Array(a, b));
+		<primitive:	/* (Float32Array, Boolean) -> ByteArray */
+		const p1 = _self;
+		const p2 = _littleEndian;
+		return sc.encodeFloat32Array(p1, p2);
 		>
 	}
 
 	put! { :self :index :aFloat |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_index);
-		const c = sl.primitiveValue(_aFloat);
-		if (sl.isJsFloat(c)) {
-			const zeroIndex = sl.arrayCheckIndex(a, b);
+		const p1 = _self;
+		const p2 = _index;
+		const p3 = _aFloat;
+		if (sl.isJsFloat(p3)) {
+			const zeroIndex = sl.arrayCheckIndex(p1, p2);
 			if(zeroIndex != -1.0) {
-				a[zeroIndex] = c;
-				return _aFloat;
+				p1[zeroIndex] = p3;
+				return p3;
 			}
 		}
 		>
@@ -64,16 +64,16 @@ Float32Array! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put,
 
 	reverse! { :self |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		a.reverse();
+		const p1 = _self;
+		p1.reverse();
 		>
 		self
 	}
 
 	shallowCopy { :self |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _ByteArray(new Float32Array(a));
+		const p1 = _self;
+		return new Float32Array(p1);
 		>
 	}
 
@@ -91,11 +91,10 @@ Float32Array! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put,
 
 	[Float32Array, constantFloat32Array] { :self :aFloat |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_aFloat);
-		if (sl.isJsFloat(b)) {
-			const c = new Float32Array(Number(a)).fill(b);
-			return sl.slFloat32Array(c);
+		const p1 = _self;
+		const p2 = _aFloat;
+		if (sl.isJsFloat(p2)) {
+			return new Float32Array(Number(p1)).fill(p2);
 		}
 		>
 		self.error('Integer>>Float32Array: not Float', [aFloat])
@@ -115,10 +114,10 @@ Float32Array! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put,
 
 	uncheckedArrayBufferToFloat32Array { :self :byteOffset :size |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_byteOffset);
-		const c = sl.primitiveValue(_size);
-		return sl.slFloat32Array(new Float32Array(a, b, c));
+		const p1 = _self;
+		const p2 = _byteOffset;
+		const p3 = _size;
+		return new Float32Array(p1, p2, p3);
 		>
 	}
 
@@ -134,8 +133,8 @@ Float32Array! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put,
 
 	uncheckedFloat32Array { :self |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		return sl.slFloat32Array(new Float32Array(a));
+		const p1 = _self;
+		return new Float32Array(p1);
 		>
 	}
 

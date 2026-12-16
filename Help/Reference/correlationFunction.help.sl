@@ -7,8 +7,13 @@ Estimates the correlation function at distances _h_ from data _x_.
 Estimate the correlation function at τ=2:
 
 ```
->>> [2 3 4 3].correlationFunction([2])
+>>> [2L 3L 4L 3L]
+>>> .correlationFunction([2L])
 [-1/2]
+
+>>> [2.0 3.0 4.0 3.0]
+>>> .correlationFunction([2L])
+[-0.5]
 ```
 
 Estimate the correlation function at τ=9:

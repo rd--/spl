@@ -48,13 +48,14 @@ The empty function answers `nil`:
 nil
 ```
 
-The names of the arguments can be retrieved using `parameterNames`:
+Unlike method,
+the names of function arguments cannot be retrieved using `parameterNames`:
 
 ```
 >>> { :x :y |
 >>> 	(x * x) + (y * y)
 >>> }.parameterNames
-['x' 'y']
+nil
 ```
 
 Functions can be tested for identity but not equality:

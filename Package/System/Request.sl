@@ -1,9 +1,9 @@
 Request! : [Object] {
 
 	url { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a.url);
+		<primitive:	/* (Request) -> String */
+		const p1 = _self;
+		return p1.url;
 		>
 	}
 
@@ -12,9 +12,9 @@ Request! : [Object] {
 +String {
 
 	Request { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return new Request(a); /* Request */
+		<primitive:	/* (String) -> Request */
+		const p1 = _self;
+		return new Request(p1);
 		>
 	}
 

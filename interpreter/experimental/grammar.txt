@@ -1,0 +1,58 @@
+		| DictionarySyntax
+		| EmptySetSyntax
+		| SetSyntax
+		| UncheckedSlotWriteSyntax // S
+		| UncheckedSlotReadSyntax // S
+		// | ValueApply
+
+	// ValueApply = Primary "." ParameterList
+
+	UncheckedSlotReadSyntax = Primary "::" recordKey
+	UncheckedSlotWriteSyntax = Primary "::" recordKey ":=" Expression
+
+	DictionarySyntax = "[|" ListOf<BinaryOperatorExpression, ","> "|]"
+	EmptySetSyntax = "{|" "|}"
+	SetSyntax = "{|" ListOf<Expression, ","> "|}"
+
+    symbolicCharacterLiteral = "𝒂" | "𝒃" | "𝒄" | "𝒅" | "𝒆" | "𝒇" | "𝒈" | "𝒉" | "𝒊" | "𝒋" | "𝒌" | "𝒍" | "𝒎" | "𝒏" | "𝒐" | "𝒑" | "𝒒" | "𝒓" | "𝒔" | "𝒕" | "𝒖" | "𝒗" | "𝒘" | "𝒙" | "𝒚" | "𝒛"
+
+		| symbolicCharacterLiteral
+
+	UncheckedSlotReadSyntax(c, _colons, k) {
+		return `uncheckedSlotRead(${c.asSl}, '${k.sourceString}')`;
+	},
+	UncheckedSlotWriteSyntax(c, _doubleColon, k, _colonEquals, v) {
+		return `uncheckedSlotWrite(${c.asSl}, '${k.sourceString}', ${v.asSl})`;
+	},
+
+
+	EmptySetSyntax(_l, _r) {
+		return 'Set()';
+	},
+	SetSyntax(_l, items, _r) {
+		return `Set([${commaListSl(items.asIteration().children)}])`;
+	},
+	DictionarySyntax(_l, items, _r) {
+		return `Dictionary([${commaListSl(items.asIteration().children)}])`;
+	},
+
+	symbolicCharacterLiteral(c) {
+		let i = c.sourceString.codePointAt(0)!;
+		let a = String.fromCodePoint(i - 119841);
+		return "Symbol('" + a + "')";
+	},
+
+	/*ValueApply(p, _d, a) {
+		return `${p.asJs}(${a.asJs})`;
+	},*/
+	/*ValueApply(p, _d, a) {
+		return `${p.asSl} . (${a.asSl})`;
+	},*/
+	/*ValueApply(p, _d, a) {
+		return [
+			'Apply',
+			[p.asAst].concat(
+				a.asAst,
+			),
+		];
+	},*/

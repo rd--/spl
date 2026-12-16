@@ -81,7 +81,7 @@ At `PointCloud`:
 
 ~~~spl svg=H
 Sfc32(156732)
-.randomSmallInteger([0 27], [23, 2])
+.randomSmallInteger([0.0 27.0], [23L, 2L])
 .PointCloud
 .LineDrawing
 ~~~

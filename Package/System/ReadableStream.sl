@@ -1,9 +1,9 @@
 ReadableStream! : [Object] {
 
 	isLocked { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return s.boolean(a.locked);
+		<primitive:	/* (ReadableStream) -> Boolean */
+		const p1 = _self;
+		return p1.locked;
 		>
 	}
 

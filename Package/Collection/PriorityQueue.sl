@@ -6,22 +6,22 @@ PriorityQueue! : [Object] {
 
 	peek { :self |
 		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		return p1.peek() || _nil;
+		const p1 = _self;
+		return p1.peek() || null;
 		>
 	}
 
 	peekPriority { :self |
 		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		return p1.peekValue() || _nil;
+		const p1 = _self;
+		return p1.peekValue() || null;
 		>
 	}
 
 	pop! { :self |
 		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		return p1.pop() || _nil
+		const p1 = _self;
+		return p1.pop() || null
 		>
 	}
 
@@ -41,7 +41,7 @@ PriorityQueue! : [Object] {
 
 	removeAll! { :self |
 		<primitive:
-		const p1 = sl.primitiveValue(_self);
+		const p1 = _self;
 		p1.clear();
 		>
 		nil
@@ -54,24 +54,24 @@ PriorityQueue! : [Object] {
 
 	shrink! { :self |
 		<primitive:
-		const p1 = sl.primitiveValue(_self);
+		const p1 = _self;
 		p1.shrink();
 		>
 		nil
 	}
 
 	size { :self |
-		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		return _Integer(BigInt(p1.length));
+		<primitive:	/* (PriorityQueue) -> Integer */
+		const p1 = _self;
+		return BigInt(p1.length);
 		>
 	}
 
 	uncheckedPushWithPriority! { :self :item :priority |
 		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		const p2 = sl.primitiveValue(_item);
-		const p3 = sl.primitiveValue(_priority);
+		const p1 = _self;
+		const p2 = _item;
+		const p3 = _priority;
 		p1.push(p2, p3);
 		>
 		nil
@@ -83,7 +83,7 @@ PriorityQueue! : [Object] {
 
 	PriorityQueue {
 		<primitive:
-		return new sl.PriorityQueue(); /* _PriorityQueue */
+		return new sl.PriorityQueue();
 		>
 	}
 

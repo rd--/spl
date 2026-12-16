@@ -44,7 +44,9 @@ Markdown : [Object, Equal, Cache, Do] {
 
 	do { :self :aFunction/1 |
 		<primitive:
-		const walker = _parseTree_1(_self).walker();
+		const p1 = _self;
+		const p2 = _aFunction_1;
+		const walker = _parseTree_1(p1).walker();
 		let event = null;
 		let id = 1.0;
 		const nodeMap = new Map();
@@ -89,9 +91,7 @@ Markdown : [Object, Equal, Cache, Do] {
 					case 'softbreak': item.type = 'softBreak'; break;
 					case 'thematic_break': item.type = 'thematicBreak'; break;
 				}
-				_aFunction_1(
-					sl.slInferType(item, 'Markdown>>do')
-				);
+				p2(item);
 			}
 		}
 		>
@@ -171,20 +171,20 @@ Markdown : [Object, Equal, Cache, Do] {
 	}
 
 	uncheckedHtmlString { :self |
-		<primitive:
+		<primitive:	/* (Markdown) -> String */
+		const p1 = _self;
 		const w = new commonmark.HtmlRenderer();
-		const t = _parseTree_1(_self);
-		const r = w.render(t);
-		return _String(r);
+		const t = _parseTree_1(p1);
+		return w.render(t);
 		>
 	}
 
 	uncheckedParseTree { :self |
 		<primitive:
-		const p = new commonmark.Parser({smart: true});
-		const s = _source_1(_self);
-		const t = p.parse(s);
-		return sl.slOpaqueObject(t, 'Markdown>>uncheckedParseTree');
+		const p1 = _self;
+		const m = new commonmark.Parser({smart: true});
+		const s = _source_1(p1);
+		return m.parse(s);
 		>
 	}
 

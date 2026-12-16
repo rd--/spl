@@ -9,7 +9,7 @@ A dot plot of fifty random values from zero to nine:
 
 ~~~spl svg=A
 Sfc32(367814)
-.randomSmallInteger([0 9], 50)
+.randomInteger([0L 9L], 50L)
 .dotPlot
 ~~~
 
@@ -19,7 +19,7 @@ A dot plot of one-hundred random values from one to twenty-five:
 
 ~~~spl svg=B
 Sfc32(638174)
-.randomSmallInteger([1 25], 100)
+.randomInteger([1L 25L], 100L)
 .dotPlot
 ~~~
 

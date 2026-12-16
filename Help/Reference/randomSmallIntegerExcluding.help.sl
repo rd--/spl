@@ -10,14 +10,14 @@ Random odd integers:
 ```
 >>> let r = Sfc32(37194);
 >>> r.randomSmallIntegerExcluding(
->>> 	[1 23], isEven/1, [5 5]
+>>> 	[1.0 23.0], isEven/1, [5L 5L]
 >>> )
 [
-	15  7  1 17  1;
-	17  5 15 17 13;
-	 5 11 19  7  1;
-	 3  1 15 23 15;
-	21 11 23 17 23
+	15.0  7.0  1.0 17.0  1.0;
+	17.0  5.0 15.0 17.0 13.0;
+	 5.0 11.0 19.0  7.0  1.0;
+	 3.0  1.0 15.0 23.0 15.0;
+	21.0 11.0 23.0 17.0 23.0
 ]
 ```
 
@@ -29,16 +29,16 @@ Random non-zero integers:
 >>> 	[-23 23], isZero/1, [5 5]
 >>> )
 [
-	  6  20 -11 -22   9;
-	-22  10  -4   8 -14;
-	 -7  -1 -12   6 -16;
-	 10 -16   2 -14  -2;
-	 21  14  -9 -12 -23
+	  6.0  20.0 -11.0 -22.0   9.0;
+	-22.0  10.0  -4.0   8.0 -14.0;
+	 -7.0  -1.0 -12.0   6.0 -16.0;
+	 10.0 -16.0   2.0 -14.0  -2.0;
+	 21.0  14.0  -9.0 -12.0 -23.0
 ]
 ```
 
 * * *
 
-See also: randomReal, randomSmallInteger
+See also: randomInteger, randomReal, randomSmallInteger
 
 Guides: Random Number Functions

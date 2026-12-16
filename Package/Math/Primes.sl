@@ -1308,7 +1308,7 @@
 	randomPrime { :self :iMin :iMax :shape |
 		let list = iMin.primesBetween(iMax);
 		{
-			let index = self.randomSmallInteger([1, list.size], []);
+			let index = self.randomInteger([1L, list.size], []);
 			list[index]
 		} ! shape
 	}
@@ -1490,8 +1490,8 @@
 
 	uncheckedBrentPollardAlgorithm { :self :limit |
 		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		const p2 = sl.primitiveValue(_limit);
+		const p1 = _self;
+		const p2 = _limit;
 		/* https://github.com/Yaffle/PollardsRho/blob/main/PollardsRho.js */
 		const n = p1;
 		const maxSteps = Number(p2);

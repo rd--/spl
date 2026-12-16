@@ -1,70 +1,69 @@
 +System {
 
 	currentWorkingDirectory { :unused |
-		<primitive:
-		return _String(host.currentWorkingDirectory());
+		<primitive:	/* (System) -> String */
+		return host.currentWorkingDirectory();
 		>
 	}
 
 	currentWorkingDirectory { :unused :aPath |
 		<primitive:
-		const b = sl.primitiveValue(_aPath);
-		host.changeCurrentWorkingDirectory(b);
+		const p2 = _aPath;
+		host.changeCurrentWorkingDirectory(p2);
 		>
 		aPath
 	}
 
 	environmentVariable { :unused :name |
-		<primitive:
-		const b = sl.primitiveValue(_name);
-		const r = host.environmentVariableGet(b);
-		return sl.isJsString(r) ? _String(r) : _nil;
+		<primitive:	/* (System, String) -> String|Nil */
+		const p2 = _name;
+		return host.environmentVariableGet(p2);
 		>
 	}
 
 	environmentVariable! { :unused :name :aString |
 		<primitive:
-		const b = sl.primitiveValue(_name);
-		const c = sl.primitiveValue(_aString);
-		return host.environmentVariableSet(b, c);
+		const p2 = _name;
+		const p3 = _aString;
+		return host.environmentVariableSet(p2, p3);
 		>
 	}
 
 	environmentVariables { :unused |
-		<primitive:
-		return _Record(host.environmentVariables());
+		<primitive:	/* (System) -> Record */
+		return host.environmentVariables();
 		>
 	}
 
 	exit { :unused :exitCode |
-		<primitive:
-		const b = sl.primitiveValue(_exitCode);
-		host.exit(Number(b));
+		<primitive:	/* (System, Integer) -> Nil */
+		const p2 = _exitCode;
+		host.exit(Number(p2));
 		>
 		nil
 	}
 
 	hostName { :unused |
-		<primitive:
-		return _String(host.hostName());
+		<primitive:	/* (System) -> String */
+		return host.hostName();
 		>
 	}
 
 	instructionSetArchitecture { :unused |
-		<primitive:
-		return _String(host.instructionSetArchitecture());
+		<primitive:	/* (System) -> String */
+		return host.instructionSetArchitecture();
 		>
 	}
 
 	operatingSystem { :unused |
-		<primitive:
-		return _String(host.operatingSystem());
+		<primitive:	/* (System) -> String */
+		return host.operatingSystem();
 		>
 	}
 
 	scriptArguments { :unused |
-		<primitive:
-		return sl.slStringList(Deno.args);
+		<primitive:	/* (System) -> String[] */
+		return Deno.args;
 		>
 	}
 
@@ -73,10 +72,10 @@
 	}
 
 	uncheckedSystemCommand { :unused :commandName :arguments |
-		<primitive:
-		const b = sl.primitiveValue(_commandName);
-		const c = sl.primitiveValue(_arguments);
-		return _Record(host.systemCommand(b, c));
+		<primitive:	/* (System) -> Record */
+		const p2 = _commandName;
+		const p3 = _arguments;
+		return host.systemCommand(p2, p3);
 		>
 	}
 

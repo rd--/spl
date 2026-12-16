@@ -10,7 +10,7 @@ Select _23_ items from _1-99_:
 
 ```
 >>> Sfc32(367214)
->>> .reservoirSampleAlgorithmL([1 .. 99], 23)
+>>> .reservoirSampleAlgorithmL([1L .. 99L], 23L)
 [
 	37  2 39 96 29  6  7  8 58 44
 	99 12 78 86 54 92 60 98 19 55

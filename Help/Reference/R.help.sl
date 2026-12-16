@@ -11,7 +11,7 @@ This mirrors the literal syntax.
 At `SmallInteger` and Integer`:
 
 ```
->>> 3.R(4)
+>>> 3.0.R(4.0)
 3R4
 
 >>> 3L.R(4L)

@@ -4,11 +4,11 @@
 
 A `Type` representing a set of disconnected points.
 
-A drawing of twenty-three randomly displaced points:
+A drawing of twenty-three randomly displaced lattice points:
 
 ~~~spl svg=A
 Sfc32(376814)
-.randomSmallInteger([1 200], [23 2])
+.randomSmallInteger([1.0 200.0], [23L 2L])
 .PointCloud
 ~~~
 

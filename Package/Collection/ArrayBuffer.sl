@@ -3,51 +3,51 @@
 ArrayBuffer! : [Object] {
 
 	[ByteArray, arrayBufferToByteArray] { :self |
-		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		return _ByteArray(new Uint8Array(p1));
+		<primitive:	/* (ArrayBuffer) -> ByteArray */
+		const p1 = _self;
+		return new Uint8Array(p1);
 		>
 	}
 
 	[Float32Array, arrayBufferToFloat32Array] { :self |
-		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		return new Float32Array(p1); /* _Float32Array */
+		<primitive:	/* (ArrayBuffer) -> Float32Array */
+		const p1 = _self;
+		return new Float32Array(p1);
 		>
 	}
 
 	[Float64Array, arrayBufferToFloat64Array] { :self |
-		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		return new Float64Array(p1); /* _Float64Array */
+		<primitive:	/* (ArrayBuffer) -> Float64Array */
+		const p1 = _self;
+		return new Float64Array(p1);
 		>
 	}
 
 	byteSize { :self |
-		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		return _Integer(BigInt(p1.byteLength));
+		<primitive:	/* (ArrayBuffer) -> Integer */
+		const p1 = _self;
+		return BigInt(p1.byteLength);
 		>
 	}
 
 	isDetached { :self |
-		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		return _Boolean(p1.detached);
+		<primitive:	/* (ArrayBuffer) -> Boolean */
+		const p1 = _self;
+		return p1.detached;
 		>
 	}
 
-	isResizable { :self |
+	isResizable { :self |	/* (ArrayBuffer) -> Boolean */
 		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		return _Boolean(p1.resizable);
+		const p1 = _self;
+		return p1.resizable;
 		>
 	}
 
 	maximumByteSize { :self |
-		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		return _Integer(BigInt(p1.maxByteLength));
+		<primitive:	/* (ArrayBuffer) -> Integer */
+		const p1 = _self;
+		return BigInt(p1.maxByteLength);
 		>
 	}
 
@@ -60,9 +60,9 @@ ArrayBuffer! : [Object] {
 +Integer {
 
 	ArrayBuffer { :self |
-		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		return new ArrayBuffer(Number(p1)); /* _ArrayBuffer */
+		<primitive:	/* (Integer) -> ArrayBuffer */
+		const p1 = _self;
+		return new ArrayBuffer(Number(p1));
 		>
 	}
 

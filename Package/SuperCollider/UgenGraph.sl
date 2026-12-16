@@ -1,30 +1,30 @@
 UgenGraph! : [Object] {
 
 	constantList { :self |
-		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		return sl.slFloatList(p1.constantArray);
+		<primitive:	/* UgenGraph -> Float[] */
+		const p1 = _self;
+		return p1.constantArray;
 		>
 	}
 
 	controlList { :self |
-		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		return p1.controlArray; /* _List _LocalControl */
+		<primitive:/* UgenGraph -> LocalControl[] */
+		const p1 = _self;
+		return p1.controlArray;
 		>
 	}
 
 	encode { :self |
-		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		return sc.graphEncodeSyndef(p1); /* _ByteArray */
+		<primitive:	/* UgenGraph -> ByteArray */
+		const p1 = _self;
+		return sc.graphEncodeSyndef(p1);
 		>
 	}
 
 	name { :self |
-		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		return _String(p1.name);
+		<primitive:	/* UgenGraph -> String */
+		const p1 = _self;
+		return p1.name;
 		>
 	}
 
@@ -38,9 +38,9 @@ UgenGraph! : [Object] {
 	}
 
 	ugenList { :self |
-		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		return p1.ugenArray; /* _List _Ugen */
+		<primitive:	/* UgenGraph -> Ugen[] */
+		const p1 = _self;
+		return p1.ugenArray;
 		>
 	}
 
@@ -57,10 +57,10 @@ UgenGraph! : [Object] {
 
 	ugenGraphAt { :self :bus :ugen |
 		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		const p2 = sl.primitiveValue(_bus);
-		const p3 = sl.primitiveValue(_ugen);
-		return sc.makeUgenGraph(p1, sc.wrapOut(p2, p3)); /* _UgenGraph */
+		const p1 = _self;
+		const p2 = _bus;
+		const p3 = _ugen;
+		return sc.makeUgenGraph(p1, sc.wrapOut(p2, p3));
 		>
 	}
 

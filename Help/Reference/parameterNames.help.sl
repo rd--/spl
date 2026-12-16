@@ -28,21 +28,22 @@ At a `MethodInformation` value:
 ['self', 'aFunction/1']
 ```
 
-Literal `Function` also store their parameter names:
+Literal `Function` values do not store their parameter names,
+and answer `nil`:
 
 ```
 >>> { }.parameterNames
-[]
+nil
 
 >>> { :x | x }.parameterNames
-['x']
+nil
 
 >>> { :x :y | x + y }.parameterNames
-['x' 'y']
+nil
 
 >>> let f = { :x | x };
 >>> f/1.parameterNames
-['x']
+nil
 ```
 
 At the function implementing a method:
@@ -53,7 +54,7 @@ At the function implementing a method:
 >>> 	2L,
 >>> 	'List'
 >>> ).compiledFunction.parameterNames
-['self' 'aFunction/1']
+nil
 ```
 
 _Note:_

@@ -52,7 +52,7 @@ No such index:
 6
 ```
 
-Detect index of first value that is not a small integer at `Range`:
+Detect index of first value that is not a small integer valued number at `Range`:
 
 ```
 >>> let r = (0L, 500L .. 10L ^ 16L);

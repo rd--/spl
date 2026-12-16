@@ -144,8 +144,8 @@ Make a rank-4 sparse tensor with values at random positions:
 
 ```
 >>> let r = Sfc32(367114);
->>> let l = 1:10.collect { :i |
->>> 	r.randomSmallInteger([1 2], [4]) -> i
+>>> let l = 1L:10L.collect { :i |
+>>> 	r.randomInteger([1L 2L], [4L]) -> i
 >>> };
 >>> let s = SparseArray(l);
 >>> (
@@ -178,7 +178,7 @@ Make a rank-4 sparse tensor with values at random positions:
 Create a list with a single nonzero element:
 
 ```
->>> SparseArray([[10L] -> 1], [19L], 0)
+>>> SparseArray([[10L] -> 1L], [19L], 0L)
 >>> .normalArray
 [
 	0 0 0 0 0 0 0 0 0
@@ -190,7 +190,7 @@ Create a list with a single nonzero element:
 Create a matrix with a single nonzero element:
 
 ```
->>> SparseArray([[3L 3L] -> 1], [5L 5L], 0)
+>>> SparseArray([[3L 3L] -> 1L], [5L 5L], 0L)
 >>> .normalArray
 [
 	0 0 0 0 0;

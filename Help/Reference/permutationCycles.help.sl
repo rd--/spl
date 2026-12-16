@@ -1,6 +1,6 @@
 # permutationCycles
 
-- _permutationCycles(p)_
+- _permutationCycles(p, u=⊥)_
 
 Answer a disjoint cycle representation of the permutation _p_.
 

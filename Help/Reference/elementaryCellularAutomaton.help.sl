@@ -155,9 +155,10 @@ Elementary cellular automaton rule 110, a finite spaceship pattern, moving left:
 Elementary cellular automaton rule 184 from a random initial state:
 
 ~~~spl png=H
+let r = Sfc32(378452);
+let s = r.randomInteger([0 1], [101]);
 184.elementaryCellularAutomaton(
-	Sfc32(378452)
-	.randomSmallInteger([0 1], [101]),
+	s,
 	101
 ).Bitmap
 ~~~
@@ -198,9 +199,9 @@ Elementary cellular automaton rule 109 from a random initial state,
 note multiple independent local repeating patterns:
 
 ~~~spl png=K
-109.elementaryCellularAutomaton(
+109L.elementaryCellularAutomaton(
 	Sfc32(385724)
-	.randomSmallInteger([0 1], [101]),
+	.randomInteger([0L 1L], [101L]),
 	101
 ).Bitmap
 ~~~

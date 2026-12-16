@@ -22,11 +22,15 @@
 		self.nextRandomFloat * (max - min) + min
 	}
 
+	nextRandomInteger { :self :min :max |
+		self.nextRandomSmallInteger(min, max).L
+	}
+
 	nextRandomSmallInteger { :self :min :max |
 		self.nextRandomFloat(
 			SmallInteger(min),
 			SmallInteger(max) + 1.0
-		).floor
+		).floorFloat
 	}
 
 	randomBit { :self :probablity :shape |
@@ -40,7 +44,7 @@
 	}
 
 	randomByteArray { :self :n |
-		self.randomSmallInteger([0L, 255L], n).ByteArray
+		self.randomSmallInteger([0L, 255L], n).L.ByteArray
 	}
 
 	randomColour { :self :shape |
@@ -71,7 +75,7 @@
 				b.isSmallIntegerValuedNumber
 			}
 		).if {
-			self.randomSmallInteger(range, shape)
+			self.randomSmallInteger(range, shape).L
 		} {
 			self.randomLargeInteger(range, shape)
 		}
@@ -165,7 +169,7 @@
 		let min = SmallInteger(range.min);
 		let max = SmallInteger(range.max) + 1.0;
 		{
-			self.nextRandomFloat(min, max).floor
+			self.nextRandomFloat(min, max).floorFloat
 		} ! shape
 	}
 
@@ -175,7 +179,7 @@
 		{
 			let x = nil;
 			{
-				x := self.nextRandomFloat(min, max).floor
+				x := self.nextRandomFloat(min, max).floorFloat
 			}.doWhileTrue {
 				aFunction(x)
 			};
@@ -232,7 +236,7 @@
 		}.whileTrue {
 			i := i + (self.nextRandomFloat.log / (1.0 - w).log).floor + 1L;
 			(i <= n).ifTrue {
-				let j = self.nextRandomSmallInteger(1L, k);
+				let j = self.nextRandomInteger(1L, k);
 				r[j] := s[i];
 				w := w * (self.nextRandomFloat.log / k).exp
 			}

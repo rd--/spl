@@ -3,9 +3,9 @@
 String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character] {
 
 	[ByteArray, stringToByteArray, utf8ByteArray] { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _ByteArray(new TextEncoder().encode(a.normalize('NFC')));
+		<primitive:	/* String -> ByteArray */
+		const p1 = _self;
+		return new TextEncoder().encode(p1.normalize('NFC'));
 		>
 	}
 
@@ -139,11 +139,11 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	}
 
 	beginsWith { :self :aString |
-		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		const p2 = sl.primitiveValue(_aString);
+		<primitive:	/* (String, String) -> Boolean */
+		const p1 = _self;
+		const p2 = _aString;
 		if (sl.isJsString(p2)) {
-			return _Boolean(p1.startsWith(p2));
+			return p1.startsWith(p2);
 		}
 		>
 		self.error('String>>beginsWith: non string operand', [aString])
@@ -172,9 +172,9 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	}
 
 	capitalize { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a[0.0].toUpperCase() + a.slice(1.0));
+		<primitive:	/* (String) -> String */
+		const p1 = _self;
+		return p1[0.0].toUpperCase() + p1.slice(1.0);
 		>
 	}
 
@@ -217,11 +217,11 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	}
 
 	codePointAt { :self :index |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_index);
-		const zeroIndex = Number(b) - 1.0;
-		return _Integer(BigInt(a.codePointAt(zeroIndex)));
+		<primitive:	/* (String, Integer) -> Integer */
+		const p1 = _self;
+		const p2 = _index;
+		const zeroIndex = Number(p2) - 1.0;
+		return BigInt(p1.codePointAt(zeroIndex));
 		>
 	}
 
@@ -308,17 +308,16 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	}
 
 	countUtf16CodeUnits { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _Integer(BigInt(a.length));
+		<primitive:	/* (String) -> Integer */
+		const p1 = _self;
+		return BigInt(p1.length);
 		>
 	}
 
 	decapitalize { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a[0.0].toLowerCase() + a.slice(1.0)
-		);
+		<primitive:	/* (String) -> String */
+		const p1 = _self;
+		return p1[0.0].toLowerCase() + p1.slice(1.0);
 		>
 	}
 
@@ -333,11 +332,11 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	}
 
 	do { :self :aFunction/1 |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_aFunction_1);
-		for(const each of a) {
-			b(each);
+		<primitive:	/* (String, Function) -> Nil */
+		const p1 = _self;
+		const p2 = _aFunction_1;
+		for(const each of p1) {
+			p2(each);
 		};
 		>
 		nil
@@ -364,11 +363,11 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	}
 
 	endsWith { :self :aString |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_aString);
-		if (sl.isJsString(b)) {
-			return _Boolean(a.endsWith(b));
+		<primitive:	/* (String, String) -> Boolean */
+		const p1 = _self;
+		const p2 = _aString;
+		if (sl.isJsString(p1)) {
+			return p1.endsWith(p2);
 		}
 		>
 		self.error('String>>endsWith: non string operand', [aString])
@@ -398,12 +397,12 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	}
 
 	findPreviousOccurrenceOfStringStartingAt { :self :subString :start |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_subString);
-		const c = sl.primitiveValue(_start);
-		const zeroIndex = Number(c) - 1.0;
-		return _Integer(BigInt(a.lastIndexOf(b, zeroIndex) + 1.0));
+		<primitive:	/* (String, String, Integer) -> Integer */
+		const p1 = _self;
+		const p2 = _subString;
+		const p3 = _start;
+		const zeroIndex = Number(p3) - 1.0;
+		return BigInt(p1.lastIndexOf(p2, zeroIndex) + 1.0);
 		>
 	}
 
@@ -516,12 +515,38 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		self.characters.includesBy(letter.characterString, aFunction/2)
 	}
 
+	includesSubstring { :self :aString |
+		<primitive:	/* (String, String) -> Boolean */
+		const p1 = _self;
+		const p2 = _aString;
+		return p1.includes(p2);
+		>
+	}
+
 	indefiniteArticle { :self |
 		self.first.isVowel.if {
 			'an'
 		} {
 			'a'
 		}
+	}
+
+	indexOfSubstring { :self :aString |
+		<primitive:	/* (String, String) -> Integer */
+		const p1 = _self;
+		const p2 = _aString;
+		return BigInt(p1.indexOf(p2) + 1.0);
+		>
+	}
+
+	indexOfSubstringStartingAt { :self :aString :anInteger |
+		<primitive:	/* (String, String, Integer) -> Integer */
+		const p1 = _self;
+		const p2 = _aString;
+		const p3 = _anInteger;
+		const zeroIndex = Number(p3) - 1.0;
+		return BigInt(p1.indexOf(p2, zeroIndex) + 1.0);
+		>
 	}
 
 	indices { :self |
@@ -549,9 +574,9 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	}
 
 	isAllWhiteSpace { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _Boolean(!/[^\t\n\r ]/.test(a));
+		<primitive:	/* String -> Boolean */
+		const p1 = _self;
+		return !/[^\t\n\r ]/.test(p1);
 		>
 	}
 
@@ -596,19 +621,11 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	}
 
 	[isIdentical, ==] { :self :operand |
-		/*
-		operand.isString & {
-			isIdenticalPrimitive(self, operand)
-		}
-		*/
-		<primitive:
-		if (sl.isSlString(_operand)) {
-			const a = sl.primitiveValue(_self);
-			const b = sl.primitiveValue(_operand);
-			return _Boolean(a === b);
-		}
+		<primitive:	/* (String, String) -> Boolean */
+		const p1 = _self;
+		const p2 = _operand;
+		return p1 === p2;
 		>
-		false
 	}
 
 	isImmediate { :unused |
@@ -629,9 +646,9 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	}
 
 	isLowerCase { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _Boolean(/^[a-z]+$/.test(a));
+		<primitive:	/* String -> Boolean */
+		const p1 = _self;
+		return /^[a-z]+$/.test(p1);
 		>
 	}
 
@@ -654,9 +671,9 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	}
 
 	isPunctuation { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _Boolean(/\p{Punctuation}/u.test(a));
+		<primitive:	/* String -> Boolean */
+		const p1 = _self;
+		return /\p{Punctuation}/u.test(p1);
 		>
 	}
 
@@ -679,16 +696,16 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	}
 
 	isUpperCase { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _Boolean(/^[A-Z]+$/.test(a));
+		<primitive:	/* (String) -> Boolean */
+		const p1 = _self;
+		return /^[A-Z]+$/.test(p1);
 		>
 	}
 
 	isWellFormed { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _Boolean(a.isWellFormed());
+		<primitive:	/* (String) -> Boolean */
+		const p1 = _self;
+		return p1.isWellFormed();
 		>
 	}
 
@@ -698,6 +715,14 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	last { :self :count |
 		self.copyFromTo(self.size - count + 1L, self.size)
+	}
+
+	lastIndexOfSubstring { :self :aString |
+		<primitive:	/* (String, String) -> Integer */
+		const p1 = _self;
+		const p2 = _aString;
+		return BigInt(p1.lastIndexOf(p2) + 1.0);
+		>
 	}
 
 	letterCounts { :self |
@@ -819,9 +844,9 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	}
 
 	normalizeWhitespace { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a.replace(/\s+/g, ' ').trim());
+		<primitive:	/* String -> String */
+		const p1 = _self;
+		return p1.replace(/\s+/g, ' ').trim();
 		>
 	}
 
@@ -869,20 +894,20 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	}
 
 	padLeft { :self :aList :aString |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_aList);
-		const c = sl.primitiveValue(_aString);
-		return _String(a.padStart(Number(b[0.0]), c));
+		<primitive:	/* (String, [Integer], String) -> String */
+		const p1 = _self;
+		const p2 = _aList;
+		const p3 = _aString;
+		return p1.padStart(Number(p2[0.0]), p3);
 		>
 	}
 
 	padRight { :self :aList :aString |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_aList);
-		const c = sl.primitiveValue(_aString);
-		return _String(a.padEnd(Number(b[0.0]), c));
+		<primitive:	/* (String, [Integer], String) -> String */
+		const p1 = _self;
+		const p2 = _aList;
+		const p3 = _aString;
+		return p1.padEnd(Number(p2[0.0]), p3);
 		>
 	}
 
@@ -899,27 +924,27 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	}
 
 	paragraphs { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return sl.slStringList(a.split('\n\n'));
+		<primitive:	/* (String) -> [String] */
+		const p1 = _self;
+		return p1.split('\n\n');
 		>
 	}
 
 	parseIni { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return sl.slInferType(sl.parseIni(a, 'String>>parseIni'), 'parseIni');
+		<primitive:	/* (String) -> Record */
+		const p1 = _self;
+		return sl.parseIni(p1, 'String>>parseIni');
 		>
 	}
 
 	parseJson { :self :elseClause/0 |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_elseClause_0);
-		let answer = null;
+		<primitive:	/* (String, Function) -> Json */
+		const p1 = _self;
+		const p2 = _elseClause_0;
+		let r = null;
 		try {
-			answer = JSON.parse(
-				a,
+			r = JSON.parse(
+				p1,
 				(_key, value, context) => {
 					if (sl.isJsFloat(value)) {
 						const text = context.source;
@@ -933,9 +958,9 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 				}
 			);
 		} catch (_unused) {
-			return b();
+			return p2();
 		};
-		return sl.slInferType(answer, 'String>>parseJson');
+		return r;
 		>
 	}
 
@@ -977,30 +1002,30 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	}
 
 	removeDiacritics { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a.normalize("NFKD").replace(/[\u0300-\u036f]/g, ''));
+		<primitive:	/* (String) -> String */
+		const p1 = _self;
+		return p1.normalize("NFKD").replace(/[\u0300-\u036f]/g, '');
 		>
 	}
 
 	removePunctuation { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a.replace(/\p{Punctuation}/gu, ''));
+		<primitive:	/* (String) -> String */
+		const p1 = _self;
+		return p1.replace(/\p{Punctuation}/gu, '');
 		>
 	}
 
 	removeQuotationMarks { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a.replace(/[\u0022\u0027]/gu, ''));
+		<primitive:	/* (String) -> String */
+		const p1 = _self;
+		return p1.replace(/[\u0022\u0027]/gu, '');
 		>
 	}
 
 	replaceApostropheWithRightSingleQuotationMark { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a.replace("\u{27}", "\u{2019}"));
+		<primitive:	/* (String) -> String */
+		const p1 = _self;
+		return p1.replace("\u{27}", "\u{2019}");
 		>
 	}
 
@@ -1045,9 +1070,9 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	}
 
 	sentences { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return sl.slStringList(sl.stringToSentences(a));
+		<primitive:	/* (String) -> [String] */
+		const p1 = _self;
+		return sl.stringToSentences(p1);
 		>
 	}
 
@@ -1068,18 +1093,18 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	}
 
 	splitOnLimitedTo { :self :aString :count |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_aString);
-		const c = sl.primitiveValue(_count);
-		return sl.slStringList(a.split(b, Number(c)));
+		<primitive:	/* (String, String, Integer) -> [String] */
+		const p1 = _self;
+		const p2 = _aString;
+		const p3 = _count;
+		return p1.split(p2, Number(p3));
 		>
 	}
 
 	storeString { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(`'${a}'`);
+		<primitive:	/* (String) -> String */
+		const p1 = _self;
+		return `'${p1}'`;
 		>
 	}
 
@@ -1108,10 +1133,10 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	}
 
 	[stringRepeat, repeat] { :self :anInteger |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_anInteger);
-		return _String(a.repeat(Number(b)));
+		<primitive:	/* (String, Integer) -> String */
+		const p1 = _self;
+		const p2 = _anInteger;
+		return p1.repeat(Number(p2));
 		>
 		/* List(n, self).stringCatenate */
 	}
@@ -1121,10 +1146,10 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	}
 
 	[stringSplit, splitOn] { :self :aString |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_aString);
-		return sl.slStringList(a.split(b));
+		<primitive:	/* (String, String) -> [String] */
+		const p1 = _self;
+		const p2 = _aString;
+		return p1.split(p2);
 		>
 	}
 
@@ -1151,23 +1176,23 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	}
 
 	toLowerCase { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a.toLowerCase());
+		<primitive:	/* (String) -> String */
+		const p1 = _self;
+		return p1.toLowerCase();
 		>
 	}
 
 	toUpperCase { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a.toUpperCase());
+		<primitive:	/* (String) -> String */
+		const p1 = _self;
+		return p1.toUpperCase();
 		>
 	}
 
 	trim { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a.trim());
+		<primitive:	/* (String) -> String */
+		const p1 = _self;
+		return p1.trim();
 		>
 	}
 
@@ -1176,73 +1201,73 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	}
 
 	uncheckedCodePointCompare { :self :operand |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_operand);
-		return _Integer((a === b) ? 0n : ((a < b) ? -1n : 1n));
+		<primitive:	/* (String, String) -> Integer */
+		const p1 = _self;
+		const p2 = _operand;
+		return (p1 === p2) ? 0n : ((p1 < p2) ? -1n : 1n);
 		>
 	}
 
 	uncheckedConcatenation { :self :operand |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_operand);
-		return _String(a + b);
+		<primitive:	/* (String, String) -> String */
+		const p1 = _self;
+		const p2 = _operand;
+		return p1 + p2;
 		>
 	}
 
 	uncheckedCopyFromTo { :self :start :end |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_start);
-		const c = sl.primitiveValue(_end);
-		return _String(a.substring(Number(b) - 1.0, Number(c)));
+		<primitive:	/* (String, Integer, Integer) -> String */
+		const p1 = _self;
+		const p2 = _start;
+		const p3 = _end;
+		return p1.substring(Number(p2) - 1.0, Number(p3));
 		>
 	}
 
 	uncheckedLocaleCompare { :self :operand |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_operand);
-		const n = a.localeCompare(b);
-		return _Integer((n < 0.0) ? -1n : ((n === 0.0) ? 0n : 1n));
+		<primitive:	/* (String, String) -> Integer */
+		const p1 = _self;
+		const p2 = _operand;
+		const n = p1.localeCompare(p2);
+		return (n < 0.0) ? -1n : ((n === 0.0) ? 0n : 1n);
 		>
 	}
 
 	uncheckedLocaleCompare { :self :operand :locale |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_operand);
-		const c = sl.primitiveValue(_locale);
-		const n = a.localeCompare(b, c);
-		return _Integer((n < 0.0) ? -1n : ((n === 0.0) ? 0n : 1n));
+		<primitive:	/* (String, String, String) -> Integer */
+		const p1 = _self;
+		const p2 = _operand;
+		const p3 = _locale;
+		const n = p1.localeCompare(p2, p3);
+		return (n < 0.0) ? -1n : ((n === 0.0) ? 0n : 1n);
 		>
 	}
 
 	uncheckedNaturalCompare { :self :operand |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_operand);
-		const n = a.localeCompare(b, undefined, { numeric: true });
-		return _Integer((n < 0.0) ? -1n : ((n === 0.0) ? 0n : 1n));
+		<primitive:	/* (String, String) -> Integer */
+		const p1 = _self;
+		const p2 = _operand;
+		const n = p1.localeCompare(p2, undefined, { numeric: true });
+		return (n < 0.0) ? -1n : ((n === 0.0) ? 0n : 1n);
 		>
 	}
 
 	uncheckedReplaceString { :self :stringToFind :stringToReplaceWith |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_stringToFind);
-		const c = sl.primitiveValue(_stringToReplaceWith);
-		return _String(a.replace(b, c));
+		<primitive:	/* (String, String, String) -> String */
+		const p1 = _self;
+		const p2 = _stringToFind;
+		const p3 = _stringToReplaceWith;
+		return p1.replace(p2, p3);
 		>
 	}
 
 	uncheckedReplaceStringAll { :self :stringToFind :stringToReplaceWith |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_stringToFind);
-		const c = sl.primitiveValue(_stringToReplaceWith);
-		return _String(a.replaceAll(b, c));
+		<primitive:	/* (String, String, String) -> String */
+		const p1 = _self;
+		const p2 = _stringToFind;
+		const p3 = _stringToReplaceWith;
+		return p1.replaceAll(p2, p3);
 		>
 	}
 
@@ -1251,11 +1276,11 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	}
 
 	utf16CodePointAt { :self :index |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_index);
-		const zeroIndex = Number(b) - 1.0;
-		return _Integer(BigInt(a.charCodeAt(zeroIndex)));
+		<primitive:	/* (String, Integer) -> Integer */
+		const p1 = _self;
+		const p2 = _index;
+		const zeroIndex = Number(p2) - 1.0;
+		return BigInt(p1.charCodeAt(zeroIndex));
 		>
 	}
 
@@ -1296,9 +1321,9 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	}
 
 	withoutLeadingBlanks { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a.trimStart());
+		<primitive:	/* (String) -> String */
+		const p1 = _self;
+		return p1.trimStart();
 		>
 	}
 
@@ -1320,9 +1345,9 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	}
 
 	withoutTrailingBlanks { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a.trimEnd());
+		<primitive:	/* (String) -> String */
+		const p1 = _self;
+		return p1.trimEnd();
 		>
 	}
 
@@ -1356,9 +1381,9 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	}
 
 	fromCodePoint { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(String.fromCodePoint(Number(a)));
+		<primitive:	/* (Integer) -> String */
+		const p1 = _self;
+		return String.fromCodePoint(Number(p1));
 		>
 	}
 
@@ -1507,10 +1532,10 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 	}
 
 	uncheckedStringIntercalate { :self :operand |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_operand);
-		return _String(a.join(b));
+		<primitive:	/* ([String], String) -> String */
+		const p1 = _self;
+		const p2 = _operand;
+		return p1.join(p2);
 		>
 	}
 
@@ -1594,9 +1619,9 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 +String {
 
 	porterStemmer { :self |
+		<primitive:	/* (String) -> String */
+		const stringToStem = _self;
 		/* https://github.com/words/stemmer */
-		<primitive:
-		const stringToStem = sl.primitiveValue(_self);
 		const step2list = {
 			ational: 'ate',
 			tional: 'tion',
@@ -1712,7 +1737,7 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		if (firstCharacterWasLowerCaseY) {
 			result = 'y' + result.slice(1)
 		}
-		return _String(result);
+		return result;
 		>
 	}
 

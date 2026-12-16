@@ -37,10 +37,14 @@ The name of an anonymous function is the empty `String`:
 ```
 >>> { }.name
 ''
+```
 
+A let bound function name is knowable:
+
+```
 >>> let f = { :x | x };
 >>> f/1.name
-''
+'f/1'
 ```
 
 At `Symbol`:

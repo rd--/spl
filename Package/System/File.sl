@@ -3,16 +3,16 @@
 File! : [Object, BinaryLargeObject] {
 
 	lastModified { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _Float(a.lastModified);
+		<primitive:	/* (File) -> Float */
+		const p1 = _self;
+		return p1.lastModified;
 		>
 	}
 
 	name { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a.name);
+		<primitive:	/* (File) -> String */
+		const p1 = _self;
+		return p1.name;
 		>
 	}
 
@@ -22,10 +22,10 @@ File! : [Object, BinaryLargeObject] {
 
 	File { :fileBits :fileName :options |
 		<primitive:
-		const a = sl.primitiveValue(_fileBits);
-		const b = sl.primitiveValue(_fileName);
-		const c = sl.primitiveValue(_options);
-		return new File(a, b, c); /* File */
+		const p1 = _fileBits;
+		const p2 = _fileName;
+		const p3 = _options;
+		return new File(p1, p2, p3);
 		>
 	}
 

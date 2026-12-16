@@ -17,10 +17,10 @@ Boolean! : [Object, Copy, Store, Equal, Compare, Json] {
 	}
 
 	[and, &] { :self :aFunction/0 |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_aFunction_0);
-		return _Boolean(a && b());
+		<primitive:	/* (Boolean, Function) -> Boolean */
+		const p1 = _self;
+		const p2 = _aFunction_0;
+		return p1 && p2();
 		>
 	}
 
@@ -53,11 +53,11 @@ Boolean! : [Object, Copy, Store, Equal, Compare, Json] {
 	}
 
 	if { :self :whenTrue/0 :whenFalse/0 |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_whenTrue_0);
-		const c = sl.primitiveValue(_whenFalse_0);
-		return a ? b() : c();
+		<primitive:	/* (Boolean, Function->T, Function->T) -> T */
+		const p1 = _self;
+		const p2 = _whenTrue_0;
+		const p3 = _whenFalse_0;
+		return p1 ? p2() : p3();
 		>
 	}
 
@@ -89,12 +89,6 @@ Boolean! : [Object, Copy, Store, Equal, Compare, Json] {
 		self.isIdentical(anObject)
 	}
 
-	[isIdentical, ==] { :self :anObject |
-		anObject.isBoolean & {
-			self.isIdenticalPrimitive(anObject)
-		}
-	}
-
 	isImmediate { :unused |
 		true
 	}
@@ -104,9 +98,9 @@ Boolean! : [Object, Copy, Store, Equal, Compare, Json] {
 	}
 
 	not { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return a ? _false : _true;
+		<primitive:	/* (Boolean) -> Boolean */
+		const p1 = _self;
+		return p1 ? false : true;
 		>
 	}
 
@@ -124,10 +118,10 @@ Boolean! : [Object, Copy, Store, Equal, Compare, Json] {
 	}
 
 	[or, |] { :self :aFunction/0 |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_aFunction_0);
-		return _Boolean(a || b());
+		<primitive:	/* (Boolean, Function) -> Boolean */
+		const p1 = _self;
+		const p2 = _aFunction_0;
+		return p1 || p2();
 		>
 	}
 

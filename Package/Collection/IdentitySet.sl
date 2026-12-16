@@ -3,18 +3,18 @@
 IdentitySet! : [Object, New, Copy, Store, Equal, Do, Collection, Add, Remove, Unordered, Set] {
 
 	[List, identitySetToList] { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _List(Array.from(a));
+		<primitive:	/* (IdentitySet) -> List */
+		const p1 = _self;
+		return Array.from(p1);
 		>
 	}
 
 	do { :self :aFunction/1 |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_aFunction_1);
-		const c = (item, _unusedKey, _unusedSet) => b(item);
-		a.forEach(c);
+		const p1 = _self;
+		const p2 = _aFunction_1;
+		const f = (item, _unusedKey, _unusedSet) => p2(item);
+		p1.forEach(f);
 		>
 		nil
 	}
@@ -27,10 +27,10 @@ IdentitySet! : [Object, New, Copy, Store, Equal, Do, Collection, Add, Remove, Un
 	}
 
 	includes { :self :anObject |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_anObject);
-		return _Boolean(a.has(b));
+		<primitive:	/* (IdentitySet, @Object) -> Boolean */
+		const p1 = _self;
+		const p2 = _anObject;
+		return p1.has(p2);
 		>
 	}
 
@@ -40,35 +40,35 @@ IdentitySet! : [Object, New, Copy, Store, Equal, Do, Collection, Add, Remove, Un
 
 	removeAll! { :self |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		a.clear();
+		const p1 = _self;
+		p1.clear();
 		>
 		nil
 	}
 
 	removeIfAbsent! { :self :anObject :aFunction/0 |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_anObject);
-		if(a.has(b)) {
-			a.delete(b);
-			return _anObject;
+		const p1 = _self;
+		const p2 = _anObject;
+		if(p1.has(p2)) {
+			p1.delete(p2);
+			return p2;
 		}
 		>
 		aFunction()
 	}
 
 	shallowCopy { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return sl.slIdentitySet(new Set(a));
+		<primitive:	/* (IdentitySet) -> IdentitySet  */
+		const p1 = _self;
+		return new Set(p1);
 		>
 	}
 
 	size { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _Integer(BigInt(a.size));
+		<primitive:	/* (IdentitySet) -> Integer */
+		const p1 = _self;
+		return BigInt(p1.size);
 		>
 	}
 
@@ -82,19 +82,19 @@ IdentitySet! : [Object, New, Copy, Store, Equal, Do, Collection, Add, Remove, Un
 
 	uncheckedInclude! { :self :anObject |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_anObject);
-		a.add(b);
+		const p1 = _self;
+		const p2 = _anObject;
+		p1.add(p2);
 		>
 		anObject
 	}
 
 	uncheckedIncludeAll! { :self :aCollection |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_aCollection);
-		for (const item of b) {
-			a.add(item);
+		const p1 = _self;
+		const p2 = _aCollection;
+		for (const item of p2) {
+			p1.add(item);
 		};
 		>
 		aCollection
@@ -102,9 +102,9 @@ IdentitySet! : [Object, New, Copy, Store, Equal, Do, Collection, Add, Remove, Un
 
 	uncheckedRemove { :self :anObject |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_anObject);
-		a.delete(b)
+		const p1 = _self;
+		const p2 = _anObject;
+		p1.delete(p2)
 		>
 		anObject
 	}
@@ -150,7 +150,8 @@ IdentitySet! : [Object, New, Copy, Store, Equal, Do, Collection, Add, Remove, Un
 
 	uncheckedIdentitySet { :self |
 		<primitive:
-		return new Set(_self);
+		const p1 = _self;
+		return new Set(p1);
 		>
 	}
 

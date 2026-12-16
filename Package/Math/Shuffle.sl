@@ -4,7 +4,7 @@
 		aList.size.toByDo(2L, -1L) { :each |
 			aList.swapWith!(
 				each,
-				self.nextRandomSmallInteger(1L, each)
+				self.nextRandomInteger(1L, each)
 			)
 		};
 		aList
@@ -15,7 +15,7 @@
 		{
 			i > 1L
 		}.whileTrue {
-			let j = self.nextRandomSmallInteger(1L, i - 1L);
+			let j = self.nextRandomInteger(1L, i - 1L);
 			aList.swapWith!(i, j);
 			i := i - 1L
 		};

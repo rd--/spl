@@ -15,35 +15,35 @@ Map! : [Object, New, Copy, Store, Equal, Do, At, Indices, Put, Collection, Add, 
 	}
 
 	integerKeys { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return sl.slIntegerList(Array.from(a.keys()));
+		<primitive:	/* (Map) -> Integer[] */
+		const p1 = _self;
+		return Array.from(p1.keys());
 		>
 	}
 
 	integerKeysAndValuesDo { :self :aFunction/2 |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_aFunction_2);
-		const c = (value, key, _unusedMap) => b(_Integer(key), value);
-		a.forEach(c);
+		<primitive:	/* (Map, Function) -> Nil */
+		const p1 = _self;
+		const p2 = _aFunction_2;
+		const f = (value, key, _unusedMap) => p2(key, value);
+		p1.forEach(f);
 		>
 		nil
 	}
 
 	[keys, indices] { :self |
-                <primitive:
-		const a = sl.primitiveValue(_self);
-		return sl.slInferType(Array.from(a.keys()), 'Map>>keys');
+		<primitive:
+		const p1 = _self;
+		return Array.from(p1.keys());
 		>
 	}
 
 	keysAndValuesDo { :self :aFunction/2 |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_aFunction_2);
-		const c = (value, key, _unusedMap) => b(sl.slInferType(key, 'Map>>keysAndValuesDo'), value);
-		a.forEach(c);
+		const p1 = _self;
+		const p2 = _aFunction_2;
+		const f = (value, key, _unusedMap) => p2(key, value);
+		p1.forEach(f);
 		>
 		nil
 	}
@@ -54,8 +54,8 @@ Map! : [Object, New, Copy, Store, Equal, Do, At, Indices, Put, Collection, Add, 
 
 	removeAll! { :self |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		a.clear();
+		const p1 = _self;
+		p1.clear();
 		>
 		nil
 	}
@@ -69,16 +69,16 @@ Map! : [Object, New, Copy, Store, Equal, Do, At, Indices, Put, Collection, Add, 
 	}
 
 	shallowCopy { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _Map(new Map(a));
+		<primitive:	/* (Map) -> Map */
+		const p1 = _self;
+		return new Map(p1);
 		>
 	}
 
 	size { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _Integer(BigInt(a.size));
+		<primitive:	/* (Map) -> Integer */
+		const p1 = _self;
+		return BigInt(p1.size);
 		>
 	}
 
@@ -99,18 +99,18 @@ Map! : [Object, New, Copy, Store, Equal, Do, At, Indices, Put, Collection, Add, 
 	}
 
 	stringKeys { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return sl.slStringList(Array.from(a.keys()));
+		<primitive:	/* (Map) -> String[] */
+		const p1 = _self;
+		return Array.from(p1.keys());
 		>
 	}
 
 	stringKeysAndValuesDo { :self :aFunction/2 |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_aFunction_2);
-		const c = (value, key, _unusedMap) => b(_String(key), value);
-		a.forEach(c);
+		const p1 = _self;
+		const p2 = _aFunction_2;
+		const f = (value, key, _unusedMap) => p2(key, value);
+		p1.forEach(f);
 		>
 		nil
 	}
@@ -121,17 +121,18 @@ Map! : [Object, New, Copy, Store, Equal, Do, At, Indices, Put, Collection, Add, 
 
 	uncheckedPut! { :self :key :value |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_key);
-		a.set(b, _value);
+		const p1 = _self;
+		const p2 = _key;
+		const p3 = _value;
+		p1.set(p2, p3);
 		>
 		value
 	}
 
 	values { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _List(Array.from(a.values()));
+		<primitive:	/* (Map) -> List */
+		const p1 = _self;
+		return Array.from(p1.values());
 		>
 	}
 
@@ -182,9 +183,9 @@ Map! : [Object, New, Copy, Store, Equal, Do, At, Indices, Put, Collection, Add, 
 	}
 
 	uncheckedMatrixToMap { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _Map(new Map(a));
+		<primitive:	/* (Matrix) -> Map */
+		const p1 = _self;
+		return new Map(p1);
 		>
 	}
 
@@ -193,8 +194,8 @@ Map! : [Object, New, Copy, Store, Equal, Do, At, Indices, Put, Collection, Add, 
 +Void {
 
 	Map {
-		<primitive:
-		return _Map(new Map());
+		<primitive:	/* () -> Map */
+		return new Map();
 		>
 	}
 

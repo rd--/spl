@@ -160,7 +160,7 @@ Sort vectors by the Euclidean norm:
 
 ```
 >>> Sfc32(367814)
->>> .randomSmallInteger([-5 5], [10 3])
+>>> .randomInteger([-5L 5L], [10L 3L])
 >>> .sort!(<=, norm/1)
 [
 	 3  1 -1;

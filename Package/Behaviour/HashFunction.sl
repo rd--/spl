@@ -1,18 +1,10 @@
 +ByteArray {
 
-	basicDigest { :self :algorithm |
-		<primitive:
-		return _Promise(
-			crypto.subtle.digest(_algorithm, _self)
-		);
-		>
+	digest { :self :algorithm String |
+		self.uncheckedDigest(algorithm).then(ByteArray/1)
 	}
 
-	digest { :self :algorithm |
-		self.basicDigest(algorithm).then(ByteArray/1)
-	}
-
-	hash { :self :seed |
+	hash { :self :seed Integer |
 		let f/0 = self.murmurHashGenerator(seed);
 		f()
 	}
@@ -23,8 +15,8 @@
 
 	murmurHashGenerator { :self :seed |
 		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		const p2 = sl.primitiveValue(_seed);
+		const p1 = _self;
+		const p2 = _seed;
 		let h = Number(p2) >>> 0;
 		function rotateLeft(n, r) {
 			return (n << r) | (n >>> (32 - r));
@@ -58,12 +50,18 @@
 			h = mix(h, key[i]) | 0;
 		}
 		h ^= len & 0xffffffff; /* 0xffffffff === 4294967295 */
-		return _Function(
-			function () {
-				h = fmix(h) >>> 0;
-				return h;
-			}
-		);
+		return function () {
+			h = fmix(h) >>> 0;
+			return h;
+		};
+		>
+	}
+
+	uncheckedDigest { :self :algorithm |
+		<primitive:	/* (ByteArray, String) -> Promise  */
+		const p1 = _self;
+		const p2 = _algorithm;
+		return crypto.subtle.digest(p2, p1);
 		>
 	}
 
@@ -71,11 +69,11 @@
 
 +String {
 
-	digest { :self :algorithm |
+	digest { :self :algorithm String |
 		self.utf8ByteArray.digest(algorithm).then(base16Encode/1)
 	}
 
-	hash { :self :seed |
+	hash { :self :seed Integer |
 		let f/0 = self.murmurHashGenerator(seed);
 		f()
 	}
@@ -84,7 +82,7 @@
 		self.hash(2166136261L)
 	}
 
-	murmurHashGenerator { :self :seed |
+	murmurHashGenerator { :self :seed Integer |
 		self.utf8ByteArray.murmurHashGenerator(seed)
 	}
 

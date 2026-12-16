@@ -458,9 +458,9 @@
 	}
 
 	uncheckedDownsampleSteinarsson { :self :threshold |
-		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		const p2 = sl.primitiveValue(_threshold);
+		<primitive:	/* (List, Float) -> List */
+		const p1 = _self;
+		const p2 = _threshold;
 		return sc.downsampleSteinarsson(p1, Number(p2));
 		>
 	}
@@ -645,8 +645,8 @@
 	}
 
 	uncheckedSavitzkyGolayFilter { :y :m :w |
-		/* https://github.com/mljs/savitzky-golay-generalized */
 		<primitive:
+		/* https://github.com/mljs/savitzky-golay-generalized */
 		function getHs(h, center, half, derivative) {
 			let hs = 0;
 			let count = 0;

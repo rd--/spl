@@ -145,3 +145,10 @@ even when the answer is real and integer valued:
 
 See also: Complex, Float, Fraction, Integer
 
+Guides: Complex Number Functions, Floating Point Functions, Integer Functions, Number Functions
+
+References:
+_Scheme_
+§II.6,
+_W_
+[1](https://en.wikipedia.org/wiki/Numerical_tower)

@@ -102,6 +102,13 @@ export function slRecord(x: Record<string, unknown>): Record<string, unknown> {
 	throw new Error(`slRecord: ${x}`);
 }
 
+export function slResponse(x: Response): Response {
+	if (predicate.isJsResponse(x)) {
+		return x;
+	}
+	throw new Error(`slResponse: ${x}`);
+}
+
 export function slString(x: string): string {
 	if (predicate.isJsString(x)) {
 		return x;
@@ -124,4 +131,5 @@ globalThis._List = slList;
 globalThis._Map = slMap;
 globalThis._Promise = slPromise;
 globalThis._Record = slRecord;
+globalThis._Response = slResponse;
 globalThis._String = slString;

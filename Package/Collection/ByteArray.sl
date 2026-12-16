@@ -5,26 +5,26 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 	}
 
 	[String, utf8String] { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(new TextDecoder('utf-8').decode(a).normalize('NFC'));
+		<primitive:	/* (ByteArray) -> String */
+		const p1 = _self;
+		return new TextDecoder('utf-8').decode(p1).normalize('NFC');
 		>
 	}
 
 	asciiString { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(new TextDecoder('ascii').decode(a));
+		<primitive:	/* (ByteArray) -> String */
+		const p1 = _self;
+		return new TextDecoder('ascii').decode(p1);
 		>
 	}
 
 	atIfAbsent { :self :index :ifAbsent/0 |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_index);
-		const zeroIndex = sl.arrayCheckIndex(a, b);
+		<primitive:	/* (ByteArray, Integer) -> Maybe Integer */
+		const p1 = _self;
+		const p2 = _index;
+		const zeroIndex = sl.arrayCheckIndex(p1, p2);
 		if(zeroIndex != -1.0) {
-			return _Integer(BigInt(a[zeroIndex]));
+			return BigInt(p1[zeroIndex]);
 		}
 		>
 		ifAbsent()
@@ -43,15 +43,13 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 	}
 
 	base64Encode { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(
-			a.toBase64(
-				{
-					alphabet: "base64",
-					omitPadding: false
-				}
-			)
+		<primitive:	/* (ByteArray) -> String */
+		const p1 = _self;
+		return p1.toBase64(
+			{
+				alphabet: "base64",
+				omitPadding: false
+			}
 		);
 		>
 	}
@@ -65,11 +63,11 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 	}
 
 	collect { :self :aFunction/1 |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_aFunction_1);
-		const c = (item, _unusedIndex, _unusedArray) => Number(b(_Integer(BigInt(item))));
-		return _ByteArray(a.map(c));
+		<primitive:	/* (ByteArray, Function) -> ByteArray */
+		const p1 = _self;
+		const p2 = _aFunction_1;
+		const f = (item, _unusedIndex, _unusedArray) => Number(p2(BigInt(item)));
+		return p1.map(f);
 		>
 	}
 
@@ -124,10 +122,10 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 
 	do { :self :aFunction/1 |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_aFunction_1);
-		const c = (item, _unusedIndex, _unusedArray) => b(_Integer(BigInt(item)));
-		a.forEach(c);
+		const p1 = _self;
+		const p2 = _aFunction_1;
+		const f = (item, _unusedIndex, _unusedArray) => p2(BigInt(item));
+		p1.forEach(f);
 		>
 		nil
 	}
@@ -144,20 +142,20 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 	}
 
 	put! { :self :index Integer :value Integer |
-		self.uncheckedPut!(index, value)
+		self.uncheckedPutByte!(index, value)
 	}
 
 	reverse! { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _ByteArray(a.reverse());
+		<primitive:	/* (ByteArray) -> ByteArray */
+		const p1 = _self;
+		return p1.reverse();
 		>
 	}
 
 	shallowCopy { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _ByteArray(new Uint8Array(a));
+		<primitive:	/* (ByteArray) -> ByteArray */
+		const p1 = _self;
+		return new Uint8Array(p1);
 		>
 	}
 
@@ -169,24 +167,10 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 		'Byte'
 	}
 
-	uncheckedPut! { :self :index :aByte |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_index);
-		const c = Number(sl.primitiveValue(_aByte));
-		const zeroIndex = sl.arrayCheckIndex(a, b);
-		if(zeroIndex != -1.0 && c >= 0.0 && c < 256.0) {
-			a[zeroIndex] = c;
-			return _aByte;
-		}
-		>
-		self.error('put!: invalid index or aByte not a byte', [index, aByte])
-	}
-
 	utf16String { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(new TextDecoder('utf-16').decode(a).normalize('NFC'));
+		<primitive:	/* (ByteArray) -> String */
+		const p1 = _self;
+		return new TextDecoder('utf-16').decode(p1).normalize('NFC');
 		>
 	}
 
@@ -199,9 +183,9 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 	}
 
 	uncheckedUtf16String { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(String.fromCodePoint(...a));
+		<primitive:	/* (Integer[]) -> String */
+		const p1 = _self;
+		return String.fromCodePoint(...p1);
 		>
 	}
 
@@ -225,10 +209,10 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 	}
 
 	uncheckedByteArray { :self :operand |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_operand);
-		return _ByteArray(new Uint8Array(Number(a)).fill(Number(b)));
+		<primitive:	/* (Integer, Integer) -> ByteArray */
+		const p1 = _self;
+		const p2 = _operand;
+		return new Uint8Array(Number(p1)).fill(Number(p2));
 		>
 	}
 
@@ -251,9 +235,9 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 	}
 
 	uncheckedByteArray { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _ByteArray(new Uint8Array(a));
+		<primitive:	/* (Float[]) -> ByteArray */
+		const p1 = _self;
+		return new Uint8Array(p1);
 		>
 	}
 
@@ -277,11 +261,11 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 
 	base16DecodeInto { :self :where |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_where);
-		for(let i = 0.0; i < a.length; i++) {
-			b[i] = parseInt(
-				a.substr(i * 2.0, 2.0),
+		const p1 = _self;
+		const p2 = _where;
+		for(let i = 0.0; i < p1.length; i++) {
+			p2[i] = parseInt(
+				p1.substr(i * 2.0, 2.0),
 				16.0
 			);
 		};
@@ -290,16 +274,15 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 	}
 
 	[base64Decode, parseBase64] { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = Uint8Array.fromBase64(
-			a,
+		<primitive:	/* (String) -> ByteArray */
+		const p1 = _self;
+		return Uint8Array.fromBase64(
+			p1,
 			{
 				alphabet: "base64",
 				lastChunkHandling: "strict"
 			}
 		);
-		return _ByteArray(b);
 		>
 	}
 

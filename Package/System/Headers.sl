@@ -1,12 +1,12 @@
 Headers! : [Object] {
 
 	[Record, headersToRecord] { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
+		<primitive:	/* (Headers) -> Record */
+		const p1 = _self;
 		const r = {};
-		a.forEach(
+		p1.forEach(
 			function(value, key) {
-				r[key] = _String(value);
+				r[key] = value;
 			}
 		);
 		return r;
@@ -44,36 +44,36 @@ Headers! : [Object] {
 	}
 
 	uncheckedAt { :self :name |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_name);
-		const r = a.get(b);
-		return r ? _String(r) : _nil;
+		<primitive:	/* (Headers, String) -> String|Nil */
+		const p1 = _self;
+		const p2 = _name;
+		return p1.get(p2);
 		>
 	}
 
 	uncheckedIncludesKey { :self :name |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_name);
-		return _Boolean(a.has(b));
+		<primitive:	/* (Headers, String) -> Boolean */
+		const p1 = _self;
+		const p2 = _name;
+		return p1.has(p2);
 		>
 	}
 
 	uncheckedPut! { :self :name :value |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_name);
-		const c = sl.primitiveValue(_value);
-		return a.set(b, c);
+		const p1 = _self;
+		const p2 = _name;
+		const p3 = _value;
+		p1.set(p2, p3);
 		>
+		value
 	}
 
 	uncheckedRemoveKey! { :self :name |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_name);
-		return a.delete(b);
+		const p1 = _self;
+		const p2 = _name;
+		return p1.delete(p2);
 		>
 	}
 
@@ -82,8 +82,9 @@ Headers! : [Object] {
 +Record {
 
 	Headers { :self |
-		<primitive:
-		return new Headers(_self); /* Headers */
+		<primitive:	/* (Record) -> Headers */
+		const p1 = _self;
+		return new Headers(p1);
 		>
 	}
 

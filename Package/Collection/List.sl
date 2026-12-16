@@ -10,8 +10,9 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 
 	addFirst! { :self :anObject |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		a.unshift(_anObject);
+		const p1 = _self;
+		const p2 = _anObject;
+		p1.unshift(p2);
 		>
 		anObject
 	}
@@ -22,45 +23,47 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 
 	addLast! { :self :anObject |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		a.push(_anObject);
+		const p1 = _self;
+		const p2 = _anObject;
+		p1.push(p2);
 		>
 		anObject
 	}
 
 	addListFirst! { :self :aList |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_aList);
-		a.unshift(...b);
+		const p1 = _self;
+		const p2 = _aList;
+		p1.unshift(...p2);
 		>
 		aList
 	}
 
 	addListLast! { :self :aList |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_aList);
-		a.push(...b);
+		const p1 = _self;
+		const p2 = _aList;
+		p1.push(...p2);
 		>
 		aList
 	}
 
 	atAllPut! { :self :anObject |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		a.fill(_anObject);
+		const p1 = _self;
+		const p2 = _anObject;
+		p1.fill(p2);
 		>
 		anObject
 	}
 
 	atIfAbsent { :self :index :ifAbsent/0 |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_index);
-		const zeroIndex = sl.arrayCheckIndex(a, b);
+		const p1 = _self;
+		const p2 = _index;
+		const zeroIndex = sl.arrayCheckIndex(p1, p2);
 		if(zeroIndex != -1.0) {
-			return a[zeroIndex];
+			return p1[zeroIndex];
 		}
 		>
 		ifAbsent()
@@ -86,11 +89,11 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 	}
 
 	collect { :self :aFunction/1 |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_aFunction_1);
-		const c = (item, _unusedIndex, _unusedArray) => b(item);
-		return _List(a.map(c));
+		<primitive:	/* (List, Function) -> List */
+		const p1 = _self;
+		const p2 = _aFunction_1;
+		const f = (item, _unusedIndex, _unusedArray) => p2(item);
+		return p1.map(f);
 		>
 	}
 
@@ -139,19 +142,21 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 
 	detectIfFoundIfNone { :self :aFunction/1 :whenFound/1 :whenNone/0 |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_aFunction_1);
-		const c = a.find(b);
-		return (c !== undefined) ? _whenFound_1(c) : _whenNone_0();
+		const p1 = _self;
+		const p2 = _aFunction_1;
+		const p3 = _whenFound_1;
+		const p4 = _whenNone_0;
+		const r = p1.find(p2);
+		return (r !== undefined) ? p3(r) : p4();
 		>
 	}
 
 	do { :self :aFunction/1 |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_aFunction_1);
-		const c = (item, _unusedIndex, _unusedArray) => b(item);
-		a.forEach(c);
+		const p1 = _self;
+		const p2 = _aFunction_1;
+		const f = (item, _unusedIndex, _unusedArray) => p2(item);
+		p1.forEach(f);
 		>
 		nil
 	}
@@ -165,20 +170,20 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 	}
 
 	findFirst { :self :aFunction/1 |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_aFunction_1);
-		const index = a.findIndex(b);
-		return _Integer(BigInt(index) + 1n);
+		<primitive:	/* (List, Function) -> Integer */
+		const p1 = _self;
+		const p2 = _aFunction_1;
+		const r = p1.findIndex(p2);
+		return BigInt(r + 1.0);
 		>
 	}
 
 	findFirstElement { :self :aFunction/1 |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_aFunction_1);
-		const c = a.find(b);
-		return (c === undefined) ? _nil : c;
+		const p1 = _self;
+		const p2 = _aFunction_1;
+		const r = p1.find(p2);
+		return (r === undefined) ? null : r;
 		>
 	}
 
@@ -271,12 +276,13 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 
 	put! { :self :index :anObject |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_index);
-		const zeroIndex = sl.arrayCheckIndex(a, b);
+		const p1 = _self;
+		const p2 = _index;
+		const p3 = _anObject;
+		const zeroIndex = sl.arrayCheckIndex(p1, p2);
 		if(zeroIndex != -1.0) {
-			a[zeroIndex] = _anObject;
-			return _anObject;
+			p1[zeroIndex] = p3;
+			return p3;
 		}
 		>
 		self.errorInvalidIndex('put!: invalid index', [index, anObject])
@@ -351,8 +357,8 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 
 	removeAll! { :self |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		a.splice(0.0);
+		const p1 = _self;
+		p1.splice(0.0);
 		>
 		nil
 	}
@@ -365,12 +371,12 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 
 	removeAt! { :self :index |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_index);
-		const zeroIndex = sl.arrayCheckIndex(a, b);
+		const p1 = _self;
+		const p2 = _index;
+		const zeroIndex = sl.arrayCheckIndex(p1, p2);
 		if(zeroIndex != -1.0) {
-			const c = a.splice(zeroIndex, 1.0);
-			return c[0.0];
+			const r = p1.splice(zeroIndex, 1.0);
+			return r[0.0];
 		}
 		>
 		self.error('removeAt!: invalid index', [index, self.size])
@@ -389,32 +395,31 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 
 	removeFirst! { :self |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		return a.shift();
+		const p1 = _self;
+		return p1.shift();
 		>
 	}
 
 	removeFirst! { :self :count |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_count);
-		return _List(a.splice(0.0, Number(b)));
+		<primitive:	/* (List, Integer) -> List */
+		const p1 = _self;
+		const p2 = Number(_count);
+		return p1.splice(0.0, p2);
 		>
 	}
 
 	removeLast! { :self |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		return a.pop();
+		const p1 = _self;
+		return p1.pop();
 		>
 	}
 
 	removeLast! { :self :count |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_count);
-		const c = Number(b);
-		return _List(a.splice(a.length - c, c));
+		<primitive:	/* (List, Integer) -> List */
+		const p1 = _self;
+		const p2 = Number(_count);
+		return p1.splice(p1.length - p2, p2);
 		>
 	}
 
@@ -428,8 +433,8 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 
 	reverse! { :self |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		a.reverse();
+		const p1 = _self;
+		p1.reverse();
 		>
 		self
 	}
@@ -439,27 +444,27 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 	}
 
 	select { :self :aFunction/1 |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_aFunction_1);
-		const c = function(item, _unusedIndex, _unusedArray) {
-			return b(item);
+		<primitive:	/* (List, Function) -> List */
+		const p1 = _self;
+		const p2 = _aFunction_1;
+		const f = function(item, _unusedIndex, _unusedArray) {
+			return p2(item);
 		};
-		return _List(a.filter(c));
+		return p1.filter(f);
 		>
 	}
 
 	shallowCopy { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _List(Array.from(a));
+		<primitive:	/* (List) -> List */
+		const p1 = _self;
+		return Array.from(p1);
 		>
 	}
 
 	size { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _Integer(BigInt(a.length));
+		<primitive:	/* (List) -> Integer */
+		const p1 = _self;
+		return BigInt(p1.length);
 		>
 	}
 
@@ -477,11 +482,11 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 
 	[sort!, sortByOn!] { :self :sortFunction/2 :keyFunction/1 |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_sortFunction_2);
-		const c = sl.primitiveValue(_keyFunction_1);
-		const d = (p, q) => b(c(p), c(q)) ? -1.0 : 1.0;
-		a.sort(d);
+		const p1 = _self;
+		const p2 = _sortFunction_2;
+		const p3 = _keyFunction_1;
+		const f = (x, y) => p2(p3(x), p3(y)) ? -1.0 : 1.0;
+		p1.sort(f);
 		>
 		self
 	}
@@ -512,72 +517,6 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 				self.collect(toString/1).commaSeparated
 			]
 		)
-	}
-
-	uncheckedAt { :self :index |
-		self.uncheckedAtIfAbsent(index) {
-			nil
-		}
-	}
-
-	uncheckedAtIfAbsent { :self :index :ifAbsent/0 |
-		self.uncheckedAtIfPresentIfAbsent(index, identity/1) {
-			nil
-		}
-	}
-
-	uncheckedAtIfPresentIfAbsent { :self :index :ifPresent/1 :ifAbsent/0 |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_index);
-		const c = sl.primitiveValue(_ifPresent_1);
-		if (sl.isJsInteger(b)) {
-			let answer = a[Number(b) - 1.0];
-			if (answer !== undefined) {
-				return c(answer);
-			}
-		}
-		>
-		ifAbsent()
-	}
-
-	uncheckedInsertAt! { :self :anObject :index |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		/*const b = sl.primitiveValue(_anObject);*/
-		const c = sl.primitiveValue(_index);
-		a.splice(Number(c) - 1.0, 0.0, _anObject);
-		>
-		anObject
-	}
-
-	uncheckedPut! { :self :index :anObject |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_index);
-		/*const c = sl.primitiveValue(_anObject);*/
-		a[Number(b) - 1.0] = _anObject;
-		>
-		anObject
-	}
-
-	uncheckedSortComparing { :self :compareFunction/2 |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_compareFunction_2);
-		const c = (p, q) => Number(b(p, q));
-		return _List(a.toSorted(c));
-		>
-	}
-
-	uncheckedSortComparing! { :self :compareFunction/2 |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_compareFunction_2);
-		const c = (p, q) => Number(b(p, q));
-		a.sort(c);
-		>
-		self
 	}
 
 	unenclose { :self |
@@ -616,9 +555,10 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 +Integer {
 
 	[List, constantList] { :self :anObject |
-		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		return _List(Array(Number(p1)).fill(_anObject));
+		<primitive:	/* (Integer, @Object) -> List */
+		const p1 = Number(_self);
+		const p2 = _anObject;
+		return Array(p1).fill(p2);
 		>
 	}
 
@@ -683,8 +623,8 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 +Void {
 
 	[List, emptyList] {
-		<primitive:
-		return _List([]);
+		<primitive:	/* () -> List */
+		return [];
 		>
 	}
 

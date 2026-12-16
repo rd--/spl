@@ -11,13 +11,13 @@ Storage! : [Object, Collection, Dictionary] {
 	}
 
 	[indices, keys] { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
+		<primitive:	/* (Storage) -> String[] */
+		const p1 = _self;
 		const r = [];
-		for(let index = 0; index < a.length; index++) {
-			r.push(a.key(index));
+		for(let index = 0; index < p1.length; index++) {
+			r.push(p1.key(index));
 		};
-		return sl.slStringList(r);
+		return r;
 		>
 	}
 
@@ -32,9 +32,9 @@ Storage! : [Object, Collection, Dictionary] {
 	}
 
 	removeAll! { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		a.clear();
+		<primitive:	/* (Storage) -> Nil */
+		const p1 = _self;
+		p1.clear();
 		>
 		nil
 	}
@@ -54,37 +54,37 @@ Storage! : [Object, Collection, Dictionary] {
 	}
 
 	size { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _Integer(BigInt(a.length));
+		<primitive:	/* (Storage) -> Integer */
+		const p1 = _self;
+		return BigInt(p1.length);
 		>
 	}
 
 	uncheckedAt { :self :key |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_key);
-		return a.getItem(b);
+		<primitive:	/* (Storage, String) -> String */
+		const p1 = _self;
+		const p2 = _key;
+		return p1.getItem(p2);
 		>
 	}
 
 	uncheckedPut! { :self :key :value |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_key);
-		const c = sl.primitiveValue(_value);
-		a.setItem(b, c);
+		<primitive:	/* (Storage, String, String) -> String */
+		const p1 = _self;
+		const p2 = _key;
+		const p3 = _value;
+		p1.setItem(p2, p3);
 		>
 		value
 	}
 
 	uncheckedRemoveKey! { :self :key |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_key);
-		const r = a.getItem(b);
-		a.removeItem(b);
-		return _String(r);
+		<primitive:	/* (Storage, String) -> String */
+		const p1 = _self;
+		const p2 = _key;
+		const r = p1.getItem(p2);
+		p1.removeItem(p2);
+		return r;
 		>
 	}
 

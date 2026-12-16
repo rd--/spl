@@ -10,9 +10,9 @@
 
 	uncheckedEncodeJson { :self |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const r = JSON.stringify(
-			a,
+		const p1 = _self;
+		return JSON.stringify(
+			p1,
 			function(_key, value) {
 				if (sl.isJsInteger(value)) {
 					return JSON.rawJSON(value.toString())
@@ -23,16 +23,15 @@
 				return value;
 			}
 		);
-		return _String(r);
 		>
 	}
 
 	uncheckedEncodeJson { :self :replacer :space |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_replacer);
-		const c = sl.primitiveValue(_space);
-		return _String(JSON.stringify(a, b, c));
+		const p1 = _self;
+		const p2 = _replacer;
+		const p3 = _space;
+		return JSON.stringify(p1, p2, p3);
 		>
 	}
 

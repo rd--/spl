@@ -34,7 +34,7 @@ Bitwise left-rotate of 32-bit integer:
 1.0
 
 >>> (2.0 ^ 24.0 + 1.0)
->>> .i32BitRotateRight(30)
+>>> .i32BitRotateRight(30.0)
 67108868.0
 
 >>> 67108868.0

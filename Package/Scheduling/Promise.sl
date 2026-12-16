@@ -1,49 +1,35 @@
 Promise! : [Object] {
 
 	finally { :self :aFunction/0 |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_aFunction_0);
-		return _Promise(a.finally(b));
+		<primitive:	/* (Promise, Function) -> Promise */
+		const p1 = _self;
+		const p2 = _aFunction_0;
+		return p1.finally(p2);
 		>
 	}
 
 	onRejection { :self :aFunction/1 |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_aFunction_1);
-		const f = function(x) {
-			return b(_Error(x));
-		};
-		return _Promise(a.catch(f));
+		<primitive:	/* (Promise, Function) -> Promise */
+		const p1 = _self;
+		const p2 = _aFunction_1;
+		return p1.catch(p2);
 		>
 	}
 
 	then { :self :aFunction/1 |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_aFunction_1);
-		const f = function(x) {
-			/* const y = sl.slInferType(x, 'Promise>>then'); */
-			return b(x);
-		};
-		return _Promise(a.then(f));
+		<primitive:	/* (Promise, Function) -> Promise */
+		const p1 = _self;
+		const p2 = _aFunction_1;
+		return p1.then(p2);
 		>
 	}
 
 	thenElse { :self :onResolve/1 :onReject/1 |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_onResolve_1);
-		const c = sl.primitiveValue(_onReject_1);
-		const f = function(x) {
-			/* const y = sl.slInferType(x, 'Promise>>thenElse'); */
-			return b(x);
-		};
-		const g = function(x) {
-			return c(_Error(x));
-		};
-		return _Promise(a.then(f, g));
+		<primitive:	/* (Promise, Function, Function) -> Promise */
+		const p1 = _self;
+		const p2 = _onResolve_1;
+		const p3 = _onReject_1;
+		return p1.then(p2, p3);
 		>
 	}
 
@@ -52,9 +38,9 @@ Promise! : [Object] {
 +Function {
 
 	Promise { :self/2 |
-		<primitive:
-		const a = sl.primitiveValue(_self_2);
-		return _Promise(new Promise(a));
+		<primitive:	/* (Function) -> Promise */
+		const p1 = _self_2;
+		return new Promise(p1);
 		>
 	}
 
@@ -63,46 +49,30 @@ Promise! : [Object] {
 +List {
 
 	allFulfilled { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const f = function(x) {
-			/* const y = sl.slInferType(x, 'Promise>>allFulfilled'); */
-			return x;
-		};
-		return _Promise(Promise.all(a).then(f));
+		<primitive:	/* (Promise[]) -> Promise */
+		const p1 = _self;
+		return Promise.all(p1);
 		>
 	}
 
 	allSettled { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const f = function(x) {
-			/* const y = sl.slInferType(x, 'Promise>>allSettled'); */
-			return x;
-		};
-		return _Promise(Promise.allSettled(a).then(f));
+		<primitive:	/* (Promise[]) -> Promise */
+		const p1 = _self;
+		return Promise.allSettled(p1);
 		>
 	}
 
 	anyFulfilled { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const f = function(x) {
-			/* const y = sl.slInferType(x, 'Promise>>anyFulfilled'); */
-			return x;
-		};
-		return _Promise(Promise.any(a).then(f));
+		<primitive:	/* (Promise[]) -> Promise */
+		const p1 = _self;
+		return Promise.any(p1);
 		>
 	}
 
-	anySettled { :self |
+	anySettled { :self |	/* (Promise[]) -> Promise */
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const f = function(x) {
-			/* const y = sl.slInferType(x, 'Promise>>anySettled'); */
-			return x;
-		};
-		return _Promise(Promise.race(a).then(f));
+		const p1 = _self;
+		return Promise.race(p1);
 		>
 	}
 
@@ -111,9 +81,9 @@ Promise! : [Object] {
 +Error {
 
 	rejectedPromise { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _Promise(Promise.reject(a));
+		<primitive:	/* (Error) -> Promise */
+		const p1 = _self;
+		return Promise.reject(p1);
 		>
 	}
 
@@ -122,9 +92,9 @@ Promise! : [Object] {
 +@Object {
 
 	resolvedPromise { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _Promise(Promise.resolve(a));
+		<primitive:	/* (@Object) -> Promise */
+		const p1 = _self;
+		return Promise.resolve(p1);
 		>
 	}
 
@@ -133,8 +103,10 @@ Promise! : [Object] {
 +Promise {
 
 	drawing { :self |
-		self.then { :result |
+		self.thenElse { :result |
 			result.drawing
+		} { :err |
+			self.error('Promise>>drawing', [err])
 		}
 	}
 
@@ -142,7 +114,7 @@ Promise! : [Object] {
 		self.thenElse { :result |
 			result.show
 		} { :err |
-			self.error('show', [err])
+			self.error('Promise>>show', [err])
 		}
 	}
 
@@ -150,7 +122,7 @@ Promise! : [Object] {
 		self.thenElse { :result |
 			result.writePng(fileName)
 		} { :err |
-			self.error('writePng', [err])
+			self.error('Promise>>writePng', [err])
 		}
 	}
 
@@ -158,7 +130,7 @@ Promise! : [Object] {
 		self.thenElse { :result |
 			result.writeSvg(fileName)
 		} { :err |
-			self.error('writeSvg', [err])
+			self.error('Promise>>writeSvg', [err])
 		}
 	}
 

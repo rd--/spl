@@ -5,7 +5,22 @@
 Random `Integer` number generator.
 Generate an array of shape _⍴_ containing random large integers between _min_ and _max_.
 
-At `Integer`:
+If the range is within the range of `SmallInteger`,
+the answer is equivalent to `randomSmallInteger` but the values are `Integer` values:
+
+```
+>>> Sfc32(36814)
+>>> .randomInteger([1L 9L], [9L])
+[5L 5L 9L 6L 8L 3L 9L 6L 9L]
+
+>>> Sfc32(36814)
+>>> .randomSmallInteger([1.0 9.0], [9L])
+[5.0 5.0 9.0 6.0 8.0 3.0 9.0 6.0 9.0]
+```
+
+If not,
+the answer is equivalent to `randomLargeInteger`,
+which is implemented in terms of `randomByteArray` and `decodeInteger`:
 
 ```
 >>> Sfc32(36814)
@@ -31,7 +46,7 @@ At `Integer`:
 
 * * *
 
-See also: randomByteArray, randomElement, randomReal, randomSample, randomSmallInteger
+See also: randomByteArray, randomElement, randomLargeInteger, randomReal, randomSample, randomSmallInteger
 
 Guides: Random Number Functions
 

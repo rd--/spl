@@ -28,18 +28,18 @@ URLSearchParams! : [Object, Do, UrlQueryParameters] {
 	}
 
 	at { :self :key |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_key);
-		return _String(a.get(b));
+		<primitive:	/* (UrlQueryParameters, String) -> String */
+		const p1 = _self;
+		const p2 = _key;
+		return p1.get(p2);
 		>
 	}
 
 	atAllEntries { :self :keyList |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_keyList);
-		return sl.stringList(a.getAll(b));
+		<primitive:	/* (UrlQueryParameters, String[]) -> String[] */
+		const p1 = _self;
+		const p2 = _keyList;
+		return p1.getAll(p2);
 		>
 	}
 
@@ -50,21 +50,21 @@ URLSearchParams! : [Object, Do, UrlQueryParameters] {
 	}
 
 	includes { :self :key |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_key);
-		return _Boolean(a.has(b));
+		<primitive:	/* (UrlQueryParameters, String) -> Boolean */
+		const p1 = _self;
+		const p2 = _key;
+		return p1.has(p2);
 		>
 	}
 
 	[indices, keys] { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
+		<primitive:	/* (UrlQueryParameters) -> String[] */
+		const p1 = _self;
 		const r = [];
-		for(const key of a.keys()) {
-			r.push(_String(key));
+		for(const key of p1.keys()) {
+			r.push(key);
 		}
-		return _List(r);
+		return r;
 		>
 	}
 
@@ -79,73 +79,73 @@ URLSearchParams! : [Object, Do, UrlQueryParameters] {
 	}
 
 	keysAndValuesDo { :self :aFunction/2 |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_aFunction_2);
-		a.forEach((value, key, _myself) => b(_String(key), _String(value)));
+		<primitive:	/* (UrlQueryParameters, Function) -> Nil */
+		const p1 = _self;
+		const p2 = _aFunction_2;
+		p1.forEach((value, key, _myself) => p2(key, value));
 		>
 		nil
 	}
 
 	put! { :self :key :value |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_key);
-		const c = sl.primitiveValue(_value);
-		a.set(b, c);
+		const p1 = _self;
+		const p2 = _key;
+		const p3 = _value;
+		p1.set(p2, p3);
 		>
 		value
 	}
 
 	queryString { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a.toString());
+		<primitive:	/* (UrlQueryParameters) -> String */
+		const p1 = _self;
+		return p1.toString();
 		>
 	}
 
 	removeKey! { :self :key |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_key);
-		a.delete(b);
+		const p1 = _self;
+		const p2 = _key;
+		p1.delete(p2);
 		>
 		nil
 	}
 
 	size { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _Integer(BigInt(a.size));
+		<primitive:	/* (UrlQueryParameters) -> Integer */
+		const p1 = _self;
+		return BigInt(p1.size);
 		>
 	}
 
 	sort! { :self |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		a.sort();
+		const p1 = _self;
+		p1.sort();
 		>
 		nil
 	}
 
 	uncheckedAppend { :self :key :value |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_key);
-		const c = sl.primitiveValue(_value);
-		a.append(b, c);
+		const p1 = _self;
+		const p2 = _key;
+		const p3 = _value;
+		p1.append(p2, p3);
 		>
 		value
 	}
 
 	values { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
+		<primitive:	/* (UrlQueryParameters) -> String[] */
+		const p1 = _self;
 		const r = [];
-		for(const value of a.values()) {
-			r.push(_String(value));
+		for(const value of p1.values()) {
+			r.push(value);
 		}
-		return _List(r);
+		return r;
 		>
 	}
 

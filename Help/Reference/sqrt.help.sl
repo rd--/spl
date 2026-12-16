@@ -164,7 +164,7 @@ The representation of the square root of any non-square positive integer as a co
 Select first few squares:
 
 ```
->>> 0:100.select { :n |
+>>> 0L:100L.select { :n |
 >>> 	n.sqrt.isSmallInteger
 >>> }
 [0 1 4 9 16 25 36 49 64 81 100]
@@ -220,8 +220,8 @@ One if _n_ is of the form _m(m+3)/2_ else zero,
 OEIS [A023531](https://oeis.org/A023531):
 
 ```
->>> 0:27.collect { :n |
->>> 	(((9 + (8 * n)).sqrt - 3) / 2)
+>>> 0L:27L.collect { :n |
+>>> 	(((9L + (8L * n)).sqrt - 3.0) / 2.0)
 >>> 	.isSmallInteger
 >>> 	.boole
 >>> }

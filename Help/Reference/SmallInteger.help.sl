@@ -18,7 +18,7 @@ It is an error if the value is not an integer:
 
 ```
 >>> {
->>> 	SmallInteger(1.pi)
+>>> 	SmallInteger(1.0.pi)
 >>> }.hasError
 true
 ```

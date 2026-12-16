@@ -3,9 +3,90 @@
 Response! : [Object] {
 
 	arrayBuffer { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _Promise(a.arrayBuffer());
+		<primitive:	/* (Response) -> Promise<ArrayBuffer> */
+		const p1 = _self;
+		return p1.arrayBuffer();
+		>
+	}
+
+	binaryLargeObject { :self |
+		<primitive:	/* (Response) -> Promise<BinaryLargeObject> */
+		const p1 = _self;
+		return p1.blob();
+		>
+	}
+
+	body { :self |
+		<primitive:	/* (Response) -> ReadableStream */
+		const p1 = _self;
+		return p1.body;
+		>
+	}
+
+	byteArray { :self |
+		<primitive: /* (Response) -> Promise<ByteArray> */
+		const p1 = _self;
+		return p1.arrayBuffer().then(
+			function(x) {
+				return new Uint8Array(x);
+			}
+		);
+		>
+	}
+
+	clone { :self |
+		<primitive: /* (Response) -> Response */
+		const p1 = _self;
+		return p1.clone();
+		>
+	}
+
+	headers { :self |
+		<primitive: /* (Response) -> Headers */
+		const p1 = _self;
+		return p1.headers;
+		>
+	}
+
+	isBodyUsed { :self |
+		<primitive: /* (Response) -> Boolean */
+		const p1 = _self;
+		return p1.bodyUsed;
+		>
+	}
+
+	isOkay { :self |
+		<primitive: /* (Response) -> Boolean */
+		const p1 = _self;
+		return p1.ok;
+		>
+	}
+
+	json { :self |
+		<primitive: /* (Response) -> Promise<Json> */
+		const p1 = _self;
+		return p1.json();
+		>
+	}
+
+	status { :self |
+		<primitive: /* (Response) -> Integer */
+		const p1 = _self;
+		return BigInt(p1.status);
+		>
+	}
+
+	statusText { :self |
+		<primitive: /* (Response) -> String */
+		const p1 = _self;
+		return p1.statusText;
+		>
+	}
+
+	text { :self |
+		<primitive: /* (Response) -> Promise<String> */
+		const p1 = _self;
+		return p1.text();
 		>
 	}
 
@@ -33,99 +114,17 @@ Response! : [Object] {
 		}
 	}
 
-	binaryLargeObject { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _Promise(a.blob());
-		>
-	}
-
-	body { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return a.body; /* ReadableStream */
-		>
-	}
-
-	byteArray { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const r = a.arrayBuffer().then(
-			function(b) {
-				return new Uint8Array(b);
-			}
-		);
-		return _Promise(r);
-		>
-	}
-
-	clone { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return a.clone(); /* Response */
-		>
-	}
-
-	headers { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return a.headers; /* Headers */
-		>
-	}
-
-	isBodyUsed { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _Boolean(a.bodyUsed);
-		>
-	}
-
-	isOkay { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _Boolean(a.ok);
-		>
-	}
-
-	json { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _Promise(a.json());
-		>
-	}
-
-	status { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _Integer(BigInt(a.status));
-		>
-	}
-
-	statusText { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a.statusText);
-		>
-	}
-
-	text { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _Promise(a.text());
-		>
-	}
-
 	type { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a.type);
+		<primitive: /* (Response) -> String */
+		const p1 = _self;
+		return p1.type;
 		>
 	}
 
 	url { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a.url);
+		<primitive: /* (Response) -> String */
+		const p1 = _self;
+		return p1.url;
 		>
 	}
 
@@ -134,10 +133,10 @@ Response! : [Object] {
 +[ArrayBuffer, BinaryLargeObject, ByteArray, Float32Array, Float64Array, String] {
 
 	Response { :self :options |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_options);
-		return new Response(a, b); /* Response */
+		<primitive:	/* (BinaryLargeObject, Record) -> Response */
+		const p1 = _self;
+		const p2 = _options;
+		return new Response(p1, p2);
 		>
 	}
 

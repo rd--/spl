@@ -51,19 +51,19 @@ Parse octal integers:
 
 ```
 >>> '1357'.parseSmallInteger(8)
-751
+751.0
 
 >>> 8b1357
 751
 
 >>> '+6420'.parseSmallInteger(8)
-3344
+3344.0
 
 >>> 8b6420
 3344
 
 >>> '-01234567'.parseSmallInteger(8)
--342391
+-342391.0
 
 >>> -8b01234567
 -342391
@@ -73,25 +73,25 @@ Parse hexadecimal integers:
 
 ```
 >>> '11'.parseSmallInteger(16)
-17
+17.0
 
 >>> 16b11
 17
 
 >>> 'FF'.parseSmallInteger(16)
-255
+255.0
 
 >>> 16bFF
 255
 
 >>> '+AE'.parseSmallInteger(16)
-174
+174.0
 
 >>> 16bAE
 174
 
 >>> '-BC'.parseSmallInteger(16)
--188
+-188.0
 
 >>> -16bBC
 -188

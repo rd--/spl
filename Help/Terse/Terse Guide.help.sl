@@ -419,7 +419,7 @@ let m = { system.nextRandomFloat }.!(9).mean; m > 0 & { m < 1 }
 &.parameterNames = ['self', 'aFunction/0'] /* answer names of method parameters */
 sinOsc/2.parameterNames = ['freq' 'phase'] /* answer names of method parameters */
 randomReal/3.parameterNames = ['self', 'range', 'shape'] /* answer names of method parameters */
-system.methodDictionary['at'][2.0]['Map'].information.parameterNames = ['self', 'key']
+system.methodDictionary['at'][2L]['Map'].information.parameterNames = ['self', 'key']
 let c = []; let a = []; 1:3.do { :i | c.add! { a.add!(i) } }; c.do(apply/1); a = [1, 2, 3]
 let x = [1]; let f = { :n | x[1] := n }; f(3); x = [3] /* closure */
 { { }.deepCopy }.hasError /* functions cannot be deep copied */
@@ -970,8 +970,8 @@ false.boole = 0 /* boolean as integer, boole */
 '~'.Character.codePoint = 126 /* character as integer, c.f. codePoint */
 23.Integer = 23 /* small integer as integer, c.f. identity */
 -23.Integer = -23 /* identity */
-'23'.parseSmallInteger(10) = 23 /* string is parsed, c.f. parseDecimalInteger */
-{ '3.141'.parseSmallInteger(10) }.hasError /* floating point strings are not decimal integers */
+'23'.parseSmallInteger(10L) = 23.0 /* string is parsed, c.f. parseDecimalInteger */
+{ '3.141'.parseSmallInteger(10L) }.hasError /* floating point strings are not decimal integers */
 { '3x'.parseDecimalInteger }.hasError /* large radix strings are not decimal integers */
 false.boole = 0 /* boole */
 true.boole = 1 /* boole */
@@ -1673,7 +1673,7 @@ LinkedList().typeName = 'LinkedList' /* type of linked list */
 LinkedList().isLinkedList = true /* type predicate for linked list */
 LinkedList().size = 0 /* empty linked list */
 LinkedList().isEmpty /* empty linked list */
-LinkedList().extendToSize!(3).size = 3 /* linked list of three nil values */
+LinkedList().extend!(3, nil).size = 3 /* linked list of three nil values */
 [1, 2, 3].LinkedList.size = 3 /* linked list from array */
 let l = LinkedList(); l.addFirst!(1); l.addFirst!(2); l.List = [2, 1] /* add to start */
 let l = LinkedList(); l.addLast!(1); l.addLast!(2); l.List = [1, 2] /* add to end */
@@ -1860,7 +1860,7 @@ let a = List(1, nil); a[1].isNil = true /* array slots are initialised to nil */
 { let a = [1]; a[3] := 'x' }.hasError /* out of bound mutation is an error */
 [].newFrom(Range(1, 5, 2)) = [1, 3, 5]
 [1 .. 9].count(isEven/1) = 4
-[nil, true, false, 3.141, 23.0, 'str'].encodeJson = '[null,true,false,3.141,23,"str"]' /* json encodings */
+[nil, true, false, 3.141, 23L, 'str'].encodeJson = '[null,true,false,3.141,23,"str"]' /* json encodings */
 '[null,true,false,3.141,23,"str"]'.parseJson = [nil, true, false, 3.141, 23.0, 'str'] /* json parsing */
 [1, 2, 3].select { :x | x > 1 } = [2, 3] /* select items in collection */
 [1 .. 9].select { :x | true } = [1 .. 9] /* select everything */
@@ -1947,7 +1947,7 @@ let a = [1 2 2 3 3 3]; a.withoutAll!([1, 3]) = [2 2] /* remove all elements equa
 5.arithmeticProgression(1, 2) = [1, 3 .. 9] /* arithmetic series (size from by) */
 5.geometricProgression(1, 2) = [1, 2, 4, 8, 16] /* geometric series (size from by) */
 List(3, nil).size = 3
-List().extendToSize!(3) = [nil, nil, nil]
+List().extend!(3, nil) = [nil, nil, nil]
 let l = [3]; l.addFirst!(2); l.addFirst!(1); l = [1 2 3] /* add item to start of array */
 let l = [2]; l.addFirst!(1) = 1 & { l = [1 2] } /* answer is argument */
 let l = []; l.addLast!(1); l.addLast!(2); l = [1, 2] /* add item to end of array */
@@ -1970,9 +1970,9 @@ let c = [1 .. 5]; c.removeAll!; c = [] /* remove all objects from array */
 let c = [1 .. 5]; [c.remove!(3), c] = [3, [1, 2, 4, 5]] /* remove object from array */
 let c = [1, 2, 3, 2, 1]; [c.remove!(2), c] = [2, [1, 3, 2, 1]] /* remove only one matching element */
 let c = [1 .. 5]; c.removeIfAbsent!(9) { true } & { c = [1 .. 5] } /* remove object from array, handle absence */
-[1, 2, 3].extendToSize!(4) = [1, 2, 3, nil] /* extend to be of size, new slots are nil */
-let a = [1, 2, 3]; a.extendToSize!(2) = a /* if requested size is smaller, do nothing */
-let a = [1, 2, 3]; a.extendToSize!(2) == a /* if requested size is smaller, answer the array itself */
+[1, 2, 3].extend!(4, nil) = [1, 2, 3, nil] /* extend to be of size, new slots are nil */
+let a = [1, 2, 3]; a.extend!(2, nil) = a /* if requested size is smaller, do nothing */
+let a = [1, 2, 3]; a.extend!(2, nil) == a /* if requested size is smaller, answer the array itself */
 [1, 3 .. 9].indices = 1:5 /* indices of array (an interval) */
 let a = [1, [2, 3]]; let c = a.copy; c[2][1] := -2; c = a & { a = [1, [-2, 3]] } /* copy is a shallow copy */
 let a = [1, [2, 3]]; let c = a.deepCopy; c[2][1] := -2; c != a & { a = [1, [2, 3]] } /* deepCopy is a deep copy */

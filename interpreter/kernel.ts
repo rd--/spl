@@ -18,9 +18,17 @@ import * as rewrite from './rewrite-shared.ts';
 import * as code from './code-generation.ts';
 import { typeName } from './type-name-inferred.ts';
 import * as utility from './utilities.ts';
-//import * as builtin from './builtin-typed.ts'; // +typed
 
 export { slGrammar, slParse, slSemantics } from './grammar.ts';
+
+/****** Declarations ******/
+
+declare var globalThis: { [key: string]: unknown };
+
+declare global {
+	var _system: System;
+	var _workspace: object;
+}
 
 /****** Types ******/
 
@@ -265,6 +273,12 @@ export class Package {
 		}
 		return evaluate.evaluateFor(this.name, this.text);
 	}
+	static evaluateInSequence(pkgArray: Package[]):void {
+		// console.debug(`kernel.ts>>Package.evaluateInSequence: '${pkgArray.map((x) => x.name)}'`);
+		for (const pkg of pkgArray) {
+			pkg.evaluate();
+		}
+	}
 }
 
 // Required if methods are added before type definition.
@@ -299,13 +313,6 @@ export class System {
 export const system: System = new System();
 
 /****** Kernel ******/
-
-function evaluatePackageArrayInSequence(pkgArray: Package[]) {
-	// console.debug(`kernel.ts>>evaluatePackageArrayInSequence: '${pkgArray.map((x) => x.name)}'`);
-	for (const pkg of pkgArray) {
-		pkg.evaluate();
-	}
-}
 
 export function declareTrait(
 	traitName: TraitName,
@@ -381,16 +388,6 @@ export function copyTraitMethodsToType(
 	}
 }
 
-// Attach parameter names to function.  Is this necessary?
-export function annotateFunction(
-	f: SplFunction,
-	parameterNameList: string[],
-): SplFunction {
-	// console.debug(`annotateFunction: ${f} ${parameterNameList}`);
-	f.parameterNameList = parameterNameList;
-	return f;
-}
-
 export function extendTraitWithMethod(
 	traitName: TraitName,
 	packageName: PackageName,
@@ -460,8 +457,6 @@ export function tableDispatchByType(
 	return typeMethod.compiledFunction.apply(null, parameterArray);
 }
 
-declare var globalThis: { [key: string]: unknown };
-
 // Is existingMethod more specific than method.
 // NB. This is not a correct test, it should be fixed.
 // It should not over-write less specific traits, however it works for stdlib.
@@ -520,45 +515,12 @@ function defineTableDispatchFunction(method: Method): Function {
 	return dispatchFunction;
 }
 
-function setTypedDispatchFunction(method: Method): void {
-	const name = method.information.name;
-	const arity = method.information.arity;
-	if (arity === 0n) {
-		// console.debug('kernel.ts>>generateTypedDispatchFunction: void', [name, arity]);
-		globalThis[`_${name}_${arity}`] = sl.slFunction(method.compiledFuntion);
-	} {
-		const dispatchFunction = code.generateTypedDispatchFunction(
-			name,
-			arity,
-			method.information.enumeratedParameterNameList
-		);
-		// console.debug('kernel.ts>>generateTypedDispatchFunction', [name, arity]);
-		eval?.(`"use strict"; ${dispatchFunction}`);
-	}
-}
-
 function defineGlobalMethodIfRequired(method: Method): void {
 	const prefixedName = method.prefixedNameWithArity;
 	// console.debug(`defineGlobalMethodIfRequired: ${prefixedName}`);
 	if (globalThis[prefixedName] === undefined) {
-		globalThis[prefixedName] = defineTableDispatchFunction(method); // +checked
-		// setTypedDispatchFunction(method); // +typed
+		globalThis[prefixedName] = defineTableDispatchFunction(method);
 	}
-}
-
-export function setMethodAtTypedType(
-	typeName: string,
-	method: Method
-): void {
-	if (method.information.arity === 0n) {
-		return;
-	}
-	const jsTypeName = `_${typeName}Type`;
-	const jsMethodName = `_${method.information.name}_${method.information.arity}`;
-	const jsType = globalThis[jsTypeName];
-	// console.debug('kernel.ts>>setMethodAtTypedType', [jsTypeName, jsMethodName, jsType]);
-	const jsTypePrototype = jsType.prototype;
-	jsTypePrototype[jsMethodName] = method.compiledFunction;
 }
 
 export function addMethodFor(
@@ -589,7 +551,6 @@ export function addMethodFor(
 		// console.debug('kernel.ts>>addMethodFor: existing more specific entry');
 	} else {
 		arityTable.get(arity)!.set(typeName, method);
-		// setMethodAtTypedType(typeName, method); // +typed
 	}
 	if (typeName === method.information.origin.name) {
 		system.typeDictionary.get(typeName)!.methodDictionary.set(
@@ -630,8 +591,6 @@ export function addMethodToExistingType(
 	);
 }
 
-const preinstalledTypedTypes = ['Boolean', 'Nil', 'Float', 'Integer', 'String', 'Promise', 'List'];
-
 // Allows methods to be added to 'pre-installed' types before the type is added.
 // CF. load &etc. (& parseSmallInteger ...).
 // It'd be possible to only allow this for the 'pre-installed' methods, which might be saner.
@@ -666,10 +625,6 @@ export function declareType(
 			methodDictionary,
 		),
 	);
-	const defTypedType =
-		preinstalledTypedTypes.includes(typeName)
-		? ''
-		: code.generateTypedType(typeName); // +typed
 	const defNewType =
 		isHostType
 		? ''
@@ -727,7 +682,6 @@ export function declareType(
 			),
 	).join('; ');
 	const allDef = [
-		// defTypedType, // +typed
 		defNewType,
 		defInitializeSlots,
 		defUncheckedConstructor,
@@ -771,7 +725,7 @@ export function declareMethodList(
 // Check index is valid and return zero-index as number or -1.0.
 export function arrayCheckIndex(a: unknown[], i: number | bigint): number {
 	// console.debug('arrayCheckIndex', [a, i]);
-	if (/*predicate.isJsFloat(i) || */ predicate.isJsInteger(i)) {
+	if (predicate.isJsInteger(i)) {
 		const zeroIndex = Number(i) - 1.0;
 		const k = a.length;
 		if (
@@ -835,12 +789,7 @@ export function loadPackageSequence(
 			packageArray.push(pkg);
 		},
 	);
-	evaluatePackageArrayInSequence(packageArray);
-}
-
-declare global {
-	var _system: System;
-	var _workspace: object;
+	Package.evaluateInSequence(packageArray);
 }
 
 export function assignGlobals() {
@@ -855,9 +804,8 @@ export function stringToSentences(str: string): Array<string> {
 	) || [];
 }
 
-export function splArityCheck(splFunction: Function, n: number, c: string): void {
+export function splArityCheck(f: Function, n: number, c: string): void {
 	// console.debug('splArityCheck', splFunction, n, c);
-	const f = splFunction; // +typed .primitiveValue
 	if (typeof f !== 'function') {
 		throw new Error(`splArityCheck: not function: context=${c} (${typeof splFunction}; ${typeof f})`);
 	}
@@ -880,29 +828,6 @@ export function addKernelBuiltinMethods(): void {
 			loadPackageSequence
 		)
 	);
-	/*addMethodToExistingType(
-		'String',
-		'Kernel',
-		['declareType'],
-		[
-			'typeName',
-			'isHostType',
-			'packageName',
-			'traitNameList',
-			'slotNameList',
-			'uncheckedConstructorTypeOrTraitName',
-		],
-		declareType,
-		'<primitive: declare type>',
-	);
-	addMethodToExistingType(
-		'String',
-		'Kernel',
-		['declareTrait'],
-		['traitName', 'packageName'],
-		declareTrait,
-		'<primitive: declare trait>',
-	);*/
 	addMethodToExistingType(
 		'List',
 		'Kernel',

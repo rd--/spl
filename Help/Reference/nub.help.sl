@@ -22,7 +22,7 @@ Random integers:
 
 ```
 >>> Sfc32(38014)
->>> .randomSmallInteger([1 9], [99])
+>>> .randomInteger([1L 9L], [99L])
 >>> .nub(==)
 [9 4 8 3 2 1 6 7 5]
 ```

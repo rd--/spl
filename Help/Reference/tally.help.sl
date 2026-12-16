@@ -18,7 +18,7 @@ Count the instances of randomly generated integers:
 
 ```
 >>> Sfc32(41805)
->>> .randomSmallInteger([1 9], 23)
+>>> .randomInteger([1L 9L], 23L)
 >>> .tally(=)
 [
 	9 2;

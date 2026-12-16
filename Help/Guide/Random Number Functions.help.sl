@@ -5,10 +5,11 @@ Random Numbers:
 - `randomBit`
 - `randomComplex`
 - `randomInteger`
-- `randomInteger`
+- `randomLargeInteger`
 - `randomPrime`
 - `randomRealFixedSum`
 - `randomReal`
+- `randomSmallInteger`
 - `randomSubsequence`
 
 Random Scalars:

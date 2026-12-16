@@ -13,7 +13,7 @@ Draw enough random numbers to form complete set:
 >>> 	x.include!(3.0.randomSmallIntegerBipolar)
 >>> };
 >>> x
-(-3 .. 3).IdentitySet
+(-3.0 .. 3.0).IdentitySet
 ```
 
 * * *

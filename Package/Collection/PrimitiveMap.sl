@@ -12,31 +12,31 @@
 
 	atIfAbsent { :self :key :ifAbsent/0 |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_key);
-		if(a.has(b)) {
-			return a.get(b);
+		const p1 = _self;
+		const p2 = _key;
+		if(p1.has(p2)) {
+			return p1.get(p2);
 		};
 		>
 		ifAbsent()
 	}
 
 	includesKey { :self :key |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_key);
-		return _Boolean(a.has(b));
+		<primitive:	/* (Map, @Object) -> Boolean */
+		const p1 = _self;
+		const p2 = _key;
+		return p1.has(p2);
 		>
 	}
 
 	removeKeyIfAbsent! { :self :key :aFunction/0 |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_key);
-		if(a.has(b)) {
-			const removed = a.get(b);
-			a.delete(b);
-			return removed;
+		const p1 = _self;
+		const p2 = _key;
+		if(p1.has(p2)) {
+			const r = p1.get(p2);
+			p1.delete(p2);
+			return r;
 		};
 		>
 		aFunction()
@@ -44,9 +44,9 @@
 
 	uncheckedAt { :self :key |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_key);
-		return a.get(b);
+		const p1 = _self;
+		const p2 = _key;
+		return p1.get(p2);
 		>
 	}
 

@@ -9,20 +9,24 @@ The empty set constructor,
 also a `SortedSet` from an empty list:
 
 ```
->>> SortedSet().size
+>>> SortedSet()
+>>> .size
 0
 
->>> SortedSet[].size
+>>> SortedSet[]
+>>> .size
 0
 ```
 
 Set predicates:
 
 ```
->>> SortedSet().isSortedSet
+>>> SortedSet()
+>>> .isSortedSet
 true
 
->>> SortedSet().isSet
+>>> SortedSet()
+>>> .isSet
 true
 ```
 
@@ -54,13 +58,13 @@ SortedSet[1 2 3]
 Generate _n_ positive integers less than _m_ and construct a sorted set:
 
 ```
->>> let m = 1000;
->>> let n = 3000;
+>>> let m = 1000L;
+>>> let n = 3000L;
 >>> SortedSet(
 >>> 	Sfc32(325671)
->>> 	.randomSmallInteger([1 m], [n])
+>>> 	.randomInteger([1L m], [n])
 >>> ).size
-944
+944L
 ```
 
 Sorted sets are collections:

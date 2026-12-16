@@ -23,26 +23,26 @@
 
 	scheduleEvery { :self/0 :delay |
 		<primitive:
-		const a = sl.primitiveValue(_self_0);
-		const b = sl.primitiveValue(_delay);
-		return sl.slOpaqueObject(setInterval(a, b * 1000.0), 'scheduleEvery');
+		const p1 = _self_0;
+		const p2 = _delay;
+		return setInterval(p1, p2 * 1000.0);
 		>
 	}
 
 	uncheckedScheduleAfter { :self/0 :delay |
 		<primitive:
-		const a = sl.primitiveValue(_self_0);
-		const b = sl.primitiveValue(_delay);
-		return sl.slOpaqueObject(setTimeout(a, b * 1000.0), 'uncheckedScheduleAfter');
+		const p1 = _self_0;
+		const p2 = _delay;
+		return setTimeout(p1, p2 * 1000.0);
 		>
 	}
 
 	uncheckedScheduleAfterWith { :self/1 :delay :anObject |
 		<primitive:
-		const a = sl.primitiveValue(_self_0);
-		const b = sl.primitiveValue(_delay);
-		const c = sl.primitiveValue(_anObject);
-		return sl.slOpaqueObject(setTimeout(a, b * 1000.0, c), 'uncheckedScheduleAfterWith');
+		const p1 = _self_1;
+		const p2 = _delay;
+		const p3 = _anObject;
+		return setTimeout(p1, p2 * 1000.0, p3);
 		>
 	}
 
@@ -52,8 +52,8 @@
 
 	cancel { :self |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		clearTimeout(a);
+		const p1 = _self;
+		clearTimeout(p1);
 		>
 		nil
 	}
@@ -64,8 +64,8 @@ Timeout! : [Object] {
 
 	cancel { :self |
 		<primitive:
-		const a = sl.opaqueValue(_self);
-		clearTimeout(a);
+		const p1 = _self;
+		clearTimeout(p1);
 		>
 		nil
 	}

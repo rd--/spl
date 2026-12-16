@@ -7,9 +7,9 @@ Trait! : [Object, Equal] {
 	}
 
 	methodDictionary { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _Map(a.methodDictionary);
+		<primitive:	/* (Trait) -> Map */
+		const p1 = _self;
+		return p1.methodDictionary;
 		>
 	}
 
@@ -18,16 +18,16 @@ Trait! : [Object, Equal] {
 	}
 
 	name { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a.name);
+		<primitive:	/* (Trait) -> String */
+		const p1 = _self;
+		return p1.name;
 		>
 	}
 
 	packageName { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a.packageName);
+		<primitive:	/* (Trait) -> String */
+		const p1 = _self;
+		return p1.packageName;
 		>
 	}
 

@@ -130,7 +130,7 @@ threads over lists:
 
 ~~~spl svg=D
 Sfc32(314729)
-.randomSmallInteger([1 100], [6 4 2])
+.randomSmallInteger([1.0 100.0], [6L 4L 2L])
 .BezierCurve(3)
 ~~~
 

@@ -25,7 +25,7 @@ Ugen! : [Object, Number] {
 
 	port { :self |
 		<primitive:
-		let p1 = sl.primitiveValue(_self);
+		let p1 = _self;
 		return p1.port;
 		>
 	}
@@ -43,7 +43,7 @@ Ugen! : [Object, Number] {
 
 	scUgen { :self |
 		<primitive:
-		let p1 = sl.primitiveValue(_self);
+		let p1 = _self;
 		return p1.scUgen;
 		>
 	}
@@ -61,9 +61,9 @@ Ugen! : [Object, Number] {
 
 	encodeUgenAt { :self :bus :ugen |
 		<primitive:
-		let p1 = sl.primitiveValue(_self);
-		let p2 = sl.primitiveValue(_bus);
-		let p3 = sl.primitiveValue(_ugen);
+		let p1 = _self;
+		let p2 = _bus;
+		let p3 = _ugen;
 		return sc.encodeUgen(p1, sc.wrapOut(p2, p3));
 		>
 	}
@@ -74,8 +74,8 @@ Ugen! : [Object, Number] {
 
 	namedControl { :self :defaultValue |
 		<primitive:
-		let p1 = sl.primitiveValue(_self);
-		let p2 = sl.primitiveValue(_defaultValue);
+		let p1 = _self;
+		let p2 = _defaultValue;
 		return sc.localControlInput(p1, -1, p2);
 		>
 	}
@@ -114,7 +114,7 @@ Ugen! : [Object, Number] {
 
 	printUgenGraph { :self |
 		<primitive:
-		let p1 = sl.primitiveValue(_self);
+		let p1 = _self;
 		sc.printSyndefOfAt(p1, p1.busOffset);
 		>
 		nil

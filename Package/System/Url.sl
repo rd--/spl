@@ -19,30 +19,30 @@
 	}
 
 	fragment { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a.hash);
+		<primitive:	/* (Url) -> String */
+		const p1 = _self;
+		return p1.hash;
 		>
 	}
 
 	host { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a.host);
+		<primitive:	/* (Url) -> String */
+		const p1 = _self;
+		return p1.host;
 		>
 	}
 
 	hostName { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a.hostname);
+		<primitive:	/* (Url) -> String */
+		const p1 = _self;
+		return p1.hostname;
 		>
 	}
 
 	href { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a.href);
+		<primitive:	/* (Url) -> String */
+		const p1 = _self;
+		return p1.href;
 		>
 	}
 
@@ -51,37 +51,37 @@
 	}
 
 	origin { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a.origin);
+		<primitive:	/* (Url) -> String */
+		const p1 = _self;
+		return p1.origin;
 		>
 	}
 
 	pathName { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a.pathname);
+		<primitive:	/* (Url) -> String */
+		const p1 = _self;
+		return p1.pathname;
 		>
 	}
 
 	port { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a.port);
+		<primitive:	/* (Url) -> String */
+		const p1 = _self;
+		return p1.port;
 		>
 	}
 
 	protocol { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a.protocol);
+		<primitive:	/* (Url) -> String */
+		const p1 = _self;
+		return p1.protocol;
 		>
 	}
 
 	query { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a.search);
+		<primitive:	/* (Url) -> String */
+		const p1 = _self;
+		return p1.search;
 		>
 	}
 
@@ -94,16 +94,16 @@ URL! : [Object, Store, Equal, Url] {
 	}
 
 	password { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a.password);
+		<primitive:	/* (Url) -> String */
+		const p1 = _self;
+		return p1.password;
 		>
 	}
 
 	queryParameters { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return a.searchParams; /* UrlQueryParameters */
+		<primitive:	/* (Url) -> UrlQueryParameters */
+		const p1 = _self;
+		return p1.searchParams;
 		>
 	}
 
@@ -112,9 +112,9 @@ URL! : [Object, Store, Equal, Url] {
 	}
 
 	userName { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a.username);
+		<primitive: /* (Url) -> String */
+		const p1 = _self;
+		return p1.username;
 		>
 	}
 
@@ -131,45 +131,45 @@ URL! : [Object, Store, Equal, Url] {
 +String {
 
 	Url { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return new URL(a); /* Url */
+		<primitive:	/* (String) -> Url */
+		const p1 = _self;
+		return new URL(p1);
 		>
 	}
 
 	Url { :self :base |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_base);
-		return new URL(a, b); /* Url */
+		<primitive:	/* (String, String) -> Url */
+		const p1 = _self;
+		const p2 = _base;
+		return new URL(p1, p2);
 		>
 	}
 
 	decodeUri { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(decodeURI(a));
+		<primitive:	/* (String) -> String */
+		const p1 = _self;
+		return decodeURI(p1);
 		>
 	}
 
 	decodeUriComponent { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(decodeURIComponent(a));
+		<primitive:	/* (String) -> String */
+		const p1 = _self;
+		return decodeURIComponent(p1);
 		>
 	}
 
 	encodeUri { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(encodeURI(a));
+		<primitive:	/* (String) -> String */
+		const p1 = _self;
+		return encodeURI(p1);
 		>
 	}
 
 	encodeUriComponent { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(encodeURIComponent(a));
+		<primitive:	/* (String) -> String */
+		const p1 = _self;
+		return encodeURIComponent(p1);
 		>
 	}
 
@@ -178,9 +178,9 @@ URL! : [Object, Store, Equal, Url] {
 	}
 
 	revokeObjectUrl { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		URL.revokeObjectURL(a);
+		<primitive:	/* (String) -> Nil */
+		const p1 = _self;
+		URL.revokeObjectURL(p1);
 		>
 		nil
 	}
@@ -191,8 +191,8 @@ URL! : [Object, Store, Equal, Url] {
 
 	createObjectUrl { :self |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(URL.createObjectURL(a));
+		const p1 = _self;
+		return URL.createObjectURL(p1);
 		>
 	}
 
@@ -201,12 +201,9 @@ URL! : [Object, Store, Equal, Url] {
 +[URL, String] {
 
 	fetch { :self |
-		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		const f = function(x) {
-			return _Response(x);
-		};
-		return _Promise(fetch(p1).then(f));
+		<primitive:	/* (Url) -> Promise */
+		const p1 = _self;
+		return fetch(p1);
 		>
 	}
 

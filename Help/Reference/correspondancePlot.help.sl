@@ -31,7 +31,7 @@ With random index sequences:
 
 ~~~spl svg=C
 Sfc32(267814)
-.randomSmallInteger([1 23], [2 43])
+.randomInteger([1L 23L], [2L 43L])
 .correspondancePlot
 ~~~
 

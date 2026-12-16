@@ -106,44 +106,44 @@ FilePath : [Object, Store, Equal] {
 	}
 
 	pathBaseName { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(sc.pathBaseName(a));
+		<primitive:	/* (String) -> String */
+		const p1 = _self;
+		return sc.pathBaseName(p1);
 		>
 	}
 
 	pathDirectory { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(sc.pathDirectory(a));
+		<primitive:	/* (String) -> String */
+		const p1 = _self;
+		return sc.pathDirectory(p1);
 		>
 	}
 
 	pathExtension { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(sc.pathExtension(a));
+		<primitive:	/* (String) -> String */
+		const p1 = _self;
+		return sc.pathExtension(p1);
 		>
 	}
 
 	pathIsAbsolute { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _Boolean(sc.pathIsAbsolute(a));
+		<primitive:	/* (String) -> Boolean */
+		const p1 = _self;
+		return sc.pathIsAbsolute(p1);
 		>
 	}
 
 	pathNormalize { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(sc.pathNormalize(a));
+		<primitive:	/* (String) -> String */
+		const p1 = _self;
+		return sc.pathNormalize(p1);
 		>
 	}
 
 	pathStem { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(sc.pathStem(a));
+		<primitive:	/* (String) -> String */
+		const p1 = _self;
+		return sc.pathStem(p1);
 		>
 	}
 
@@ -156,9 +156,9 @@ FilePath : [Object, Store, Equal] {
 +List {
 
 	pathJoin { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(sc.pathJoin(a));
+		<primitive:	/* (String[]) -> String */
+		const p1 = _self;
+		return sc.pathJoin(p1);
 		>
 	}
 

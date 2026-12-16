@@ -66,7 +66,7 @@ function quoteNewLines(input: string): string {
 
 const asJs: ohm.ActionDict<string> = {
 	ApplySyntax(rcv, arg) {
-		return `sl.primitiveValue(${genName(rcv.asJs, arg.arityOf)}).call(null, ${arg.asJs})`;
+		return `${genName(rcv.asJs, arg.arityOf)}(${arg.asJs})`;
 	},
 	ArgumentsWithoutAnnotations(arg, _vb) {
 		return rewrite.commaListJs(arg.children);
@@ -78,24 +78,17 @@ const asJs: ohm.ActionDict<string> = {
 		const arityCheck = genArityChecks(argJs, 'Function definition: ' + argJs);
 		const prmDef = (prmJs.length > 0.0) ? prmJs : '';
 		const stmDef = (stmJs.length > 0.0) ? stmJs : '';
-		const fnDef = `_Function(
-	function(${argJs}) {
-		${arityCheck}
-		${prmDef}
-		${stmDef}
-	}
-)`;
-		const _fnDefEncoded = utility.encodeStringBase64(fnDef);
-		return `sl.annotateFunction(
-	${fnDef},
-	${JSON.stringify(arg.parametersOf)}
-)`;
+		return `function(${argJs}) {
+	${arityCheck}
+	${prmDef}
+	${stmDef}
+}`;
 	},
 	FunctionLiteralInitializer(name, _equals, blk) {
 		return arityCheckInitializer(name.asJs, blk.asJs);
 	},
 	EmptyListSyntax(_l, _r) {
-		return '_List([])';
+		return '[]';
 	},
 	ExpressionInitializer(name, _equals, exp) {
 		return arityCheckInitializer(name.asJs, exp.asJs);
@@ -107,7 +100,7 @@ const asJs: ohm.ActionDict<string> = {
 		return `let ${tmp.asJs}`;
 	},
 	NonEmptyListSyntax(_leftBracket, items, _rightBracket) {
-		return `_List([${rewrite.commaListJs(items.asIteration().children)}])`;
+		return `[${rewrite.commaListJs(items.asIteration().children)}]`;
 	},
 	NonEmptyParameterList(_l, sq, _r) {
 		return rewrite.commaListJs(sq.asIteration().children);
@@ -137,7 +130,7 @@ const asJs: ohm.ActionDict<string> = {
 	VectorSyntax(_l, items, _r) {
 		const c = items.children;
 		if (c.length === 1) {
-			return `_List([${c[0].asJs}])`;
+			return `[${c[0].asJs}]`;
 		}
 		throw new Error(`VectorSyntax: ${c.length}`);
 	},
@@ -159,12 +152,12 @@ const asJs: ohm.ActionDict<string> = {
 		const sStr = s.sourceString;
 		const iStr = i.sourceString;
 		const fStr = f.sourceString;
-		return `_Float(${sStr}${iStr}.${fStr})`;
+		return `${sStr}${iStr}.${fStr}`;
 	},
 	infinityLiteral(s, i) {
 		const sStr = s.sourceString;
 		const iStr = i.sourceString;
-		return `_Float(${sStr}${iStr})`;
+		return `${sStr}${iStr}`;
 	},
 	lowercaseArityQualifiedIdentifier(c0, c, ip, _solidus, a) {
 		const c0Str = c0.sourceString;
@@ -179,7 +172,7 @@ const asJs: ohm.ActionDict<string> = {
 	largeIntegerLiteral(s, i, _letterL) {
 		const sStr = s.sourceString;
 		const iStr = i.sourceString;
-		return `_Integer(${sStr}${iStr}n)`;
+		return `${sStr}${iStr}n`;
 	},
 	lowercaseIdentifier(c0, c, ip) {
 		const c0Str = c0.sourceString;
@@ -193,17 +186,17 @@ const asJs: ohm.ActionDict<string> = {
 	reservedIdentifier(id) {
 		switch (id.sourceString) {
 			case 'nil':
-				return '_nil';
+				return 'null';
 			case 'true':
-				return '_true';
+				return 'true';
 			case 'false':
-				return '_false';
+				return 'false';
 			default:
 				throw new Error('rewrite_core_js: reservedIdentifier?');
 		}
 	},
 	singleQuotedStringLiteral(_l, s, _r) {
-		return `_String('${quoteNewLines(s.sourceString)}')`;
+		return `'${quoteNewLines(s.sourceString)}'`;
 	},
 	systemVariableIdentifier(p, k) {
 		return p.sourceString + k.sourceString;

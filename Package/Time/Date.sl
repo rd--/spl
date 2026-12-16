@@ -17,9 +17,9 @@ Date! : [Object, Store, Equal, Compare] {
 	}
 
 	absoluteTime { :self |
-		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		return _Float(p1.getTime() / 1000.0);
+		<primitive:	/* Date -> Float */
+		const p1 = _self;
+		return p1.getTime() / 1000.0;
 		>
 	}
 
@@ -40,16 +40,16 @@ Date! : [Object, Store, Equal, Compare] {
 	}
 
 	dayOfMonth { :self |
-		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		return _Integer(BigInt(p1.getUTCDate()));
+		<primitive:	/* (Date) -> Integer */
+		const p1 = _self;
+		return BigInt(p1.getUTCDate());
 		>
 	}
 
 	dayOfWeek { :self |
-		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		return _Integer(BigInt(p1.getUTCDay() + 1.0));
+		<primitive:	/* (Date) -> Integer */
+		const p1 = _self;
+		return BigInt(p1.getUTCDay() + 1.0);
 		>
 	}
 
@@ -85,9 +85,9 @@ Date! : [Object, Store, Equal, Compare] {
 	}
 
 	month { :self |
-		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		return _Integer(BigInt(p1.getUTCMonth() + 1.0));
+		<primitive:	/* (Date) -> Integer */
+		const p1 = _self;
+		return BigInt(p1.getUTCMonth() + 1.0);
 		>
 	}
 
@@ -109,9 +109,9 @@ Date! : [Object, Store, Equal, Compare] {
 	}
 
 	year { :self |
-		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		return _Integer(BigInt(p1.getUTCFullYear()));
+		<primitive:	/* (Date) -> Integer */
+		const p1 = _self;
+		return BigInt(p1.getUTCFullYear());
 		>
 	}
 
@@ -147,18 +147,18 @@ Date! : [Object, Store, Equal, Compare] {
 +Float {
 
 	uncheckedDate { :secondsFromEpoch |
-		<primitive:
-		const p1 = sl.primitiveValue(_secondsFromEpoch);
-		return new Date(p1 * 1000.0); /* _Date */
+		<primitive:	/* (Float) -> Date */
+		const p1 = _secondsFromEpoch;
+		return new Date(p1 * 1000.0);
 		>
 	}
 
 	uncheckedDate { :year :month :dayOfMonth |
-		<primitive:
-		const p1 = sl.primitiveValue(_year);
-		const p2 = sl.primitiveValue(_month);
-		const p3 = sl.primitiveValue(_dayOfMonth);
-		const d = new Date(
+		<primitive:	/* (Float, Float, Float) -> Date */
+		const p1 = _year;
+		const p2 = _month;
+		const p3 = _dayOfMonth;
+		const r = new Date(
 			Date.UTC(
 				Number(p1),
 				Number(p2) - 1.0,
@@ -169,8 +169,8 @@ Date! : [Object, Store, Equal, Compare] {
 				0.0
 			)
 		);
-		d.setFullYear(Number(p1));
-		return d; /* _Date */
+		r.setFullYear(Number(p1));
+		return r;
 		>
 	}
 
@@ -212,9 +212,9 @@ Date! : [Object, Store, Equal, Compare] {
 	}
 
 	uncheckedParseDate { :self |
-		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		return new Date(p1); /* _Date */
+		<primitive:	/* (String) -> Date */
+		const p1 = _self;
+		return new Date(p1);
 		>
 	}
 
@@ -223,8 +223,8 @@ Date! : [Object, Store, Equal, Compare] {
 +System {
 
 	currentDate { :unused |
-		<primitive:
-		return new Date();  /* _Date */
+		<primitive:	/* (System) -> Date */
+		return new Date();
 		>
 	}
 
@@ -309,7 +309,7 @@ Date! : [Object, Store, Equal, Compare] {
 	uncheckedJulianDayToGregorian { :self |
 		/* https://www.fourmilab.ch/documents/calendar/calendar.js */
 		<primitive:
-		const p1 = sl.primitiveValue(_self);
+		const p1 = _self;
 		let jd = p1;
 		function mod(a, b) {
 			return a - (b * Math.floor(a / b));
@@ -341,9 +341,9 @@ Date! : [Object, Store, Equal, Compare] {
 	}
 
 	uncheckedJulianDayToJulian { :self |
-		/* https://www.fourmilab.ch/documents/calendar/calendar.js */
 		<primitive:
-		const p1 = sl.primitiveValue(_self);
+		const p1 = _self;
+		/* https://www.fourmilab.ch/documents/calendar/calendar.js */
 		let td = p1 + 0.5;
 		let z = Math.floor(td);
 		let a = z;

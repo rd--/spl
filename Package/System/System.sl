@@ -3,14 +3,14 @@
 System! : [Object, Cache, RandomNumberGenerator] {
 
 	absoluteTime { :unused |
-		<primitive:
-		return _Float(Date.now() / 1000.0);
+		<primitive:	/* (System) -> Float */
+		return Date.now() / 1000.0;
 		>
 	}
 
 	absoluteTimeInMilliseconds { :unused |
-		<primitive:
-		return _Float(Date.now());
+		<primitive:	/* (System) -> Float */
+		return Date.now();
 		>
 	}
 
@@ -23,16 +23,16 @@ System! : [Object, Cache, RandomNumberGenerator] {
 	}
 
 	cache { :self |
-		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		return _Map(p1.cache);
+		<primitive:	/* (System) -> Map */
+		const p1 = _self;
+		return p1.cache;
 		>
 	}
 
 	caches { :self |
-		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		return p1.window.caches; /* CacheStorage */
+		<primitive:	/* (System) -> CacheStorage */
+		const p1 = _self;
+		return p1.window.caches;
 		>
 	}
 
@@ -45,7 +45,7 @@ System! : [Object, Cache, RandomNumberGenerator] {
 
 	consoleError { :unused :message |
 		<primitive:
-		const p2 = sl.primitiveValue(_message);
+		const p2 = _message;
 		console.error(p2);
 		>
 		nil
@@ -53,7 +53,7 @@ System! : [Object, Cache, RandomNumberGenerator] {
 
 	consoleNotification { :unused :message |
 		<primitive:
-		const p2 = sl.primitiveValue(_message);
+		const p2 = _message;
 		console.log(p2);
 		>
 		nil
@@ -61,7 +61,7 @@ System! : [Object, Cache, RandomNumberGenerator] {
 
 	consoleWarning { :unused :message |
 		<primitive:
-		const p2 = sl.primitiveValue(_message);
+		const p2 = _message;
 		console.warn(p2);
 		>
 		nil
@@ -83,26 +83,26 @@ System! : [Object, Cache, RandomNumberGenerator] {
 
 	evaluateOrSignalError { :unused :aString |
 		<primitive:
-		const p2 = sl.primitiveValue(_aString);
+		const p2 = _aString;
 		return sl.evaluateForSignalling('*Interactive*', p2);
 		>
 	}
 
 	floatEpsilon { :unused |
-		<primitive:
-		return _Float(Number.EPSILON);
+		<primitive:	/* (System) -> Float */
+		return Number.EPSILON;
 		>
 	}
 
 	floatMax { :unused |
-		<primitive:
-		return _Float(Number.MAX_VALUE);
+		<primitive:	/* (System) -> Float */
+		return Number.MAX_VALUE;
 		>
 	}
 
 	floatMin { :unused |
-		<primitive:
-		return _Float(Number.MIN_VALUE);
+		<primitive:	/* (System) -> Float */
+		return Number.MIN_VALUE;
 		>
 	}
 
@@ -113,8 +113,8 @@ System! : [Object, Cache, RandomNumberGenerator] {
 	}
 
 	hostNextRandomFloat { :unused |
-		<primitive:
-		return _Float(Math.random());
+		<primitive:	/* (System) -> Float */
+		return Math.random();
 		>
 	}
 
@@ -132,37 +132,36 @@ System! : [Object, Cache, RandomNumberGenerator] {
 
 	loadFile { :unused :fileName |
 		<primitive:
-		const p2 = sl.primitiveValue(_fileName);
+		const p2 = _fileName;
 		evaluateFile(p2);
 		>
 	}
 
 	loadUrl { :unused :url |
 		<primitive:
-		const p2 = sl.primitiveValue(_url);
+		const p2 = _url;
 		evaluateUrl(p2);
 		>
 	}
 
 	localStorage { :self |
-		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		return p1.window.localStorage; /* _Storage */
+		<primitive:	/* (System) -> Storage */
+		const p1 = _self;
+		return p1.window.localStorage;
 		>
 	}
 
 	localTimeZoneOffsetInMinutes { :unused |
-		<primitive:
-		const a = new Date(0);
-		const b = a.getTimezoneOffset();
-		return _Float(b);
+		<primitive:	/* (System) -> Float */
+		const r = new Date(0);
+		return r.getTimezoneOffset();
 		>
 	}
 
 	methodDictionary { :self |
-		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		return _Map(p1.methodDictionary);
+		<primitive:	/* (System) -> Map */
+		const p1 = _self;
+		return p1.methodDictionary;
 		>
 	}
 
@@ -171,9 +170,9 @@ System! : [Object, Cache, RandomNumberGenerator] {
 	}
 
 	packageDictionary { :self |
-		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		return _Map(p1.packageDictionary);
+		<primitive:	/* (System) -> Map */
+		const p1 = _self;
+		return p1.packageDictionary;
 		>
 	}
 
@@ -189,9 +188,9 @@ System! : [Object, Cache, RandomNumberGenerator] {
 
 	preferencesRead { :self :key |
 		<primitive:
-		const p1 = sl.primitiveValue(_preferences_1(_self));
-		const p2 = sl.primitiveValue(_key);
-		return sl.slInferType(sl.preferencesRead(p1, p2), 'preferencesRead');
+		const p1 = _preferences_1(_self);
+		const p2 = _key;
+		return sl.preferencesRead(p1, p2);
 		>
 	}
 
@@ -233,11 +232,11 @@ System! : [Object, Cache, RandomNumberGenerator] {
 	}
 
 	randomByteArray { :unused :anInteger |
-		<primitive:
-		const p2 = sl.primitiveValue(_anInteger);
+		<primitive:	/* (System, Integer) -> ByteArray */
+		const p2 = _anInteger;
 		let byteArray = new Uint8Array(Number(p2));
 		crypto.getRandomValues(byteArray);
-		return _ByteArray(byteArray);
+		return byteArray;
 		>
 	}
 
@@ -258,26 +257,26 @@ System! : [Object, Cache, RandomNumberGenerator] {
 	}
 
 	sessionTime { :unused |
-		<primitive:
-		return _Float(performance.now() / 1000.0);
+		<primitive:	/* (System) -> Float */
+		return performance.now() / 1000.0;
 		>
 	}
 
 	sessionTimeInMilliseconds { :unused |
-		<primitive:
-		return _Float(performance.now());
+		<primitive:	/* (System) -> Float */
+		return performance.now();
 		>
 	}
 
 	smallIntegerMax { :unused |
-		<primitive:
-		return _Float(Number.MAX_SAFE_INTEGER);
+		<primitive:	/* (System) -> Float */
+		return Number.MAX_SAFE_INTEGER;
 		>
 	}
 
 	smallIntegerMin { :unused |
-		<primitive:
-		return _Float(Number.MIN_SAFE_INTEGER);
+		<primitive:	/* (System) -> Float */
+		return Number.MIN_SAFE_INTEGER;
 		>
 	}
 
@@ -341,14 +340,14 @@ System! : [Object, Cache, RandomNumberGenerator] {
 	}
 
 	splPunctuationCharacterNameTable { :unused |
-		<primitive:
-		return _Record(sl.splPunctuationCharacterNameTable);
+		<primitive:	/* (System) -> Record */
+		return sl.splPunctuationCharacterNameTable;
 		>
 	}
 
 	splPunctuationCharacters { :unused |
-		<primitive:
-		return sl.slStringList(sl.splPunctuationCharacters.split(''));
+		<primitive:	/* (System) -> String[] */
+		return sl.splPunctuationCharacters.split('');
 		>
 	}
 
@@ -364,16 +363,16 @@ System! : [Object, Cache, RandomNumberGenerator] {
 	}
 
 	traitDictionary { :self |
-		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		return _Map(p1.traitDictionary);
+		<primitive:	/* (System) -> Map */
+		const p1 = _self;
+		return p1.traitDictionary;
 		>
 	}
 
 	typeDictionary { :self |
-		<primitive:
-		/*const p1 = sl.primitiveValue(_self);*/
-		return _Map(_self.typeDictionary);
+		<primitive:	/* (System) -> Map */
+		const p1 = _self;
+		return p1.typeDictionary;
 		>
 	}
 
@@ -390,9 +389,9 @@ System! : [Object, Cache, RandomNumberGenerator] {
 	}
 
 	window { :self |
-		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		return p1.window; /* _Window */
+		<primitive:	/* (System) -> Window */
+		const p1 = _self;
+		return p1.window;
 		>
 	}
 
@@ -453,44 +452,44 @@ System! : [Object, Cache, RandomNumberGenerator] {
 +String {
 
 	isSplOperatorCharacter { :self |
-		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		return _Boolean(sl.isSplOperatorCharacter(p1));
+		<primitive:	/* (String) -> Boolean */
+		const p1 = _self;
+		return sl.isSplOperatorCharacter(p1);
 		>
 	}
 
 	isSplOperatorToken { :self |
-		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		return _Boolean(sl.isSplOperatorToken(p1));
+		<primitive:	/* (String) -> Boolean */
+		const p1 = _self;
+		return sl.isSplOperatorToken(p1);
 		>
 	}
 
 	isSplPunctuationCharacter { :self |
-		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		return _Boolean(sl.isSplPunctuationCharacter(p1));
+		<primitive:	/* (String) -> Boolean */
+		const p1 = _self;
+		return sl.isSplPunctuationCharacter(p1);
 		>
 	}
 
 	isSplPunctuationToken { :self |
-		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		return _Boolean(sl.isSplPunctuationToken(p1));
+		<primitive:	/* (String) -> Boolean */
+		const p1 = _self;
+		return sl.isSplPunctuationToken(p1);
 		>
 	}
 
 	isSplSyntaxCharacter { :self |
-		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		return _Boolean(sl.isSplSyntaxCharacter(p1));
+		<primitive:	/* (String) -> Boolean */
+		const p1 = _self;
+		return sl.isSplSyntaxCharacter(p1);
 		>
 	}
 
 	isSplSyntaxToken { :self |
-		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		return _Boolean(sl.isSplSyntaxToken(p1));
+		<primitive:	/* (String) -> Boolean */
+		const p1 = _self;
+		return sl.isSplSyntaxToken(p1);
 		>
 	}
 
@@ -604,8 +603,8 @@ System! : [Object, Cache, RandomNumberGenerator] {
 
 	splParseTree { :self |
 		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		return sl.slInferType(sl.rewriteSlToAst(p1));
+		const p1 = _self;
+		return sl.rewriteSlToAst(p1);
 		>
 	}
 
@@ -622,9 +621,9 @@ System! : [Object, Cache, RandomNumberGenerator] {
 	}
 
 	splSimplify { :self |
-		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		return _String(sl.rewriteSlToCore(p1));
+		<primitive:	/* (String) -> String */
+		const p1 = _self;
+		return sl.rewriteSlToCore(p1);
 		>
 	}
 

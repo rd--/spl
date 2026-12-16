@@ -1,37 +1,37 @@
 MethodInformation! : [Object] {
 
 	arity { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _Integer(a.arity);
+		<primitive:	/* (MethodInformation) -> Integer */
+		const p1 = _self;
+		return p1.arity;
 		>
 	}
 
 	name { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a.name);
+		<primitive:	/* (MethodInformation) -> String */
+		const p1 = _self;
+		return p1.name;
 		>
 	}
 
 	origin { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return a.origin; /* Trait | Type */
+		<primitive:	/* (MethodInformation) -> Trait|Type */
+		const p1 = _self;
+		return p1.origin;
 		>
 	}
 
 	packageName { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a.packageName);
+		<primitive:	/* (MethodInformation) -> String */
+		const p1 = _self;
+		return p1.packageName;
 		>
 	}
 
 	parameterNames { :self |
-		<primitive:
-		const p1 = sl.primitiveValue(_self);
-		return sl.slStringList(p1.parameterNameList);
+		<primitive:	/* (MethodInformation) -> String[] */
+		const p1 = _self;
+		return p1.parameterNameList;
 		>
 	}
 
@@ -40,9 +40,9 @@ MethodInformation! : [Object] {
 	}
 
 	sourceCode { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a.sourceCode);
+		<primitive:	/* (MethodInformation) -> String */
+		const p1 = _self;
+		return p1.sourceCode;
 		>
 	}
 
@@ -55,9 +55,9 @@ Method! : [Object, Equal] {
 	}
 
 	compiledFunction { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _Function(a.compiledFunction);
+		<primitive:	/* (MethodInformation) -> Function */
+		const p1 = _self;
+		return p1.compiledFunction;
 		>
 	}
 
@@ -78,9 +78,9 @@ Method! : [Object, Equal] {
 	}
 
 	information { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return a.information; /* MethodInformation */
+		<primitive:	/* (Method) -> MethodInformation */
+		const p1 = _self;
+		return p1.information;
 		>
 	}
 

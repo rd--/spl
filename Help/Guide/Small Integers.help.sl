@@ -44,7 +44,6 @@ or as large integers:
 9007199254740992.0
 ```
 
-
 Both positive and negative signs are allowed:
 
 ```

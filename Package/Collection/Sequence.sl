@@ -2200,7 +2200,7 @@
 	randomChoice { :self :r :shape |
 		let k = self.size;
 		{
-			let i = r.nextRandomSmallInteger(1L, k);
+			let i = r.nextRandomInteger(1L, k);
 			self[i]
 		} ! shape
 	}

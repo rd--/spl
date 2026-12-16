@@ -20,9 +20,9 @@ Package! : [Object, Equal, Compare] {
 	}
 
 	category { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a.category);
+		<primitive:	/* (Package) -> String */
+		const p1 = _self;
+		return p1.category;
 		>
 	}
 
@@ -45,9 +45,9 @@ Package! : [Object, Equal, Compare] {
 	}
 
 	isLoaded { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _Boolean(a.isLoaded);
+		<primitive:	/* (Package) -> Boolean */
+		const p1 = _self;
+		return p1.isLoaded;
 		>
 	}
 
@@ -56,9 +56,9 @@ Package! : [Object, Equal, Compare] {
 	}
 
 	name { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a.name);
+		<primitive:	/* (Package) -> String */
+		const p1 = _self;
+		return p1.name;
 		>
 	}
 
@@ -74,23 +74,23 @@ Package! : [Object, Equal, Compare] {
 	}
 
 	requires { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return sl.slStringList(a.requires);
+		<primitive:	/* (Package) -> String[] */
+		const p1 = _self;
+		return p1.requires;
 		>
 	}
 
 	text { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a.text);
+		<primitive:	/* (Package) -> String */
+		const p1 = _self;
+		return p1.text;
 		>
 	}
 
 	url { :self |
-		<primitive:
-		const a = sl.primitiveValue(_self);
-		return _String(a.url);
+		<primitive:	/* (Package) -> String */
+		const p1 = _self;
+		return p1.url;
 		>
 	}
 
@@ -129,12 +129,12 @@ Package! : [Object, Equal, Compare] {
 
 	Package { :self :name :requires :url :text |
 		<primitive:
-		const a = sl.primitiveValue(_self);
-		const b = sl.primitiveValue(_name);
-		const c = sl.primitiveValue(_requires);
-		const d = sl.primitiveValue(_url);
-		const e = sl.primitiveValue(_text);
-		return new sl.Package(a, b, c, d, e); /* Package */
+		const p1 = _self;
+		const p2 = _name;
+		const p3 = _requires;
+		const p4 = _url;
+		const p5 = _text;
+		return new sl.Package(p1, p2, p3, p4, p5);
 		>
 	}
 

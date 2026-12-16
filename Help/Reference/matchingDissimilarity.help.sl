@@ -22,12 +22,12 @@ The elements can also be `true` and `false`:
 2/3
 ```
 
-Compute dissimilarity between any 0, 1 vectors of equal length:
+Compute dissimilarity between any _0,1_ vectors of equal length:
 
 ```
 >>> let r = Sfc32(673124);
->>> let u = r.randomSmallInteger([0 1], [100]);
->>> let v = r.randomSmallInteger([0 1], [100]);
+>>> let u = r.randomBit(0.5, [100]);
+>>> let v = r.randomBit(0.5, [100]);
 >>> u.matchingDissimilarity(v)
 11/25
 ```
