@@ -686,11 +686,11 @@
 		[i, self - i]
 	}
 
-	[mod, %] { :self :aNumber |
+	[modulo, mod, %] { :self :aNumber |
 		self - (aNumber * self.quotientBy(aNumber, floor/1))
 	}
 
-	mod { :m :n :d |
+	[modulo, mod] { :m :n :d |
 		m - (n * ((m - d) / n).floor)
 	}
 

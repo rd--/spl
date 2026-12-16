@@ -59,6 +59,8 @@ References:
 _Mathematica_
 [1](https://mathworld.wolfram.com/Negative.html)
 [2](https://reference.wolfram.com/language/ref/Negative.html),
+_Scheme_
+§6.2.5,
 _Smalltalk_
 5.6.2.23
 

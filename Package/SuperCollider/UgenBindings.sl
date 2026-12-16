@@ -1470,7 +1470,7 @@
 		<primitive: return sc.Min(_self, _anObject);>
 	}
 
-	[mod, %] { :self :anObject |
+	[modulo, mod, %] { :self :anObject |
 		<primitive: return sc.Mod(_self, _anObject);>
 	}
 

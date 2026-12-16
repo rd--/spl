@@ -5,6 +5,22 @@
 - `round`
 - `truncate`
 
+```
+>>> let x = -4.3;
+>>> (
+>>> 	x.floor, x.ceiling,
+>>> 	x.truncate, x.round
+>>> )
+(-5, -4, -4, -4)
+
+>>> let x = 3.5;
+>>> (
+>>> 	x.floor, x.ceiling,
+>>> 	x.truncate, x.round
+>>> )
+(3, 4, 3, 4)
+```
+
 Specific Roundings:
 
 - `roundUp`
@@ -28,7 +44,7 @@ Power Rounding:
 
 * * *
 
-Guides: Mathematical Functions
+Guides: Division Functions, Mathematical Functions
 
 References:
 _Mathematica_

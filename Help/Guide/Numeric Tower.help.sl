@@ -149,6 +149,6 @@ Guides: Complex Number Functions, Floating Point Functions, Integer Functions, N
 
 References:
 _Scheme_
-§II.6,
+§6.2.5,
 _W_
 [1](https://en.wikipedia.org/wiki/Numerical_tower)

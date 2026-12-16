@@ -233,7 +233,9 @@ _Mathematica_
 [4](https://reference.wolfram.com/language/ref/OddQ.html),
 _OEIS_
 [1](https://oeis.org/A005408),
+_Scheme_
+§6.2.5,
 _Smalltalk_
-5.6.5.16,
+§5.6.5.16,
 _W_
 [1](https://en.wikipedia.org/wiki/Odd_number)

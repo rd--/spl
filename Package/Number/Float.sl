@@ -713,7 +713,7 @@ Float! : [Object, Copy, Store, Json, Equal, Compare, Number, Binary, ImplicitInt
 		y
 	}
 
-	[mod, %] { :self :operand |
+	[modulo, mod, %] { :self :operand |
 		<primitive:	/* (Float, Float) -> Float */
 		const p1 = _self;
 		const p2 = _operand;

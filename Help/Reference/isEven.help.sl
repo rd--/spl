@@ -470,7 +470,9 @@ _Mathematica_
 _OEIS_
 [1](https://oeis.org/A005843)
 [2](https://oeis.org/A030067),
+_Scheme_
+§6.2.5,
 _Smalltalk_
-5.6.5.10,
+§5.6.5.10,
 _W_
 [1](https://en.wikipedia.org/wiki/Even_number)

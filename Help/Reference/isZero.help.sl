@@ -65,4 +65,6 @@ See also: isEven, isNegative, isOdd, isOne, isOrigin, isPositive, zero
 
 Guides: Predicate Functions
 
-Categories: Testing, Math
+References:
+_Scheme_
+§6.2.5

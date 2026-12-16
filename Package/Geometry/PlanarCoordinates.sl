@@ -74,7 +74,7 @@ PlanarCoordinates : [Object, Copy, Store, Equal, Compare, At, Indices, Put, Cart
 		self.applyBinaryOperator(anObject, min/2)
 	}
 
-	[mod, %] { :self :anObject |
+	[modulo, mod, %] { :self :anObject |
 		self.applyBinaryOperator(anObject, mod/2)
 	}
 

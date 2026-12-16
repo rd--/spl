@@ -41,7 +41,9 @@ Guides: Number Functions, Predicate Functions
 References:
 _Mathematica_
 [1](https://reference.wolfram.com/language/ref/Positive.html),
+_Scheme_
+§6.2.5,
 _Smalltalk_
-5.6.2.36
+§5.6.2.36
 
 Categories: Math, Testing

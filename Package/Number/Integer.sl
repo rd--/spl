@@ -445,7 +445,7 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 		self = aNumber
 	}
 
-	[mod, %] { :self :operand |
+	[modulo, mod, %] { :self :operand |
 		<primitive:	/* (Integer, Integer) -> Integer */
 		const p1 = _self;
 		const p2 = _operand;

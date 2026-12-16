@@ -633,7 +633,7 @@
 		self.collect(mixedFractionParts/1)
 	}
 
-	[mod, %] { :self :operand |
+	[modulo, mod, %] { :self :operand |
 		self.collect(%.bindRight(operand))
 	}
 
@@ -1075,7 +1075,7 @@
 		anObject.adaptToCollectionAndApply(self, divide/2)
 	}
 
-	[mod, %] { :self :anObject |
+	[modulo, mod, %] { :self :anObject |
 		anObject.adaptToCollectionAndApply(self, mod/2)
 	}
 
@@ -1208,7 +1208,7 @@
 		)
 	}
 
-	mod { :m :n :d |
+	[modulo, mod] { :m :n :d |
 		n.adaptToCollectionAndApply(m) { :i :j |
 			i.mod(j, d)
 		}

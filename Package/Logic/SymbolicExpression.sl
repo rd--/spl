@@ -147,7 +147,7 @@
 		'log'.symbolicPrimitive([self, 2])
 	}
 
-	[mod, %] { :self :operand |
+	[modulo, mod, %] { :self :operand |
 		'mod'.symbolicPrimitive([self, operand])
 	}
 

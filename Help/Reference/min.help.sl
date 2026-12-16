@@ -337,6 +337,8 @@ _Max_
 [1](https://docs.cycling74.com/reference/gen_common_min/),
 _Python_
 [1](https://docs.python.org/3/library/functions.html#min),
+_Scheme_
+§6.2.5,
 _Smalltalk_
 5.6.1.7,
 _Swift_

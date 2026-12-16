@@ -19,6 +19,16 @@ or signal an error if _f_ is elided.
 23L ^ 23L
 ```
 
+Specify radix:
+
+```
+>>> '100'.parseInteger(10)
+100
+
+>>> '100'.parseInteger(16)
+256
+```
+
 Radix of two:
 
 ```

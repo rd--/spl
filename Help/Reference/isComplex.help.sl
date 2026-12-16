@@ -34,4 +34,6 @@ See also: Complex, isNumber, isPurelyImaginary, isRealValuedNumber
 
 Guides: Complex Number Functions, Number Functions, Predicate Functions
 
-Categories: Testing, Math
+References:
+_Scheme_
+§6.2.5
