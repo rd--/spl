@@ -38,9 +38,53 @@ Harmonic mean of the first thirty integers:
 69872686884000/9304682830147
 ```
 
+The harmonic mean of 1/1 and 3/2 is 6/5,
+the integer form is _10,12,15_:
+
+```
+>>> [1/1 3/2].harmonicMean
+6/5
+
+>>> let a = [1/1 6/5 3/2];
+>>> a / a.gcd
+[10 12 15]
+
+>>> [10 15].harmonicMean
+12
+```
+
+Table of triads given by the harmonic mean for simple intervals:
+
+```
+>>> [3/2 4/3 5/3 2/1 7/4 5/4]
+>>> .collect { :a |
+>>> 	let b = [1/1 a].harmonicMean;
+>>> 	let c = [1/1 b a];
+>>> 	c / c.gcd
+>>> }
+[
+	10 12 15;
+	21 24 28;
+	12 15 20;
+	 3  4  6;
+	44 56 77;
+	36 40 45
+]
+```
+
+Symbolic evaluation:
+
+```
+>>> [`x` `y`].harmonicMean
+(/ 2 (+ (/ 1 x) (/ 1 y)))
+
+>>> [`x` `y` `z`].harmonicMean
+(/ 3 (+ (+ (/ 1 x) (/ 1 y)) (/ 1 z)))
+```
+
 * * *
 
-See also: contraharmonicMean, geometricMean, mean
+See also: arithmeticMean, contraharmonicMean, geometricMean, mean
 
 Guides: Statistics Functions
 

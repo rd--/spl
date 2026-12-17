@@ -64,7 +64,7 @@ Threads elementwise over lists and matrices:
 The inverse is `arcTan`:
 
 ```
->>> 1.tan.arcTan
+>>> 1.0.tan.arcTan
 1
 ```
 
@@ -72,8 +72,19 @@ Continued fraction expansion for _tan(1)_,
 OEIS [A093178](https://oeis.org/A093178):
 
 ```
->>> 1.tan.continuedFraction(17)
+>>> 1.0.tan.continuedFraction(17)
 [1 1 1 3 1 5 1 7 1 9 1 11 1 13 1 15 1]
+```
+
+Decimal expansion of tangent of seventy-five degrees,
+OEIS [A019973](https://oeis.org/A019973):
+
+```
+>>> 75.degree.tan
+3.732050807568877
+
+>>> 2.0 + 3.0.sqrt
+3.732050807568877
 ```
 
 Plot over a subset of the reals:

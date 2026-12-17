@@ -254,6 +254,60 @@ Map[
 ]
 ```
 
+The ten smallest Pisot numbers in increasing order,
+OEIS [A060006](https://oeis.org/A060006),
+OEIS [A086106](https://oeis.org/A086106),
+OEIS [A228777](https://oeis.org/A228777),
+OEIS [A092526](https://oeis.org/A092526),
+OEIS [A293508](https://oeis.org/A293508),
+OEIS [A293509](https://oeis.org/A293509),
+OEIS [A293557](https://oeis.org/A293557),
+OEIS [A374002](https://oeis.org/A374002),
+OEIS [A293506](https://oeis.org/A293506) &
+OEIS [A374003](https://oeis.org/A374003):
+
+```
+>>> let p = Polynomial[-1 -1 0 1];
+>>> p[1.0.plasticRatio]
+0.0
+
+>>> let p = Polynomial[-1 0 0 -1 1];
+>>> p[1.38027756909761411567]
+0.0
+
+>>> let p = Polynomial[-1 0 1 -1 -1 1];
+>>> p[1.44326879127037310762]
+0.0
+
+>>> let p = Polynomial[-1 0 -1 1];
+>>> p[1.supergoldenRatio]
+0.0
+
+>>> let p = Polynomial[-1 0 1 0 -1 -1 1];
+>>> p[1.50159480353908736637]
+0.0
+
+>>> let p = Polynomial[-1 -1 -1 -1 0 1];
+>>> p[1.53415774491426691543]
+0.0
+
+>>> let p = Polynomial[-1 0 1 0 0 -1 -1 1];
+>>> p[1.54521564973275524325]
+0.0
+
+>>> let p = Polynomial[-1 1 -1 0 1 -2 1];
+>>> p[1.56175206772029729470]
+0.0
+
+>>> let p = Polynomial[-1 0 -1 0 -1 1];
+>>> p[1.57014731219605436291]
+0.0
+
+>>> let p = Polynomial[-1 0 1 0 0 0 -1 -1 1];
+>>> p[1.57367896839351698877]
+0.0
+```
+
 Polynomial of degree two, a parabola:
 
 ~~~spl svg=A

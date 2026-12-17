@@ -4,33 +4,40 @@
 
 Answer _n_ times the supergolden ratio, written ψ.
 
+Decimal expansion,
+OEIS [A092526](https://oeis.org/A092526):
+
+```
+>>> 1.0.supergoldenRatio
+1.465571231876768
+
+>>> 1D.supergoldenRatio(35L)
+1.46557123187676802665673122521993910D
+```
+
 The supergolden ratio is a geometrical proportion close to 85/58:
 
 ```
->>> 1.supergoldenRatio
-85/58
+>>> 1.0.supergoldenRatio
+85.0 / 58.0
 
->>> (1.supergoldenRatio, 85 / 58)
+>>> (1.0.supergoldenRatio, 85.0 / 58.0)
 (1.4656, 1.4655)
 ```
 
 Its true value is the real solution of the equation _x^3=x^2+1_:
 
 ```
->>> let x = 1.supergoldenRatio;
->>> x ^ 2 + 1
-(x ^ 3)
+>>> let x = 1.0.supergoldenRatio;
+>>> x ^ 2.0 + 1.0
+(x ^ 3.0)
 ```
 
 It has the closed form:
 
 ```
->>> (2 / 3)
->>> *
->>> (1 / 3 * 14.5J0.arcCos).cos
->>> +
->>> (1 / 3)
-1.supergoldenRatio
+>>> 2/3 * cos(1/3 * arcCos(29/2)) + 1/3
+1.0.supergoldenRatio
 ```
 
 The continued fraction of its square begins as a permutation of the first six natural numbers,
@@ -85,7 +92,7 @@ The sum of the first eight subharmonics:
 Almost integers:
 
 ```
->>> 1.supergoldenRatio ^ 11
+>>> 1.0.supergoldenRatio ^ 11.0
 67.000
 
 >>> (2.sqrt.supergoldenRatio ^ 24)
@@ -140,5 +147,3 @@ _OEIS_
 [4](http://oeis.org/A381125),
 _W_
 [1](https://en.wikipedia.org/wiki/Supergolden_ratio)
-
-Categories: Math, Constant

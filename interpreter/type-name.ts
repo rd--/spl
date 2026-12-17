@@ -1,4 +1,9 @@
-/* Ordered according to trace results: Integer Boolean List ; Fraction Range Float Function String  */
+/* Ordered according to trace results.
+
+1. Documentation Tests: Integer Boolean List ; Fraction* Range* Float Function String
+2. Write Images: Integer ; Boolean List Float Fraction* Complex* Range* String Function
+
+*/
 
 import { PriorityQueue } from './libraries/scsynth-wasm-builds/lib/ext/PriorityQueue.js';
 

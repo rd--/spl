@@ -12,7 +12,7 @@ Solve an initial-value problem for a first-order difference equation with kernel
 ```
 
 Find the first few Fibonacci numbers,
-also Erv Wilson’s Meru 1,
+also Erv Wilson’s Meru №1,
 OEIS [A000045](http://oeis.org/A000045):
 
 ```
@@ -215,7 +215,7 @@ OEIS [A001590](https://oeis.org/A001590):
 ```
 
 The Narayana sequence,
-also Erv Wilson’s Meru 2,
+also Erv Wilson’s Meru №2 (Meta-Pelog),
 OEIS [A000930](https://oeis.org/A000930):
 
 ```
@@ -227,8 +227,8 @@ OEIS [A000930](https://oeis.org/A000930):
 	189 277 406 595
 ]
 
->>> 595 / 406
-1.supergoldenRatio
+>>> 595.0 / 406.0
+1.0.supergoldenRatio
 ```
 
 The third, fourth and fifth sequences in the series beginning Fibonacci sequence, Padovan sequence,
@@ -295,7 +295,7 @@ OEIS [A001076](https://oeis.org/A001076):
 ```
 
 Padovan’s spiral numbers,
-also Erv Wilson’s Meru 3,
+also Erv Wilson’s Meru №3 (Meta-Slendro),
 OEIS [A134816](https://oeis.org/A134816):
 
 ```
@@ -311,12 +311,35 @@ OEIS [A134816](https://oeis.org/A134816):
 	816 1081 1432 1897 2513
 ]
 
->>> 2513 / 1897
-1.plasticRatio
+>>> 2513.0 / 1897.0
+1.0.plasticRatio
 ```
 
-Erv Wilson’s Meru 4,
-OEIS [A003269](https://oeis.org/A003269):
+The same kernel _k=0,1,1_ with an alternate seed _s=0,1,2_,
+OEIS [A007307](https://oeis.org/A007307):
+
+```
+>>> linearRecurrence(
+>>> 	[0 1 1], [0 1 2], 30
+>>> )
+[
+	  0    1    2    1    3
+	  3    4    6    7   10
+	 13   17   23   30   40
+	 53   70   93  123  163
+	216  286  379  502  665
+	881 1167 1546 2048 2713
+]
+
+>>> 2713.0 / 2048.0
+1.0.plasticRatio
+```
+
+Erv Wilson’s Meru №4,
+OEIS [A003269](https://oeis.org/A003269),
+the constant growth constant is
+OEIS [A086106](https://oeis.org/A086106),
+the second-smallest Pisot–Vijayaraghavan number:
 
 ```
 >>> linearRecurrence(
@@ -331,11 +354,28 @@ OEIS [A003269](https://oeis.org/A003269):
 	1252 1728 2385 3292 4544
 ]
 
->>> 4544 / 3292
+>>> 4544.0 / 3292.0
 1.380277
+
+>>> let c = 1.38027756909761411;
+>>> let d = 0.39665063815920331;
+>>> let n = 0:29;
+>>> (d * (c ^ n) + 0.5).floor
+[
+	   0    1    1    1    1
+	   2    3    4    5    7
+	  10   14   19   26   36
+	  50   69   95  131  181
+	 250  345  476  657  907
+	1252 1728 2385 3292 4544
+]
+
+>>> let p = Polynomial[-1 0 0 -1 1];
+>>> p[1.38027756909761411567]
+0.0
 ```
 
-Erv Wilson’s Meru 5,
+Erv Wilson’s Meru №5,
 OEIS [A017817](https://oeis.org/A017817):
 
 ```
@@ -353,11 +393,11 @@ OEIS [A017817](https://oeis.org/A017817):
 	316 377 462 573 693
 ]
 
->>> 89404037 / 73237462
+>>> 89404037.0 / 73237462.0
 3.harmoniousNumber
 ```
 
-Erv Wilson’s Meru 6,
+Erv Wilson’s Meru №6,
 OEIS [A003520](https://oeis.org/A003520):
 
 ```
@@ -372,9 +412,12 @@ OEIS [A003520](https://oeis.org/A003520):
 	140  185  245  325  431
 	571  756 1001 1326 1757
 ]
+
+>>> 37343255690.0 / 28189589705.0
+1.0.plasticRatio
 ```
 
-Erv Wilson’s Meru 7,
+Erv Wilson’s Meru №7,
 OEIS [A001687](https://oeis.org/A001687):
 
 ```
@@ -386,14 +429,21 @@ OEIS [A001687](https://oeis.org/A001687):
 	 3  2  4  4  5  7  7 11  11  16
 	18 23 29 34 45 52 68 81 102 126
 ]
+
+>>> 42725841.0 / 34553692.0
+1.2365057
+
+>>> let p = Polynomial[-1 0 0 -1 0 1];
+>>> p[1.236505703391499]
+0.0
 ```
 
-Erv Wilson’s Meru 8,
+Erv Wilson’s Meru №8,
 OEIS [A052920](https://oeis.org/A052920):
 
 ```
 >>> linearRecurrence(
->>> 	[0 0 1 0 1], [1 0 0 1 0], 30
+>>> 	[0 0 1 0 1], [1 0 0 1 0], 90
 >>> )
 [
 	1  0  0  1  0  1  1  0  2  1
@@ -402,7 +452,7 @@ OEIS [A052920](https://oeis.org/A052920):
 ]
 ```
 
-Erv Wilson’s Meru 9,
+Erv Wilson’s Meru №9,
 OEIS [A017827](https://oeis.org/A017827):
 
 ```

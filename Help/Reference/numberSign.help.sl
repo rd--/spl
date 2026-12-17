@@ -45,4 +45,7 @@ See also: !, replicate, size
 
 Guides: Binary Operators, List Functions
 
-Category: Operator
+Unicode:
+U+0023 # Number Sign,
+U+2116 № Numero Sign,
+U+2114 ℔ L B Bar Symbol

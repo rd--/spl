@@ -1405,6 +1405,7 @@ Reference/eulerTransform.help.sl
 Reference/eulerTriangle.help.sl
 Reference/eulerUpDownNumber.help.sl
 Reference/evaluate.help.sl
+Reference/evaluateHostLanguage.help.sl
 Reference/evaluateNotifying.help.sl
 Reference/evaluateUnivariatePolynomial.help.sl
 Reference/evaluatingAnd.help.sl
@@ -2838,6 +2839,7 @@ Reference/modularDistance.help.sl
 Reference/modularDistanceMultiset.help.sl
 Reference/modularInverse.help.sl
 Reference/moduloFibonacciSequence.help.sl
+Reference/modulo.help.sl
 Reference/moebiusMu.help.sl
 Reference/moebiusTransform.help.sl
 Reference/moment.help.sl
@@ -3086,6 +3088,7 @@ Reference/pan2.help.sl
 Reference/panAz.help.sl
 Reference/panB2.help.sl
 Reference/panB.help.sl
+Reference/panGraph.help.sl
 Reference/paperFoldingConstant.help.sl
 Reference/paragraphAtCaret.help.sl
 Reference/paragraphAtIndex.help.sl

@@ -1062,6 +1062,15 @@ Graph : [Object, Graph] {
 		Graph(v, e)
 	}
 
+	panGraph { :n |
+		let m = n + 1L;
+		let v = [1L .. m];
+		let e = 1L.toCollect(n) { :each |
+			[each, each % n + 1L]
+		} ++ [[1L, m]];
+		Graph(v, e)
+	}
+
 	pathGraph { :self |
 		1L.toCollect(self - 1L) { :each |
 			[each, each + 1L]

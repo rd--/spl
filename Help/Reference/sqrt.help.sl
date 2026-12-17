@@ -32,6 +32,38 @@ OEIS [A002194](https://oeis.org/A002194):
 0.866025
 ```
 
+The surface area of a square pyramid with unit edges,
+OEIS [A090388](https://oeis.org/A090388):
+
+```
+>>> 1.0 + 3.0.sqrt
+2.732050807568877
+```
+
+Expansion of cyclic continued fraction _3,1,1_,
+OEIS [A178255](https://oeis.org/A178255):
+
+```
+>>> (3.0 + 17.0.sqrt) / 2.0
+3.56155281280883027
+
+>>> [3 1 1].cycle(10)
+>>> .fromContinuedFraction
+3.56155281280883027
+```
+
+Expansion of cyclic continued fraction _3,1_,
+OEIS [A090458](https://oeis.org/A090458):
+
+```
+>>> (3.0 + 21.0.sqrt) / 2.0
+3.79128784747792
+
+>>> [3 1].cycle(12)
+>>> .fromContinuedFraction
+3.79128784747792
+```
+
 Particular values:
 
 ```

@@ -26,6 +26,8 @@ Guides: Collection Functions
 
 References:
 _Smalltalk_
-5.7.2.4
+5.7.2.4,
+_Tc39_
+[1](https://tc39.es/ecma262/multipage/keyed-collections.html#sec-map.prototype.getorinsertcomputed)
 
 Categories: Accessing

@@ -639,18 +639,6 @@
 		}
 	}
 
-	harmoniousNumber { :d :n |
-		let x = 2L;
-		n.timesRepeat {
-			x := (1L + x) ^ (1L / (d + 1L))
-		};
-		x
-	}
-
-	harmoniousNumber { :d |
-		d.harmoniousNumber(25L)
-	}
-
 	hofstadterQSequence { :self |
 		let f/1 = { :n |
 			(n <= 2L).if {

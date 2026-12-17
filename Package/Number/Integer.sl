@@ -177,6 +177,18 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 		}
 	}
 
+	harmoniousNumber { :d :n |
+		let x = 2.0;
+		n.timesRepeat {
+			x := (1.0 + x) ^ (1.0 / (d + 1.0))
+		};
+		x
+	}
+
+	harmoniousNumber { :d |
+		d.harmoniousNumber(25L)
+	}
+
 	highBitOfInteger { :self |
 		withReturn { :return/1 |
 			let realLength = self.digitLength;

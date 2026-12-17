@@ -403,7 +403,11 @@
 
 }
 
-+Float {
++@Number {
+
+	harmonicMean { :x :y |
+		2 / ((1 / x) + (1 / y))
+	}
 
 	logarithmicMean { :x :y |
 		(x = y).if {

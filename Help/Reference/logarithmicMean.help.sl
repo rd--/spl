@@ -26,9 +26,22 @@ Plot where _x=1_, comparing with arithmetic and geometric means:
 
 ![](Help/Image/logarithmicMean-A.svg)
 
+Symbolic evaluation:
+
+```
+>>> logarithmicMean(`x`, `y`)
+(if
+	(= x y)
+	x
+	(/ (- x y) (- (log x) (log y)))
+)
+```
+
 * * *
 
-See also: arithmeticMean, geometricMean, stolarskyMean
+See also: arithmeticMean, geometricMean, harmonicMean, stolarskyMean
+
+Guides: Statistics Functions
 
 References:
 _W_

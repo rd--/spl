@@ -209,6 +209,14 @@ Always returns a non-negative result:
 -4
 ```
 
+`gcd` of numbers with three,
+OEIS [A109007](https://oeis.org/A109007):
+
+```
+>>> gcd(0:20, 3)
+[3 1 1 3 1 1 3 1 1 3 1 1 3 1 1 3 1 1 3 1 1]
+```
+
 `gcd` of numbers with twelve,
 OEIS [A109015](https://oeis.org/A109015):
 

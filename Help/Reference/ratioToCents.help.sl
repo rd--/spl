@@ -147,6 +147,34 @@ The step sizes of the Carlos’s Alpha, Beta and Gamma scales:
 34.190
 ```
 
+The sizes of the metallic ratios:
+
+```
+>>> 1:5.collect(metallicMean/1)
+>>> .octaveReduce
+>>> .ratioToCents
+[
+	833.09
+	325.86
+	868.41
+	 99.27
+	451.74
+]
+```
+
+The sizes of the other linear-recurrence ratios:
+
+```
+>>> [
+>>> 	1.0.supergoldenRatio
+>>> 	1.0.plasticRatio
+>>> ].ratioToCents
+[
+	661.76
+	486.82
+]
+```
+
 Plot step sizes of the `prime` harmonic series in cents:
 
 ~~~spl svg=A

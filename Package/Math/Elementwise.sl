@@ -1208,14 +1208,14 @@
 		)
 	}
 
+	[modularDistance, modDif] { :i :j :m |
+		i.withWithCollect(j.nest, m.nest, modularDistance/3)
+	}
+
 	[modulo, mod] { :m :n :d |
 		n.adaptToCollectionAndApply(m) { :i :j |
 			i.mod(j, d)
 		}
-	}
-
-	[modularDistance, modDif] { :i :j :m |
-		i.withWithCollect(j.nest, m.nest, modularDistance/3)
 	}
 
 	nimMultiplication { :self :anObject |

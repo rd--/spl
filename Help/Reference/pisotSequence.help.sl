@@ -95,12 +95,12 @@ OEIS [A020695](https://oeis.org/A020695):
 
 See also: power, recurrenceTable
 
+Guides: Integer Sequence Functions
+
 References:
 _Mathematica_
 [1](https://mathworld.wolfram.com/PisotNumber.html),
 _W_
 [1](https://en.wikipedia.org/wiki/Pisot%E2%80%93Vijayaraghavan_number),
-
-Guides: Integer Sequence Functions
 
 Further Reading: Boyd 1979

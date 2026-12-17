@@ -75,20 +75,6 @@
 		n.max(d)
 	}
 
-	octaveReduce { :self :octaveRatio |
-		{ self < 1L }.whileTrue {
-			self := self * octaveRatio
-		};
-		{ self >= octaveRatio }.whileTrue {
-			self := self / octaveRatio
-		};
-		self
-	}
-
-	octaveReduce { :self |
-		self.octaveReduce(2L)
-	}
-
 	octaveReduceLogRule { :self :octaveRatio |
 		let exponent = self.log(octaveRatio).floor.negate;
 		self * (2/1 ^ exponent)
@@ -144,9 +130,6 @@
 	}
 
 	octaveReduce { :self |
-		self.isIntegerValuedNumber.ifFalse {
-			self.error('octaveReduce: not integer')
-		};
 		Fraction(self, 1L).octaveReduce(2L)
 	}
 
@@ -218,6 +201,20 @@
 
 	mercatorsComma { :self |
 		Fraction(3L ^ 53L, 2L ^ 84L) ^ self
+	}
+
+	octaveReduce { :self :octaveRatio |
+		{ self < 1L }.whileTrue {
+			self := self * octaveRatio
+		};
+		{ self >= octaveRatio }.whileTrue {
+			self := self / octaveRatio
+		};
+		self
+	}
+
+	octaveReduce { :self |
+		self.octaveReduce(2L)
 	}
 
 	pythagoreanChroma { :self |

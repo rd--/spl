@@ -19,7 +19,7 @@ OEIS [A000930](https://oeis.org/A000930):
 The limit ratio between consecutive terms is the supergolden ratio:
 
 ```
->>> 2745/1873
+>>> 2745.0 / 1873.0
 1.supergoldenRatio
 ```
 
