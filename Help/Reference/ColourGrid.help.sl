@@ -10,8 +10,8 @@ understood as a 3×3 or _(r,g,b)_ triples:
 
 ~~~spl svg=A
 [
-	0 0.6 0; 0.4 0.1 0.8; 0.7 0.9 0.7:;
-	1 0 0.9; 0.6 0.6 1; 1 0.8 0.3
+	0.0 0.6 0.0; 0.4 0.1 0.8; 0.7 0.9 0.7:;
+	1.0 0.0 0.9; 0.6 0.6 1.0; 1.0 0.8 0.3
 ].ColourGrid
 ~~~
 
@@ -22,7 +22,7 @@ understood as a 5×11 matrix of _(r,g,b)_ triples:
 
 ~~~spl svg=B
 Sfc32(731894)
-.randomReal([0 1], [5 11 3])
+.randomReal([0.0 1.0], [5 11 3])
 .ColourGrid
 ~~~
 

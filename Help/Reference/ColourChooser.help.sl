@@ -2,7 +2,7 @@
 
 A simple colour selector.
 
-When opened from the _WorldMenu_ it changes the background colour of _SmallKansas_.
+When opened from the `WorldMenu` it changes the background colour of `SmallKansas`.
 
 * * *
 

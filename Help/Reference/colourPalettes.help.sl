@@ -5,8 +5,8 @@
 Answer a collection of colour palettes collated from a variety of sources.
 The collection is keyed firstly by the collection name,
 and secondly by the palette name.
-Items are _(r,g,b)_ triples in _(0,1)_,
-not `ColourPalette` values.
+Items are `ColourPalette` values,
+not _(r,g,b)_ triples in _(0,1)_.
 
 Count collections:
 
@@ -86,20 +86,18 @@ system
 .colourPalettes
 .at('ColorBrewer')
 .at('Set1')
-.enclose
 .arrayPlot
 ~~~
 
 ![](Help/Image/colourPalettes-A.svg)
 
-Plot the six colour _Charmonix_ palette from the _NationalParks_ collection by constructing a `ColourPalette` value:
+Plot the six colour _Charmonix_ palette from the _NationalParks_ collection directly:
 
 ~~~spl svg=B
 system
 .colourPalettes
 .at('NationalParks')
 .at('Charmonix')
-.ColourPalette
 ~~~
 
 ![](Help/Image/colourPalettes-B.svg)
@@ -111,7 +109,6 @@ system
 .colourPalettes
 .at('Ltc')
 .at('Fernande')
-.enclose
 .arrayPlot
 ~~~
 
@@ -123,7 +120,6 @@ Plot the nine colour _Jewel Bright_ palette from the _Tableau_ collection:
 system
 .colourPalettes
 .atPath(['Tableau' 'Jewel Bright'])
-.enclose
 .arrayPlot
 ~~~
 

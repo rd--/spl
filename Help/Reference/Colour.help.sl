@@ -6,7 +6,9 @@ Answer an `RgbColour` value specified as either the greyscale level _g_,
 where `zero` is black and `one` is white,
 or as _(r,g,b)_ or _(r,g,b,α)_ parameters.
 
-Threads over lists:
+Two colours,
+opaque black and white,
+threads over lists:
 
 ```
 >>> Colour[0 0 0; 1 1 1]

@@ -31,7 +31,7 @@ Parse _(r,g,b)_ colour:
 
 ~~~spl svg=A
 let b = 'FECB00'.parseBase16;
-RgbColour(b.List / 255, 1)
+RgbColour(List(b) / 255.0, 1.0)
 ~~~
 
 ![](Help/Image/parseBase16-A.svg)

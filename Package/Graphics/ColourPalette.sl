@@ -2,6 +2,10 @@ ColourPalette : [Object, Store] {
 
 	| colourList | <List>
 
+	arrayPlot { :self |
+		self.colourList.enclose.arrayPlot
+	}
+
 	at { :self :index |
 		self.colourList.at(index)
 	}
@@ -27,12 +31,10 @@ ColourPalette : [Object, Store] {
 +String {
 
 	namedColourPalette { :collectionName :paletteName |
-		ColourPalette(
-			system
-			.colourPalettes
-			.at(collectionName)
-			.at(paletteName)
-		)
+		system
+		.colourPalettes
+		.at(collectionName)
+		.at(paletteName)
 	}
 
 	namedColourPalette { :self |
@@ -48,10 +50,12 @@ ColourPalette : [Object, Store] {
 					}
 				}
 			};
-			answer.size.caseOf([
-				0 -> { self.error('namedColourPalette: unknown colour palette') },
-				1 -> { ColourPalette(answer[1]) }
-			]) {
+			answer.size.caseOf(
+				[
+					0L -> { self.error('namedColourPalette: unknown colour palette') },
+					1L -> { answer[1L] }
+				]
+			) {
 				self.error('namedColourPalette: multiple matches')
 			}
 		}
@@ -85,9 +89,11 @@ LibraryItem(
 	parser: { :libraryItem |
 		libraryItem.collect { :i |
 			i.collect { :j |
-				j.collect { :k |
-					k.parseBase16.List / 255
-				}
+				ColourPalette(
+					j.collect { :k |
+						List(k.parseBase16) / 255.0
+					}
+				)
 			}
 		}
 	}

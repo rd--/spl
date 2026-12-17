@@ -5,8 +5,8 @@ ColourGradient : [Object, Store] {
 	| colourList positionList | <List>
 
 	drawing { :self |
-		let w = 300;
-		let h = 50;
+		let w = 300L;
+		let h = 50L;
 		let pre = [
 			'<svg',
 			'	width="%" height="%"'.format([w, h]),
@@ -20,8 +20,8 @@ ColourGradient : [Object, Store] {
 		let stops = { :c :p |
 			'		<stop offset="%" stop-color="%" />'.format(
 				[
-					p.decimalStringToScale(3),
-					c.Colour.rgbString
+					p.decimalStringToScale(3L),
+					Colour(c).rgbString
 				]
 			)
 		}.zipWith(self.colourList, self.positionList);
@@ -36,12 +36,12 @@ ColourGradient : [Object, Store] {
 
 	isEquallySpaced { :self |
 		let p = self.positionList;
-		p.isArithmeticProgression(p[2] - p[1], ~)
+		p.isArithmeticProgression(p[2L] - p[1L], ~)
 	}
 
 	isValid { :self |
 		let [m, n] = self.colourList.shape;
-		n = 3 & {
+		n = 3L & {
 			self.positionList.size = m
 		}
 	}
@@ -50,7 +50,7 @@ ColourGradient : [Object, Store] {
 		let p = (0.0 -- 1.0).discretize(anInteger);
 		ColourGradient(
 			p.collect(self.unaryFunction),
-			nil
+			p
 		)
 	}
 
@@ -72,20 +72,11 @@ ColourGradient : [Object, Store] {
 
 +List {
 
-	ColourGradient { :self :positionListOrNil |
+	ColourGradient { :colourList :positionList |
 		uncheckedColourGradient(
-			self,
-			positionListOrNil.ifNil {
-				(0.0 -- 1.0).discretize(
-					self.size
-				)
-			}
+			colourList,
+			positionList
 		)
-	}
-
-	ColourGradient { :self |
-		let [c, p] = self;
-		ColourGradient(c, p)
 	}
 
 	continuousColourGradient { :self |
@@ -93,20 +84,20 @@ ColourGradient : [Object, Store] {
 			self,
 			(0.0 -- 1.0).discretize(
 				self.size
-			).List
+			)
 		)
 	}
 
 	discreteColourGradient { :self |
 		let c = [];
 		let p = [];
-		let x = 0;
-		let z = 1 / self.size;
-		1.toDo(self.size) { :i |
+		let x = 0.0;
+		let z = 1.0 / self.size;
+		1L.toDo(self.size) { :i |
 			c.add!(self[i]);
 			p.add!(x);
 			c.add!(self[i]);
-			p.add!((x + z).min(1));
+			p.add!((x + z).min(1.0));
 			x := x + z
 		};
 		ColourGradient(c, p)
@@ -129,7 +120,6 @@ ColourGradient : [Object, Store] {
 		.colourGradients
 		.at(collectionName)
 		.at(paletteName)
-		.ColourGradient
 	}
 
 	namedColourGradient { :self |
@@ -145,10 +135,12 @@ ColourGradient : [Object, Store] {
 					}
 				}
 			};
-			answer.size.caseOf([
-				0 -> { self.error('namedColourGradient: unknown colour gradient') },
-				1 -> { answer[1].ColourGradient }
-			]) {
+			answer.size.caseOf(
+				[
+					0L -> { self.error('namedColourGradient: unknown colour gradient') },
+					1L -> { answer[1L] }
+				]
+			) {
 				self.error('namedColourGradient: multiple matches')
 			}
 		}
@@ -161,7 +153,6 @@ ColourGradient : [Object, Store] {
 	parula { :self |
 		system
 		.colourGradients['Mathworks']['Parula']
-		.ColourGradient
 		.resample(self)
 		.colourList
 	}
@@ -187,19 +178,18 @@ LibraryItem(
 		libraryItem.collect { :i |
 			i.collect { :j |
 				j.isList.if {
-					[
-						j.collect { :k |
-							k.parseBase16.List / 255
-						},
-						nil
-					]
+					let c = j.collect { :k |
+						List(k.parseBase16) / 255.0
+					};
+					let p = (0.0 -- 1.0).discretize(c.size);
+					ColourGradient(c, p)
 				} {
-					[
+					ColourGradient(
 						j['c'].collect { :k |
-							k.parseBase16.List / 255
+							List(k.parseBase16) / 255.0
 						},
 						j['p']
-					]
+					)
 				}
 			}
 		}

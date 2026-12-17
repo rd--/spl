@@ -27,7 +27,7 @@ lookup is case-sensitive and names are given in all lower case:
 ```
 >>> system
 >>> .svgColourCatalogue['powderblue']
->>> .Colour
+>>> .RgbColour
 >>> .rgbString
 'rgb(176,224,230)'
 ```
