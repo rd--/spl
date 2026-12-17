@@ -9,6 +9,9 @@ Answer an equivalent `Promise` object to _p_.
 `onRejection` is an idiom over `thenElse`,
 equivalent to _p.thenElse(nil.constant, f/1)_.
 
+_Note_:
+This is _catch_ in Tc39.
+
 * * *
 
 See also: Promise, finally, then, thenElse

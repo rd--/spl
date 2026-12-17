@@ -8,8 +8,11 @@ A `Greymap` is a discrete image where each cell is a real number between `zero` 
 `Greymap` in portable graymap format:
 
 ```
->> [1 0 0; 0 0.5 0; 0 0 1]
->> .Greymap
+>> [
+>> 	1.0 0.0 0.0;
+>> 	0.0 0.5 0.0;
+>> 	0.0 0.0 1.0
+>> ].Greymap
 >> .encodePgm(2)
 P2
 3 3
@@ -113,5 +116,6 @@ See also: Bitmap, Image, Svg, matrixPlot
 Guides: Image Functions
 
 References:
-_Mathematica_
+_W_
 [1](https://en.wikipedia.org/wiki/Grayscale)
+[2](https://en.wikipedia.org/wiki/Netpbm)

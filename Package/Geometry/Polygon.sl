@@ -158,7 +158,7 @@ Polygon : [Object, Store, Equal, Geometry] {
 	svgFragment { :self :options |
 		'<polygon points="%" />'.format(
 			[
-				self.vertexCoordinates.asSvgPointList(options)
+				self.vertexCoordinates.svgPointList(options)
 			]
 		)
 	}

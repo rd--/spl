@@ -211,7 +211,7 @@ SVGTransformList! : [Object] {
 			(
 				width: bbox.width,
 				height: bbox.height,
-				viewBox: bbox.asSvgViewBox(
+				viewBox: bbox.svgViewBox(
 					(
 						margin: 5,
 						precision: 1

@@ -458,7 +458,7 @@ Reference (A-Z):
 - `HypergeometricDistribution`
 - `I`
 - `IdentitySet`
-- `Image`
+- `Pixelmap`
 - `ImageViewer`
 - `ImplicitFloat`
 - `ImplicitInteger`
@@ -1254,7 +1254,7 @@ Reference (a-z):
 - `connellSequence`
 - `constant`
 - `constantArray`
-- `constantImage`
+- `constantPixelmap`
 - `contactTriangle`
 - `containsOnly`
 - `containsPoint`

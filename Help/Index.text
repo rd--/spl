@@ -956,7 +956,7 @@ Reference/connectLineSegments.help.sl
 Reference/connellSequence.help.sl
 Reference/constantArray.help.sl
 Reference/constant.help.sl
-Reference/constantImage.help.sl
+Reference/constantPixelmap.help.sl
 Reference/contactTriangle.help.sl
 Reference/containsOnly.help.sl
 Reference/containsPoint.help.sl
@@ -1886,7 +1886,6 @@ Reference/i.help.sl
 Reference/I.help.sl
 Reference/ikedaMap.help.sl
 Reference/image.help.sl
-Reference/Image.help.sl
 Reference/ImageViewer.help.sl
 Reference/imaginary.help.sl
 Reference/implicitEquation.help.sl
@@ -3240,6 +3239,7 @@ Reference/pisanoPeriod.help.sl
 Reference/pisotSequence.help.sl
 Reference/pitchFollower.help.sl
 Reference/pitchShift.help.sl
+Reference/Pixelmap.help.sl
 Reference/plainChangesDo.help.sl
 Reference/plainChanges.help.sl
 Reference/planarAngle.help.sl
@@ -3444,6 +3444,7 @@ Reference/rand2.help.sl
 Reference/rand.help.sl
 Reference/randomBernoulliGraph.help.sl
 Reference/randomBit.help.sl
+Reference/randomBitmap.help.sl
 Reference/randomBoolean.help.sl
 Reference/randomByteArray.help.sl
 Reference/randomChoice.help.sl
@@ -3453,10 +3454,12 @@ Reference/randomConvexHullPolygon.help.sl
 Reference/randomCycle.help.sl
 Reference/randomElement.help.sl
 Reference/randomFunction.help.sl
+Reference/randomGreymap.help.sl
 Reference/randomInteger.help.sl
 Reference/RandomNumberGenerator.help.sl
 Reference/randomPermutation.help.sl
 Reference/randomPermutationList.help.sl
+Reference/randomPixelmap.help.sl
 Reference/randomPoint.help.sl
 Reference/randomPrime.help.sl
 Reference/randomRealFixedSum.help.sl

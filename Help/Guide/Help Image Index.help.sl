@@ -1103,10 +1103,10 @@
 - `connellSequence`
   1. ![](Help/Image/connellSequence-A.svg)
   2. ![](Help/Image/connellSequence-B.svg)
-- `constantImage`
-  1. ![](Help/Image/constantImage-A.png)
-  2. ![](Help/Image/constantImage-B.png)
-  3. ![](Help/Image/constantImage-C.png)
+- `constantPixelmap`
+  1. ![](Help/Image/constantPixelmap-A.png)
+  2. ![](Help/Image/constantPixelmap-B.png)
+  3. ![](Help/Image/constantPixelmap-C.png)
 - `contactTriangle`
   1. ![](Help/Image/contactTriangle-A.svg)
   2. ![](Help/Image/contactTriangle-B.svg)
@@ -2788,8 +2788,8 @@
   3. ![](Help/Image/if-C.svg)
 - `ikedaMap`
   1. ![](Help/Image/ikedaMap-A.svg)
-- `Image`
-  1. ![](Help/Image/Image-A.png)
+- `Pixelmap`
+  1. ![](Help/Image/Pixelmap-A.png)
 - `implicitEquation`
   1. ![](Help/Image/implicitEquation-A.svg)
   2. ![](Help/Image/implicitEquation-B.svg)

@@ -34,6 +34,10 @@
 		self.randomBoolean(probablity, shape).boole
 	}
 
+	randomBitmap { :self :probablity Float :shape |
+		self.randomBit(probablity, shape).Bitmap
+	}
+
 	randomBoolean { :self :probablity Float :shape |
 		{
 			(self.nextRandomFloat < probablity)
@@ -65,6 +69,13 @@
 
 	randomCycle { :self :anInteger |
 		anInteger.iota.sattoloShuffle!(self).Permutation
+	}
+
+	randomGreymap { :self :distribution :shape |
+		distribution
+		.randomVariate(self, shape)
+		.clip(0.0, 1.0)
+		.Greymap
 	}
 
 	randomInteger { :self :range :shape |
@@ -143,6 +154,14 @@
 
 	randomPermutationList { :self :anInteger |
 		self.randomPermutation(anInteger, []).permutationList
+	}
+
+	randomPixelmap { :self :distribution :shape |
+		let [w, h] = shape;
+		distribution
+		.randomVariate(self, [w, h, 3])
+		.clip(0.0, 1.0)
+		.Pixelmap
 	}
 
 	randomReal { :self :range :shape |

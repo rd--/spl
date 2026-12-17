@@ -7,7 +7,9 @@
 @AnimationTimeline {
 
 	currentTime { :self |
-		<primitive: return _self.currentTime;>
+		<primitive:
+		return _self.currentTime;
+		>
 	}
 
 }
@@ -15,11 +17,15 @@
 @CharacterData {
 
 	data { :self |
-		<primitive: return _self.data;>
+		<primitive:
+		return _self.data;
+		>
 	}
 
 	length { :self |
-		<primitive: return _self.length;>
+		<primitive:
+		return _self.length;
+		>
 	}
 
 }
@@ -31,23 +37,33 @@
 	}
 
 	cssText { :self |
-		<primitive: return _self.cssText;>
+		<primitive:
+		return _self.cssText;
+		>
 	}
 
 	cssTextMutate! { :self :aString |
-		<primitive: return _self.cssText = _aString;>
+		<primitive:
+		return _self.cssText = _aString;
+		>
 	}
 
 	getPropertyPriority { :self :name |
-		<primitive: return _self.getPropertyPriority();>
+		<primitive:
+		return _self.getPropertyPriority();
+		>
 	}
 
 	getPropertyValue { :self :name |
-		<primitive: return _self.getPropertyValue(_name);>
+		<primitive:
+		return _self.getPropertyValue(_name);
+		>
 	}
 
 	length { :self |
-		<primitive: return _self.length;>
+		<primitive:
+		return _self.length;
+		>
 	}
 
 	put! { :self :name :value |
@@ -55,7 +71,9 @@
 	}
 
 	removeProperty { :self :name |
-		<primitive: return _self.removeProperty(_name);>
+		<primitive:
+		return _self.removeProperty(_name);
+		>
 	}
 
 	setProperties { :self :aDictionary |
@@ -65,7 +83,9 @@
 	}
 
 	setProperty { :self :name :value :priority |
-		<primitive: return _self.setProperty(_name, _value, _priority);>
+		<primitive:
+		return _self.setProperty(_name, _value, _priority);
+		>
 	}
 
 }
@@ -73,7 +93,9 @@
 @CssRule {
 
 	cssText { :self |
-		<primitive: return _self.cssText;>
+		<primitive:
+		return _self.cssText;
+		>
 	}
 
 }
@@ -81,16 +103,22 @@
 @Document {
 
 	adoptedStyleSheetsMutate! { :self :styleSheets |
-		<primitive: _self.adoptedStyleSheets = _styleSheets;>
+		<primitive:
+		_self.adoptedStyleSheets = _styleSheets;
+		>
 		nil
 	}
 
 	body { :self |
-		<primitive: return _self.body;>
+		<primitive:
+		return _self.body;
+		>
 	}
 
 	createElement { :self :tagName |
-		<primitive: return _self.createElement(_tagName);>
+		<primitive:
+		return _self.createElement(_tagName);
+		>
 	}
 
 	createElement { :self :tagName :attributeDictionary |
@@ -100,35 +128,51 @@
 	}
 
 	createElementNS { :self :namespaceURI :qualifiedName |
-		<primitive: return _self.createElementNS(_namespaceURI, _qualifiedName);>
+		<primitive:
+		return _self.createElementNS(_namespaceURI, _qualifiedName);
+		>
 	}
 
 	createRange { :self |
-		<primitive: return _self.createRange();>
+		<primitive:
+		return _self.createRange();
+		>
 	}
 
 	createTextNode { :self :aString |
-		<primitive: return _self.createTextNode(_aString);>
+		<primitive:
+		return _self.createTextNode(_aString);
+		>
 	}
 
 	defaultView { :self |
-		<primitive: return _self.defaultView;>
+		<primitive:
+		return _self.defaultView;
+		>
 	}
 
 	documentElement { :self |
-		<primitive: return _self.documentElement;>
+		<primitive:
+		return _self.documentElement;
+		>
 	}
 
 	getElementById { :self :aString |
-		<primitive: return _self.getElementById(_aString);>
+		<primitive:
+		return _self.getElementById(_aString);
+		>
 	}
 
 	getSelection { :self |
-		<primitive: return _self.getSelection();>
+		<primitive:
+		return _self.getSelection();
+		>
 	}
 
 	importNode { :self :externalNode :deep |
-		<primitive: return _self.importNode(_externalNode, _deep);>
+		<primitive:
+		return _self.importNode(_externalNode, _deep);
+		>
 	}
 
 	parseHtml { :self :aString |
@@ -142,27 +186,39 @@
 	}
 
 	querySelector { :self :aString |
-		<primitive: return _self.querySelector(_aString);>
+		<primitive:
+		return _self.querySelector(_aString);
+		>
 	}
 
 	querySelectorAll { :self :aString |
-		<primitive: return _self.querySelectorAll(_aString);>
+		<primitive:
+		return _self.querySelectorAll(_aString);
+		>
 	}
 
 	styleSheetList { :self |
-		<primitive: return [..._self.styleSheets];>
+		<primitive:
+		return [..._self.styleSheets];
+		>
 	}
 
 	styleSheets { :self |
-		<primitive: return _self.styleSheets;>
+		<primitive:
+		return _self.styleSheets;
+		>
 	}
 
 	timeline { :self |
-		<primitive: return _self.timeline;>
+		<primitive:
+		return _self.timeline;
+		>
 	}
 
 	visibilityState { :self |
-		<primitive: return _self.visibilityState;>
+		<primitive:
+		return _self.visibilityState;
+		>
 	}
 
 }
@@ -190,15 +246,21 @@
 @DOMMatrixReadOnly {
 
 	is2D { :self |
-		<primitive: return _self.is2D;>
+		<primitive:
+		return _self.is2D;
+		>
 	}
 
 	isIdentity { :self |
-		<primitive: return _self.isIdentity;>
+		<primitive:
+		return _self.isIdentity;
+		>
 	}
 
 	transformPoint { :self :point |
-		<primitive: return _self.transformPoint(_point);>
+		<primitive:
+		return _self.transformPoint(_point);
+		>
 	}
 
 }
@@ -206,23 +268,33 @@
 @DOMPointReadOnly {
 
 	matrixTransform { :self :matrix |
-		<primitive: return _self.matrixTransform(_matrix);>
+		<primitive:
+		return _self.matrixTransform(_matrix);
+		>
 	}
 
 	w { :self |
-		<primitive: return _self.w;>
+		<primitive:
+		return _self.w;
+		>
 	}
 
 	x { :self |
-		<primitive: return _self.x;>
+		<primitive:
+		return _self.x;
+		>
 	}
 
 	y { :self |
-		<primitive: return _self.y;>
+		<primitive:
+		return _self.y;
+		>
 	}
 
 	z { :self |
-		<primitive: return _self.z;>
+		<primitive:
+		return _self.z;
+		>
 	}
 
 }
@@ -230,99 +302,147 @@
 @Element {
 
 	append { :self :aList |
-		<primitive: return _self.append(..._aList);>
+		<primitive:
+		return _self.append(..._aList);
+		>
 	}
 
 	attributes { :self |
-		<primitive: return _self.attributes;>
+		<primitive:
+		return _self.attributes;
+		>
 	}
 
 	childElementCount { :self |
-		<primitive: return _self.childElementCount;>
+		<primitive:
+		return _self.childElementCount;
+		>
 	}
 
 	children { :self |
-		<primitive: return _self.children;>
+		<primitive:
+		return _self.children;
+		>
 	}
 
 	classList { :self |
-		<primitive: return _self.classArray;>
+		<primitive:
+		return _self.classArray;
+		>
 	}
 
 	className { :self |
-		<primitive: return _self.className;>
+		<primitive:
+		return _self.className;
+		>
 	}
 
 	classNameMutate! { :self :aString |
-		<primitive: return _self.className = _aString;>
+		<primitive:
+		return _self.className = _aString;
+		>
 	}
 
 	getAttribute { :self :name |
-		<primitive: return _self.getAttribute(_name);>
+		<primitive:
+		return _self.getAttribute(_name);
+		>
 	}
 
 	getBoundingClientRect { :self |
-		<primitive: return _self.getBoundingClientRect();>
+		<primitive:
+		return _self.getBoundingClientRect();
+		>
 	}
 
 	hasPointerCapture { :self :pointerId |
-		<primitive: return _self.hasPointerCapture(pointerId);>
+		<primitive:
+		return _self.hasPointerCapture(pointerId);
+		>
 	}
 
 	id { :self |
-		<primitive: return _self.id;>
+		<primitive:
+		return _self.id;
+		>
 	}
 
 	innerHtml { :self |
-		<primitive: return _self.innerHTML;>
+		<primitive:
+		return _self.innerHTML;
+		>
 	}
 
 	innerHtmlMutate! { :self :aString |
-		<primitive: return _self.innerHTML = _aString;>
+		<primitive:
+		return _self.innerHTML = _aString;
+		>
 	}
 
 	insertAdjacentElement { :self :position :element |
-		<primitive: return _self.insertAdjacentElement(_position, _element);>
+		<primitive:
+		return _self.insertAdjacentElement(_position, _element);
+		>
 	}
 
 	insertAdjacentHtml { :self :position :text |
-		<primitive: return _self.insertAdjacentHTML(_position, _text);>
+		<primitive:
+		return _self.insertAdjacentHTML(_position, _text);
+		>
 	}
 
 	insertAdjacentText { :self :where :data |
-		<primitive: return _self.insertAdjacentText(_where, _data);>
+		<primitive:
+		return _self.insertAdjacentText(_where, _data);
+		>
 	}
 
 	localName { :self |
-		<primitive: return _self.localName;>
+		<primitive:
+		return _self.localName;
+		>
 	}
 
 	matches { :self :selectors |
-		<primitive: return _self.matches(_selectors);>
+		<primitive:
+		return _self.matches(_selectors);
+		>
 	}
 
 	nextElementSibling { :self |
-		<primitive: return _self.nextElementSibling;>
+		<primitive:
+		return _self.nextElementSibling;
+		>
 	}
 
 	outerHtml { :self |
-		<primitive: return _self.outerHTML;>
+		<primitive:
+		return _self.outerHTML;
+		>
 	}
 
 	outerHtmlMutate! { :self :aString |
-		<primitive: return _self.outerHTML = _aString;>
+		<primitive:
+		return _self.outerHTML = _aString;
+		>
 	}
 
 	previousElementSibling { :self |
-		<primitive: return _self.previousElementSibling;>
+		<primitive:
+		return _self.previousElementSibling;
+		>
 	}
 
 	releasePointerCapture { :self :pointerId |
-		<primitive: return _self.releasePointerCapture(_pointerId);>
+		<primitive:
+		return _self.releasePointerCapture(_pointerId);
+		>
 	}
 
 	remove { :self |
-		<primitive: return _self.remove();>
+		<primitive:
+		return _self.remove();
+		>
 	}
 
 	removeAllChildren! { :self |
@@ -332,15 +452,21 @@
 	}
 
 	removeAttribute { :self :aString |
-		<primitive: return _self.removeAttribute(_aString);>
+		<primitive:
+		return _self.removeAttribute(_aString);
+		>
 	}
 
 	setAttribute { :self :name :value |
-		<primitive: return _self.setAttribute(_name, _value);>
+		<primitive:
+		return _self.setAttribute(_name, _value);
+		>
 	}
 
 	setAttributeNS { :self :namespace :name :value |
-		<primitive: return _self.setAttributeNS(_namespace, _name, _value);>
+		<primitive:
+		return _self.setAttributeNS(_namespace, _name, _value);
+		>
 	}
 
 	setAttributes { :self :aDictionary |
@@ -356,11 +482,15 @@
 	}
 
 	setPointerCapture { :self :pointerId |
-		<primitive: return _self.setPointerCapture(_pointerId);>
+		<primitive:
+		return _self.setPointerCapture(_pointerId);
+		>
 	}
 
 	tagName { :self |
-		<primitive: return _self.tagName;>
+		<primitive:
+		return _self.tagName;
+		>
 	}
 
 }
@@ -368,7 +498,9 @@
 @HtmlCollection {
 
 	[List, htmlCollectionToList] { :self |
-		<primitive: return Array.from(_self);>
+		<primitive:
+		return Array.from(_self);
+		>
 	}
 
 	at { :self :anInteger |
@@ -377,15 +509,21 @@
 	}
 
 	item { :self :anInteger |
-		<primitive: return _self.item(_anInteger);>
+		<primitive:
+		return _self.item(_anInteger);
+		>
 	}
 
 	length { :self |
-		<primitive: return _self.length;>
+		<primitive:
+		return _self.length;
+		>
 	}
 
 	namedItem { :self :aString |
-		<primitive: return _self.namedItem(_aString);>
+		<primitive:
+		return _self.namedItem(_aString);
+		>
 	}
 
 }
@@ -393,60 +531,88 @@
 @HtmlElement {
 
 	accessKey { :self |
-		<primitive: return _self.accessKey;>
+		<primitive:
+		return _self.accessKey;
+		>
 	}
 
 	accessKeyMutate! { :self :aString |
-		<primitive: return _self.accessKey = _aString;>
+		<primitive:
+		return _self.accessKey = _aString;
+		>
 	}
 
 	blur { :self |
-		<primitive: return _self.blur();>
+		<primitive:
+		return _self.blur();
+		>
 	}
 
 	click { :self |
-		<primitive: return _self.click();>
+		<primitive:
+		return _self.click();
+		>
 	}
 
 	computedStyle { :self |
-		<primitive: return globalThis.getComputedStyle(_self);>
+		<primitive:
+		return globalThis.getComputedStyle(_self);
+		>
 	}
 
 	contentEditable { :self |
-		<primitive: return _self.contentEditable;>
+		<primitive:
+		return _self.contentEditable;
+		>
 	}
 
 	contentEditableMutate! { :self :aString |
-		<primitive: return _self.contentEditable = _aString;>
+		<primitive:
+		return _self.contentEditable = _aString;
+		>
 	}
 
 	crossOrigin { :self |
 		/* Valid at <audio>, <img>, <link>, <script>, and <video> */
-		<primitive: return _self.crossorigin;>
+		<primitive:
+		return _self.crossorigin;
+		>
 	}
 
 	crossOriginMutate! { :self :aString |
-		<primitive: return _self.crossorigin = _aString;>
+		<primitive:
+		return _self.crossorigin = _aString;
+		>
 	}
 
 	focus { :self :options |
-		<primitive: return _self.focus(options);>
+		<primitive:
+		return _self.focus(options);
+		>
 	}
 
 	focus { :self |
-		<primitive: return _self.focus();>
+		<primitive:
+		return _self.focus();
+		>
 	}
 
 	innerText { :self |
-		<primitive: return _self.innerText;>
+		<primitive:
+		return _self.innerText;
+		>
 	}
 
 	innerTextMutate! { :self :aString |
-		<primitive: return _self.innerText = _aString;>
+		<primitive:
+		return _self.innerText = _aString;
+		>
 	}
 
 	isContentEditable { :self |
-		<primitive: return _self.isContentEditable;>
+		<primitive:
+		return _self.isContentEditable;
+		>
 	}
 
 	isHtmlElement { :self |
@@ -454,23 +620,33 @@
 	}
 
 	style { :self |
-		<primitive: return _self.style;>
+		<primitive:
+		return _self.style;
+		>
 	}
 
 	tabIndex { :self |
-		<primitive: return _self.tabIndex;>
+		<primitive:
+		return _self.tabIndex;
+		>
 	}
 
 	tabIndexMutate! { :self :anInteger |
-		<primitive: return _self.tabIndex = _anInteger;>
+		<primitive:
+		return _self.tabIndex = _anInteger;
+		>
 	}
 
 	title { :self |
-		<primitive: return _self.title;>
+		<primitive:
+		return _self.title;
+		>
 	}
 
 	titleMutate! { :self :aString |
-		<primitive: return _self.title = _aString;>
+		<primitive:
+		return _self.title = _aString;
+		>
 	}
 
 }
@@ -486,63 +662,93 @@
 @MouseEvent {
 
 	buttons { :self |
-		<primitive: return _self.buttons;>
+		<primitive:
+		return _self.buttons;
+		>
 	}
 
 	clientX { :self |
-		<primitive: return _self.clientX;>
+		<primitive:
+		return _self.clientX;
+		>
 	}
 
 	clientY { :self |
-		<primitive: return _self.clientY;>
+		<primitive:
+		return _self.clientY;
+		>
 	}
 
 	layerX { :self |
-		<primitive: return _self.layerX;>
+		<primitive:
+		return _self.layerX;
+		>
 	}
 
 	layerY { :self |
-		<primitive: return _self.layerY;>
+		<primitive:
+		return _self.layerY;
+		>
 	}
 
 	movementX { :self |
-		<primitive: return _self.movementX;>
+		<primitive:
+		return _self.movementX;
+		>
 	}
 
 	movementY { :self |
-		<primitive: return _self.movementY;>
+		<primitive:
+		return _self.movementY;
+		>
 	}
 
 	offsetX { :self |
-		<primitive: return _self.offsetX;>
+		<primitive:
+		return _self.offsetX;
+		>
 	}
 
 	offsetY { :self |
-		<primitive: return _self.offsetY;>
+		<primitive:
+		return _self.offsetY;
+		>
 	}
 
 	pageX { :self |
-		<primitive: return _self.pageX;>
+		<primitive:
+		return _self.pageX;
+		>
 	}
 
 	pageY { :self |
-		<primitive: return _self.pageY;>
+		<primitive:
+		return _self.pageY;
+		>
 	}
 
 	screenX { :self |
-		<primitive: return _self.screenX;>
+		<primitive:
+		return _self.screenX;
+		>
 	}
 
 	screenY { :self |
-		<primitive: return _self.screenY;>
+		<primitive:
+		return _self.screenY;
+		>
 	}
 
 	x { :self |
-		<primitive: return _self.x;>
+		<primitive:
+		return _self.x;
+		>
 	}
 
 	y { :self |
-		<primitive: return _self.y;>
+		<primitive:
+		return _self.y;
+		>
 	}
 
 }
@@ -550,7 +756,9 @@
 @Node {
 
 	appendChild { :self :aChild |
-		<primitive: return _self.appendChild(_aChild);>
+		<primitive:
+		return _self.appendChild(_aChild);
+		>
 	}
 
 	appendChildren { :self :aList |
@@ -560,15 +768,21 @@
 	}
 
 	childNodes { :self |
-		<primitive: return _self.childNodes;>
+		<primitive:
+		return _self.childNodes;
+		>
 	}
 
 	cloneNode { :self :deep |
-		<primitive: return _self.cloneNode(_deep);>
+		<primitive:
+		return _self.cloneNode(_deep);
+		>
 	}
 
 	firstChild { :self |
-		<primitive: return _self.firstChild;>
+		<primitive:
+		return _self.firstChild;
+		>
 	}
 
 	isAllWhiteSpace { :self |
@@ -604,39 +818,57 @@
 	}
 
 	nextSibling { :self |
-		<primitive: return _self.nextSibling;>
+		<primitive:
+		return _self.nextSibling;
+		>
 	}
 
 	nodeType { :self |
-		<primitive: return _self.nodeType;>
+		<primitive:
+		return _self.nodeType;
+		>
 	}
 
 	nodeValue { :self |
-		<primitive: return _self.nodeValue;>
+		<primitive:
+		return _self.nodeValue;
+		>
 	}
 
 	normalize { :self |
-		<primitive: return _self.normalize();>
+		<primitive:
+		return _self.normalize();
+		>
 	}
 
 	parentElement { :self |
-		<primitive: return _self.parentElement;>
+		<primitive:
+		return _self.parentElement;
+		>
 	}
 
 	parentNode { :self |
-		<primitive: return _self.parentNode;>
+		<primitive:
+		return _self.parentNode;
+		>
 	}
 
 	previousSibling { :self |
-		<primitive: return _self.previousSibling;>
+		<primitive:
+		return _self.previousSibling;
+		>
 	}
 
 	textContent { :self |
-		<primitive: return _self.textContent;>
+		<primitive:
+		return _self.textContent;
+		>
 	}
 
 	textContentMutate! { :self :aString |
-		<primitive: return _self.textContent = _aString;>
+		<primitive:
+		return _self.textContent = _aString;
+		>
 	}
 
 }
@@ -644,15 +876,21 @@
 @StyleSheet {
 
 	href { :self |
-		<primitive: return _self.href;>
+		<primitive:
+		return _self.href;
+		>
 	}
 
 	title { :self |
-		<primitive: return _self.title;>
+		<primitive:
+		return _self.title;
+		>
 	}
 
 	type { :self |
-		<primitive: return _self.type;>
+		<primitive:
+		return _self.type;
+		>
 	}
 
 }
@@ -660,15 +898,21 @@
 @Text {
 
 	assignedSlot { :self |
-		<primitive: return _self.assignedSlot;>
+		<primitive:
+		return _self.assignedSlot;
+		>
 	}
 
 	splitText { :self :offset |
-		<primitive: return _self.splitText(_offset);>
+		<primitive:
+		return _self.splitText(_offset);
+		>
 	}
 
 	wholeText { :self |
-		<primitive: return _self.wholeText;>
+		<primitive:
+		return _self.wholeText;
+		>
 	}
 
 }
@@ -680,15 +924,21 @@
 Attr! : [Object, Node] {
 
 	name { :self |
-		<primitive: return _self.name;>
+		<primitive:
+		return _self.name;
+		>
 	}
 
 	ownerElement { :self |
-		<primitive: return _self.ownerElement;>
+		<primitive:
+		return _self.ownerElement;
+		>
 	}
 
 	value { :self |
-		<primitive: return _self.value;>
+		<primitive:
+		return _self.value;
+		>
 	}
 
 }
@@ -704,39 +954,57 @@ CanvasPattern! : [Object] {
 CanvasRenderingContext2D! : [Object] {
 
 	arcTo { :self :x1 :y1 :x2 :y2 :radius |
-		<primitive: return _self.arcTo(_x1, _y1, _x2, _y2, _radius);>
+		<primitive:
+		return _self.arcTo(_x1, _y1, _x2, _y2, _radius);
+		>
 	}
 
 	ellipse { :self :x :y :radiusX :radiusY :rotation :startAngle :endAngle |
-		<primitive: return _self.ellipse(_x, _y, _radiusX, _radiusY, _rotation, _startAngle, _endAngle);>
+		<primitive:
+		return _self.ellipse(_x, _y, _radiusX, _radiusY, _rotation, _startAngle, _endAngle);
+		>
 	}
 
 	fill { :self |
-		<primitive: return _self.fill();>
+		<primitive:
+		return _self.fill();
+		>
 	}
 
 	fillStyle { :self |
-		<primitive: return _self.fillStyle;>
+		<primitive:
+		return _self.fillStyle;
+		>
 	}
 
 	fillStyleMutate! { :self :anObject |
-		<primitive: return _self.fillStyle = _anObject;>
+		<primitive:
+		return _self.fillStyle = _anObject;
+		>
 	}
 
 	moveTo { :self :x :y |
-		<primitive: return _self.moveTo(_x, _y);>
+		<primitive:
+		return _self.moveTo(_x, _y);
+		>
 	}
 
 	rotate { :self :angle |
-		<primitive: return _self.rotate(_angle);>
+		<primitive:
+		return _self.rotate(_angle);
+		>
 	}
 
 	transform { :self :a :b :c :d :e :f |
-		<primitive: return _self.transform(_a, _b, _c, _d, _e, _f);>
+		<primitive:
+		return _self.transform(_a, _b, _c, _d, _e, _f);
+		>
 	}
 
 	translate { :self :x :y |
-		<primitive: return _self.translate(_x, _y);>
+		<primitive:
+		return _self.translate(_x, _y);
+		>
 	}
 
 }
@@ -744,7 +1012,9 @@ CanvasRenderingContext2D! : [Object] {
 ClipboardEvent! : [Object, Event] {
 
 	clipboardData { :self |
-		<primitive: return _self.clipboardData;>
+		<primitive:
+		return _self.clipboardData;
+		>
 	}
 
 }
@@ -752,7 +1022,9 @@ ClipboardEvent! : [Object, Event] {
 CSSFontFaceRule! : [Object, CssRule] {
 
 	style { :self |
-		<primitive: return _self.style;>
+		<primitive:
+		return _self.style;
+		>
 	}
 
 }
@@ -765,11 +1037,15 @@ CSSRuleList! : [Object] {
 	}
 
 	item { :self :index |
-		<primitive: return _self.item(_index);>
+		<primitive:
+		return _self.item(_index);
+		>
 	}
 
 	length { :self |
-		<primitive: return _self.length;>
+		<primitive:
+		return _self.length;
+		>
 	}
 
 	size { :self |
@@ -793,31 +1069,45 @@ CSSStyleRule! : [Object, CssRule] {
 CSSStyleSheet! : [Object, StyleSheet] {
 
 	cssRuleList { :self |
-		<primitive: return [..._self.cssRules];>
+		<primitive:
+		return [..._self.cssRules];
+		>
 	}
 
 	cssRules { :self |
-		<primitive: return _self.cssRules;>
+		<primitive:
+		return _self.cssRules;
+		>
 	}
 
 	deleteRule { :self :index |
-		<primitive: return _self.deleteRule(_index);>
+		<primitive:
+		return _self.deleteRule(_index);
+		>
 	}
 
 	insertRule { :self :rule :index |
-		<primitive: return _self.insertRule(_rule, _index);>
+		<primitive:
+		return _self.insertRule(_rule, _index);
+		>
 	}
 
 	insertRule { :self :rule |
-		<primitive: return _self.insertRule(_rule);>
+		<primitive:
+		return _self.insertRule(_rule);
+		>
 	}
 
 	replace { :self :text |
-		<primitive: return _self.replace(_text);>
+		<primitive:
+		return _self.replace(_text);
+		>
 	}
 
 	replaceSync { :self :text |
-		<primitive: return _self.replaceSync(_text);>
+		<primitive:
+		return _self.replaceSync(_text);
+		>
 	}
 
 }
@@ -825,7 +1115,9 @@ CSSStyleSheet! : [Object, StyleSheet] {
 +Void {
 
 	CssStyleSheet {
-		<primitive: return new CSSStyleSheet();>
+		<primitive:
+		return new CSSStyleSheet();
+		>
 	}
 
 }
@@ -833,7 +1125,9 @@ CSSStyleSheet! : [Object, StyleSheet] {
 +Record {
 
 	CssStyleSheet { :options |
-		<primitive: return new CSSStyleSheet(_options);>
+		<primitive:
+		return new CSSStyleSheet(_options);
+		>
 	}
 
 }
@@ -841,14 +1135,18 @@ CSSStyleSheet! : [Object, StyleSheet] {
 CustomEvent! : [Object, Event] {
 
 	detail { :self |
-		<primitive: return _self.detail;>
+		<primitive:
+		return _self.detail;
+		>
 	}
 
 }
 
 DataTransfer! : [Object] {
 
-	getData { :self :format |  <primitive: return _self.getData(_format);>
+	getData { :self :format |  <primitive:
+		return _self.getData(_format);
+		>
 	}
 
 }
@@ -856,7 +1154,9 @@ DataTransfer! : [Object] {
 +String {
 
 	CustomEvent { :self :options |
-		<primitive: return new CustomEvent(_self, _options);>
+		<primitive:
+		return new CustomEvent(_self, _options);
+		>
 	}
 
 }
@@ -880,11 +1180,15 @@ DOMMatrixReadOnly! : [Object, DOMMatrixReadOnly] {
 +List {
 
 	DOMMatrix { :self |
-		<primitive: return new DOMMatrix(_self);>
+		<primitive:
+		return new DOMMatrix(_self);
+		>
 	}
 
 	DOMMatrixReadOnly { :self |
-		<primitive: return new DOMMatrixReadOnly(_self);>
+		<primitive:
+		return new DOMMatrixReadOnly(_self);
+		>
 	}
 
 }
@@ -892,7 +1196,9 @@ DOMMatrixReadOnly! : [Object, DOMMatrixReadOnly] {
 DOMParser! : [Object] {
 
 	parseFromString { :self :aString :mimeType |
-		<primitive: return _self.parseFromString(_aString, _mimeType);>
+		<primitive:
+		return _self.parseFromString(_aString, _mimeType);
+		>
 	}
 
 }
@@ -900,7 +1206,9 @@ DOMParser! : [Object] {
 +Void {
 
 	DOMParser {
-		<primitive: return new DOMParser();>
+		<primitive:
+		return new DOMParser();
+		>
 	}
 
 }
@@ -916,11 +1224,15 @@ DOMPointReadOnly! : [Object, DOMPointReadOnly] {
 +Float {
 
 	DOMPoint { :self :y :z :w |
-		<primitive: return new DOMPoint(_self, _y, _z, _w);>
+		<primitive:
+		return new DOMPoint(_self, _y, _z, _w);
+		>
 	}
 
 	DOMPointReadOnly { :self :y :z :w |
-		<primitive: return new DOMPointReadOnly(_self, _y, _z, _w);>
+		<primitive:
+		return new DOMPointReadOnly(_self, _y, _z, _w);
+		>
 	}
 
 }
@@ -928,7 +1240,9 @@ DOMPointReadOnly! : [Object, DOMPointReadOnly] {
 +Record {
 
 	DOMPointReadOnly { :self |
-		<primitive: return DOMPointReadOnly.fromPoint(_self);>
+		<primitive:
+		return DOMPointReadOnly.fromPoint(_self);
+		>
 	}
 
 }
@@ -936,32 +1250,46 @@ DOMPointReadOnly! : [Object, DOMPointReadOnly] {
 DocumentRange! : [Object, AbstractRange] {
 
 	cloneRange { :self |
-		<primitive: return _self.cloneRange();>
+		<primitive:
+		return _self.cloneRange();
+		>
 	}
 
 	commonAncestorContainer { :self |
-		<primitive: return _self.commonAncestorContainer;>
+		<primitive:
+		return _self.commonAncestorContainer;
+		>
 	}
 
 	createContextualFragment { :self :tagString |
-		<primitive: return _self.createContextualFragment(_tagString);>
+		<primitive:
+		return _self.createContextualFragment(_tagString);
+		>
 	}
 
 	deleteContents { :self |
-		<primitive: return _self.deleteContents();>
+		<primitive:
+		return _self.deleteContents();
+		>
 	}
 
 	endContainer { :self |
-		<primitive: return _self.endContainer;>
+		<primitive:
+		return _self.endContainer;
+		>
 	}
 
 	endOffset { :self |
 		/* One-indexed */
-		<primitive: return _self.endOffset + 1;>
+		<primitive:
+		return _self.endOffset + 1;
+		>
 	}
 
 	insertNode { :self :aNode |
-		<primitive: return _self.insertNode(_aNode);>
+		<primitive:
+		return _self.insertNode(_aNode);
+		>
 	}
 
 	isInTextAreaElement { :self |
@@ -971,30 +1299,42 @@ DocumentRange! : [Object, AbstractRange] {
 	}
 
 	selectNodeContents { :self :aNode |
-		<primitive: return _self.selectNodeContents(_aNode);>
+		<primitive:
+		return _self.selectNodeContents(_aNode);
+		>
 	}
 
 	setEnd { :self :endNode :endOffset |
 		/* One-indexed */
-		<primitive: return _self.setEnd(_endNode, _endOffset - 1);>
+		<primitive:
+		return _self.setEnd(_endNode, _endOffset - 1);
+		>
 	}
 
 	setStart { :self :startNode :startOffset |
 		/* One-indexed */
-		<primitive: return _self.setStart(_startNode, _startOffset - 1);>
+		<primitive:
+		return _self.setStart(_startNode, _startOffset - 1);
+		>
 	}
 
 	startContainer { :self |
-		<primitive: return _self.startContainer;>
+		<primitive:
+		return _self.startContainer;
+		>
 	}
 
 	startOffset { :self |
 		/* One-indexed */
-		<primitive: return _self.startOffset + 1;>
+		<primitive:
+		return _self.startOffset + 1;
+		>
 	}
 
 	toString { :self |
-		<primitive: return _self.toString();>
+		<primitive:
+		return _self.toString();
+		>
 	}
 
 }
@@ -1002,7 +1342,9 @@ DocumentRange! : [Object, AbstractRange] {
 DOMRect! : [Object] {
 
 	height { :self |
-		<primitive: return _self.height;>
+		<primitive:
+		return _self.height;
+		>
 	}
 
 	pseudoSlotNameList { :self |
@@ -1010,15 +1352,21 @@ DOMRect! : [Object] {
 	}
 
 	width { :self |
-		<primitive: return _self.width;>
+		<primitive:
+		return _self.width;
+		>
 	}
 
 	x { :self |
-		<primitive: return _self.x;>
+		<primitive:
+		return _self.x;
+		>
 	}
 
 	y { :self |
-		<primitive: return _self.y;>
+		<primitive:
+		return _self.y;
+		>
 	}
 
 }
@@ -1026,15 +1374,21 @@ DOMRect! : [Object] {
 DOMTokenList! : [Object] {
 
 	add { :self :aString |
-		<primitive: return _self.add(_aString);>
+		<primitive:
+		return _self.add(_aString);
+		>
 	}
 
 	contains { :self :aString |
-		<primitive: return _self.contains(_aString);>
+		<primitive:
+		return _self.contains(_aString);
+		>
 	}
 
 	remove { :self :aString |
-		<primitive: return _self.remove(_aString);>
+		<primitive:
+		return _self.remove(_aString);
+		>
 	}
 
 }
@@ -1050,15 +1404,21 @@ HTMLButtonElement! : [Object, EventTarget, Node, Element, HtmlElement] {
 HTMLCanvasElement! : [Object, EventTarget, Node, Element, HtmlElement] {
 
 	getContext { :self :contextType :contextAttributes |
-		<primitive: return _self.getContext(_contextType, _contextAttributes);>
+		<primitive:
+		return _self.getContext(_contextType, _contextAttributes);
+		>
 	}
 
 	height { :self |
-		<primitive: return _self.height;>
+		<primitive:
+		return _self.height;
+		>
 	}
 
 	width { :self |
-		<primitive: return _self.width;>
+		<primitive:
+		return _self.width;
+		>
 	}
 
 }
@@ -1070,15 +1430,21 @@ HTMLCollection! : [Object, HtmlCollection] {
 HTMLDialogElement! : [Object, EventTarget, Node, Element, HtmlElement] {
 
 	close { :self |
-		<primitive: return _self.close();>
+		<primitive:
+		return _self.close();
+		>
 	}
 
 	show { :self |
-		<primitive: return _self.show();>
+		<primitive:
+		return _self.show();
+		>
 	}
 
 	showModal { :self |
-		<primitive: return _self.showModal();>
+		<primitive:
+		return _self.showModal();
+		>
 	}
 
 }
@@ -1110,35 +1476,51 @@ HTMLHtmlElement! : [Object, EventTarget, Node, Element, HtmlElement] {
 HTMLImageElement! : [Object, EventTarget, Node, Element, HtmlElement] {
 
 	alt { :self |
-		<primitive: return _self.value;>
+		<primitive:
+		return _self.value;
+		>
 	}
 
 	complete { :self |
-		<primitive: return _self.complete;>
+		<primitive:
+		return _self.complete;
+		>
 	}
 
 	height { :self |
-		<primitive: return _self.height;>
+		<primitive:
+		return _self.height;
+		>
 	}
 
 	src { :self |
-		<primitive: return _self.src;>
+		<primitive:
+		return _self.src;
+		>
 	}
 
 	srcMutate! { :self :url |
-		<primitive: return _self.src = _url;>
+		<primitive:
+		return _self.src = _url;
+		>
 	}
 
 	width { :self |
-		<primitive: return _self.width;>
+		<primitive:
+		return _self.width;
+		>
 	}
 
 	x { :self |
-		<primitive: return _self.x;>
+		<primitive:
+		return _self.x;
+		>
 	}
 
 	y { :self |
-		<primitive: return _self.y;>
+		<primitive:
+		return _self.y;
+		>
 	}
 
 }
@@ -1146,7 +1528,9 @@ HTMLImageElement! : [Object, EventTarget, Node, Element, HtmlElement] {
 +Float {
 
 	Image { :self :height |
-		<primitive: return new Image(_self, _height);>
+		<primitive:
+		return new Image(_self, _height);
+		>
 	}
 
 }
@@ -1154,27 +1538,39 @@ HTMLImageElement! : [Object, EventTarget, Node, Element, HtmlElement] {
 HTMLInputElement! : [Object, EventTarget, Node, Element, HtmlElement] {
 
 	selectionEnd { :self |
-		<primitive: return _self.selectionEnd;>
+		<primitive:
+		return _self.selectionEnd;
+		>
 	}
 
 	selectionStart { :self |
-		<primitive: return _self.selectionStart;>
+		<primitive:
+		return _self.selectionStart;
+		>
 	}
 
 	setSelectionRange { :self :selectionStart :selectionEnd |
-		<primitive: return _self.setSelectionRange(selectionStart, selectionEnd);>
+		<primitive:
+		return _self.setSelectionRange(selectionStart, selectionEnd);
+		>
 	}
 
 	type { :self |
-		<primitive: return _self.type;>
+		<primitive:
+		return _self.type;
+		>
 	}
 
 	value { :self |
-		<primitive: return _self.value;>
+		<primitive:
+		return _self.value;
+		>
 	}
 
 	valueMutate! { :self :aValue |
-		<primitive: return _self.value = _aValue;>
+		<primitive:
+		return _self.value = _aValue;
+		>
 	}
 
 }
@@ -1190,31 +1586,45 @@ HTMLOptionsCollection! : [Object, HtmlCollection] {
 HTMLOptionElement! : [Object, EventTarget, Node, Element, HtmlElement] {
 
 	index { :self |
-		<primitive: return _self.index;>
+		<primitive:
+		return _self.index;
+		>
 	}
 
 	label { :self |
-		<primitive: return _self.label;>
+		<primitive:
+		return _self.label;
+		>
 	}
 
 	selected { :self |
-		<primitive: return _self.selected;>
+		<primitive:
+		return _self.selected;
+		>
 	}
 
 	text { :self |
-		<primitive: return _self.text;>
+		<primitive:
+		return _self.text;
+		>
 	}
 
 	textMutate! { :self :aString |
-		<primitive: return _self.text = _aString;>
+		<primitive:
+		return _self.text = _aString;
+		>
 	}
 
 	value { :self |
-		<primitive: return _self.value;>
+		<primitive:
+		return _self.value;
+		>
 	}
 
 	valueMutate! { :self :aString |
-		<primitive: return _self.value = _aString;>
+		<primitive:
+		return _self.value = _aString;
+		>
 	}
 
 }
@@ -1230,7 +1640,9 @@ HTMLPreElement! : [Object, EventTarget, Node, Element, HtmlElement] {
 HTMLSelectElement! : [Object, EventTarget, Node, Element, HtmlElement] {
 
 	add { :self :item :before |
-		<primitive: return _self.add(_item, _before);>
+		<primitive:
+		return _self.add(_item, _before);
+		>
 	}
 
 	deselect { :self |
@@ -1253,27 +1665,39 @@ HTMLSelectElement! : [Object, EventTarget, Node, Element, HtmlElement] {
 	}
 
 	item { :self :anInteger |
-		<primitive: return _self.item(_anInteger);>
+		<primitive:
+		return _self.item(_anInteger);
+		>
 	}
 
 	labels { :self |
-		<primitive: return _self.labels;>
+		<primitive:
+		return _self.labels;
+		>
 	}
 
 	length { :self |
-		<primitive: return _self.length;>
+		<primitive:
+		return _self.length;
+		>
 	}
 
 	lengthMutate! { :self :anInteger |
-		<primitive: return _self.length = _anInteger;>
+		<primitive:
+		return _self.length = _anInteger;
+		>
 	}
 
 	options { :self |
-		<primitive: return _self.options;>
+		<primitive:
+		return _self.options;
+		>
 	}
 
 	remove { :self :anInteger |
-		<primitive: return _self.remove(_anInteger);>
+		<primitive:
+		return _self.remove(_anInteger);
+		>
 	}
 
 	removeAll! { :self |
@@ -1285,23 +1709,33 @@ HTMLSelectElement! : [Object, EventTarget, Node, Element, HtmlElement] {
 	}
 
 	selectedIndex { :self |
-		<primitive: return _self.selectedIndex;>
+		<primitive:
+		return _self.selectedIndex;
+		>
 	}
 
 	selectedIndexMutate! { :self :anInteger |
-		<primitive: return _self.selectedIndex = _anInteger;>
+		<primitive:
+		return _self.selectedIndex = _anInteger;
+		>
 	}
 
 	size { :self |
-		<primitive: return _self.size;>
+		<primitive:
+		return _self.size;
+		>
 	}
 
 	sizeMutate! { :self :anInteger |
-		<primitive: return _self.size = _anInteger;>
+		<primitive:
+		return _self.size = _anInteger;
+		>
 	}
 
 	type { :self |
-		<primitive: return _self.type;>
+		<primitive:
+		return _self.type;
+		>
 	}
 
 	value { :self |
@@ -1321,11 +1755,15 @@ HTMLSpanElement! : [Object, EventTarget, Node, Element, HtmlElement] {
 HTMLTableElement! : [Object, EventTarget, Node, Element, HtmlElement] {
 
 	caption { :self |
-		<primitive: return _self.caption;>
+		<primitive:
+		return _self.caption;
+		>
 	}
 
 	rows { :self |
-		<primitive: return _self.rows;>
+		<primitive:
+		return _self.rows;
+		>
 	}
 
 	toHtmlTable { :self |
@@ -1357,7 +1795,9 @@ HTMLTableElement! : [Object, EventTarget, Node, Element, HtmlElement] {
 HTMLTableCellElement! : [Object, EventTarget, Node, Element, HtmlElement] {
 
 	cellIndex { :self |
-		<primitive: return _self.cellIndex;>
+		<primitive:
+		return _self.cellIndex;
+		>
 	}
 
 }
@@ -1377,7 +1817,9 @@ HTMLTableSectionElement! : [Object, EventTarget, Node, Element, HtmlElement] {
 HTMLTemplateElement! : [Object, EventTarget, Node, Element, HtmlElement] {
 
 	content { :self |
-		<primitive: return _self.content;>
+		<primitive:
+		return _self.content;
+		>
 	}
 
 }
@@ -1385,55 +1827,81 @@ HTMLTemplateElement! : [Object, EventTarget, Node, Element, HtmlElement] {
 HTMLTextAreaElement! : [Object, EventTarget, Node, Element, HtmlElement] {
 
 	cols { :self |
-		<primitive: return _self.cols;>
+		<primitive:
+		return _self.cols;
+		>
 	}
 
 	colsMutate! { :self :anInteger |
-		<primitive: return _self.cols = _anInteger;>
+		<primitive:
+		return _self.cols = _anInteger;
+		>
 	}
 
 	readOnly { :self |
-		<primitive: return _self.readOnly;>
+		<primitive:
+		return _self.readOnly;
+		>
 	}
 
 	readOnlyMutate! { :self :aBoolean |
-		<primitive: return _self.readOnly = _aBoolean;>
+		<primitive:
+		return _self.readOnly = _aBoolean;
+		>
 	}
 
 	rows { :self |
-		<primitive: return _self.rows;>
+		<primitive:
+		return _self.rows;
+		>
 	}
 
 	rowsMutate! { :self :anInteger |
-		<primitive: return _self.rows = _anInteger;>
+		<primitive:
+		return _self.rows = _anInteger;
+		>
 	}
 
 	selectionEnd { :self |
-		<primitive: return _self.selectionEnd;>
+		<primitive:
+		return _self.selectionEnd;
+		>
 	}
 
 	selectionStart { :self |
-		<primitive: return _self.selectionStart;>
+		<primitive:
+		return _self.selectionStart;
+		>
 	}
 
 	setRangeText { :self :replacement :startSelection :endSelection :selectMode |
-		<primitive: return _self.setRangeText(_replacement, _startSelection, _endSelection, _selectMode);>
+		<primitive:
+		return _self.setRangeText(_replacement, _startSelection, _endSelection, _selectMode);
+		>
 	}
 
 	setSelectionRange { :self :i :j |
-		<primitive: return _self.setSelectionRange(_i, _j);>
+		<primitive:
+		return _self.setSelectionRange(_i, _j);
+		>
 	}
 
 	type { :self |
-		<primitive: return _self.type;>
+		<primitive:
+		return _self.type;
+		>
 	}
 
 	value { :self |
-		<primitive: return _self.value;>
+		<primitive:
+		return _self.value;
+		>
 	}
 
 	valueMutate! { :self :aString |
-		<primitive: return _self.value = _aString;>
+		<primitive:
+		return _self.value = _aString;
+		>
 	}
 
 }
@@ -1445,15 +1913,21 @@ HTMLUListElement! : [Object, EventTarget, Node, Element, HtmlElement] {
 ImageBitmap! : [Object] {
 
 	close { :self |
-		<primitive: return _self.close();>
+		<primitive:
+		return _self.close();
+		>
 	}
 
 	height { :self |
-		<primitive: return _self.height;>
+		<primitive:
+		return _self.height;
+		>
 	}
 
 	width { :self |
-		<primitive: return _self.width;>
+		<primitive:
+		return _self.width;
+		>
 	}
 
 }
@@ -1461,7 +1935,9 @@ ImageBitmap! : [Object] {
 +[BinaryLargeObject, HTMLImageElement] {
 
 	ImageBitmap { :self |
-		<primitive: return createImageBitmap(_self);>
+		<primitive:
+		return createImageBitmap(_self);
+		>
 	}
 
 }
@@ -1469,19 +1945,27 @@ ImageBitmap! : [Object] {
 ImageData! : [Object] {
 
 	colourSpace { :self |
-		<primitive: return _self.colorSpace;>
+		<primitive:
+		return _self.colorSpace;
+		>
 	}
 
 	data { :self |
-		<primitive: return _self.data;>
+		<primitive:
+		return _self.data;
+		>
 	}
 
 	height { :self |
-		<primitive: return _self.height;>
+		<primitive:
+		return _self.height;
+		>
 	}
 
 	width { :self |
-		<primitive: return _self.width;>
+		<primitive:
+		return _self.width;
+		>
 	}
 
 }
@@ -1489,15 +1973,21 @@ ImageData! : [Object] {
 KeyboardEvent! : [Object, UiEvent, Event] {
 
 	ctrlKey { :self |
-		<primitive: return _self.ctrlKey;>
+		<primitive:
+		return _self.ctrlKey;
+		>
 	}
 
 	key { :self |
-		<primitive: return _self.key;>
+		<primitive:
+		return _self.key;
+		>
 	}
 
 	shiftKey { :self |
-		<primitive: return _self.shiftKey;>
+		<primitive:
+		return _self.shiftKey;
+		>
 	}
 
 }
@@ -1513,15 +2003,21 @@ MouseEvent! : [Object, UiEvent, Event, MouseEvent] {
 NamedNodeMap! : [Object] {
 
 	getNamedItem { :self :aString |
-		<primitive: return _self.getNamedItem(aString);>
+		<primitive:
+		return _self.getNamedItem(aString);
+		>
 	}
 
 	item { :self :anInteger |
-		<primitive: return _self.item(_anInteger);>
+		<primitive:
+		return _self.item(_anInteger);
+		>
 	}
 
 	length { :self |
-		<primitive: return _self.length;>
+		<primitive:
+		return _self.length;
+		>
 	}
 
 }
@@ -1534,11 +2030,15 @@ NodeList! : [Object] {
 	}
 
 	item { :self :anInteger |
-		<primitive: return _self.item(_anInteger);>
+		<primitive:
+		return _self.item(_anInteger);
+		>
 	}
 
 	length { :self |
-		<primitive: return _self.length;>
+		<primitive:
+		return _self.length;
+		>
 	}
 
 }
@@ -1546,7 +2046,9 @@ NodeList! : [Object] {
 OffscreenCanvas! : [Object, EventTarget] {
 
 	getContext { :self :contextType :contextAttributes |
-		<primitive: return _self.getContext(_contextType, _contextAttributes);>
+		<primitive:
+		return _self.getContext(_contextType, _contextAttributes);
+		>
 	}
 
 }
@@ -1558,7 +2060,9 @@ OffscreenCanvasRenderingContext2D! : [Object] {
 +Float {
 
 	OffscreenCanvas { :self :height |
-		<primitive: return new OffscreenCanvas(_self, _height);>
+		<primitive:
+		return new OffscreenCanvas(_self, _height);
+		>
 	}
 
 }
@@ -1570,51 +2074,75 @@ Path2D! : [Object] {
 PointerEvent! : [Object, UiEvent, Event, MouseEvent] {
 
 	altitudeAngle { :self |
-		<primitive: return _self.altitudeAngle;>
+		<primitive:
+		return _self.altitudeAngle;
+		>
 	}
 
 	azimuthAngle { :self |
-		<primitive: return _self.azimuthAngle;>
+		<primitive:
+		return _self.azimuthAngle;
+		>
 	}
 
 	height { :self |
-		<primitive: return _self.height;>
+		<primitive:
+		return _self.height;
+		>
 	}
 
 	isPrimary { :self |
-		<primitive: return _self.isPrimary;>
+		<primitive:
+		return _self.isPrimary;
+		>
 	}
 
 	pointerId { :self |
-		<primitive: return _self.pointerId;>
+		<primitive:
+		return _self.pointerId;
+		>
 	}
 
 	pointerType { :self |
-		<primitive: return _self.pointerType;>
+		<primitive:
+		return _self.pointerType;
+		>
 	}
 
 	pressure { :self |
-		<primitive: return _self.pressure;>
+		<primitive:
+		return _self.pressure;
+		>
 	}
 
 	tangentialPressure { :self |
-		<primitive: return _self.tangentialPressure;>
+		<primitive:
+		return _self.tangentialPressure;
+		>
 	}
 
 	tiltX { :self |
-		<primitive: return _self.tiltX;>
+		<primitive:
+		return _self.tiltX;
+		>
 	}
 
 	tiltY { :self |
-		<primitive: return _self.tiltY;>
+		<primitive:
+		return _self.tiltY;
+		>
 	}
 
 	twist { :self |
-		<primitive: return _self.twist;>
+		<primitive:
+		return _self.twist;
+		>
 	}
 
 	width { :self |
-		<primitive: return _self.width;>
+		<primitive:
+		return _self.width;
+		>
 	}
 
 }
@@ -1622,45 +2150,65 @@ PointerEvent! : [Object, UiEvent, Event, MouseEvent] {
 Selection! : [Object] {
 
 	anchorNode { :self |
-		<primitive: return _self.anchorNode;>
+		<primitive:
+		return _self.anchorNode;
+		>
 	}
 
 	anchorOffset { :self |
 		/* One-indexed */
-		<primitive: return _self.anchorOffset + 1;>
+		<primitive:
+		return _self.anchorOffset + 1;
+		>
 	}
 
 	collapse { :self :node :offset |
-		<primitive: return _self.collapse(_node, _offset);>
+		<primitive:
+		return _self.collapse(_node, _offset);
+		>
 	}
 
 	collapseToEnd { :self |
-		<primitive: return _self.collapseToEnd();>
+		<primitive:
+		return _self.collapseToEnd();
+		>
 	}
 
 	collapseToStart { :self |
-		<primitive: return _self.collapseToStart();>
+		<primitive:
+		return _self.collapseToStart();
+		>
 	}
 
 	containsNode { :self :node :partialContainment |
-		<primitive: return _self.containsNode(_node, _partialContainment);>
+		<primitive:
+		return _self.containsNode(_node, _partialContainment);
+		>
 	}
 
 	direction { :self |
-		<primitive: return _self.direction;>
+		<primitive:
+		return _self.direction;
+		>
 	}
 
 	focusNode { :self |
-		<primitive: return _self.focusNode;>
+		<primitive:
+		return _self.focusNode;
+		>
 	}
 
 	focusOffset { :self |
-		<primitive: return _self.focusOffset + 1;>
+		<primitive:
+		return _self.focusOffset + 1;
+		>
 	}
 
 	getRangeAt { :self :anInteger |
 		/* One-indexed */
-		<primitive: return _self.getRangeAt(_anInteger - 1);>
+		<primitive:
+		return _self.getRangeAt(_anInteger - 1);
+		>
 	}
 
 	isCaret { :self |
@@ -1680,19 +2228,27 @@ Selection! : [Object] {
 	}
 
 	rangeCount { :self |
-		<primitive: return _self.rangeCount;>
+		<primitive:
+		return _self.rangeCount;
+		>
 	}
 
 	removeAllRanges { :self |
-		<primitive: return _self.removeAllRanges();>
+		<primitive:
+		return _self.removeAllRanges();
+		>
 	}
 
 	toString { :self |
-		<primitive: return _self.toString();>
+		<primitive:
+		return _self.toString();
+		>
 	}
 
 	type { :self |
-		<primitive: return _self.type;>
+		<primitive:
+		return _self.type;
+		>
 	}
 
 }
@@ -1700,7 +2256,9 @@ Selection! : [Object] {
 Text! : [Object, EventTarget, Node, CharacterData] {
 
 	wholeText { :self |
-		<primitive: return _self.wholeText;>
+		<primitive:
+		return _self.wholeText;
+		>
 	}
 
 }
@@ -1708,23 +2266,33 @@ Text! : [Object, EventTarget, Node, CharacterData] {
 +Window {
 
 	document { :self |
-		<primitive: return _self.document;>
+		<primitive:
+		return _self.document;
+		>
 	}
 
 	getComputedStyle { :self :element |
-		<primitive: return _self.getComputedStyle(_element);>
+		<primitive:
+		return _self.getComputedStyle(_element);
+		>
 	}
 
 	getSelection { :self |
-		<primitive: return _self.getSelection();>
+		<primitive:
+		return _self.getSelection();
+		>
 	}
 
 	innerHeight { :self |
-		<primitive: return _self.innerHeight;>
+		<primitive:
+		return _self.innerHeight;
+		>
 	}
 
 	innerWidth { :self |
-		<primitive: return _self.innerWidth;>
+		<primitive:
+		return _self.innerWidth;
+		>
 	}
 
 }
@@ -1788,7 +2356,9 @@ Text! : [Object, EventTarget, Node, CharacterData] {
 	}
 
 	selectedText { :self |
-		<primitive: return _self.getSelection().toString();>
+		<primitive:
+		return _self.getSelection().toString();
+		>
 	}
 
 	selectedTextOrParagraphAtCaret { :self |
@@ -1810,7 +2380,9 @@ Text! : [Object, EventTarget, Node, CharacterData] {
 	}
 
 	selection { :self |
-		<primitive: return _self.getSelection();>
+		<primitive:
+		return _self.getSelection();
+		>
 	}
 
 	wordAtCaret { :self |

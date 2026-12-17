@@ -8,6 +8,9 @@ and the unary function _g_ to be called if _p_ rejects,
 with the reason for the rejection.
 The answer is an equivalent `Promise` object to _p_.
 
+_Note:_
+This is the ternary form of `then` in Tc39.
+
 * * *
 
 See also: Promise, finally, onRejection, then

@@ -39,7 +39,8 @@ P1
 Draw `identityMatrix` scaled by eight:
 
 ~~~spl png=A
-13.identityMatrix.Bitmap(8)
+13.identityMatrix
+.Bitmap(8)
 ~~~
 
 ![](Help/Image/Bitmap-A.png)
@@ -65,3 +66,10 @@ let i = (-1.0 -- 1.0).subdivide(99);
 See also: Greymap, Svg, matrixPlot
 
 Guides: Image Functions
+
+References:
+_W_
+[1](https://en.wikipedia.org/wiki/Bitmap)
+[2](https://en.wikipedia.org/wiki/Binary_image)
+[3](https://en.wikipedia.org/wiki/Black_and_white)
+[4](https://en.wikipedia.org/wiki/Netpbm)

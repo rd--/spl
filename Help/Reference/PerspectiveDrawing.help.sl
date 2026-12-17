@@ -22,7 +22,7 @@ which is a square:
 The unary form provides a projection function:
 
 ~~~spl svg=B
-[0 0 0].unitCube
+[0 0 0].unitCube.PerspectiveDrawing
 ~~~
 
 ![](Help/Image/PerspectiveDrawing-B.svg)

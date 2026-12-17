@@ -289,7 +289,7 @@ Plot : [Object] {
 		{ :x :y |
 			let z = Complex(y, x);
 			colourFunction(aFunction(z).aspect / 2.0.pi + 0.5)
-		}.table(i, r).reverse.Image
+		}.table(i, r).reverse.Pixelmap
 	}
 
 	densityHistogramPlot { :d :b1 :b2 |
@@ -504,7 +504,7 @@ Plot : [Object] {
 		options['dataReversed'].ifFalse {
 			data.reverse
 		};
-		data.Image
+		data.Pixelmap
 	}
 
 	reliefPlot { :self |
@@ -1021,8 +1021,8 @@ Plot : [Object] {
 				[
 					'<path id="P1" fill="none" stroke="black" stroke-opacity="0.175" d="M% L%" />'.format(
 						[
-							[self.first].asSvgPointList(options),
-							self.allButFirst.asSvgPointList(options)
+							[self.first].svgPointList(options),
+							self.allButFirst.svgPointList(options)
 						]
 					),
 					'<circle r="%" fill="none" stroke="black">'.format(

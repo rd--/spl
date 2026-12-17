@@ -217,7 +217,7 @@ Plotting:
 
 - `Bitmap`
 - `Greymap`
-- `Image`
+- `Pixelmap`
 - `matrixPlot`
 
 Tuning:

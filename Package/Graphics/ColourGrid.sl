@@ -71,7 +71,7 @@ ColourGrid : [Object] {
 					'http://www.w3.org/2000/svg',
 					width * cellSize,
 					height * cellSize,
-					self.viewBox.asSvgViewBox(
+					self.viewBox.svgViewBox(
 						(
 							margin: 0,
 							precision: 0

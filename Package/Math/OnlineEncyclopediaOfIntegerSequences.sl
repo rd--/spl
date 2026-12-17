@@ -568,10 +568,6 @@ OeisEntry : [Object, Store, Equal, OeisSequence] {
 		'OeisEntry(%)'.format([self.identifier.storeString])
 	}
 
-	then { :self :aFunction/1 |
-		self.fetch.then(aFunction/1)
-	}
-
 	withData { :self :aFunction/1 |
 		self.fetchEntryRecord.then { :e |
 			aFunction(e.data)

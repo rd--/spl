@@ -41,7 +41,7 @@ Extend integer:
 Extend simple fraction:
 
 ```
->>> Float(1/2)
+>>> 1/2
 >>> .decimalStringToScale(5)
 '0.50000'
 ```
@@ -49,7 +49,7 @@ Extend simple fraction:
 Negative fraction:
 
 ```
->>> Float(-23/27)
+>>> -23/27
 >>> .decimalStringToScale(4)
 '-0.8519'
 ```
@@ -57,7 +57,7 @@ Negative fraction:
 Truncate simple fraction:
 
 ```
->>> Float(1/3)
+>>> 1/3
 >>> .decimalStringToScale(5)
 '0.33333'
 ```

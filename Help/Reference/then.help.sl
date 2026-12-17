@@ -15,11 +15,13 @@ The answer is an equivalent `Promise` object to _p_.
 true
 ```
 
-Implemented at `Object`:
+Not implemented at `Object`:
 
 ```
->>> 3.141.then(square/1)
-9.86588
+>>> {
+>>> 	3.141.then(square/1)
+>>> }.hasError
+true
 ```
 
 * * *

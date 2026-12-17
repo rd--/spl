@@ -1,19 +1,19 @@
-Image : [Object] {
+Pixelmap : [Object] {
 
-	| imageArray | <List>
+	| pixelArray | <List>
 
 	drawing { :self |
 		self
 	}
 
 	encodePpm { :self :maxDepth |
-		let [rowCount, columnCount, pixelCount] = self.imageArray.shape;
+		let [rowCount, columnCount, pixelCount] = self.pixelArray.shape;
 		let header = [
 			'P3',
 			'% %'.format([columnCount, rowCount]),
 			maxDepth.integerString
 		];
-		let rows = self.imageArray.collect { :each |
+		let rows = self.pixelArray.collect { :each |
 			each.collect { :pixel |
 				let pixelData = pixel.isValidRgb.if {
 					(pixel.first(3) * maxDepth).round
@@ -27,7 +27,7 @@ Image : [Object] {
 	}
 
 	height { :self |
-		self.imageArray.size
+		self.pixelArray.size
 	}
 
 	show { :self |
@@ -37,7 +37,7 @@ Image : [Object] {
 	}
 
 	width { :self |
-		self.imageArray.anyOne.size
+		self.pixelArray.anyOne.size
 	}
 
 	writePng { :self :fileName |
@@ -49,7 +49,7 @@ Image : [Object] {
 	writePpm { :self :fileName |
 		system.writeTextFile(
 			fileName,
-			self.encodePpm(255)
+			self.encodePpm(255L)
 		)
 	}
 
@@ -57,11 +57,11 @@ Image : [Object] {
 
 +List {
 
-	Image { :self |
+	Pixelmap { :self |
 		self.isArray.if {
-			uncheckedImage(self)
+			uncheckedPixelmap(self)
 		} {
-			self.error('Image: not array')
+			self.error('Pixelmap: not array')
 		}
 	}
 
@@ -69,28 +69,28 @@ Image : [Object] {
 
 +Float {
 
-	constantImage { :self :shape |
+	constantPixelmap { :self :shape |
 		shape.constantArray(
 			[self, self, self]
-		).Image
+		).Pixelmap
 	}
 
 }
 
 +List {
 
-	constantImage { :self :shape |
+	constantPixelmap { :self :shape |
 		shape.constantArray(
 			self
-		).Image
+		).Pixelmap
 	}
 
 }
 
 +RgbColour {
 
-	constantImage { :self :shape |
-		self.rgb.constantImage(shape)
+	constantPixelmap { :self :shape |
+		self.rgb.constantPixelmap(shape)
 	}
 
 }

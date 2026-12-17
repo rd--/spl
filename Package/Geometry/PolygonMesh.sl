@@ -94,7 +94,7 @@ PolygonMesh : [Object, Store, Equal, Geometry, PolygonMesh] {
 		self.faceIndices.collect { :each |
 			'<polygon points="%" />'.format(
 				[
-					self.vertexCoordinates.atAll(each).asSvgPointList(options)
+					self.vertexCoordinates.atAll(each).svgPointList(options)
 				]
 			)
 		}

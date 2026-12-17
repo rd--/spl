@@ -5,14 +5,20 @@ Image Types:
 - `Bitmap`
 - `ColourGrid`
 - `Greymap`
-- `Image`
-- `LineDrawing`
-- `Svg`
-
-Converting:
-
+- `Pixelmap`
 - `LineDrawing`
 - `PerspectiveDrawing`
+- `Svg`
+
+Random Images:
+
+- `randomBitmap`
+- `randomGreymap`
+- `randomPixelmap`
+
+Constant Images:
+
+- `constantPixelmap`
 
 Drawing:
 

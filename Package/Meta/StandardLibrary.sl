@@ -162,9 +162,9 @@
 	'ColourGrid'
 	'ColourPalette'
 	'Greymap'
-	'Image'
 	'NaturalColourSystem'
 	'PerspectiveDrawing'
+	'Pixelmap'
 	'Svg'
 	'Plot' /* Interval, LineDrawing */
 	'PlotSet'

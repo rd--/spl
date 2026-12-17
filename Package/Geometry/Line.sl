@@ -99,7 +99,7 @@ Line : [Object, Store, Equal, Geometry] {
 		} {
 			'<polyline points="%" />'.format(
 				[
-					self.vertexCoordinates.asSvgPointList(options)
+					self.vertexCoordinates.svgPointList(options)
 				]
 			)
 		}

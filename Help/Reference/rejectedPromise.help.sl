@@ -13,6 +13,9 @@ Answers a new `Promise` rejected with the error _e_.
 true
 ```
 
+_Note_:
+This is the static method _Promise.reject_ in Tc39.
+
 * * *
 
 See also: Promise, resolvedPromise

@@ -6,9 +6,12 @@ Answers a `Promise` which is fulfilled with a list of fulfillment values for the
 or rejects with the reason of the first promise that rejects.
 It resolves all elements of _p_ to promises as it runs this algorithm.
 
+_Note_:
+This is the static method _Promise.all_ in Tc39.
+
 * * *
 
-See also: Promise
+See also: Promise, anyFulfilled
 
 Guides: Asynchronous Functions
 

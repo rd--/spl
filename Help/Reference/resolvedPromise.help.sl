@@ -12,6 +12,9 @@ or _x_ itself if it is a `Promise`.
 (true, true, true)
 ```
 
+_Note_:
+This is the static method _Promise.resolve_ in Tc39.
+
 * * *
 
 See also: Promise, rejectedPromise

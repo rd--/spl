@@ -242,10 +242,6 @@
 		}
 	}
 
-	then { :self :aFunction/1 |
-		self.aFunction
-	}
-
 	typeDefinition { :self |
 		system.typeLookup(self.typeName)
 	}

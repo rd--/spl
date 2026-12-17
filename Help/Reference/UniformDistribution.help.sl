@@ -72,7 +72,7 @@ Plot `randomVariate` of a uni-variate uniform distribution:
 ~~~spl svg=C
 let r = Sfc32(378914);
 UniformDistribution(0.0, 1.0)
-.randomVariate(r, 99)
+.randomVariate(r, [99])
 .linePlot
 ~~~
 

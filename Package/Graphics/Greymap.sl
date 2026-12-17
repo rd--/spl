@@ -15,7 +15,7 @@ Greymap : [Object] {
 		];
 		let rows = self.greyMatrix.collect { :each |
 			each.collect { :level |
-				level.isBetween(0, 1).if {
+				level.isBetween(0.0, 1.0).if {
 					(level * maxDepth).round.integerString
 				} {
 					self.error('encodePgm: not (0,1) matrix')
@@ -42,7 +42,7 @@ Greymap : [Object] {
 	writePgm { :self :fileName |
 		system.writeTextFile(
 			fileName,
-			self.encodePgm(255)
+			self.encodePgm(255L)
 		)
 	}
 

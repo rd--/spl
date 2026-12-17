@@ -8,6 +8,6 @@ which may be either a `String`, or a `List` or `Tree` of strings.
 
 * * *
 
-See also: SvgViewer, contents, parseSvg
+See also: SvgViewer, parseSvg, svgString
 
 Guides: Drawing Functions, Image Functions

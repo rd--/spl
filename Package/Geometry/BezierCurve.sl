@@ -123,7 +123,7 @@ BezierCurve : [Object, Equal, Cache, Geometry] {
 					p[1][2].decimalStringToScale(precision)
 				]),
 				c.collect { :each |
-					z ++ each.asSvgPointList(options)
+					z ++ each.svgPointList(options)
 				}
 			].stringJoin(' ');
 			'<path d="%" />'.format([d])
