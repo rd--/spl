@@ -101,9 +101,19 @@ Compute the geometric and arithmetic means of the columns of a matrix:
 ]
 ```
 
+Symbolic evaluation:
+
+```
+>> [`x` `y`].geometricMean
+(^ (* x y) 1/2)
+
+>> [`x` `y` `z`].geometricMean
+(^ (* (* x y) z) 1/3)
+```
+
 * * *
 
-See also: arithmeticGeometricMean, arithmeticMean, harmonicMean, mean, median
+See also: arithmeticGeometricMean, arithmeticMean, harmonicMean, logarithmicMean, mean, median
 
 Guides: Statistics Functions
 

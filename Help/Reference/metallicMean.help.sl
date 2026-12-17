@@ -9,7 +9,7 @@ of an integer _n_ is the number with the continued fraction _[n;n,n,n,n…]_.
 Symbolic evaluation:
 
 ```
->>> `n`.metallicMean
+>> `n`.metallicMean
 (/ (+ n (sqrt (+ (* n n) 4))) 2)
 ```
 
@@ -82,6 +82,25 @@ The continued fractions of the first five metallic means:
 	5 5 5 5 5 5 5 5 5
 ]
 ```
+
+First few terms:
+
+~~~spl svg=A
+1:23.collect(metallicMean/1)
+.discretePlot
+~~~
+
+![](Help/Image/metallicMean-A.svg)
+
+First differences of first few terms:
+
+~~~spl svg=B
+1:23.collect(metallicMean/1)
+.differences
+.scatterPlot
+~~~
+
+![](Help/Image/metallicMean-B.svg)
 
 * * *
 

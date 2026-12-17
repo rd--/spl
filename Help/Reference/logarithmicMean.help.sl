@@ -29,7 +29,7 @@ Plot where _x=1_, comparing with arithmetic and geometric means:
 Symbolic evaluation:
 
 ```
->>> logarithmicMean(`x`, `y`)
+>> logarithmicMean(`x`, `y`)
 (if
 	(= x y)
 	x

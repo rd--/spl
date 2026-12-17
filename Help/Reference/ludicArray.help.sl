@@ -27,7 +27,7 @@ The Ludic array read by antidiagonals,
 OEIS [A255127](https://oeis.org/A255127):
 
 ~~~spl svg=A oeis=A255127
-OeisEntry('A255127').then { :e |
+OeisEntry('A255127').fetch.then { :e |
 	e.data.discretePlot
 }
 ~~~

@@ -5,24 +5,27 @@
 Answer the arithmetic-geometric mean.
 
 ```
->>> 24.arithmeticGeometricMean(6)
+>>> 24.0.arithmeticGeometricMean(6.0)
 13.4582
 
 >>> 1.8.arithmeticGeometricMean(1.2)
 1.48481
 
->>> 1.2.arithmeticGeometricMean(5)
+>>> 1.2.arithmeticGeometricMean(5.0)
 2.76517
 
->>> 52.arithmeticGeometricMean(5)
+>>> 52.0.arithmeticGeometricMean(5.0)
 21.87248362674175
 
 >>> arithmeticGeometricMean/2
->>> .table([16 8], [4 10])
-[8.97211 12.824; 5.82716 8.97211]
+>>> .table([16.0 8.0], [4.0 10.0])
+[
+	8.97211 12.824;
+	5.82716 8.97211
+]
 
->>> arithmeticGeometricMean(0, 0)
-0
+>>> arithmeticGeometricMean(0.0, 0.0)
+0.0
 ```
 
 At `Complex`:
@@ -35,13 +38,13 @@ At `Complex`:
 The `reciprocal` of the arithmetic–geometric mean of `one` and the square root of 2 is Gauss’s constant.
 
 ```
->>> 1 / 1.arithmeticGeometricMean(2.sqrt)
+>>> 1.0 / 1.0.arithmeticGeometricMean(2.0.sqrt)
 0.8346268
 
->>> 1.gausssConstant
+>>> 1.0.gausssConstant
 0.8346268
 
->>> beta(0.25, 0.5) / 2.pi
+>>> beta(0.25, 0.5) / 2.0.pi
 0.8346268
 ```
 
@@ -49,7 +52,7 @@ Plot over a subset of the reals:
 
 ~~~spl svg=A
 (0.0 -- 1.0).functionPlot { :x |
-	1.arithmeticGeometricMean(x)
+	1.0.arithmeticGeometricMean(x)
 }
 ~~~
 
@@ -58,12 +61,36 @@ Plot over a subset of the reals:
 Plot table of means:
 
 ~~~spl svg=B
-let i = [0, 0.25 .. 2];
+let i = [0.0, 0.25 .. 2.0];
 arithmeticGeometricMean/2
 .table(i, i).matrixPlot
 ~~~
 
 ![](Help/Image/arithmeticGeometricMean-B.svg)
+
+Plot over a subset of the complexes:
+
+~~~spl png=C
+[-2J-2 2J2].complexPlot { :z |
+	1J0.arithmeticGeometricMean(z)
+}
+~~~
+
+![](Help/Image/arithmeticGeometricMean-C.png)
+
+Plot the `arithmeticGeometricMean` function for various orders:
+
+~~~spl svg=D
+(0.0 -- 2.0).functionPlot(
+	[1.0 .. 4.0].collect { :a |
+		{ :b |
+			a.arithmeticGeometricMean(b)
+		}
+	}
+)
+~~~
+
+![](Help/Image/arithmeticGeometricMean-D.svg)
 
 Special values
 OEIS [A068521](https://oeis.org/A068521),

@@ -94,7 +94,7 @@ Numbers whose binary expansion generates rotationally symmetric _xor_-triangles,
 OEIS [A334556](https://oeis.org/A334556):
 
 ~~~spl svg=D oeis=A334556
-OeisEntry('A334556').then { :e |
+OeisEntry('A334556').fetch.then { :e |
 	e.data.discretePlot
 }
 ~~~
@@ -105,7 +105,7 @@ Numbers whose binary expansion generate rotationally symmetrical _xor_-triangles
 OEIS [A334769](https://oeis.org/A334769):
 
 ~~~spl svg=E oeis=A334769
-OeisEntry('A334769').then { :e |
+OeisEntry('A334769').fetch.then { :e |
 	e.data.discretePlot
 }
 ~~~

@@ -53,6 +53,7 @@ Guides (A-Z):
 - `Detecting Small Integer Overflow`
 - `Dictionary Functions`
 - `Distance Functions`
+- `Division Functions`
 - `Divisions of the Tetrachord`
 - `Documentation Tests`
 - `Dot Assignment Syntax`
@@ -458,7 +459,6 @@ Reference (A-Z):
 - `HypergeometricDistribution`
 - `I`
 - `IdentitySet`
-- `Pixelmap`
 - `ImageViewer`
 - `ImplicitFloat`
 - `ImplicitInteger`
@@ -535,6 +535,7 @@ Reference (A-Z):
 - `Permutation`
 - `PerspectiveDrawing`
 - `Piecewise`
+- `Pixelmap`
 - `PlanarCoordinates`
 - `PlaneAngle`
 - `Plot`
@@ -859,6 +860,7 @@ Reference (a-z):
 - `atIfAbsentPut`
 - `atIfPresent`
 - `atIfPresentIfAbsent`
+- `atKey`
 - `atLevelCollect`
 - `atMod`
 - `atModify`
@@ -1669,6 +1671,7 @@ Reference (a-z):
 - `eulerTriangle`
 - `eulerUpDownNumber`
 - `evaluate`
+- `evaluateHostLanguage`
 - `evaluateNotifying`
 - `evaluateUnivariatePolynomial`
 - `evaluatingAnd`
@@ -1697,9 +1700,10 @@ Reference (a-z):
 - `expressionTree`
 - `exradii`
 - `extangentsTriangle`
+- `extend`
 - `extendedEuclideanAlgorithm`
 - `extendedGcd`
-- `extend`
+- `extendWrap`
 - `exteriorAngles`
 - `extouchTriangle`
 - `extract`
@@ -2544,6 +2548,7 @@ Reference (a-z):
 - `isTab`
 - `isTableau`
 - `isTimeString`
+- `isTraitName`
 - `isTriangularArray`
 - `isTuning`
 - `isUndirected`
@@ -2898,9 +2903,10 @@ Reference (a-z):
 - `martinMap`
 - `masinaConsonanceData`
 - `match`
-- `matchesString`
+- `matchAll`
 - `matchesEdge`
 - `matchesRegularExpression`
+- `matchesString`
 - `matchingDissimilarity`
 - `matchPairs`
 - `matchRegularExpression`
@@ -3000,6 +3006,7 @@ Reference (a-z):
 - `modularDistance`
 - `modularDistanceMultiset`
 - `modularInverse`
+- `modulo`
 - `moduloFibonacciSequence`
 - `moebiusMu`
 - `moebiusTransform`
@@ -3029,6 +3036,7 @@ Reference (a-z):
 - `muLawEncode`
 - `multichoose`
 - `multinomial`
+- `multipleChannelExpand`
 - `multipleRootGraph`
 - `multiplicativeDigitalRoot`
 - `multiplicativeOrder`
@@ -3225,6 +3233,7 @@ Reference (a-z):
 - `panAz`
 - `panB`
 - `panB2`
+- `panGraph`
 - `paperFoldingConstant`
 - `paragraphAtCaret`
 - `paragraphAtIndex`
@@ -3549,6 +3558,7 @@ Reference (a-z):
 - `rand2`
 - `randomBernoulliGraph`
 - `randomBit`
+- `randomBitmap`
 - `randomBoolean`
 - `randomByteArray`
 - `randomChoice`
@@ -3558,9 +3568,11 @@ Reference (a-z):
 - `randomCycle`
 - `randomElement`
 - `randomFunction`
+- `randomGreymap`
 - `randomInteger`
 - `randomPermutation`
 - `randomPermutationList`
+- `randomPixelmap`
 - `randomPoint`
 - `randomPrime`
 - `randomReal`
@@ -3970,6 +3982,7 @@ Reference (a-z):
 - `sortWithIndices`
 - `sos`
 - `soundPlot`
+- `sourceCode`
 - `sparseMatrixMixer`
 - `spawnTextureProgram`
 - `spearmanRho`

@@ -2,7 +2,8 @@
 
 - _harmonicMean(c)_
 
-Answer the harmonic mean of the values in the collection _c_.
+Answer the harmonic mean of the values in the collection _c_,
+the `size` of _c_ divided by the sum of the `reciprocal` of _c_.
 
 ```
 >>> [1 5 5 4].harmonicMean
@@ -75,10 +76,10 @@ Table of triads given by the harmonic mean for simple intervals:
 Symbolic evaluation:
 
 ```
->>> [`x` `y`].harmonicMean
+>> [`x` `y`].harmonicMean
 (/ 2 (+ (/ 1 x) (/ 1 y)))
 
->>> [`x` `y` `z`].harmonicMean
+>> [`x` `y` `z`].harmonicMean
 (/ 3 (+ (+ (/ 1 x) (/ 1 y)) (/ 1 z)))
 ```
 

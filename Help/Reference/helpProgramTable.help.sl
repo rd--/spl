@@ -10,7 +10,7 @@ Count help programs:
 ```
 >>> system.helpProgramTable
 >>> .size.round(25)
-5850
+5875
 ```
 
 A selection predicate may be specified,
@@ -20,7 +20,7 @@ count programs that answer images:
 >>> system.helpProgramTable(
 >>> 	isImageProgram/1
 >>> ).size.round(25)
-5125
+5150
 ```
 
 Count synthesiser programs:

@@ -52,8 +52,7 @@ Resample a 2×2 matrix to a 100×100 matrix and draw image:
 .matrixResample([100 100])
 .deepCollect { :each |
 	[each, 0.65, 0.75].hsvToRgb
-}
-.Image
+}.Pixelmap
 ~~~
 
 ![](Help/Image/matrixResample-B.png)

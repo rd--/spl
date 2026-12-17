@@ -31,7 +31,7 @@ Sfc32(329743)
 
 * * *
 
-See also: Colour, randomComplex, randomReal, randomSmallInteger
+See also: Colour, randomComplex, randomReal, randomInteger
 
 Guides: Random Number Functions
 

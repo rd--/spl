@@ -427,7 +427,7 @@ further terms,
 OEIS [A051282](https://oeis.org/A051282):
 
 ~~~spl svg=I oeis=A051282
-OeisEntry('A051282').then { :e |
+OeisEntry('A051282').fetch.then { :e |
 	e.bFileSequence
 	.first(300)
 	.scatterPlot

@@ -49,9 +49,8 @@ let u = (-0.25 -- 0.25).discretize(n);
 	.oklabToXyz
 	.xyzToRgb
 	.srgbEncode
-}
-.table(-u, u)
-.Image
+}.table(-u, u)
+.Pixelmap
 ~~~
 
 ![](Help/Image/oklabToXyz-B.png)

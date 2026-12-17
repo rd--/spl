@@ -518,7 +518,7 @@ Powers of phi in the representation of the integer _n_ as a sum of increasing no
 OEIS [A104605](https://oeis.org/A104605):
 
 ~~~spl svg=K oeis=A104605
-OeisEntry('A104605').then { :e |
+OeisEntry('A104605').fetch.then { :e |
 	e.bFileSequence
 	.first(113)
 	.discretePlot

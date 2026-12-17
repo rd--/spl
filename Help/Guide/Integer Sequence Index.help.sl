@@ -50,7 +50,7 @@
 - A000113: `moebiusMu`
 - A000118: `squaresR`
 - A000119: `fibonacci`
-- A000120: `digitCount`, `digitSum`, `gouldsSequence`, `hammingWeight`, `integerExponent`
+- A000120: `bitCountPerByteTable`, `digitCount`, `digitSum`, `gouldsSequence`, `hammingWeight`, `integerExponent`
 - A000122: `squaresR`
 - A000123: `floor`
 - A000124: `accumulate`, `cartesianIndexToDiagonalIndex`, `foldList`, `linearRecurrence`, `polygonalNumber`
@@ -86,7 +86,7 @@
 - A000267: `integerSquareRoot`
 - A000272: `circumflexAccent`, `power`
 - A000285: `linearRecurrence`, `lucasNumber`
-- A000290: `connellSequence`, `isPerfectSquare`, `isSquare`, `polygonalNumber`, `square`, `table`
+- A000290: `connellSequence`, `isPerfectSquare`, `polygonalNumber`, `square`, `table`
 - A000292: `figurateNumber`, `pyramidalNumber`, `tetrahedralNumber`
 - A000295: `linearRecurrence`
 - A000301: `fibonacci`
@@ -227,7 +227,7 @@
 - A001477: `arithmeticProgression`, `lucasSequence`
 - A001481: `isSumOfTwoSquares`, `squaresR`
 - A001489: `arithmeticProgression`
-- A001511: `bitShiftRight`, `integerExponent`, `ordinalTransform`, `rulerFunction`
+- A001511: `bitShiftRight`, `integerExponent`, `lowBitPerByteTable`, `ordinalTransform`, `rulerFunction`
 - A001519: `binomialTransform`, `linearRecurrence`
 - A001563: `factorial`
 - A001567: `powerMod`
@@ -296,7 +296,8 @@
 - A002182: `divisorSigma`, `isHighlyCompositeNumber`
 - A002183: `isHighlyCompositeNumber`
 - A002188: `bitXor`
-- A002193: `pythagorasConstant`
+- A002193: `pythagorasConstant`, `sqrt`
+- A002194: `sqrt`
 - A002201: `isSuperiorHighlyCompositeNumber`
 - A002203: `linearRecurrence`, `lucasSequence`, `pellLucasSequence`
 - A002210: `khinchinsConstant`, `levysConstant`
@@ -468,6 +469,7 @@
 - A004215: `integerExponent`
 - A004247: `antidiagonalArray`
 - A004248: `power`
+- A004273: `tanh`
 - A004394: `isSuperabundantNumber`
 - A004396: `quotient`
 - A004468: `nimMultiplication`
@@ -672,6 +674,7 @@
 - A007304: `isSphenicNumber`
 - A007305: `fareyTree`, `sternBrocotTree`
 - A007306: `binomial`, `bitLength`, `fareyTree`
+- A007307: `linearRecurrence`
 - A007310: `includes`
 - A007317: `binomialTransform`
 - A007318: `binomial`, `fussCatalanNumber`, `numberOfCompositions`, `pascalTriangle`, `triangularArray`
@@ -706,6 +709,7 @@
 - A007477: `convolve`
 - A007491: `nextPrime`
 - A007497: `divisorSigma`
+- A007498: `cyclotomic`
 - A007500: `integerReverse`
 - A007504: `prime`
 - A007510: `isLesserTwinPrime`
@@ -716,6 +720,7 @@
 - A007535: `powerMod`
 - A007538: `sqrt`
 - A007585: `times`
+- A007615: `cyclotomic`
 - A007617: `eulerPhiInverse`
 - A007623: `factorialNumberSystemEncode`
 - A007629: `isKeithNumber`
@@ -823,7 +828,7 @@
 - A010054: `characteristicFunction`, `squaresR`, `triangularNumber`
 - A010055: `primeNu`
 - A010056: `fibonacci`
-- A010057: `isInteger`
+- A010057: `isNearInteger`
 - A010059: `digitCount`
 - A010060: `digitCount`, `grayDecode`, `hammingWeight`, `integerDigits`, `substitutionSystem`, `thueMorse`, `thueMorseSequence`
 - A010062: `digitCount`
@@ -975,6 +980,7 @@
 - A019587: `goldenRatio`
 - A019588: `goldenRatio`
 - A019692: `pi`, `tau`
+- A019973: `tan`
 - A020229: `isStrongPseudoprime`
 - A020230: `isStrongPseudoprime`
 - A020231: `isStrongPseudoprime`
@@ -1008,7 +1014,7 @@
 - A021387: `Decimal`
 - A021611: `decimalExpansion`
 - A021913: `deBruijnSequence`
-- A022003: `isInteger`
+- A022003: `isIntegerValuedNumber`
 - A022095: `fibonacciSequence`
 - A022096: `fibonacciSequence`
 - A022099: `linearRecurrence`
@@ -1035,7 +1041,7 @@
 - A023200: `isLesserCousinPrime`
 - A023416: `digitCount`
 - A023434: `linearRecurrence`
-- A023531: `isSquare`, `sqrt`, `squaresR`, `triangularArray`
+- A023531: `isPerfectSquare`, `sqrt`, `squaresR`, `triangularArray`
 - A023533: `tetrahedralNumber`
 - A023758: `binaryExpansion`
 - A023871: `eulerTransform`
@@ -1106,7 +1112,7 @@
 - A028932: `nestList`
 - A029578: `interleave`
 - A029635: `binomial`, `pascalTriangle`
-- A029837: `bitLength`, `highBit`, `log2`
+- A029837: `bitLength`, `highBit`, `highBitOfByte`, `log2`
 - A029883: `thueMorseSequence`
 - A029898: `powerMod`
 - A029931: `integerDigits`
@@ -1278,7 +1284,7 @@
 - A039834: `inverseBinomialTransform`, `linearRecurrence`
 - A039941: `isOdd`
 - A039951: `powerMod`
-- A040000: `fromContinuedFraction`
+- A040000: `continuedFraction`, `fromContinuedFraction`
 - A040001: `continuedFraction`
 - A040002: `continuedFraction`
 - A040003: `continuedFraction`
@@ -1312,6 +1318,8 @@
 - A046096: `calabisConstant`
 - A046099: `isCubeFree`
 - A046102: `convergents`
+- A046107: `complement`
+- A046108: `complement`
 - A046109: `J`
 - A046128: `isHeronian`
 - A046129: `isHeronian`
@@ -1508,7 +1516,7 @@
 - A053344: `frobeniusSolve`
 - A053381: `bitAnd`
 - A053398: `bitOr`
-- A053589: `isInteger`
+- A053589: `isIntegerValuedNumber`
 - A053616: `integerSquareRoot`
 - A053644: `bitLength`
 - A053669: `Infinity`
@@ -1670,7 +1678,7 @@
 - A059906: `zOrderCurve`
 - A059943: `integerDigits`
 - A059971: `nimMultiplication`
-- A060006: `harmoniousNumber`, `plasticRatio`
+- A060006: `harmoniousNumber`, `plasticRatio`, `UnivariatePolynomial`
 - A060007: `harmoniousNumber`
 - A060016: `partitionFunctionQ`, `triangularArray`
 - A060038: `prime`
@@ -1934,7 +1942,7 @@
 - A076644: `integerSquareRoot`
 - A076662: `wythoffUpper`
 - A076668: `doubleFactorial`
-- A076934: `isInteger`
+- A076934: `isIntegerValuedNumber`
 - A077028: `triangularArray`
 - A077063: `radical`
 - A077464: `stolarskyHarborthConstant`
@@ -1969,7 +1977,7 @@
 - A079586: `reciprocalFibonacciConstant`
 - A079731: `round`
 - A079944: `binaryExpansion`
-- A079978: `isInteger`
+- A079978: `isIntegerValuedNumber`
 - A080080: `bitAnd`
 - A080098: `bitOr`
 - A080099: `bitAnd`
@@ -2049,6 +2057,7 @@
 - A085984: `coth`
 - A086088: `scatterPlot`, `tetranacciConstant`
 - A086099: `bitOr`
+- A086106: `linearRecurrence`, `UnivariatePolynomial`
 - A086267: `hofstadterQSequence`
 - A086383: `pellSequence`
 - A086702: `levysConstant`
@@ -2096,7 +2105,9 @@
 - A090280: `permute`
 - A090281: `linearRecurrence`
 - A090321: `orderedDifferences`
+- A090388: `sqrt`
 - A090410: `liouvilleLambda`
+- A090458: `sqrt`
 - A090822: `gijswijtsSequence`
 - A090850: `triangularArray`
 - A090909: `goldenRatio`
@@ -2109,7 +2120,7 @@
 - A091978: `List`
 - A092418: `removeAtAll`
 - A092495: `factorial`
-- A092526: `supergoldenRatio`
+- A092526: `supergoldenRatio`, `UnivariatePolynomial`
 - A092782: `tribonacciWord`
 - A093178: `cot`, `isEven`, `tan`
 - A093659: `hammingWeight`
@@ -2243,6 +2254,7 @@
 - A108618: `sign`
 - A108696: `ceiling`
 - A108838: `binomial`
+- A109007: `gcd`
 - A109015: `gcd`
 - A109042: `lcm`
 - A109043: `isEven`, `lcm`
@@ -2259,7 +2271,7 @@
 - A110963: `integerExponent`
 - A111220: `primeSignature`
 - A111596: `lahNumber`
-- A111701: `isInteger`
+- A111701: `isIntegerValuedNumber`
 - A111725: `multiplicativeOrder`
 - A112132: `repeat`
 - A112309: `dualZeckendorfRepresentation`
@@ -2320,11 +2332,12 @@
 - A120007: `moebiusTransform`
 - A120889: `gcd`
 - A121053: `primePi`
-- A121262: `isInteger`
+- A121262: `isIntegerValuedNumber`
 - A121380: `primitiveRootList`
 - A121497: `binomialTransform`
 - A121758: `withIndexCollect`
 - A121759: `withIndexCollect`
+- A121805: `doWithBreak`
 - A122045: `eulerNumber`
 - A122111: `factorInteger`, `partialInversePermutation`
 - A122132: `isSquareFree`
@@ -2409,7 +2422,7 @@
 - A132792: `padLeft`
 - A133058: `Map`
 - A133277: `arithmeticProgression`
-- A133388: `isInteger`
+- A133388: `isIntegerValuedNumber`
 - A133872: `binomialTransform`, `repeat`
 - A133890: `binomial`
 - A134394: `polygonalNumber`
@@ -2484,7 +2497,7 @@
 - A152680: `select`
 - A153130: `powerMod`
 - A153141: `binaryExpansion`
-- A153151: `isInteger`
+- A153151: `isIntegerValuedNumber`
 - A153485: `aliquotSum`
 - A153641: `eulerNumber`
 - A154402: `divisorSum`
@@ -2599,6 +2612,7 @@
 - A175851: `nextPrime`, `previousPrime`
 - A175884: `mod`
 - A177729: `collatzSequence`
+- A178255: `sqrt`
 - A178300: `numberOfCompositionsWeak`
 - A178858: `divisors`
 - A178877: `divisors`
@@ -2751,6 +2765,7 @@
 - A228531: `reverseLexicographicSort`
 - A228539: `hadamardMatrix`
 - A228540: `hadamardMatrix`
+- A228777: `UnivariatePolynomial`
 - A228853: `graphPlot`
 - A229037: `grahlSequence`
 - A230159: `harmoniousNumber`
@@ -2905,6 +2920,10 @@
 - A291454: `repeat`
 - A292849: `hammingWeight`
 - A293160: `sternsDiatomicArray`
+- A293506: `UnivariatePolynomial`
+- A293508: `UnivariatePolynomial`
+- A293509: `UnivariatePolynomial`
+- A293557: `UnivariatePolynomial`
 - A294442: `keplerTree`
 - A294648: `hammingWeight`
 - A294898: `integerExponent`
@@ -3099,6 +3118,8 @@
 - A373347: `integerExponent`
 - A373360: `integerExponent`
 - A373748: `isQuadraticResidue`
+- A374002: `UnivariatePolynomial`
+- A374003: `UnivariatePolynomial`
 - A376593: `isSquareFree`
 - A376604: `kolakoskiSequence`
 - A377091: `isPerfectSquare`
@@ -3121,6 +3142,8 @@
 - A394642: `factorial`
 - A396382: `powerMod`
 - A399489: `integerDigits`
+- A399998: `Map`
+- A400939: `Set`
 
 The above list is printed by:
 

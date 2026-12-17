@@ -59,7 +59,7 @@ The first few unranked terms of
 OEIS [A316667](https://oeis.org/A316667):
 
 ~~~spl svg=B oeis=A316667
-OeisEntry('A316667').then { :e |
+OeisEntry('A316667').fetch.then { :e |
 	e.data.collect(
 		squareSpiralUnrank/1
 	).pathPlot

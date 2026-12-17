@@ -34,7 +34,7 @@ Count image files:
 ls ~/sw/spl/Help/Image/* | wc -l
 ~~~
 
-=> 5,141
+=> 5,160
 
 Count reference files:
 
@@ -42,7 +42,7 @@ Count reference files:
 $ (grep '!\[\](' ~/sw/spl/Help/Reference/* | wc -l)
 ~~~
 
-=> 5,125
+=> 5,143
 
 Run SuperCollider programs:
 

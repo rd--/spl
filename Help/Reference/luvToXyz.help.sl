@@ -52,9 +52,8 @@ let u = (-100.0 -- 100.0).discretize(n);
 	.luvToXyz
 	.xyzToRgb
 	.srgbEncode
-}
-.table(-u, u)
-.Image
+}.table(-u, u)
+.Pixelmap
 ~~~
 
 ![](Help/Image/luvToXyz-B.png)

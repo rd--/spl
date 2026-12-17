@@ -53,7 +53,8 @@ let n = 99;
 let i = (0.0 -- 1.0).subdivide(n);
 { :h :l |
 	[h, 0.5, l].hslToRgb
-}.table(i, i * 0.5 + 0.3).Image
+}.table(i, i * 0.5 + 0.3)
+.Pixelmap
 ~~~
 
 ![](Help/Image/hslToRgb-C.png)
@@ -68,7 +69,7 @@ and _l_ is _(0.2,0.8)_ along the _Y_-axis:
 }.table(
 	(0.2 -- 0.8).discretize(75),
 	(0.0 -- 1.0).discretize(250)
-).Image
+).Pixelmap
 ~~~
 
 ![](Help/Image/hslToRgb-D.png)

@@ -6,7 +6,12 @@
 _n_ is the entry identifier, either as an integer or an _A-_ string.
 
 ```
->>> OeisEntry(1).identifier
+>>> OeisEntry('A000001')
+>>> .identifier
+'A000001'
+
+>>> OeisEntry(000001)
+>>> .identifier
 'A000001'
 ```
 
@@ -15,7 +20,7 @@ and ensure the B-file is valid,
 meaning that the indices are contiguous and agree with the `offset` field:
 
 ```
->>> OeisEntry('A000001').then { :e |
+>>> OeisEntry('A000001').fetch.then { :e |
 >>> 	(
 >>> 		e.identifier,
 >>> 		e.number,
@@ -43,7 +48,7 @@ All of the `data` given in the OEIS entry proper,
 OEIS [A000001](https://oeis.org/A000001):
 
 ~~~spl svg=A oeis=A000001
-OeisEntry('A000001').then { :e |
+OeisEntry('A000001').fetch.then { :e |
 	e.data
 	.log
 	.scatterPlot
@@ -57,7 +62,7 @@ as given in the B-file associated with the OEIS entry,
 OEIS [A000001](https://oeis.org/A000001):
 
 ~~~spl svg=B oeis=A000001
-OeisEntry('A000001').then { :e |
+OeisEntry('A000001').fetch.then { :e |
 	e.bFileSequence
 	.first(250)
 	.log
@@ -71,7 +76,7 @@ The first few items of `bFileSequence` for a sequence that is non-trivial to cal
 OEIS [A059471](https://oeis.org/A059471):
 
 ~~~spl svg=C oeis=A059471
-OeisEntry('A059471').then { :e |
+OeisEntry('A059471').fetch.then { :e |
 	e.bFileSequence
 	.first(125)
 	.log
@@ -85,7 +90,7 @@ Limit of _f(f(f(…f(2)…)))%n_ as the number of iterations of _f(x)=2^x-1_ gro
 OEIS [A254410](https://oeis.org/A254410):
 
 ~~~spl svg=D oeis=A254410
-OeisEntry('A254410').then { :e |
+OeisEntry('A254410').fetch.then { :e |
 	e.bFileSequence
 	.first(150)
 	.scatterPlot
@@ -98,7 +103,7 @@ The lexicographically earliest sequence of positive numbers which is identical t
 OEIS [A380317](https://oeis.org/A380317):
 
 ~~~spl svg=E oeis=A380317
-OeisEntry('A380317').then { :e |
+OeisEntry('A380317').fetch.then { :e |
 	e.bFileSequence
 	.first(300)
 	.linePlot
@@ -111,7 +116,7 @@ Scatter plot of decimal expansion of the arithmetic-geometric mean of one and fi
 OEIS [A084897](https://oeis.org/A084897):
 
 ~~~spl svg=F oeis=A084897
-OeisEntry('A084897').then { :e |
+OeisEntry('A084897').fetch.then { :e |
 	e.data
 	.scatterPlot
 }

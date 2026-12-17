@@ -1152,6 +1152,7 @@
   5. ![](Help/Image/convolve-E.svg)
   6. ![](Help/Image/convolve-F.svg)
   7. ![](Help/Image/convolve-G.svg)
+  8. ![](Help/Image/convolve-H.svg)
 - `conwayASequence`
   1. ![](Help/Image/conwayASequence-A.svg)
 - `coordinateBoundingBox`
@@ -1193,6 +1194,7 @@
   7. ![](Help/Image/cos-G.svg)
   8. ![](Help/Image/cos-H.svg)
   9. ![](Help/Image/cos-I.svg)
+  10. ![](Help/Image/cos-J.svg)
 - `cosDegrees`
   1. ![](Help/Image/cosDegrees-A.svg)
 - `cosh`
@@ -1912,6 +1914,8 @@
   4. ![](Help/Image/ExponentialDistribution-D.svg)
   5. ![](Help/Image/ExponentialDistribution-E.svg)
   6. ![](Help/Image/ExponentialDistribution-F.svg)
+- `exponentialMovingAverage`
+  1. ![](Help/Image/exponentialMovingAverage-A.svg)
 - `expRand`
   1. ![](Help/Image/expRand-A.svg)
 - `extangentsTriangle`
@@ -2788,8 +2792,6 @@
   3. ![](Help/Image/if-C.svg)
 - `ikedaMap`
   1. ![](Help/Image/ikedaMap-A.svg)
-- `Pixelmap`
-  1. ![](Help/Image/Pixelmap-A.png)
 - `implicitEquation`
   1. ![](Help/Image/implicitEquation-A.svg)
   2. ![](Help/Image/implicitEquation-B.svg)
@@ -3116,6 +3118,7 @@
   5. ![](Help/Image/isPerfectSquare-E.svg)
   6. ![](Help/Image/isPerfectSquare-F.svg)
   7. ![](Help/Image/isPerfectSquare-G.svg)
+  8. ![](Help/Image/isPerfectSquare-H.svg)
 - `isPositive`
   1. ![](Help/Image/isPositive-A.png)
 - `isPowerfulNumber`
@@ -3173,8 +3176,6 @@
 - `isSorted`
   1. ![](Help/Image/isSorted-A.svg)
   2. ![](Help/Image/isSorted-B.svg)
-- `isSquare`
-  1. ![](Help/Image/isSquare-A.svg)
 - `isSquareFree`
   1. ![](Help/Image/isSquareFree-A.svg)
   2. ![](Help/Image/isSquareFree-B.svg)
@@ -3588,6 +3589,8 @@
   5. ![](Help/Image/lissajousCurve-E.svg)
   6. ![](Help/Image/lissajousCurve-F.svg)
   7. ![](Help/Image/lissajousCurve-G.svg)
+  8. ![](Help/Image/lissajousCurve-H.svg)
+  9. ![](Help/Image/lissajousCurve-I.svg)
 - `List`
   1. ![](Help/Image/List-A.svg)
 - `listConvolve`
@@ -3853,6 +3856,9 @@
   1. ![](Help/Image/mertensFunction-A.svg)
 - `meshGrid`
   1. ![](Help/Image/meshGrid-A.svg)
+- `metallicMean`
+  1. ![](Help/Image/metallicMean-A.svg)
+  2. ![](Help/Image/metallicMean-B.svg)
 - `midiCps`
   1. ![](Help/Image/midiCps-A.svg)
 - `midpoint`
@@ -4349,6 +4355,10 @@
   3. ![](Help/Image/paleyGraph-C.svg)
   4. ![](Help/Image/paleyGraph-D.svg)
   5. ![](Help/Image/paleyGraph-E.svg)
+- `panGraph`
+  1. ![](Help/Image/panGraph-A.svg)
+  2. ![](Help/Image/panGraph-B.svg)
+  3. ![](Help/Image/panGraph-C.svg)
 - `parallelAxisPlot`
   1. ![](Help/Image/parallelAxisPlot-A.svg)
   2. ![](Help/Image/parallelAxisPlot-B.svg)
@@ -4557,6 +4567,8 @@
   8. ![](Help/Image/pisanoPeriod-H.svg)
   9. ![](Help/Image/pisanoPeriod-I.svg)
   10. ![](Help/Image/pisanoPeriod-J.svg)
+- `Pixelmap`
+  1. ![](Help/Image/Pixelmap-A.png)
 - `plainChanges`
   1. ![](Help/Image/plainChanges-A.svg)
   2. ![](Help/Image/plainChanges-B.svg)
@@ -4993,6 +5005,9 @@
 - `randomBit`
   1. ![](Help/Image/randomBit-A.svg)
   2. ![](Help/Image/randomBit-B.png)
+- `randomBitmap`
+  1. ![](Help/Image/randomBitmap-A.png)
+  2. ![](Help/Image/randomBitmap-B.png)
 - `randomChoice`
   1. ![](Help/Image/randomChoice-A.svg)
   2. ![](Help/Image/randomChoice-B.svg)
@@ -5013,6 +5028,14 @@
   1. ![](Help/Image/randomElement-A.svg)
 - `randomFunction`
   1. ![](Help/Image/randomFunction-A.svg)
+- `randomGreymap`
+  1. ![](Help/Image/randomGreymap-A.png)
+  2. ![](Help/Image/randomGreymap-B.png)
+- `randomPixelmap`
+  1. ![](Help/Image/randomPixelmap-A.png)
+  2. ![](Help/Image/randomPixelmap-B.png)
+  3. ![](Help/Image/randomPixelmap-C.png)
+  4. ![](Help/Image/randomPixelmap-D.png)
 - `randomPoint`
   1. ![](Help/Image/randomPoint-A.svg)
   2. ![](Help/Image/randomPoint-B.svg)

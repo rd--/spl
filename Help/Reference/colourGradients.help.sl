@@ -104,7 +104,7 @@ let f/1 = system
 .unaryFunction;
 { :x :y |
 	f((x.sin * y.sin) * 0.5 + 0.5)
-}.table(i, i).Image
+}.table(i, i).Pixelmap
 ~~~
 
 ![](Help/Image/colourGradients-F.png)

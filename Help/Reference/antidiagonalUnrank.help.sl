@@ -32,7 +32,7 @@ The first few unranked terms of
 OEIS [A316588](https://oeis.org/A316588):
 
 ~~~spl svg=A oeis=A316588
-OeisEntry('A316588').then { :e |
+OeisEntry('A316588').fetch.then { :e |
 	e.data.collect(
 		antidiagonalUnrank/1
 	).pathPlot

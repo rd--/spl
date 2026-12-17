@@ -77,10 +77,10 @@ Table of triads given by the arithmetic mean for simple intervals:
 Symbolic evaluation:
 
 ```
->>> [`x` `y`].arithmeticMean
+>> [`x` `y`].arithmeticMean
 (/ (+ x y) 2)
 
->>> [`x` `y` `z`].arithmeticMean
+>> [`x` `y` `z`].arithmeticMean
 (/ (+ (+ x y) z) 3)
 ```
 

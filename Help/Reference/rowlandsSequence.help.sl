@@ -198,7 +198,7 @@ Omit the ones from Rowland’s sequence,
 OEIS [A137613](https://oeis.org/A137613):
 
 ~~~spl svg=B oeis=A137613
-OeisEntry('A137613').then { :e |
+OeisEntry('A137613').fetch.then { :e |
 	e.bFileSequence
 	.first(250)
 	.log
@@ -212,7 +212,7 @@ New primes found by Rowland’s recurrence,
 OEIS [A221869](https://oeis.org/A221869):
 
 ~~~spl svg=C oeis=A221869
-OeisEntry('A221869').then { :e |
+OeisEntry('A221869').fetch.then { :e |
 	e.bFileSequence
 	.first(250)
 	.log

@@ -72,7 +72,8 @@ let n = 99;
 let i = (0.0 -- 1.0).subdivide(n);
 { :h :v |
 	[h, 0.5, v].hsvToRgb
-}.table(i, i * 0.7 + 0.3).Image
+}.table(i, i * 0.7 + 0.3)
+.Pixelmap
 ~~~
 
 ![](Help/Image/hsvToRgb-C.png)
@@ -87,7 +88,7 @@ and _v_ is _(0.2,0.8)_ along the _Y_-axis:
 }.table(
 	(0.2 -- 0.8).discretize(75),
 	(0.0 -- 1.0).discretize(250)
-).Image
+).Pixelmap
 ~~~
 
 ![](Help/Image/hsvToRgb-D.png)
@@ -98,7 +99,7 @@ A portion of _Hsv_ color space with maximal brightness:
 let i = (0, 0.01 .. 1);
 { :s :h |
 	[h s 1].hsvToRgb
-}.table(i, i).Image
+}.table(i, i).Pixelmap
 ~~~
 
 ![](Help/Image/hsvToRgb-E.png)

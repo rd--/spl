@@ -12,9 +12,16 @@ The sum of the squares of the collection _c_ divided by the sum of _c_.
 69/13
 ```
 
+Symbolic evaluation:
+
+```
+>> [`x` `y`].contraharmonicMean
+(/ (+ (* x x) (* y y)) (+ x y))
+```
+
 * * *
 
-See also: harmonicMean, mean, median
+See also: arithmeticMean, harmonicMean, mean, median
 
 Guides: Statistics Functions
 
