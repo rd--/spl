@@ -281,7 +281,6 @@ Plot : [Object] {
 		let colourFunction/1 = (
 			system
 			.colourGradients['Kovesi']['Cyclic-Mygbm-30-95-C78S25']
-			.ColourGradient
 			.unaryFunction
 		);
 		let r = (min.real -- max.real).subdivide(k);

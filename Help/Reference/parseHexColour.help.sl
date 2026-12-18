@@ -9,7 +9,7 @@ answering an `RgbColour` value in _Srgb_ colour space.
 >>> let c = '#98ECE8'.parseHexColour;
 >>> (c, c.hexTriplet, c.rgbString)
 (
-	RgbColour([152 236 232] / 255, 1),
+	RgbColour([152.0 236.0 232.0] / 255.0, 1.0),
 	'#98ECE8',
 	'rgb(152,236,232)'
 )

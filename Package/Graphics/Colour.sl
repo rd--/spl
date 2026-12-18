@@ -20,7 +20,7 @@
 				'P' -> {
 					let [r, g, b] = self.rgb;
 					let alpha = 0.5 * ((2.0 * r) - g - b);
-					let beta = (3.sqrt / 2.0) * (g - b);
+					let beta = (3.0.sqrt / 2.0) * (g - b);
 					(alpha.square + beta.square).sqrt
 				},
 				'R' -> {
