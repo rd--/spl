@@ -32,3 +32,6 @@
 * * *
 
 See also: LibraryItem, Record, library, system
+
+Guides: System Functions
+

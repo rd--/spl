@@ -1,3 +1,5 @@
+import * as host from './host.ts';
+
 export function commaList<T>(x: T[], f: (y: T) => string): string {
 	return mapJoin(x, f, ', ');
 }
@@ -47,6 +49,14 @@ export function encodeStringBase64(x: string): string {
 	);
 }
 
+export function getSplConfigurationDirectory(): string {
+	return [getSplDirectory(), 'data', 'config'].join('/');
+}
+
+export function getSplDirectory(): string {
+	return host.environmentVariableGet('SplDirectory') || '?';
+}
+
 export function isSplArityQualifiedName(x: string): boolean {
 	return x.includes('/');
 }
@@ -61,6 +71,24 @@ export function mapJoin<T>(
 	s: string,
 ): string {
 	return x.map(f).join(s);
+}
+
+export function pathBaseName(path: string): string {
+	return path.split(/[\\/]/).pop() || '';
+}
+
+export function pathWithoutAnyExtension(path: string): string {
+	const baseName = pathBaseName(path);
+	if (baseName === '') {
+		return '';
+	} else {
+		const index = baseName.indexOf('.');
+		if (index < 1) {
+			return baseName;
+		} else {
+			return baseName.slice(0, index);
+		}
+	}
 }
 
 export function simplifyIntegerDigits(x: string): string {

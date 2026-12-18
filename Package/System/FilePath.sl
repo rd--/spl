@@ -2,7 +2,7 @@ FilePath : [Object, Store, Equal] {
 
 	| pathString |
 
-	Url { :self |
+	[Url, fileUrl] { :self |
 		self.pathString.fileUrl
 	}
 

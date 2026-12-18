@@ -18,4 +18,7 @@ See also: instructionSetArchitecture
 
 Guides: System Functions
 
-Categories: System
+References:
+_W_
+[1](https://en.wikipedia.org/wiki/Linux)
+[2](https://en.wikipedia.org/wiki/Darwin_(operating_system))

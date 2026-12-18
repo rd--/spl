@@ -19,8 +19,8 @@ and is synchronous rather than asynchronous,
 however it should answer equivalently:
 
 ~~~spl async
-system
-.splFileName('README.md')
+'README.md'
+.splFilePath
 .fileUrl
 .fetchText
 ~~~
@@ -29,12 +29,10 @@ system
 
 See also: fetchText, readBinaryFile, writeTextFile
 
-Guides: File Functions
+Guides: File Functions, System Functions
 
 References:
 _Haskell_
 [1](https://hackage.haskell.org/package/base/docs/System-IO.html#v:readFile),
 _Mathematica_
 [1](https://reference.wolfram.com/language/ref/ReadString.html)
-
-Categories: Files, System

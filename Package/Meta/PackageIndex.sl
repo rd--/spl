@@ -422,6 +422,7 @@
 	'System-Method'
 	'System-Navigator'
 	'System-Package'
+	'System-Preferences'
 	'System-ReadableStream'
 	'System-Reflection'
 	'System-Request'

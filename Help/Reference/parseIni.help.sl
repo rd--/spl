@@ -48,5 +48,3 @@ Guides: Protocol Functions
 References:
 _W_
 [1](https://en.wikipedia.org/wiki/INI_file)
-
-Categories: Protocol

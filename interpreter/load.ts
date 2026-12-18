@@ -21,8 +21,7 @@ export function resolveFileName(fileName: string): string {
 
 export function packageFileName(pkg: kernel.Package): string {
 	return pkg.preCompiled
-		/* SmallInteger: Integer | Float */
-		? ('.cache/integer/' + pkg.name + '.js')
+		? ('.cache/' + pkg.name + '.js')
 		: ('Package/' + pkg.url);
 }
 
@@ -89,21 +88,14 @@ export function addLoadUrlBuiltinMethods(): void {
 			readLocalPackages,
 		)
 	);
-	/*
-	kernel.addMethodToExistingType(
-		'String',
-		'Kernel',
-		['readLocalBinaryFile'],
-		['self'],
-		readLocalBinaryFile,
-		'<primitive: file reader>',
-	);
-	*/
 }
 
 export async function loadUrl(
 	packageName: string,
 	fileName: string,
 ): Promise<void> {
-	await evaluate.evaluateUrlFor(packageName, resolveFileName(fileName));
+	await evaluate.evaluateUrlFor(
+		packageName,
+		resolveFileName(fileName)
+	);
 }

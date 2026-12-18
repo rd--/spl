@@ -23,7 +23,7 @@
 					],
 					"LowFrequency": {
 						"Sends": [],
-						"Gain": 1
+						"Gain": 1.0
 					}
 				}
 			}

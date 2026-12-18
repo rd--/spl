@@ -25,15 +25,31 @@ ScSynth! : [Object] {
 	}
 
 	mainOrientation { :self |
-		system.preference('ScSynth/Outputs/Main/FrontIsVertex', false).if {
-			0
+		system.preference(
+			[
+				'ScSynth'
+				'Outputs'
+				'Main'
+				'FrontIsVertex'
+			],
+			false
+		).if {
+			0.0
 		} {
 			0.5
 		}
 	}
 
 	mainOutputs { :self |
-		system.preference('ScSynth/Outputs/Main/NumberOfChannels', 2)
+		system.preference(
+			[
+				'ScSynth'
+				'Outputs'
+				'Main'
+				'NumberOfChannels'
+			],
+			2
+		)
 	}
 
 	options { :self |

@@ -592,7 +592,7 @@ export function addMethodToExistingType(
 }
 
 // Allows methods to be added to 'pre-installed' types before the type is added.
-// CF. load &etc. (& parseSmallInteger ...).
+// CF. load &etc.
 // It'd be possible to only allow this for the 'pre-installed' methods, which might be saner.
 // Run for built-in types, which may have traits.
 // Assumes non-kernel types have at least one slot.

@@ -49,5 +49,3 @@ Subprocess:
 * * *
 
 Guides: Date and Time Functions, File Functions, Help Functions, Network Functions, Reflection Functions
-
-Categories: System

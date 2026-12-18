@@ -5,7 +5,7 @@
 Wrap _x_ so that it lies, inclusively, between ⌊ and ⌈.
 
 ```
->>> 1.5.wrap(-1, 1)
+>>> 1.5.wrap(-1.0, 1.0)
 -0.5
 
 >>> -1.5.wrap
@@ -19,7 +19,7 @@ Threads elementwise over lists:
 [0 -1 0 1 0]
 
 >>> [-1.5 .. 1.5; 0.5].wrap
-[0.5 -1 -0.5 0 0.5 1 -0.5]
+[0.5 -1.0 -0.5 0.0 0.5 1.0 -0.5]
 ```
 
 Within the boundaries equivalent to `identity`:
@@ -75,7 +75,7 @@ Plot a sawtooth wave formed by wrapping a line:
 
 ~~~spl svg=A
 (0.0 -- 1.0).functionPlot { :x |
-	(x * 4).wrap(-1, 1)
+	(x * 4.0).wrap(-1.0, 1.0)
 }
 ~~~
 

@@ -3,7 +3,8 @@
 - _instructionSetArchitecture(system)_
 
 Answer a `String` indicating the instruction set architecture.
-_aarch64_ indicates Arm-64, _x86_64_ indicates Intel-64.
+_aarch64_ indicates Arm-64,
+_x86_64_ indicates Intel-64.
 
 ```
 >>> ['aarch64', 'x86_64'].includes(
@@ -18,4 +19,7 @@ See also: operatingSystem
 
 Guides: System Functions
 
-Categories: System
+References:
+_W_
+[1](https://en.wikipedia.org/wiki/X86-64)
+[2](https://en.wikipedia.org/wiki/AArch64)

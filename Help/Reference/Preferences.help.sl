@@ -2,22 +2,33 @@
 
 Persistent system configuration.
 A preferences files is loaded during system startup.
-Preferences are stored in the system cache and can be accessed at `system.preferences`.
+Preferences are stored as a `Record` in the system cache,
+and can be accessed at `system.preferences`:
 
-To read a preference, providing a default value in case it does not exist, use `preference`:
+```
+>>> system.preferences
+>>> .isRecord
+true
+```
+
+To read a preference,
+providing a default value in case it does not exist,
+use `preference`:
 
 ```
 >>> system.preference(
->>> 	'ScSynth/Protocol',
+>>> 	['ScSynth' 'Protocol'],
 >>> 	'Udp'
 >>> )
 'Udp'
 ```
 
-or `preferencesReadPath`:
+To write a preference,
+constructing any intermediate records as required,
+use `preference!`:
 
 ```
->>> system.preferencesReadPath(
+>>> system.preference!(
 >>> 	[
 >>> 		'ScSynth'
 >>> 		'Outputs'
@@ -29,28 +40,10 @@ or `preferencesReadPath`:
 2
 ```
 
-Preferences can be assigned to:
-
-```
->>> let p = system.preferences;
->>> p['Configuration'] := '1×2+1×8+2×4';
->>> p['Configuration']
-'1×2+1×8+2×4'
-```
-
-The default configuration is _Default_:
-
-```
->>> let p = system.preferences;
->>> p['Configuration'] := 'Default';
->>> p['Configuration']
-'Default'
-```
-
-By convention preferences are named using _PascalCase_.
-The path separator is the _/_ character,
-for instance _ScSynth/Protocol_.
+By convention preferences are named using _PascalCase_,
+and preference paths are written like file paths,
+for instance as _ScSynth/Protocol_.
 
 * * *
 
-See also: preference, preferences, preferencesReadPath
+See also: readPreference, writePreference

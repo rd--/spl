@@ -537,7 +537,6 @@ declareMethodList(
 		const iStr = utility.simplifyIntegerDigits(i.sourceString);
 		const iValue = parseInt(sStr + iStr);
 		if (Number.isSafeInteger(iValue)) {
-			/* SmallInteger: Integer | Float */
 			return `${sStr + iStr}L`;
 		} else {
 			throw new Error(

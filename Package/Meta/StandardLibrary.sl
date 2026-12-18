@@ -307,6 +307,7 @@
 	'Method'
 	'MessageEvent'
 	'Navigator'
+	'Preferences'
 	'ReadableStream'
 	'Scheduling'
 	'Storage'
@@ -351,14 +352,3 @@
 	'Apl'
 
 ].loadPackageSequence
-/*thenElse { :unused |
-	'data/config/preferences.json'.readLocalBinaryFile
-} { :reason |
-	system.error('Failed to load package sequence?: ', [reason])
-}.thenElse { :byteArray |
-	let jsonText = byteArray.utf8String;
-	system.cache['preferences'] := jsonText.parseJson
-} { :reason |
-	system.error('Failed to load preferences?', [reason])
-}
-*/

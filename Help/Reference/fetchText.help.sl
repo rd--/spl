@@ -3,6 +3,7 @@
 - _fetchText(u)_
 
 Answer a `Promise` that will resolve to a `String` having the contents of the `Url` _u_.
+`fetchText` is `text` of the `Response` to `fetch`.
 
 ~~~spl async
 system
@@ -30,6 +31,6 @@ system
 
 * * *
 
-See also: String, Url, fetch, fetchByteArray, fetchJson, fetchTextWithDefault
+See also: Response, String, Url, fetch, fetchByteArray, fetchJson, fetchTextWithDefault
 
 Guides: Network Functions

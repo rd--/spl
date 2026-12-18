@@ -14,18 +14,21 @@ Answer the local `Storage` value of `system`.
 (true, true, true)
 ```
 
-Check if a key exists:
+Check if a key exists,
+keys must be of type `String`:
 
 ```
->>> system.localStorage.includesKey('Pi')
+>>> system.localStorage
+>>> .includesKey('Pi')
 false
 ```
 
-Store a value:
+Store a value,
+values must be of type `String`:
 
 ```
 >>> let s = system.localStorage;
->>> s['Pi'] := 1.pi.printString;
+>>> s['Pi'] := 1.0.pi.printString;
 >>> s.includesKey('Pi')
 true
 ```
@@ -43,7 +46,7 @@ Delete an entry:
 >>> let s = system.localStorage;
 >>> let x = s.removeKey!('Pi');
 >>> (x, s.includesKey('Pi'))
-(1.pi.printString, false)
+(1.0.pi.printString, false)
 ```
 
 Remove all entries,

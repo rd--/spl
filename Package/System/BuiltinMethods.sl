@@ -44,7 +44,7 @@
 	}
 
 	loadPackageSequence { :packageNameList |
-		<primitive:
+		<primitive:	/* (String[]) -> Nil */
 		const p1 = _packageNameList;
 		sl.loadPackageSequence(p1);
 		>

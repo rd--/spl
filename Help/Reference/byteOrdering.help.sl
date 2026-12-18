@@ -2,11 +2,12 @@
 
 - _byteOrdering(system)_
 
-Answer -1 if `system` is Little-endian, else +1.
+Answer the integer _-1_ if `system` is Little-endian,
+else _+1_.
 
 ```
 >>> system.byteOrdering
--1
+-1L
 ```
 
 * * *

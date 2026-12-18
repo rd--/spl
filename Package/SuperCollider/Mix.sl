@@ -156,19 +156,34 @@
 +List {
 
 	lowFrequencySendsSparseMatrix { :self |
-		let lowFrequencySends = system.preference('ScSynth/Outputs/Mixer/LowFrequency/Sends', []);
-		let lowFrequencyGain = system.preference('ScSynth/Outputs/Mixer/LowFrequency/Gain', 1);
+		let lowFrequency = system.preference(
+			[
+				'ScSynth'
+				'Outputs'
+				'Mixer'
+				'LowFrequency'
+			],
+			('Sends': [], 'Gain': 1.0)
+		);
 		1.toCollect(self.shape.sum) { :input |
 			[
 				input,
-				lowFrequencySends.atWrap(input),
-				lowFrequencyGain
+				lowFrequency['Sends'].atWrap(input),
+				lowFrequency['Gain']
 			]
 		}
 	}
 
 	mix { :self |
-		let ruleTable = system.preference('ScSynth/Outputs/Mixer/RuleTable', [['1×2', [1, 2]]]);
+		let ruleTable = system.preference(
+			[
+				'ScSynth'
+				'Outputs'
+				'Mixer'
+				'RuleTable'
+			],
+			[['1×2', [1, 2]]]
+		);
 		let runList = self.collect(size/1).RunArray;
 		let derivedPrefix = runList.runLengthsAndValuesCollect { :run :value |
 			[run.printString, value.printString].stringIntercalate('×')

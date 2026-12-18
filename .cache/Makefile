@@ -1,8 +1,8 @@
 format:
-	deno fmt */*.js
+	deno fmt *.js
 
 lint:
-	deno lint --rules-exclude=prefer-const */*.js
+	deno lint --rules-exclude=prefer-const *.js
 
 clean:
-	rm -f */*.js
+	rm -f *.js

@@ -22,13 +22,16 @@ Subjects include _Help_, _Text_, _Tuning_ and _SuperCollider_.
 The `library` method at `System` answers a `Record` of the available library items:
 
 ```
->>> system.library.isRecord
+>>> system.library
+>>> .isRecord
 true
 
->>> system.library.elementType
+>>> system.library
+>>> .elementType
 'LibraryItem'
 
->>> system.library.includesKey(
+>>> system.library
+>>> .includesKey(
 >>> 	'UnicodeCharacterDatabase'
 >>> )
 true
@@ -48,8 +51,9 @@ system
 To clear a library item from the cache:
 
 ~~~spl cache
-let n = 'OeisSequenceData';
-system.libraryItem(n).clearCache
+let k = 'OeisBFileData';
+system.libraryItem(k)
+.clearCache
 ~~~
 
 * * *

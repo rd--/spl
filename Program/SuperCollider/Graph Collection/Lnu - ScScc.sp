@@ -800,3 +800,20 @@ pan2(
 	0,
 	0.1
 )
+
+/* https://social.toplap.org/@scscc/117530671358907756 */
+let p = [1 .. 32];
+let m = 2 ^ (p / 12);
+let n = 2 ^ ([0 5 10 7] / 12) * 48;
+let f = { :a |
+	let x = sinOsc(1.pi / a, 0) + 1.1 * a;
+	let y = sinOsc(p, 0) * 0.005 + 1;
+	let z = sinOsc(a / 8 * p * m * y, 0);
+	sum(
+		(
+			lfSaw(-0.1 / x, 1).kr * p.pi
+		).wrap(0, 1) ^ 8 * z
+	) * 0.1
+};
+let o = f(n);
+[o o] / 2

@@ -2,7 +2,8 @@
 
 - _atPath(c, [i₁ i₂ …])_
 
-The indices _i_ describe a path of accesses into the collection _i_, taken in sequence.
+The indices _i_ describe a path of accesses into the collection _i_,
+taken in sequence.
 Also called a Cartesian index.
 
 A one element path at a `Record`:
@@ -72,7 +73,7 @@ _Rationale_: There are two distinct kinds of collection index lookups,
 
 * * *
 
-See also: At, at, atAll, atPathPut
+See also: At, at, atAll, atPathIfAbsent, atPathPut
 
 Guides: Indexing Functions
 

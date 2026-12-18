@@ -2,7 +2,7 @@
 
 - _loadPackageSequence([p₁ p₂ …])_
 
-Synchronously load the sequence of pre-fetched `Package` values specified in the `List` _p_.
+Load the sequence of pre-fetched `Package` values specified in the `List` _p_ into the system.
 Answers `nil`.
 
 _Implementation Note:_

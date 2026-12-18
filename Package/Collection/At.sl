@@ -55,6 +55,24 @@
 		self.atPathUsing(path, at/2)
 	}
 
+	atPathIfAbsent { :self :path :ifAbsent/0 |
+		self.atPathUsing(path) { :c :i |
+			c.atIfAbsent(i, ifAbsent/0)
+		}
+	}
+
+	atPathOrNil { :self :path |
+		withReturn { :return/1 |
+			let r = self;
+			path.do { :i |
+				r := r.atOrNil(i);
+				r.ifNil {
+					nil.return
+				}
+			}
+		}
+	}
+
 	atPathUsing { :self :path :aFunction/2 |
 		let item = self;
 		path.ifEmpty {

@@ -22,7 +22,15 @@ Unix password file `Url`:
 
 ```
 >>> '/etc/passwd'.fileUrl
-Url('file:///etc/passwd')
+Url'file:///etc/passwd'
+```
+
+At `FilePath`:
+
+```
+>>> FilePath'/etc/passwd'
+>>> .fileUrl
+Url'file:///etc/passwd'
 ```
 
 Fetch text from password file Url:

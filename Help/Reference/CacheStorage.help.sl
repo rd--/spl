@@ -26,7 +26,9 @@ system
 
 * * *
 
-See also: Cache, System, caches, system
+See also: Cache, LibraryItem, System, caches, system
+
+Guides: System Functions
 
 References:
 _W3c_

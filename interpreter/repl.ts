@@ -10,7 +10,9 @@ const stdinStream: ReadableStream = Deno.stdin.readable;
 
 const lineStream: ReadableStream = stdinStream.pipeThrough(
 	new TextDecoderStream(),
-).pipeThrough(new TextLineStream());
+).pipeThrough(
+	new TextLineStream()
+);
 
 const lineReader: ReadableStreamDefaultReader = lineStream.getReader();
 
@@ -20,27 +22,32 @@ export function interact<T>(
 	return lineReader.read().then(
 		({ done, value }) => {
 			if (done) {
-				// console.debug('repl: end of input');
+				// console.debug('repl.ts>>interact: end of input');
 				return;
 			}
-			// console.debug('repl: next line', value);
+			// console.debug('repl.ts>>interact: next line', [value]);
 			processLine(value);
 			return interact(processLine);
 		},
 	);
 }
 
-// Read and evaluate input per line.  Empty lines are not evaluated.
-export async function perLine(verbose: boolean): Promise<void> {
-	await interact(function (line: string) {
-		const withoutBlanks = line.trim();
-		if (withoutBlanks.length > 0) {
-			if (verbose) {
-				console.log(withoutBlanks);
+// Read and evaluate input per line.
+// Empty lines are not evaluated.
+export async function perLine(
+	verbose: boolean
+): Promise<void> {
+	await interact(
+		function (line: string) {
+			const withoutBlanks = line.trim();
+			if (withoutBlanks.length > 0) {
+				if (verbose) {
+					console.log(withoutBlanks);
+				}
+				const answer = evaluate.evaluateFor('Repl', withoutBlanks);
+				const answerText = _printString_1(answer);
+				console.log(answerText);
 			}
-			const answer = evaluate.evaluateFor('Repl', withoutBlanks);
-			const answerText = _printString_1(answer);
-			console.log(answerText);
 		}
-	});
+	);
 }

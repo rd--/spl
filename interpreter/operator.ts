@@ -1,7 +1,6 @@
 // Characters allowed in operator names.
 export const splOperatorCharacters = '!#$%&*+-/<=>?@\\^|~';
 
-// Syntax characters.
 // Syntax characters are not allowed in operator names.
 // They are listed here so that help file lookup can find them (they are documented).
 export const splSyntaxCharacters = '"\'(),:;.[]_`{}';

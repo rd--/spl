@@ -523,6 +523,7 @@ Reference/atOrMissing.help.sl
 Reference/atOrNilAll.help.sl
 Reference/atOrNil.help.sl
 Reference/atPath.help.sl
+Reference/atPathIfAbsent.help.sl
 Reference/atPathPut.help.sl
 Reference/atPathWrap.help.sl
 Reference/atPin.help.sl

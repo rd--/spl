@@ -6,10 +6,10 @@ import * as rewrite from './rewrite-core-to-js.ts';
 import * as utility from './utilities.ts';
 
 export async function evaluateFile(
-	fileName: string,
 	packageName: string,
+	fileName: string,
 ): Promise<unknown> {
-	// console.debug(`fileio.ts>>evaluateFile: ${fileName} ${packageName}`);
+	// console.debug(`fileio.ts>>evaluateFile: ${packageName} ${fileName}`);
 	return host.readTextFileAsync(fileName).then(
 		function (text) {
 			return evaluate.evaluateFor(packageName, text);
@@ -17,7 +17,9 @@ export async function evaluateFile(
 	);
 }
 
-export async function rewriteFile(fileName: string): Promise<string> {
+export async function rewriteFile(
+	fileName: string
+): Promise<string> {
 	// console.debug(`fileio.ts>>rewriteFile: ${fileName}`);
 	return host.readTextFileAsync(fileName).then(
 		rewrite.rewriteSlToJs,

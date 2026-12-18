@@ -73,9 +73,15 @@ System! : [Object, Cache, RandomNumberGenerator] {
 		}
 	}
 
+	evaluateFile { :self :fileName |
+		let fileText = self.readTextFile(fileName);
+		self.evaluate(fileText)
+	}
+
 	evaluateHostLanguage { :self :aString |
 		<primitive:
 		const p1 = _aString;
+		/* Never use direct eval! */
 		return eval?.(`"use strict"; ${p1}`);
 		>
 	}
@@ -93,6 +99,12 @@ System! : [Object, Cache, RandomNumberGenerator] {
 		const p2 = _aString;
 		return sl.evaluateForSignalling('*Interactive*', p2);
 		>
+	}
+
+	evaluateUrl { :self :url |
+		url.fetchText.then { :urlText |
+			self.evaluate(urlText)
+		}
 	}
 
 	floatEpsilon { :unused |
@@ -137,20 +149,6 @@ System! : [Object, Cache, RandomNumberGenerator] {
 		self.isBigEndian.not
 	}
 
-	loadFile { :unused :fileName |
-		<primitive:
-		const p2 = _fileName;
-		evaluateFile(p2);
-		>
-	}
-
-	loadUrl { :unused :url |
-		<primitive:
-		const p2 = _url;
-		evaluateUrl(p2);
-		>
-	}
-
 	localStorage { :self |
 		<primitive:	/* (System) -> Storage */
 		const p1 = _self;
@@ -181,44 +179,6 @@ System! : [Object, Cache, RandomNumberGenerator] {
 		const p1 = _self;
 		return p1.packageDictionary;
 		>
-	}
-
-	preference { :self :path :defaultValue |
-		self.preferencesReadPath(path.splitOn('/'), defaultValue)
-	}
-
-	preferences { :self |
-		self.cached('preferences') {
-			Record()
-		}
-	}
-
-	preferencesRead { :self :key |
-		<primitive:
-		const p1 = _preferences_1(_self);
-		const p2 = _key;
-		return sl.preferencesRead(p1, p2);
-		>
-	}
-
-	preferencesReadPath { :self :path :defaultValue |
-		path.isEmpty.if {
-			self.error('System>>preferencesReadPath: empty path')
-		} {
-			let item = self.preferencesRead(path[1]);
-			let index = 2L;
-			{
-				item.isNotNil & {
-					index <= path.size
-				}
-			}.whileTrue {
-				item := item.atIfAbsent(path[index]) { nil };
-				index := index + 1L
-			};
-			item.ifNil {
-				defaultValue
-			}
-		}
 	}
 
 	[printLine, postLine] { :self :aString |
