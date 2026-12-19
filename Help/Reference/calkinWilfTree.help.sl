@@ -62,10 +62,10 @@ and the denominator on the _y_-axis:
 
 See also: Tree, calkinWilfSequence, sternBrocotSequence, sternBrocotTree
 
+Guides: Fraction Functions, Mathematical Functions
+
 References:
 _Mathematica_
 [1](https://mathworld.wolfram.com/Calkin-WilfTree.html),
 _W_
 [1](https://en.wikipedia.org/wiki/Calkin%E2%80%93Wilf_tree)
-
-Categories: Tree

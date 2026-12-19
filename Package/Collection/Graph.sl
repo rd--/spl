@@ -1013,6 +1013,16 @@ Graph : [Object, Graph] {
 		}
 	}
 
+	johnsonGraph { :n :k |
+		let c = combinations(n, k);
+		let v = [1L .. c.size];
+		let e = v.combinations(2).select { :x |
+			let [i, j] = x;
+			c[i].intersection(c[j]).size = (k - 1)
+		};
+		Graph(v, e)
+	}
+
 	kingGraph { :m :n |
 		m
 		.pathGraph

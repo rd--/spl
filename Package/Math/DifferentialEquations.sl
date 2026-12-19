@@ -189,6 +189,25 @@
 		[vx, vy]
 	}
 
+	midpointMethod { :f/2 :y0 :x0 :x1 :h |
+		let x = x0;
+		let y = y0;
+		let vx = [x0];
+		let vy = [y0];
+		let hh = h / 2.0;
+		{
+			x < x1
+		}.whileTrue {
+			let a = f(x, y);
+			let b = f(x + hh, y + (hh * a));
+			x := x + h;
+			y := y + (h * b);
+			vx.add!(x);
+			vy.add!(y)
+		};
+		[vx, vy]
+	}
+
 	rungeKuttaMethod { :self/2 :y0 :x0 :x1 :h |
 		let f/2 = self/2;
 		let x = x0;

@@ -1540,7 +1540,7 @@
 
 	theodorusSpiral { :n |
 		let theta = 0.0;
-		1.toCollect(n) { :i |
+		1L.toCollect(n) { :i |
 			let r = i.sqrt;
 			let p = [r, theta];
 			theta := theta + (1.0 / r).arcTan;
@@ -1935,3 +1935,16 @@
 	}
 
 }
+
++Float {
+
+	theodorusSpiral { :x :n |
+		1:n.product { :k |
+			let a = 1.0 + (1.0.I / k.sqrt);
+			let b = 1.0 + (1.0.I / (x + k).sqrt);
+			a / b
+		}
+	}
+
+}
+

@@ -101,7 +101,7 @@ ScalaTuning : [Object, Tuning] {
 			self.scalaTuningArchive.select { :each |
 				each.isRational
 			}.collect { :each |
-				each.RatioTuning
+				RatioTuning(each)
 			}
 		}
 	}
@@ -128,6 +128,10 @@ ScalaTuning : [Object, Tuning] {
 		) {
 			'*unnamed interval*'
 		}.replaceApostropheWithRightSingleQuotationMark
+	}
+
+	intervalName { :self :n |
+		self.intervalName.splitOn(', ').take(n).stringJoin(', ')
 	}
 
 	intervalNameList { :self |
@@ -163,6 +167,12 @@ ScalaTuning : [Object, Tuning] {
 
 	intervalName { :self |
 		self.collect(intervalName/1)
+	}
+
+	intervalName { :self :n |
+		self.collect { :x |
+			x.intervalName(n)
+		}
 	}
 
 	tuningName { :self |

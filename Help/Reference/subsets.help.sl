@@ -139,7 +139,8 @@ Guides: Combinatorial Functions
 References:
 _Mathematica_
 [1](https://mathworld.wolfram.com/PowerSet.html)
-[2](https://reference.wolfram.com/language/ref/Subsets.html),
+[2](https://mathworld.wolfram.com/k-Subset.html)
+[3](https://reference.wolfram.com/language/ref/Subsets.html),
 _OEIS_
 [1](https://oeis.org/A008967)
 _W_

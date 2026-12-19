@@ -7,6 +7,27 @@ Answer two lists, _x_ and _y_, of values at each time step.
 The initial value is _y0_.
 The start time is _x0_, the end time is _x1_ and the step size is _h_.
 
+_y′=y,y(0)=1_ with _h=1.0_ & _h=0.0125_:
+
+```
+>>> { :t :y |
+>>> 	y
+>>> }.eulerMethod(1, 0, 4, 1)
+[
+	0  1  2  3  4;
+	1  2  4  8 16
+]
+
+>>> { :t :y |
+>>> 	y
+>>> }.eulerMethod(1, 0, 4, 0.0125)
+>>> .collect(last/1)
+[4.0 53.26111]
+
+>>> 1.0.e ^ 4.0
+54.592516
+```
+
 Solve and plot a first-order ordinary differential equation:
 
 ~~~spl svg=A
@@ -62,15 +83,32 @@ Compare to analytic solution:
 
 ![](Help/Image/eulerMethod-C.svg)
 
+Count Euler iterations across integer intervals for the
+Ocagne recursion for the Farey sequence of a given order (Guthery 2011, p.217):
+
+~~~spl svg=D
+let n = 229.0 * 541.0;
+let [_, y] = { :x :y |
+	let a = y.fractionalPart;
+	let b = (n / y).fractionalPart;
+	1.0 - (a * (1.0 - b))
+}.eulerMethod(1.0, 0.0, 215.0, 0.1);
+y.split { :i :j |
+	i.floor = j.floor
+}.collect(size/1).scatterPlot
+~~~
+
+![](Help/Image/eulerMethod-D.svg)
+
 * * *
 
-See also: rungeKuttaMethod
+See also: midpointMethod, rungeKuttaMethod
 
 Guides: Numerical Methods
 
 References:
 _Mathematica_
 [1](https://mathworld.wolfram.com/EulerForwardMethod.html)
-[2](https://reference.wolfram.com/language/ref/NDSolve.html)
+[2](https://reference.wolfram.com/language/ref/NDSolve.html),
 _W_
 [1](https://en.wikipedia.org/wiki/Euler_method)

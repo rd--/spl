@@ -60,6 +60,17 @@ There is a predicate to determine if a φ-weighted mediant is noble:
 true
 ```
 
+Mediants between 1/2 and 1/3 for _m=1_:
+
+~~~spl svg=A
+let m = 1;
+(0.0 -- 4.0).functionPlot { :n |
+	weightedMediant(1/2, 3/4, m, n)
+}
+~~~
+
+![](Help/Image/weightedMediant-A.svg)
+
 * * *
 
 See also: isPhiWeightedMediantNoble, mediant, phiWeightedMediant

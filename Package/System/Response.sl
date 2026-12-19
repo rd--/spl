@@ -63,10 +63,7 @@ Response! : [Object] {
 	}
 
 	json { :self |
-		<primitive: /* (Response) -> Promise<Json> */
-		const p1 = _self;
-		return p1.json();
-		>
+		self.text.then(parseJson/1)
 	}
 
 	status { :self |

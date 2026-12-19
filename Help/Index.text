@@ -830,6 +830,7 @@ Reference/chroma.help.sl
 Reference/chunksOfFrom.help.sl
 Reference/chunksOf.help.sl
 Reference/circleCurve.help.sl
+Reference/circleDiagram.help.sl
 Reference/Circle.help.sl
 Reference/circleInversion.help.sl
 Reference/circleMap.help.sl
@@ -2380,6 +2381,7 @@ Reference/jacobsthalNumber.help.sl
 Reference/jaroDistance.help.sl
 Reference/jaroWinklerSimilarity.help.sl
 Reference/J.help.sl
+Reference/johnsonGraph.help.sl
 Reference/join.help.sl
 Reference/jordanTotient.help.sl
 Reference/josephusProblem.help.sl
@@ -2797,6 +2799,7 @@ Reference/MidiMonitorMenu.help.sl
 Reference/MidiPortBrowser.help.sl
 Reference/midiRatio.help.sl
 Reference/midpoint.help.sl
+Reference/midpointMethod.help.sl
 Reference/midpointPolygon.help.sl
 Reference/midpointStretchingPolygon.help.sl
 Reference/midpointTriangles.help.sl

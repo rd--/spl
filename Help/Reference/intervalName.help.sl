@@ -1,8 +1,9 @@
 # intervalName
 
-- _intervalName(n/d)_
+- _intervalName(n/d, k=∞)_
 
 Answer a `String` naming the interval ratio _n/d_ according to the Scala interval name database.
+If there are multiple names answer only the first _k_ entries.
 
 Unison and octave:
 
@@ -789,7 +790,53 @@ Tuning of the piano in Ben Johnston’s _Suite for Microtonal Piano_ (Gann 2009)
 ]
 ```
 
-Intervals not in the database answer as un-named:
+First _k_ interval names of _n_-th Farey sequence,
+the first unnamed intervals are at _n=11_,
+specifically 17/11 and 19/11:
+
+```
+>>> let k = 1;
+>>> let n = 9;
+>>> let i = n.fareySequence + 1;
+>>> [i, i.intervalName(k)]
+>>> .transpose
+[
+	1/1 'unison';
+	10/9 'minor whole tone';
+	9/8 'major whole tone';
+	8/7 'septimal whole tone';
+	7/6 'septimal minor third';
+	6/5 'minor third';
+	11/9 'undecimal neutral third';
+	5/4 'major third';
+	9/7 'septimal major third';
+	4/3 'perfect fourth';
+	11/8 'undecimal semi-augmented fourth';
+	7/5 'septimal or Huygens’ tritone';
+	10/7 'Euler’s tritone';
+	13/9 'tridecimal diminished fifth';
+	3/2 'perfect fifth';
+	14/9 'septimal minor sixth';
+	11/7 'undecimal augmented fifth';
+	8/5 'minor sixth';
+	13/8 'tridecimal neutral sixth';
+	5/3 'major sixth';
+	12/7 'septimal major sixth';
+	7/4 'harmonic seventh';
+	16/9 'Pythagorean minor seventh';
+	9/5 'just minor seventh';
+	11/6 'undecimal neutral seventh';
+	13/7 '16/3-tone';
+	15/8 'classic major seventh';
+	17/9 'septendecimal major seventh';
+	2/1 'octave'
+]
+
+>>> 4.fareySequence + 1
+[1/1 5/4 4/3 3/2 5/3 7/4 2/1]
+```
+
+Intervals not in the database answer as unnamed:
 
 ```
 >>> 135/124.intervalName

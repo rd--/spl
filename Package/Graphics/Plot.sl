@@ -1705,6 +1705,21 @@ Plot : [Object] {
 		)
 	}
 
+	circleDiagram { :self :period :theta |
+		let a = (self / period) * 2.0.pi;
+		let b = a.collect { :x |
+			[1.0, theta + x].fromPolarCoordinates
+		};
+		[a,b].postLine;
+		[
+			Circle([0.0, 0.0], 1.0),
+			PointSet(b),
+			b.collect { :x |
+				Line([[0.0, 0.0], x])
+			}
+		].LineDrawing
+	}
+
 	pieChart { :self |
 		self.collect { :each |
 			[each, 1L]

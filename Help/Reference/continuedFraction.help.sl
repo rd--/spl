@@ -125,11 +125,12 @@ OEIS [A040000](https://oeis.org/A040000):
 ```
 
 Continued fraction of _√3_,
+Theodorus’ constant,
 OEIS [A040001](https://oeis.org/A040001):
 
 ```
->>> 3.sqrt.continuedFraction(5)
-[1 1 2 1 2]
+>>> 3.sqrt.continuedFraction(7)
+[1 1 2 1 2 1 2]
 ```
 
 Compare with reciprocal:

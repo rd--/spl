@@ -59,4 +59,6 @@ The sequence of all indispensability values for a prime number is a permutation 
 
 See also: barlowIndispensabilities, barlowIndispensability
 
+Guides: Xenharmonic Functions
+
 Further Reading: Barlow 1987

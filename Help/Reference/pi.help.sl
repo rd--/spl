@@ -404,6 +404,14 @@ OEIS [A003881](https://oeis.org/A003881):
 
 ![](Help/Image/pi-C.svg)
 
+let n = 150.0;
+let y = [1.0 .. n];
+let x = y.pi.fractionalPart;
+x.
+[x, y / n].transpose.collect { :p |
+	Line([[p[1], p[2]], [p[1], 0.0]])
+}
+
 `pi` is not defined as a constant, unlike `Infinity` and `NaN`.
 
 Where supported `pi` is displayed as π.

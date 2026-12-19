@@ -153,6 +153,12 @@
 		self.collect(octaveReduce/1)
 	}
 
+	octaveReduce { :self :octave |
+		self.collect { :each |
+			each.octaveReduce(octave)
+		}
+	}
+
 	tenneyHeight { :self :base |
 		self.collect { :each |
 			each.tenneyHeight(base)

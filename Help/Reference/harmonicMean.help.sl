@@ -71,6 +71,31 @@ Table of triads given by the harmonic mean for simple intervals:
 	44 56 77;
 	36 40 45
 ]
+
+>>> [3/2 4/3 5/3 2/1 7/4 5/4]
+>>> .collect { :a |
+>>> 	let b = [1/1 a].harmonicMean;
+>>> 	[a b].intervalName
+>>> }
+[
+	'perfect fifth'
+	'minor third'
+	;
+	'perfect fourth'
+	'septimal whole tone'
+	;
+	'major sixth, BP sixth'
+	'major third'
+	;
+	'octave'
+	'perfect fourth'
+	;
+	'harmonic seventh'
+	'undecimal diminished fourth or major third'
+	;
+	'major third'
+	'minor whole tone'
+]
 ```
 
 Symbolic evaluation:

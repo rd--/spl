@@ -326,8 +326,8 @@ _Mathematica_
 _OEIS_
 [1](https://oeis.org/A005728)
 [2](https://oeis.org/A006842)
-[3](https://oeis.org/A006843)
+[3](https://oeis.org/A006843),
+_W_
+[1](https://en.wikipedia.org/wiki/Farey_sequence)
 
-Further Reading: Farey 1816
-
-Categories: Math, Sequence
+Further Reading: Farey 1816, Guthery 2011

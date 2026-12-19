@@ -2,12 +2,6 @@
 
 +System {
 
-	preferences { :self |
-		self.cached('preferences') {
-			Record()
-		}
-	}
-
 	preference { :self :path :defaultValue |
 		path.isEmpty.if {
 			self.error('System>>preference: empty path')
@@ -30,6 +24,12 @@
 				}
 			};
 			r.put!(path[k], value)
+		}
+	}
+
+	preferences { :self |
+		self.cached('preferences') {
+			Record()
 		}
 	}
 

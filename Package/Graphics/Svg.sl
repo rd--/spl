@@ -33,6 +33,18 @@ Svg : [Object] {
 
 +List {
 
+	joinSvg { :self |
+		let stringList = self.flatten;
+		stringList.anySatisfy { :x |
+			x.isString.not
+		}.if {
+			self.error('invalid input')
+		} {
+			let nonEmptyStringList = stringList.reject(isEmpty/1);
+			nonEmptyStringList.unlines.Svg
+		}
+	}
+
 	svgPointList { :self :options |
 		let precision = options['precision'];
 		self.collect { :each |
@@ -44,18 +56,6 @@ Svg : [Object] {
 				]
 			)
 		}.unwords
-	}
-
-	joinSvg { :self |
-		let stringList = self.flatten;
-		stringList.anySatisfy { :x |
-			x.isString.not
-		}.if {
-			self.error('invalid input')
-		} {
-			let nonEmptyStringList = stringList.reject(isEmpty/1);
-			nonEmptyStringList.unlines.Svg
-		}
 	}
 
 }

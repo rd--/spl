@@ -137,24 +137,32 @@
 
 +List {
 
-	combinationProductSet { :self :anInteger |
-		self.eulerFokkerGenus { :each |
+	combinationProductSet { :self :anInteger :octave |
+		self.eulerFokkerGenus(octave) { :each |
 			each.size = anInteger
 		}
 	}
 
-	eulerFokkerGenus { :self :aFunction/1 |
+	combinationProductSet { :self :anInteger |
+		self.combinationProductSet(anInteger, 2/1)
+	}
+
+	eulerFokkerGenus { :self :octave :aFunction/1 |
 		let combinations = self.subsets(aFunction/1);
 		let products = combinations.collect(product/1);
 		let normalized = Fraction(products, products.min);
-		let reduced = normalized.octaveReduce;
+		let reduced = normalized.octaveReduce(octave);
 		reduced.nub(=).sort!
 	}
 
-	eulerFokkerGenus { :self |
-		self.eulerFokkerGenus { :each |
+	eulerFokkerGenus { :self :octave |
+		self.eulerFokkerGenus(octave) { :each |
 			true
 		}
+	}
+
+	eulerFokkerGenus { :self |
+		self.eulerFokkerGenus(2/1)
 	}
 
 	kurenniemiNotation { :self |

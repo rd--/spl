@@ -38,6 +38,14 @@ the integer form is _48,49,50_:
 >>> [6/5 5/4].arithmeticMean
 49/40
 
+>>> [6/5 49/40 5/4]
+>>> .intervalName
+[
+	'minor third'
+	'larger approximation to neutral third'
+	'major third'
+]
+
 >>> let a = [6/5 49/40 5/4];
 >>> a / a.gcd
 [48 49 50]
@@ -49,6 +57,10 @@ the integer form is _160,161,162_:
 ```
 >>> [10/9 9/8].arithmeticMean
 161/144
+
+>>> [10/9 9/8]
+>>> .intervalName
+['minor whole tone' 'major whole tone']
 
 >>> let a = [10/9 161/144 9/8];
 >>> a / a.gcd
@@ -71,6 +83,31 @@ Table of triads given by the arithmetic mean for simple intervals:
 	2  3  4;
 	8 11 14;
 	8  9 10
+]
+
+>>> [3/2 4/3 5/3 2/1 7/4 5/4]
+>>> .collect { :a |
+>>> 	let b = [1/1 a].arithmeticMean;
+>>> 	[a b].intervalName
+>>> }
+[
+	'perfect fifth'
+	'major third'
+	;
+	'perfect fourth'
+	'septimal minor third'
+	;
+	'major sixth, BP sixth'
+	'perfect fourth'
+	;
+	'octave'
+	'perfect fifth'
+	;
+	'harmonic seventh'
+	'undecimal semi-augmented fourth'
+	;
+	'major third'
+	'major whole tone'
 ]
 ```
 

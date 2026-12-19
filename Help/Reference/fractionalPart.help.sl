@@ -139,6 +139,18 @@ let r = -1.goldenRatio;
 
 ![](Help/Image/fractionalPart-B.svg)
 
+The equidistribution theorem,
+or Weyl’s criterion,
+says that the fractional parts of integer multiples of irrational numbers are equidistributed in the interval _0,1_:
+
+~~~spl svg=C
+1:150.goldenRatio
+.fractionalPart
+.discretePlot
+~~~
+
+![](Help/Image/fractionalPart-C.svg)
+
 * * *
 
 See also: integerPart, truncate

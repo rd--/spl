@@ -51,9 +51,9 @@ answer a `List` of the interval ratios of the tuning _t_:
 
 See also: /, differences, geometricProgression, isGeometricProgression, powerRange, scanLeft
 
+Guides: Fraction Functions, Mathematical Functions
+
 References:
 _Mathematica_
 [1](https://mathworld.wolfram.com/CommonRatio.html)
 [2](https://reference.wolfram.com/language/ref/Ratios.html)
-
-Categories: Math

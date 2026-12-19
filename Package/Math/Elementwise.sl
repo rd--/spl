@@ -334,6 +334,10 @@
 		self.collect(genocchiNumber/1)
 	}
 
+	goldenRatio { :self |
+		self.collect(goldenRatio/1)
+	}
+
 	grayDecode { :self |
 		self.collect(grayDecode/1)
 	}

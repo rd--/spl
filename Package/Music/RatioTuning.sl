@@ -54,6 +54,18 @@ RatioTuning : [Object, Store, Equal, Cache, Tuning] {
 		self.ratios.allSatisfy(isRational/1)
 	}
 
+	modeList { :self |
+		let r = self.ratios;
+		let o = self.octave;
+		let k = r.size;
+		1:k.collect { :i |
+			let d = r[i];
+			1:k.collect { :j |
+				r.atWrap(i + j - 1) / d
+			}.octaveReduce(o)
+		}
+	}
+
 	primeLimit { :self |
 		self.cached('primeLimit') {
 			self.ratios.primeLimit.max
@@ -61,10 +73,10 @@ RatioTuning : [Object, Store, Equal, Cache, Tuning] {
 	}
 
 	primeLimit { :self :anInteger |
-		anInteger.isIntegerValuedNumber.if {
+		anInteger.isInteger.if {
 			self.cache['primeLimit'] := anInteger
 		} {
-			self.error('primeLimit: invalid limit')
+			self.error('primeLimit: invalid limit', anInteger)
 		};
 		self
 	}
@@ -88,8 +100,9 @@ RatioTuning : [Object, Store, Equal, Cache, Tuning] {
 	RatioTuning { :self :description :ratiosOrIntegers :octave |
 		let ratios = ratiosOrIntegers;
 		ratios.anySatisfy(isFraction/1).ifFalse {
-			ratios := ratios.collect { :each |
-				Fraction(each, ratios.first)
+			let d = ratios.first;
+			ratios := ratios.collect { :n |
+				n / d
 			}
 		};
 		uncheckedRatioTuning(self, description, ratios, octave, Record())

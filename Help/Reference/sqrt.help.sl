@@ -15,7 +15,7 @@ OEIS [A002193](https://oeis.org/A002193):
 1.41421
 ```
 
-Theodorus’ constant,
+[Theodorus’ constant](https://mathworld.wolfram.com/TheodorussConstant.html),
 OEIS [A002194](https://oeis.org/A002194):
 
 ```

@@ -1,6 +1,6 @@
 # octaveReduce
 
-- _octaveReduce(n/d, o=2)_
+- _octaveReduce(n/d, o=2/1)_
 
 Answer the `Fraction` _n/d_ reduced to lie within `one` and the octave specified by the number _o_.
 
@@ -119,13 +119,23 @@ At `Integer`:
 'undecimal comma, al-Farabi’s 1/4-tone'
 ```
 
-It is an error to try and octave reduce a real number:
+Tritave-reduced 1-5-7-11 _n=2_ combination product set:
+
 
 ```
->>> {
->>> 	3.141.octaveReduce
->>> }.hasError
-true
+>>> [1 5 7 11]
+>>> .combinationProductSet(2, 1000000)
+[1/1 11/9 35/27 5/3 55/27 7/3 77/27]
+```
+
+It is not an error to try and octave reduce a real number:
+
+```
+>>> 3.141.octaveReduce(2.0)
+1.5705
+
+>>> 3.141.octaveReduce(1.1618)
+1.0994
 ```
 
 Log scale plot of octave reduced powers of _3/2_ in cents,

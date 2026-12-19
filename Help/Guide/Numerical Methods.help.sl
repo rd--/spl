@@ -10,6 +10,7 @@
 - `gradientDescentMethod`
 - `hoskingMethod`
 - `milsteinMethod`
+- `midpointMethod`
 - `nelderMeadMethod`
 - `newtonRaphsonMethod`
 - `rungeKuttaMethod`

@@ -1,8 +1,9 @@
 # eulerFokkerGenus
 
-- _eulerFokkerGenus([p₁ p₂ …])_
+- _eulerFokkerGenus([p₁ p₂ …], o=2/1)_
 
-Answer the Euler-Fokker genus of _p_.
+Answer the Euler-Fokker genus of _p_,
+octave reduced for octave _o_.
 
 The Euler-Fokker genus is the combination of each possible `combinationProductSet`,
 or equally a combination product set is a slice of the genus.

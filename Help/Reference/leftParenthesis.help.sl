@@ -64,3 +64,9 @@ The name of this syntax token is `leftParenthesis`.
 See also: leftCurlyBracket, leftSquareBracket, rightParenthesis
 
 Guides: Apply Syntax, Method Syntax, Record Syntax, Tuple Syntax
+
+References:
+_Mathematica_
+[1](https://mathworld.wolfram.com/Parenthesis.html),
+_W_
+[1](https://en.wikipedia.org/wiki/Bracket_(mathematics))

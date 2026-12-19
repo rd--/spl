@@ -103,4 +103,4 @@ _OEIS_
 [5](https://oeis.org/A230159)
 [6](https://oeis.org/A230160)
 
-Further Reading: van der Laan (1960, 1983), de Spinadel (2009)
+Further Reading: van der Laan (1960, 1983), de Spinadel 2009

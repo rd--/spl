@@ -37,6 +37,8 @@ or the weighted mediant with weight one:
 
 See also: fareySequence, sternBrocotTree, weightedMediant
 
+Guides: Mathematical Functions
+
 References:
 _Mathematica_
 [1](https://mathworld.wolfram.com/Mediant.html),
@@ -44,5 +46,3 @@ _Xenharmonic_
 [1](https://en.xen.wiki/w/Mediant),
 _W_
 [1](https://en.wikipedia.org/wiki/Mediant_(mathematics))
-
-Categories: Math
