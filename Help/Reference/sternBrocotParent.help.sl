@@ -30,13 +30,17 @@ the root of the Stern-Brocot tree:
 1/1
 ```
 
-Trace using `nestWhileList`:
+Trace using `nestWhileList`,
+equal to `sternBrocotPath`:
 
 ```
 >>> sternBrocotParent/1
 >>> .nestWhileList(23/16) { :x |
 >>> 	x != 1/1
 >>> }
+[23/16 13/9 10/7 7/5 4/3 3/2 2/1 1/1]
+
+>>> 23/16.sternBrocotPath
 [23/16 13/9 10/7 7/5 4/3 3/2 2/1 1/1]
 ```
 
@@ -50,6 +54,6 @@ it answers itself:
 
 * * *
 
-See also: Fraction, continuedFraction, fromContinuedFraction, sternBrocotChildren, sternBrocotTree
+See also: Fraction, continuedFraction, fromContinuedFraction, sternBrocotChildren, sternBrocotPath, sternBrocotTree
 
 Guides: Mathematical Sequences

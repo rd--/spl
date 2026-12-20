@@ -2,8 +2,11 @@
 
 - _circleDiagram([x₁ x₂ …], p=2π, θ=0)_
 
-Draw the values _x_ in _(0,p)_ as points on a circle,
-counter-clockwise starting at _θ_ where zero is the _x_-axis.
+Draw the values _x_,
+in _(0,p)_,
+as points on a circle,
+counter-clockwise starting at _θ_,
+where zero is the _x_-axis (three o’clock).
 
 The [1 3 5 7](https://en.xen.wiki/w/1-3-5-7_hexany) hexany,
 read clockwise from twelve o’clock:
@@ -72,6 +75,6 @@ let c = r.ratioToCents;
 
 * * *
 
-See also: pieChart
+See also: chordDiagramPlot, pieChart, spokePlot
 
 Guides: Plotting Functions

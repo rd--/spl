@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="95.4" height="100.0" viewBox="-12.7 -12.7 105.4 110.0">
+<g fill="none" stroke="black" stroke-width="0.6500%" transform="translate(0, 84.6154) scale(0.7692, -0.7692)">
+<rect x="0.0" y="0.0" width="100.0" height="100.0" />
+<g x="0.0" y="100.0" transform="translate(0.0, 100.0) scale(1, -1)">
+<text fill="black" stroke="none" font-family="monospace">Rectangle</text>
+</g>
+<g x="26.0" y="45.0" transform="translate(26.0, 45.0) scale(1, -1)">
+<text fill="black" stroke="none" font-family="monospace">Square</text>
+</g>
+<g x="44.0" y="0.0" transform="translate(44.0, 0.0) scale(1, -1)">
+<text fill="black" stroke="none" font-family="monospace">Polygon</text>
+</g>
+</g>
+</svg>

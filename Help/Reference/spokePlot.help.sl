@@ -95,7 +95,7 @@ let y = b.randomReal([-0.25 0.25], [n]);
 
 * * *
 
-See also: circlePoints chordDiagramPlot
+See also: chordDiagramPlot, circlePoints
 
 Guides: Plotting Functions
 

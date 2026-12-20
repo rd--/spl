@@ -179,6 +179,15 @@ OEIS [A049448](https://oeis.org/A049448):
 
 ![](Help/Image/sternBrocotTree-D.svg)
 
+The _n=5_ Stern-Brocot tree:
+
+~~~spl svg=E
+5.sternBrocotTree
+.treePlot
+~~~
+
+![](Help/Image/sternBrocotTree-E.svg)
+
 * * *
 
 See also: calkinWilfTree, mediant, sternBrocotNumber, sternBrocotSequence

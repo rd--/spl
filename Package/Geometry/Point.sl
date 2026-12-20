@@ -277,6 +277,22 @@ Point : [Object, Store, Equal, Geometry, CartesianCoordinates] {
 		[m, c]
 	}
 
+	sortCounterClockwise { :self |
+		let k = self.size;
+		(k <= 2).if {
+			self
+		} {
+			let [cx, cy] = self.arithmeticMean;
+			self.sortOn { :p |
+				let [px, py] = p;
+				[
+					atan2(py - cy, px - cx),
+					(px - cx).square + (py - cy).square
+				]
+			}
+		}
+	}
+
 	unsignedVectorAngle { :u :v |
 		(u.isVector & { v.isVector }).if {
 			(u.dot(v) / (u.norm * v.norm)).arcCos

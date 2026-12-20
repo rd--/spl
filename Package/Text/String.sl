@@ -1029,15 +1029,11 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		>
 	}
 
-	replaceString { :self :stringToFind :stringToReplaceWith |
-		stringToFind.assertIsString;
-		stringToReplaceWith.assertIsString;
+	replaceString { :self :stringToFind String :stringToReplaceWith String |
 		self.uncheckedReplaceString(stringToFind, stringToReplaceWith)
 	}
 
-	replaceStringAll { :self :stringToFind :stringToReplaceWith |
-		stringToFind.assertIsString;
-		stringToReplaceWith.assertIsString;
+	replaceStringAll { :self :stringToFind String :stringToReplaceWith String |
 		self.uncheckedReplaceStringAll(stringToFind, stringToReplaceWith)
 	}
 

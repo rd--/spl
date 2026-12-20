@@ -50,6 +50,8 @@ Guides: String Functions
 References:
 _Mozilla_
 [1](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replaceAll),
+_Python_
+[1](https://docs.python.org/3/builtins/stdtypes.html#str.replace),
 _Tc39_
 [1](https://tc39.es/ecma262/multipage/text-processing.html#sec-string.prototype.replaceall)
 

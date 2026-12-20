@@ -66,6 +66,17 @@
 		}
 	}
 
+	gralMethod { :g :h |
+		(g / h).sternBrocotBoundaryPath.collect { :each |
+			let [l, r] = each;
+			let [a, c] = l.numeratorDenominator;
+			let [b, d] = r.numeratorDenominator;
+			let s = (-d * g) + (b * h);
+			let t = (c * g) - (a * h);
+			[l, r, mediant(l, r), a, b, c, d, s, t]
+		}
+	}
+
 	isPythagorean { :self |
 		self.primeLimit <= 3
 	}

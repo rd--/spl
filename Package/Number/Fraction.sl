@@ -577,6 +577,26 @@ Fraction : [Object, Store, Copy, Equal, Compare, Number, ImplicitFloat, Implicit
 		}
 	}
 
+	sternBrocotBoundaryPath { :self |
+		let left = 0/1;
+		let right = uncheckedFraction(1, 0);
+		let mediant = 1/1;
+		let answer = [[left, right]];
+		{ :break/0 |
+			(mediant > self).if {
+				right := mediant
+			} {
+				left := mediant
+			};
+			mediant := mediant(left, right);
+			answer.add!([left, right]);
+			(mediant = self).ifTrue {
+				break()
+			}
+		}.repeatForeverWithBreak;
+		answer
+	}
+
 	sternBrocotChildren { :self |
 		let a = self.continuedFraction;
 		let b = a.copy;

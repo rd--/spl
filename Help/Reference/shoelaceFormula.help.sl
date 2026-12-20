@@ -1,9 +1,9 @@
 # shoelaceFormula
 
-- _shoelaceFormula(vertices)_
+- _shoelaceFormula(v)_
 
 Answer the signed area of a simple polygon,
-whose _vertices_ are described by their Cartesian coordinates in the plane,
+whose vertices _v_ are described by their Cartesian coordinates in the plane,
 according to the shoelace formula.
 The signed area of counter-clockwise oriented points is positive,
 the signed area for clockwise oriented points is negative,
@@ -39,7 +39,8 @@ Manipulations of a polygon:
 Colinear vertices:
 
 ```
->>> [0 0; 1 1; 2 2].shoelaceFormula
+>>> [0 0; 1 1; 2 2]
+>>> .shoelaceFormula
 0
 ```
 

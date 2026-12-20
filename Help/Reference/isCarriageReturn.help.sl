@@ -16,6 +16,6 @@ true
 
 See also: Character, isFormFeed, isLineFeed, isSeparator, isSpace, isTab
 
-Guides: String Functions
+Guides: Predicate Functions, String Functions
 
-Categories: Testing
+Unicode: U+000D Carriage Return

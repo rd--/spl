@@ -8,7 +8,8 @@ Answer `true` if the character _c_ is a tab.
 >>> '\t'.isTab
 true
 
->>> Character(9).isTab
+>>> Character(9)
+>>> .isTab
 true
 ```
 
@@ -16,6 +17,6 @@ true
 
 See also: Character, isCarriageReturn, isFormFeed, isLineFeed, isSeparator, isSpace
 
-Guides: String Functions
+Guides: Predicate Functions, String Functions
 
-Categories: Testing
+Unicode: U+0009	Character Tabulation

@@ -1,13 +1,13 @@
 # Rectangle
 
-- _Rectangle([x₁ y₁ …; x₂ y₂ …])_
+- _Rectangle([x₁ y₁ …], [x₂ y₂ …])_
 
 A `Type` that represents an axis-aligned rectangle,
 from the lower left coordinate _(x₁,y₁,…)_
 to the upper right coordinate _(x₂,y₂,…)_.
 
 ```
->>> let r = Rectangle[0 0; 1 1];
+>>> let r = Rectangle([0 0], [1 1]);
 >>> (
 >>> 	r.isRectangle,
 >>> 	r.center,
@@ -20,7 +20,7 @@ to the upper right coordinate _(x₂,y₂,…)_.
 Quadrants:
 
 ```
->>> let r = Rectangle[0 0; 1 1];
+>>> let r = Rectangle([0 0], [1 1]);
 >>> (
 >>> 	r.lowerLeftQuadrant.center,
 >>> 	r.upperRightQuadrant.center
@@ -34,15 +34,20 @@ Quadrants:
 Calculate the `circumcircle` and `incircle`, the latter only existing for squares:
 
 ```
->>> let r = Rectangle[-1 -1; 1 1];
+>>> let r = Rectangle([-1 -1], [1 1]);
 >>> (r.circumcircle, r.incircle)
-(Circle([0 0], 2 * 2.sqrt), Circle([0 0], 1))
+(
+	Circle([0 0], 2 * 2.sqrt),
+	Circle([0 0], 1)
+)
 ```
 
+The unary form maps over appropriately shaped arrays.
 Calculate the `centroid`:
 
 ```
->>> Rectangle[0 1; 3 3].centroid
+>>> Rectangle[0 1; 3 3]
+>>> .centroid
 [3/2 2]
 ```
 
@@ -51,9 +56,11 @@ threads over lists:
 
 ~~~spl svg=A
 Rectangle[
-	0 0; 1 1
+	0 0;
+	1 1
 	:;
-	0.5 0.5; 1.5 1.5
+	0.5 0.5;
+	1.5 1.5
 ]
 ~~~
 
@@ -108,7 +115,7 @@ let f = { :n |
 };
 0:7.collect { :k |
 	let [a, b, c, d] = f(k);
-	Rectangle[a -b; c -d]
+	Rectangle([a -b], [c -d])
 }
 ~~~
 

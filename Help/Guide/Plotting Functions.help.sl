@@ -13,6 +13,7 @@ Plotting Functions:
 - `bubbleChart`
 - `carpetPlot`
 - `chordDiagramPlot`
+- `circleDiagram`
 - `circularGraphPlot`
 - `circularMatrixPlot`
 - `cobwebPlot`

@@ -27,23 +27,31 @@ A Fraction can be written using the literal syntax _1/3_:
 Fraction(1, 3)
 ```
 
-Zero and one are integers:
+Zero and one:
 
 ```
->>> 0/1
-0
+>>> let a = 0/1;
+>>> (a, a.isFraction, a.isZero)
+(0/1, true, true)
 
->>> 1/1
-1
+>>> let a = 1/1;
+>>> (a, a.isFraction, a.isOne)
+(1/1, true, true)
 ```
 
 Arithmetic is exact:
 
 ```
->>> (31/10 - 1L) / (11/10 - 1L) = 21L
+>>> let a = 31/10 - 1/1;
+>>> let b = 11/10 - 1/1;
+>>> let c = 21/1;
+>>> a / b = c
 true
 
->>> (31.0 / 10.0 - 1.0) / (11.0 / 10.0 - 1.0) = 21.0
+>>> let a = (31.0 / 10.0) - 1.0;
+>>> let b = (11.0 / 10.0) - 1.0;
+>>> let c = 21.0;
+>>> a / b = c
 false
 ```
 
@@ -81,10 +89,10 @@ The `Fraction` method reduces fractions on construction:
 1/2
 
 >>> Fraction([2 3], 3)
-[2/3 1]
+[2/3 1/1]
 
 >>> Fraction(6, [4 3])
-[3/2 2]
+[3/2 2/1]
 ```
 
 The `uncheckedFraction` method does not,
@@ -115,22 +123,24 @@ At `Fraction` is an alias for `divide`:
 1.5
 ```
 
-In this system Fractions may be integers,
-in the same way that `Complex` numbers may be real,
-integers, however, are not fractions:
+In this system Fractions may be integer valued numbers,
+in the same way that `Complex` numbers may be real valued numbers.
+Integers, however, are not fractions, and vice-versa:
 
 ```
->>> [3/4 23/1 23]
->>> .collect(isIntegerValuedNumber/1)
-[false true true]
-
->>> [3/4 23/1 23]
->>> .collect(isFraction/1)
-[true true false]
-
->>> [3/4 23/1 23]
->>> .collect(isRational/1)
-[true true true]
+>>> let a = [3/4 23/1 23];
+>>> (
+>>> 	a.collect(isIntegerValuedNumber/1),
+>>> 	a.collect(isRational/1),
+>>> 	a.collect(isFraction/1),
+>>> 	a.collect(isInteger/1)
+>>> )
+(
+	[false true true],
+	[true true true],
+	[true true false],
+	[false false true]
+)
 ```
 
 A `Fraction` can be derived from a `Float` using `rationalize`:
@@ -204,7 +214,8 @@ is `numeratorDenominator`:
 >>> Fraction[2 4; 7 21:; 3 5; 11 17]
 [1/2 1/3; 3/5 11/17]
 
->>> [2/4 7/21; 3/5 11/17].numeratorDenominator
+>>> [2/4 7/21; 3/5 11/17]
+>>> .numeratorDenominator
 [1 2; 1 3:; 3 5; 11 17]
 ```
 
@@ -518,6 +529,19 @@ Print `String`:
 >>> 2088046799984791/2034355032910567
 >>> .printString
 '2088046799984791/2034355032910567'
+```
+
+`Fraction` answer `Infinity` if _d_ is zero,
+see instead `uncheckedFraction`:
+
+```
+>>> 1/0
+Infinity
+
+>>> let a = 0/1;
+>>> let b = uncheckedFraction(1, 0);
+>>> mediant(a, b)
+1/1
 ```
 
 _Rationale_:

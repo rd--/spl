@@ -1,14 +1,15 @@
 # isBlank
 
-- _isBlank(aCharacter)_
+- _isBlank(c)_
 
-Answer `true` if _aCharacter_ is a space (`isSpace`) or a tab (`isTab`).
+Answer `true` if the character _c_ is a space (`isSpace`) or a tab (`isTab`).
 
 ```
 >>> ' '.isBlank
 true
 
->>> Character(9).isBlank
+>>> Character(9)
+>>> .isBlank
 true
 ```
 
@@ -16,4 +17,4 @@ true
 
 See also: isBlankLine, isSpace, isTab
 
-Categories: Testing
+Guides: Predicate Functions, String Functions

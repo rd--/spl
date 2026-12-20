@@ -1703,6 +1703,7 @@ Reference/grahamScan.help.sl
 Reference/grahlSequence.help.sl
 Reference/grainBuf.help.sl
 Reference/grainFm.help.sl
+Reference/gralMethod.help.sl
 Reference/gramSchmidtProcess.help.sl
 Reference/graphComplement.help.sl
 Reference/graphDistance.help.sl
@@ -3896,6 +3897,7 @@ Reference/somosSequence.help.sl
 Reference/sortBy.help.sl
 Reference/sortByOn.help.sl
 Reference/sortComparing.help.sl
+Reference/sortCounterClockwise.help.sl
 Reference/sortedCounts.help.sl
 Reference/sortedElements.help.sl
 Reference/SortedList.help.sl
@@ -3999,6 +4001,7 @@ Reference/stemLeafPlot.help.sl
 Reference/stepArity.help.sl
 Reference/stepper.help.sl
 Reference/stepPlot.help.sl
+Reference/sternBrocotBoundaryPath.help.sl
 Reference/sternBrocotChildren.help.sl
 Reference/sternBrocotLevel.help.sl
 Reference/sternBrocotNumber.help.sl

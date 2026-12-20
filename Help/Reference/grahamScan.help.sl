@@ -29,8 +29,8 @@ let p = r.randomReal([-1 1], [17 2]);
 let i = p.grahamScan;
 let q = p.atAll(i);
 [
-	p.PointCloud,
-	q.Polygon
+	PointSet(p),
+	Polygon(q)
 ]
 ~~~
 

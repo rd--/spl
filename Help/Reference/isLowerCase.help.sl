@@ -5,14 +5,19 @@
 Answer `true` if the string _s_ is made up of all lower case characters, else `false`.
 
 ```
->>> 'word'.isLowerCase
+>>> 'lower'.isLowerCase
 true
+
+>>> 'Upper'.isLowerCase
+false
 ```
 
-Lower case _w_ is lower case:
+At `Character`,
+lower case _w_ is lower case:
 
 ```
->>> Character'w'.isLowerCase
+>>> Character'w'
+>>> .isLowerCase
 true
 ```
 

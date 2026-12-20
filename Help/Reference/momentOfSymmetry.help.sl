@@ -39,7 +39,7 @@ The size of the scale at each step:
 [2 3 5 7]
 ```
 
-The symmetrical generator is _7/12_:
+The symmetrical generator of _5/12_ is _7/12_:
 
 ```
 >>> 7/12.momentOfSymmetry

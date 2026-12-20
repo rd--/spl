@@ -7,39 +7,39 @@ or an `Integer`,
 that approximates the floating point number _x_ given an error bound ε.
 
 ```
->>> 8.rationalize(1E-5)
-8
+>>> 8.0.rationalize(1.0E-5)
+8/1
 
->>> 1.pi.rationalize(1E-5)
+>>> 1.0.pi.rationalize(1.0E-5)
 355/113
 
->>> 6.75.rationalize(1E-2)
+>>> 6.75.rationalize(1.0E-2)
 27/4
 
->>> 0.202898.rationalize(1E-4)
+>>> 0.202898.rationalize(1.0E-4)
 14/69
 ```
 
 At `zero` and `one`:
 
 ```
->>> 0.rationalize
-0
+>>> 0.0.rationalize
+0/1
 
->>> 1.rationalize
-1
+>>> 1.0.rationalize
+1/1
 ```
 
 Find rational approximations to within a given tolerance:
 
 ```
->>> 1.pi.rationalize(1E-2)
+>>> 1.0.pi.rationalize(1.0E-2)
 22/7
 
->>> 1.pi.rationalize(1E-12)
+>>> 1.0.pi.rationalize(1.0E-12)
 4272943/1360120
 
->>> 2.sqrt.exp.rationalize(1E-4)
+>>> 2.0.sqrt.exp.rationalize(1.0E-4)
 218/53
 ```
 
@@ -47,7 +47,7 @@ Successive rational approximations to `pi`:
 
 ```
 >>> (-1, -2 .. -10).collect { :n |
->>> 	1.pi.rationalize(10 ^ n)
+>>> 	1.0.pi.rationalize(10.0 ^ n)
 >>> }
 [
 	16/5 22/7 201/64 333/106 355/113
@@ -79,10 +79,11 @@ or rationalizes according to ε:
 Threads over lists:
 
 ```
->>> [0.1 0.25 0.6].rationalize
-[1/10 1/4 3/5]
+>>> [-2.50 0.10 0.25 0.60 0.75]
+>>> .rationalize
+[-5/2 1/10 1/4 3/5 3/4]
 
->>> [1.pi 1.e].rationalize(0.01)
+>>> [1.0.pi 1.0.e].rationalize(0.01)
 [22/7 19/7]
 ```
 

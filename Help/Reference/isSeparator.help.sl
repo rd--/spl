@@ -34,8 +34,14 @@ true
 
 * * *
 
-See also: Character, isCarriageReturn, isFormFeed, isLineFeed, isSpace, isTab
+See also: Character, isBlank, isCarriageReturn, isFormFeed, isLineFeed, isSpace, isTab
 
-Guides: String Functions
+Guides: Predicate Functions, String Functions
 
-Categories: Testing
+Unicode:
+U+0009 Character Tabulation,
+U+000A Line Feed,
+U+000B Line Tabulation,
+U+000C Form Feed,
+U+000D Carriage Return,
+U+0020 Space
