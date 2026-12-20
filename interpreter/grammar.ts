@@ -223,6 +223,7 @@ Sl {
 		| backtickQuotedStringLiteral // S
 	numberLiteral
 		= decimalLiteral // S
+        | decimalFractionLiteral // S
 		| floatScientificLiteral // S
 		| integerScientificLiteral // S
 		| complexLiteral // S
@@ -244,8 +245,9 @@ Sl {
 	decimalLiteral
 		= floatDecimalLiteral
 		| integerDecimalLiteral
-	floatDecimalLiteral = plusOrMinus? digit+ "." digit+ ("d" | "D") (digit+)? // S
+    floatDecimalLiteral = plusOrMinus? digit+ "." digit+ ("d" | "D") (digit+)? // S
 	integerDecimalLiteral = plusOrMinus? digit+ ("d" | "D") (digit+)? // S
+	decimalFractionLiteral = plusOrMinus? digit+ "." digit+ ("r" | "R") // S
 	floatScientificLiteral = floatLiteral ("e" | "E") integerLiteral // S
 	integerScientificLiteral = integerLiteral ("e" | "E") integerLiteral // S
 	complexLiteral = integerOrFloatLiteral ("j" | "J") integerOrFloatLiteral // S

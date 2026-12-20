@@ -502,6 +502,14 @@ declareMethodList(
 		}
 		return `Decimal(Fraction(${sStr}${uStr}L, ${eStr}L), ${kStr}L)`;
 	},
+	decimalFractionLiteral(s, i, _, f, _r) {
+		const sStr = s.sourceString;
+		const iStr = i.sourceString;
+		const fStr = f.sourceString;
+		const uStr = utility.simplifyIntegerDigits(iStr + fStr);
+		const eStr = (10n ** BigInt(fStr.length)).toString(10);
+		return `Fraction(${sStr}${uStr}L, ${eStr}L)`;
+	},
 	floatLiteral(s, i, _dot, f, _f) {
 		const sStr = s.sourceString;
 		const iStr = utility.simplifyIntegerDigits(i.sourceString);

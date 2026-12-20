@@ -25,7 +25,7 @@ _y′=y,y(0)=1_ with _h=1.0_ & _h=0.0125_:
 [4.0 53.26111]
 
 >>> 1.0.e ^ 4.0
-54.592516
+54.59815
 ```
 
 Solve and plot a first-order ordinary differential equation:

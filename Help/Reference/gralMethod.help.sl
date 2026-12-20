@@ -85,10 +85,10 @@ Table for _g=25_ and _h=43_:
 First eleven rows of table for _g=707.22_ and _h=1200.0_:
 
 ```
->>> sternBrocotLevel(70722/120000)
+>>> sternBrocotLevel(707.22R / 1200)
 25
 
->>> gralMethod(70722/100, 1200/1)
+>>> gralMethod(707.22R, 1200.0R)
 >>> .submatrix(1:11, 1:7)
 [
 	 0/1   1/0   1/1   0  1  1  0;
@@ -104,7 +104,7 @@ First eleven rows of table for _g=707.22_ and _h=1200.0_:
 	33/56 23/39 56/95 33 23 56 39
 ]
 
->>> gralMethod(70722/100, 1200/1)
+>>> gralMethod(707.22R, 1200.0R)
 >>> .submatrix(1:11, 8:9)
 >>> .FloatMatrix
 [

@@ -119,15 +119,6 @@ At `Integer`:
 'undecimal comma, al-Farabi’s 1/4-tone'
 ```
 
-Tritave-reduced 1-5-7-11 _n=2_ combination product set:
-
-
-```
->>> [1 5 7 11]
->>> .combinationProductSet(2, 1000000)
-[1/1 11/9 35/27 5/3 55/27 7/3 77/27]
-```
-
 It is not an error to try and octave reduce a real number:
 
 ```

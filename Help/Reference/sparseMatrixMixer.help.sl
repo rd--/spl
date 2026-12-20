@@ -1,14 +1,33 @@
 # sparseMatrixMixer
 
-- _sparseMatrixMixer(numOutputs, inputList, sparseMatrix)_
+- _sparseMatrixMixer(n, [i₁ i₂ …], m, z)_
 
-Mixes _inputList_ to a list of _numOutputs_ places according to _sparseMatrix_.
+Mixes the input list _i_ to a list of _n_ places according to the sparse matrix _m_.
 
-Each element at _sparseMatrix_ is a triple of _(inputIndex, outputIndex, gain)_,
+Each element at _m_ is a triple specifing
+an input index,
+an output index,
+and a gain multiplier,
 allowing arbitrary mapping of inputs to outputs.
-Outputs are zeroed and each matrix element summed in.
+Outputs are zeroed,
+using _z_,
+and each matrix element summed in.
+If _z_ is elided it is set to _dc(0)_.
 
-mix the first and third inputs to the first and second outputs at unity gain:
+Mix both the first and second inputs to the first output at unity gain,
+and the third input to the second output double gain,
+evaluate symbolically:
+
+```
+>> let n = 2;
+>> let i = [`a`, `b`, `c`];
+>> let m = [1 1 1; 2 1 1; 3 2 2];
+>> let z = 0;
+>> sparseMatrixMixer(n, i, m, z)
+[(+ a b), (* c 2)]
+```
+
+Mix the first and third inputs to the first and second outputs at unity gain:
 
 ~~~spl syn=A
 sparseMatrixMixer(
@@ -21,7 +40,7 @@ sparseMatrixMixer(
 )
 ~~~
 
-mix the fourth and first inputs to the first and second outputs at -18 and -24 decibels:
+Mix the fourth and first inputs to the first and second outputs at -18 and -24 decibels:
 
 ~~~spl syn=B
 sparseMatrixMixer(
@@ -37,3 +56,5 @@ sparseMatrixMixer(
 * * *
 
 See also: mix, sum
+
+Guides: Unit Generators

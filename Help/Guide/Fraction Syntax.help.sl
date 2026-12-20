@@ -2,6 +2,7 @@
 
 - _n/d_
 - _nRd_
+- _i.fR_
 
 A `Fraction` is a number consisting of two integers,
 a numerator and a denominator.
@@ -14,6 +15,9 @@ Fraction(3L, 4L)
 
 >> '3R4'.splSimplify
 Fraction(3L, 4L)
+
+>> '3.4R'.splSimplify
+Fraction(34L, 10L)
 ```
 
 Fractions may be written using the syntax _n/d_,
@@ -48,6 +52,23 @@ Fractions are automatically reduced:
 
 >>> 6R4
 3R2
+```
+
+Decimal fractions may be written _i.fR_,
+where _i_ is the integer part and _f_ the fractional part:
+
+```
+>>> 3.4R
+17/5
+
+>>> 707.22R
+35361/50
+
+>>> 3.141R
+3141/1000
+
+>>> 23.0R
+23/1
 ```
 
 Sᴘʟ does not require binary operators to be white space separated,

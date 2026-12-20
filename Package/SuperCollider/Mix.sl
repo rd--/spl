@@ -1,7 +1,7 @@
 +Integer {
 
-	sparseMatrixMixer { :numOutputs :inputList :sparseMatrix |
-		let answer = List(numOutputs, dc(0));
+	sparseMatrixMixer { :numOutputs :inputList :sparseMatrix :zero |
+		let answer = List(numOutputs, zero);
 		sparseMatrix.do { :each |
 			let [inputIndex, outputIndex, gain] = each;
 			/* ['SparseMatrixMixer', each].printLine; */
@@ -10,13 +10,19 @@
 		answer
 	}
 
+	sparseMatrixMixer { :numOutputs :inputList :sparseMatrix |
+		sparseMatrixMixer(numOutputs, inputList, sparseMatrix, dc(0.0))
+	}
+
 }
 
 +@Cache {
 
 	mixRuleSparseMatrixTable { :self |
 		self.cache.atIfAbsentPut!('mixRuleSparseMatrixTable') {
-			let ones = { :k | List(k, 1) };
+			let ones = { :k |
+				List(k, 1)
+			};
 			(
 				'2×2→1×4': [
 					4.iota,
@@ -174,6 +180,26 @@
 		}
 	}
 
+	mixDeriveMatrixName { :self |
+		RunArray(
+			self.collect(size/1)
+		).runLengthsAndValuesCollect { :run :value |
+			[
+				run.integerString,
+				value.integerString
+			].stringIntercalate('×')
+		}.stringIntercalate('+')
+	}
+
+	mix { :self :ruleTable |
+		let derivedPrefix = self.mixDeriveMatrixName ++ '→';
+		/* ['mix', ruleTable, derivedPrefix].printLine; */
+		self.mixByAvailableNamedRule(
+			derivedPrefix,
+			ruleTable
+		)
+	}
+
 	mix { :self |
 		let ruleTable = system.preference(
 			[
@@ -184,12 +210,7 @@
 			],
 			[['1×2', [1, 2]]]
 		);
-		let runList = self.collect(size/1).RunArray;
-		let derivedPrefix = runList.runLengthsAndValuesCollect { :run :value |
-			[run.printString, value.printString].stringIntercalate('×')
-		}.stringIntercalate('+') ++ '→';
-		/* ['Mix', ruleTable, derivedPrefix].printLine; */
-		self.mixByAvailableNamedRule(derivedPrefix, ruleTable)
+		self.mix(ruleTable)
 	}
 
 	mixByAvailableNamedRule { :self :prefix :ruleTable |

@@ -58,7 +58,7 @@ The _n=2_ combination product set of
 
 The _n=2_ combination product set of
 [1 5 7 11](https://en.xen.wiki/w/1-5-7-11_hexany),
-with _o=3_:
+with _o=3_ (tritave-reduced):
 
 ```
 >>> let a = [1 5 7 11];

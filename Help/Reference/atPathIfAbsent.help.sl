@@ -20,7 +20,7 @@ A one-element path at a `Record`:
 1
 
 >>> (x: 1).atPathIfAbsent(['z']) { 0 }
-1
+0
 ```
 
 A two-element path at a nested `Record`:
