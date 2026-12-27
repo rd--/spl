@@ -3,8 +3,8 @@
 Binary step:
 
 ~~~svg=A
-(-4 -- 4).functionPlot { :x |
-	(x >= 0).boole
+(-4.0 -- 4.0).functionPlot { :x |
+	(x >= 0.0).boole
 }
 ~~~
 
@@ -20,7 +20,9 @@ Logistic sigmoid equation:
 Logistic sigmoid:
 
 ~~~svg=B
-(-6 -- 6).functionPlot(logisticSigmoid/1)
+(-6.0 -- 6.0).functionPlot(
+	logisticSigmoid/1
+)
 ~~~
 
 ![](Help/Image/Activation%20Functions-B.svg)
@@ -28,7 +30,9 @@ Logistic sigmoid:
 Hyperbolic tangent:
 
 ~~~svg=C
-(-6 -- 6).functionPlot(tanh/1)
+(-6.0 -- 6.0).functionPlot(
+	tanh/1
+)
 ~~~
 
 ![](Help/Image/Activation%20Functions-C.svg)
@@ -37,8 +41,8 @@ Rectified linear unit
 ([ReLU](https://en.wikipedia.org/wiki/Rectified_linear_unit)):
 
 ~~~svg=D
-(-6 -- 6).functionPlot { :x |
-	max(x, 0)
+(-6.0 -- 6.0).functionPlot { :x |
+	max(x, 0.0)
 }
 ~~~
 
@@ -48,11 +52,11 @@ Gaussian error linear unit
 ([GELU](https://en.wikipedia.org/wiki/Rectified_linear_unit#Gaussian-error_linear_unit_(GELU))):
 
 ~~~svg=E
-(-3 -- 3).functionPlot { :x |
-	let a = (2 / 1.pi).sqrt;
+(-3.0 -- 3.0).functionPlot { :x |
+	let a = (2.0 / 1.0.pi).sqrt;
 	let b = 0.044715;
 	let c = a * (x + (b * x.cube));
-	0.5 * x * (1 + c.tanh)
+	0.5 * x * (1.0 + c.tanh)
 }
 ~~~
 
@@ -68,7 +72,9 @@ Softplus equation:
 Softplus:
 
 ~~~svg=F
-(-6 -- 6).functionPlot(softPlus/1)
+(-6.0 -- 6.0).functionPlot(
+	softPlus/1
+)
 ~~~
 
 ![](Help/Image/Activation%20Functions-F.svg)
@@ -76,10 +82,10 @@ Softplus:
 Exponential linear unit (ELU):
 
 ~~~svg=G
-let alpha = 1;
-(-6 -- 6).functionPlot { :x |
-	(x <= 0).if {
-		alpha * (x.exp - 1)
+let alpha = 1.0;
+(-6.0 -- 6.0).functionPlot { :x |
+	(x <= 0.0).if {
+		alpha * (x.exp - 1.0)
 	} {
 		x
 	}

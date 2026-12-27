@@ -16,9 +16,8 @@ The question-mark function is continuous and monotonically increasing, so it has
 Plot over the unit interval:
 
 ~~~spl svg=A
-(0.0 -- 1.0).functionPlot(
-	minkowskiQuestionMarkInverse/1
-)
+minkowskiQuestionMarkInverse/1
+.unitFunctionPlot
 ~~~
 
 ![](Help/Image/minkowskiQuestionMarkInverse-A.svg)

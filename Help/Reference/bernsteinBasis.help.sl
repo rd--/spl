@@ -7,8 +7,8 @@ Answer the _n_-th Bernstein basis function of degree _d_ at _x_.
 Evaluate a Bernstein basis polynomial numerically:
 
 ```
->>> 4L.bernsteinBasis(3L, 0.5)
-0.25
+>>> 4L.bernsteinBasis(3L, 1/2)
+1/4
 ```
 
 `Fraction` _x_:

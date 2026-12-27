@@ -3746,8 +3746,8 @@ system.splPunctuationCharacterNameTable['^'] = 'circumflexAccent' /* table of op
 ## System -- cache
 ```
 system.cache.isMap /* cache is a map from string keys to cached values */
-let f = { system.cached('aUniqueKey') { (0 -- 1).randomElement } }; f() = f() & { f() = system.cache['aUniqueKey'] }
-let f = { { (0 -- 1).randomElement }.once(system, 'anotherUniqueKey') }; f() = f() & { f() = system.cache['anotherUniqueKey'] }
+let f = { system.cached('aUniqueKey') { (0.0 -- 1.0).randomElement } }; f() = f() & { f() = system.cache['aUniqueKey'] }
+let f = { { (0.0 -- 1.0).randomElement }.once(system, 'anotherUniqueKey') }; f() = f() & { f() = system.cache['anotherUniqueKey'] }
 ```
 
 ## System -- evaluate

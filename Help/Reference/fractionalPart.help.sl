@@ -153,7 +153,7 @@ says that the fractional parts of integer multiples of irrational numbers are eq
 
 * * *
 
-See also: integerPart, truncate
+See also: integerPart, mod, truncate
 
 Guides: Integer Functions, Rounding Functions
 

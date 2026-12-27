@@ -115,9 +115,8 @@ c.f. OEIS [A048819](https://oeis.org/A048819):
 Plot over the unit interval:
 
 ~~~spl svg=A
-(0.0 -- 1.0).functionPlot(
-	minkowskiQuestionMark/1
-)
+minkowskiQuestionMark/1
+.unitFunctionPlot
 ~~~
 
 ![](Help/Image/minkowskiQuestionMark-A.svg)

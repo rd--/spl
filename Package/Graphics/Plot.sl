@@ -83,7 +83,7 @@ Plot : [Object] {
 		}
 	}
 
-	height { :self :aNumber |
+	heightMutate! { :self :aNumber Float |
 		self.options.put!('height', aNumber)
 	}
 
@@ -946,6 +946,14 @@ Plot : [Object] {
 		)
 	}
 
+	unitFunctionPlot { :self/1 :n Integer |
+		unitFunctionPlot([self/1], n)
+	}
+
+	unitFunctionPlot { :self/1 |
+		unitFunctionPlot(self/1, 100L)
+	}
+
 	vectorPlot { :self :xInterval :yInterval |
 		let [x1, x2] = xInterval.minMax;
 		let [y1, y2] = yInterval.minMax;
@@ -971,6 +979,26 @@ Plot : [Object] {
 }
 
 +List {
+
+	unitFunctionPlot { :self :n Integer |
+		let x = (0.0 -- 1.0).discretize(n);
+		LineDrawing[
+			AnnotatedGeometry(
+				Rectangle([0.0, 0.0], [1.0, 1.0]),
+				(
+					strokeColour: 0.5.greyLevel
+				)
+			),
+			self.collect { :f/1 |
+				let y = x.collect(f/1);
+				Line([x, y].transpose)
+			}
+		]
+	}
+
+	unitFunctionPlot { :self |
+		unitFunctionPlot(self, 100L)
+	}
 
 	vectorPlot { :self :aFunction/2 :scalar |
 		self.collect { :xy |

@@ -4,6 +4,17 @@
 
 Answer the Welch window function at _x_ given the parameter α.
 
+Evaluate symbolically:
+
+```
+>> `x`.welchWindow(`α`)
+(if
+  (> (abs x) 0.5)
+  0
+  (/ (- (* α α) (* 4 (* x x))) (* α α))
+)
+```
+
 Evaluate numerically:
 
 ```

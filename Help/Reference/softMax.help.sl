@@ -47,7 +47,7 @@ each row of the matrix is normalized:
 ]
 ```
 
-The softmax function:
+The soft max function:
 
 ~~~spl svg=A
 (-1.0 -- 1.0).discretize(100)

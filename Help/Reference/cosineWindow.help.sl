@@ -1,21 +1,32 @@
 # cosineWindow
 
-- _cosineWindow(x, alpha=1)_
+- _cosineWindow(x, α=1)_
 
 Answer the cosine window function at _x_ given the parameter α.
+
+Evaluate symbolically:
+
+```
+>> `x`.cosineWindow(`α`)
+(if
+  (> (abs x) 0.5)
+  0
+  (^ (cos (* x π)) α)
+)
+```
 
 Evaluate numerically:
 
 ```
->>> 0.1.cosineWindow(1)
+>>> 0.1.cosineWindow(1.0)
 0.9511
 ```
 
 Threads over lists, zero at each end-point:
 
 ```
->>> [-1 -0.5 0 0.5 1].cosineWindow(1)
-[0 0 1 0 0]
+>>> [-1.0 -0.5 0.0 0.5 1.0].cosineWindow(1.0)
+[0.0 0.0 1.0 0.0 0.0]
 ```
 
 Cosine window function:
@@ -30,7 +41,7 @@ Shape of a cosine window using a specified parameter:
 
 ~~~spl svg=B
 (-1.0 -- 1.0).functionPlot { :x |
-	x.cosineWindow(3)
+	x.cosineWindow(3.0)
 }
 ~~~
 

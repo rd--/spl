@@ -1,11 +1,11 @@
-+[Float, Fraction] {
++@Number {
 
 	cosineWave { :x |
 		(x * 2.0.pi).cos
 	}
 
 	sawtoothWave { :x |
-		x % 1.0
+		x.fractionalPart
 	}
 
 	squareWave { :x |

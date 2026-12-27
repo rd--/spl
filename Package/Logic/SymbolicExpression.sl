@@ -119,6 +119,14 @@
 		'exp'.symbolicPrimitive([self])
 	}
 
+	fractionalPart { :self |
+		'fractionalPart'.symbolicPrimitive([self])
+	}
+
+	integerPart { :self |
+		'integerPart'.symbolicPrimitive([self])
+	}
+
 	gamma { :self |
 		'gamma'.symbolicPrimitive([self])
 	}

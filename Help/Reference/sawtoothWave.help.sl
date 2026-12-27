@@ -2,7 +2,14 @@
 
 - _sawtoothWave(x)_
 
-Answer a sawtooth wave that alternates between 1 and 0 with unit period.
+Answer a sawtooth wave that alternates between zero and one with unit period.
+
+Evaluate symbolically:
+
+```
+>>> `x`.sawtoothWave
+(fractionalPart x)
+```
 
 Evaluate numerically:
 
@@ -29,9 +36,18 @@ Plot over a subset of the reals:
 
 ![](Help/Image/sawtoothWave-A.svg)
 
+Plot over unit domain:
+
+~~~spl svg=B
+sawtoothWave/1
+.unitFunctionPlot
+~~~
+
+![](Help/Image/sawtoothWave-B.svg)
+
 * * *
 
-See also: Piecewise, clip, fractionalPart, squareWave, triangleWave
+See also: Piecewise, clip, fractionalPart, mod, squareWave, triangleWave
 
 Guides: Signal Processing Functions
 

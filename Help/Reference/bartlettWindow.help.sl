@@ -5,6 +5,23 @@
 Answer the Bartlett window function at _x_.
 The Bartlett window is also called the triangular window or Fejér window.
 
+Evaluate symbolically:
+
+```
+>> `x`.bartlettWindow
+(if
+  (> (abs x) 0.5)
+  0
+  (if
+    (> x 0)
+    (- 1 (* 2 x))
+    (+ 1 (* 2 x))
+  )
+)
+```
+
+At `Float`:
+
 ```
 >>> 0.1.bartlettWindow
 0.8

@@ -29,9 +29,8 @@ Values larger than 1/2 do the opposite:
 Inverse smooth step function:
 
 ~~~spl svg=A
-(0.0 -- 1.0).functionPlot(
-	inverseSmoothStep/1
-)
+inverseSmoothStep/1
+.unitFunctionPlot
 ~~~
 
 ![](Help/Image/inverseSmoothStep-A.svg)

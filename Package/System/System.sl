@@ -285,24 +285,23 @@ System! : [Object, Cache, RandomNumberGenerator] {
 		self.cached('splOperatorSymbolTable') {
 			(
 				divide: '/',
-				equal: '=',
-				greater: '>',
-				greaterEqual: '>=',
-				identical: '==',
-				less: '<',
-				lessEqual: '<=',
+				isEqual: '=',
+				isGreater: '>',
+				isGreaterOrEqual: '>=',
+				isIdentical: '==',
+				isLess: '<',
+				isLessOrEqual: '<=',
+				isNonidentical: '!=',
+				isSimilar: '~',
+				isUnequal: '!=',
 				mod: '%',
 				negate: '-',
-				nonidentical: '!=',
 				plus: '+',
 				power: '^',
 				quotient: '//',
 				remainder: '\\\\',
-				similar: '~',
 				subtract: '-',
-				times: '*',
-				unequal: '!='
-			)
+				times: '*'			)
 		}
 	}
 

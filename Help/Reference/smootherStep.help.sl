@@ -28,9 +28,8 @@ Values larger than 1/2 do the opposite:
 SmootherStep function:
 
 ~~~spl svg=A
-(0.0 -- 1.0).functionPlot(
-	smootherStep/1
-)
+smootherStep/1
+.unitFunctionPlot
 ~~~
 
 ![](Help/Image/smootherStep-A.svg)
@@ -38,10 +37,10 @@ SmootherStep function:
 Plot `smoothStep` and `smootherStep` functions:
 
 ~~~spl svg=B
-(0.0 -- 1.0).functionPlot([
+[
 	smoothStep/1,
 	smootherStep/1
-])
+].unitFunctionPlot
 ~~~
 
 ![](Help/Image/smootherStep-B.svg)
@@ -49,10 +48,10 @@ Plot `smoothStep` and `smootherStep` functions:
 `smootherStep` is `smoothStepFunction` of two:
 
 ~~~spl svg=C
-(0.0 -- 1.0).functionPlot([
+[
 	smootherStep/1,
 	smoothStepFunction(2)
-])
+].unitFunctionPlot
 ~~~
 
 ![](Help/Image/smootherStep-C.svg)

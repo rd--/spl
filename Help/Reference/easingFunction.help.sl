@@ -11,12 +11,12 @@ From equations by Robert Penner.
 Quadratic:
 
 ~~~spl svg=A
-(0.0 -- 1.0).functionPlot([
+[
 	'InQuadratic'.easingFunction,
 	'OutQuadratic'.easingFunction,
 	'InOutQuadratic'.easingFunction,
 	'OutInQuadratic'.easingFunction
-])
+].unitFunctionPlot
 ~~~
 
 ![](Help/Image/easingFunction-A.svg)
@@ -24,12 +24,12 @@ Quadratic:
 Cubic:
 
 ~~~spl svg=B
-(0.0 -- 1.0).functionPlot([
+[
 	'InCubic'.easingFunction,
 	'OutCubic'.easingFunction,
 	'InOutCubic'.easingFunction,
 	'OutInCubic'.easingFunction
-])
+].unitFunctionPlot
 ~~~
 
 ![](Help/Image/easingFunction-B.svg)
@@ -37,12 +37,12 @@ Cubic:
 Quartic:
 
 ~~~spl svg=C
-(0.0 -- 1.0).functionPlot([
+[
 	'InQuartic'.easingFunction,
 	'OutQuartic'.easingFunction,
 	'InOutQuartic'.easingFunction,
 	'OutInQuartic'.easingFunction
-])
+].unitFunctionPlot
 ~~~
 
 ![](Help/Image/easingFunction-C.svg)
@@ -50,12 +50,12 @@ Quartic:
 Quintic:
 
 ~~~spl svg=D
-(0.0 -- 1.0).functionPlot([
+[
 	'InQuintic'.easingFunction,
 	'OutQuintic'.easingFunction,
 	'InOutQuintic'.easingFunction,
 	'OutInQuintic'.easingFunction
-])
+].unitFunctionPlot
 ~~~
 
 ![](Help/Image/easingFunction-D.svg)
@@ -63,12 +63,12 @@ Quintic:
 Sine:
 
 ~~~spl svg=E
-(0.0 -- 1.0).functionPlot([
+[
 	'InSine'.easingFunction,
 	'OutSine'.easingFunction,
 	'InOutSine'.easingFunction,
 	'OutInSine'.easingFunction
-])
+].unitFunctionPlot
 ~~~
 
 ![](Help/Image/easingFunction-E.svg)
@@ -76,12 +76,12 @@ Sine:
 Exponential:
 
 ~~~spl svg=F
-(0.0 -- 1.0).functionPlot([
+[
 	'InExponential'.easingFunction,
 	'OutExponential'.easingFunction,
 	'InOutExponential'.easingFunction,
 	'OutInExponential'.easingFunction
-])
+].unitFunctionPlot
 ~~~
 
 ![](Help/Image/easingFunction-F.svg)
@@ -89,12 +89,12 @@ Exponential:
 Circular:
 
 ~~~spl svg=G
-(0.0 -- 1.0).functionPlot([
+[
 	'InCircular'.easingFunction,
 	'OutCircular'.easingFunction,
 	'InOutCircular'.easingFunction,
 	'OutInCircular'.easingFunction
-])
+].unitFunctionPlot
 ~~~
 
 ![](Help/Image/easingFunction-G.svg)
@@ -102,12 +102,12 @@ Circular:
 Bounce:
 
 ~~~spl svg=H
-(0.0 -- 1.0).functionPlot([
+[
 	'InBounce'.easingFunction,
 	'OutBounce'.easingFunction,
 	'InOutBounce'.easingFunction,
 	'OutInBounce'.easingFunction
-])
+].unitFunctionPlot
 ~~~
 
 ![](Help/Image/easingFunction-H.svg)
@@ -115,12 +115,12 @@ Bounce:
 Back:
 
 ~~~spl svg=I
-(0.0 -- 1.0).functionPlot([
+[
 	'InBack'.easingFunction,
 	'OutBack'.easingFunction,
 	'InOutBack'.easingFunction,
 	'OutInBack'.easingFunction
-])
+].unitFunctionPlot
 ~~~
 
 ![](Help/Image/easingFunction-I.svg)
@@ -128,12 +128,12 @@ Back:
 Elastic:
 
 ~~~spl svg=J
-(0.0 -- 1.0).functionPlot([
+[
 	'InElastic'.easingFunction,
 	'OutElastic'.easingFunction,
 	'InOutElastic'.easingFunction,
 	'OutInElastic'.easingFunction
-])
+].unitFunctionPlot
 ~~~
 
 ![](Help/Image/easingFunction-J.svg)
@@ -141,11 +141,11 @@ Elastic:
 ArcTan:
 
 ~~~spl svg=K
-(0.0 -- 1.0).functionPlot([
+[
 	'InArcTan'.easingFunction,
 	'OutArcTan'.easingFunction,
 	'InOutArcTan'.easingFunction
-])
+].unitFunctionPlot
 ~~~
 
 ![](Help/Image/easingFunction-K.svg)

@@ -1521,5 +1521,3 @@ _OEIS_
 _W_
 [1](https://en.wikipedia.org/wiki/Modulo)
 [2](https://en.wikipedia.org/wiki/Modular_arithmetic)
-
-Categories: Math, Operator

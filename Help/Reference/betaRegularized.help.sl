@@ -14,10 +14,10 @@ Evaluate numerically:
 Plot over a subset of the reals:
 
 ~~~spl svg=A
-(0.0 -- 1.0).functionPlot { :z |
+{ :z |
 	z.betaRegularized(3, 1)
 	.clip(-20, 20)
-}
+}.unitFunctionPlot
 ~~~
 
 ![](Help/Image/betaRegularized-A.svg)
@@ -26,14 +26,12 @@ Plot over a subset of the reals,
 with varying _a_ and _b_:
 
 ~~~spl svg=B
-(0.0 -- 1.0).functionPlot(
-	[0.5 5; 1 3; 8 8; 3 1; 5 0.5].collect { :p |
-		let [a, b] = p;
-		{ :z |
-			z.betaRegularized(a, b)
-		}
+[0.5 5; 1 3; 8 8; 3 1; 5 0.5].collect { :p |
+	let [a, b] = p;
+	{ :z |
+		z.betaRegularized(a, b)
 	}
-)
+}.unitFunctionPlot
 ~~~
 
 ![](Help/Image/betaRegularized-B.svg)

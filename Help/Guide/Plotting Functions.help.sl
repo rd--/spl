@@ -84,6 +84,7 @@ Plotting Functions:
 - `timelinePlot`
 - `treePlot`
 - `triangularArrayPlot`
+- `unitFunctionPlot`
 - `vectorPlot`
 - `warpingPlot`
 

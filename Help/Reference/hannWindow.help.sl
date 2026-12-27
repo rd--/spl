@@ -5,6 +5,20 @@
 Answer the Hann window function at the number _x_,
 also known as the raised cosine window.
 
+Evaluate symbolically:
+
+```
+>> `x`.hannWindow
+(if
+  (> (abs x) 0.5)
+  0
+  (+
+    (- 0.5 (* 0.5 (cos (* (* 2 π) x))))
+    (cos (* (* 2 π) x))
+  )
+)
+```
+
 At specific values:
 
 ```
