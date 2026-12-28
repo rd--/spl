@@ -38,15 +38,15 @@ Calculate `arcLength`, `area`, `circumference`, `perimeter`, `centroid`, `diamet
 
 Threads over lists.
 Circles can be elements of `LineDrawing`s.
-Specify radii:
+Specify single center and multiple radii:
 
 ~~~spl svg=A
-Circle([0 0; 0 0; 0 0], [1 3 5])
+Circle([0 0], [1 3 5])
 ~~~
 
 ![](Help/Image/Circle-A.svg)
 
-Specify centers:
+Specify multiple centers and single radii:
 
 ~~~spl svg=B
 Circle([0 0; 1 1; 2 2], 1)
@@ -227,6 +227,14 @@ A family of circles:
 ~~~
 
 ![](Help/Image/Circle-M.svg)
+
+Specify multiple centers and multiple radii:
+
+~~~spl svg=N
+Circle([0 0; 0 1], [1 3 5])
+~~~
+
+![](Help/Image/Circle-N.svg)
 
 * * *
 

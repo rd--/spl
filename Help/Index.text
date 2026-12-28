@@ -1430,6 +1430,7 @@ Reference/exclamationMark.help.sl
 Reference/exclamationMarkPlusSign.help.sl
 Reference/exclamationMarkTilde.help.sl
 Reference/exeterPoint.help.sl
+Reference/expandTabs.help.sl
 Reference/exp.help.sl
 Reference/exponent.help.sl
 Reference/ExponentialDistribution.help.sl
@@ -1602,6 +1603,7 @@ Reference/frobeniusSolve.help.sl
 Reference/fromBarycentricCoordinates.help.sl
 Reference/fromBipolarCoordinates.help.sl
 Reference/fromCharacterCode.help.sl
+Reference/fromCodePoint.help.sl
 Reference/fromContinuedFraction.help.sl
 Reference/fromCylindricalCoordinates.help.sl
 Reference/fromDigits.help.sl

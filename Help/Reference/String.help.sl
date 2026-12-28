@@ -1,5 +1,7 @@
 # String
 
+- _String(n, c)_
+
 `String` is the `Type` of text literals and constants.
 
 String literal syntax:
@@ -10,6 +12,20 @@ String literal syntax:
 
 >>> 'string'.size
 6
+```
+
+Construct constant string of _n_ places,
+each being the character _c_:
+
+```
+>>> String(9, '.')
+'.........'
+
+>>> String(9, ' ')
+'         '
+
+>>> 9.emptyString
+'         '
 ```
 
 Strings do not implement the `Collection` or `Sequence` traits,
@@ -81,7 +97,7 @@ Guides: String Functions, String Syntax
 Unicode: U+00027 Apostrophe
 
 References:
+_Python_
+[1](https://docs.python.org/3/builtins/stdtypes.html#str),
 _Smalltalk_
 5.7.13
-
-Categories: Text, Type

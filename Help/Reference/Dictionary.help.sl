@@ -227,6 +227,8 @@ Guides: Dictionary Functions, Dictionary Syntax
 References:
 _Mathematica_
 [1](https://reference.wolfram.com/language/ref/Association.html),
+_Python_
+[1](https://docs.python.org/3/builtins/stdtypes.html#dict),
 _W_
 [1](https://en.wikipedia.org/wiki/Associative_array)
 

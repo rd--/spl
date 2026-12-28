@@ -81,6 +81,17 @@ Threads over lists:
 
 ```
 
+It is an error if _x_ is a `String`,
+see `parseFloat`:
+
+```
+>>> { Float('3.141') }.hasError
+true
+
+>>> '3.141'.parseFloat
+3.141
+```
+
 Literal syntaxes:
 
 ```
@@ -200,6 +211,8 @@ See also: Complex, Float, Fraction, Integer, Number
 Guides: Number Functions, Numeric Types
 
 References:
+_Python_
+[1](https://docs.python.org/3/builtins/functions.html#float),
 _Smalltalk_
 5.6.2.11,
 _Swift_

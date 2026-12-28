@@ -47,12 +47,12 @@ Format `String`, unquoted:
 
 See also: String, riffle, splitOn, stringCatenate
 
-Guides: String Functions
+Guides: Printing Functions, String Functions
 
 References:
 _Common Lisp_
 [1](http://www.ai.mit.edu/projects/iiip/doc/CommonLISP/HyperSpec/Body/fun_format.html),
+_Python_
+[1](https://docs.python.org/3/builtins/stdtypes.html#str.format),
 _SuperCollider_
 [1](https://doc.sccode.org/Classes/String.html#-format)
-
-Categories: Printing

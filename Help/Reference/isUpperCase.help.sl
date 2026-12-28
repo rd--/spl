@@ -27,6 +27,8 @@ See also: isLowerCase, toUpperCase
 Guides: String Functions
 
 References:
+_Python_
+[1](https://docs.python.org/3/builtins/stdtypes.html#str.isupper),
 _Smalltalk_
 5.3.4.10
 

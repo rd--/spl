@@ -9,9 +9,10 @@ and alignment rule _a_.
 Writing can be part of a line drawing:
 
 ~~~spl svg=A
-let c = Circle([0.0, 0.0], [25 50 57 100]);
-let p = Point([0.0, 0.0]);
-let w = Writing('Writing', [0.0, 0.0], 'Center');
+let o = [0.0 0.0];
+let c = Circle(o, [25.0 50.0 75.0]);
+let p = Point(o);
+let w = Writing('Zero', o, 'Center');
 [c, p, w]
 ~~~
 
@@ -72,4 +73,4 @@ and lower right:
 
 See also: Record, Rectangle, String, boundingBox
 
-Guides: Graphics Functions
+Guides: Drawing Functions, Geometry Functions

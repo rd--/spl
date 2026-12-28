@@ -24,6 +24,9 @@ At `String`:
 
 >>> '€'.codePoint
 16b20AC
+
+>>> '∮'.codePoint
+16b222E
 ```
 
 It is an error if the string has more than one place:
@@ -48,11 +51,14 @@ The inverse is `fromCodePoint`:
 ```
 >>> 8364.fromCodePoint
 '€'
+
+>>> 8750.fromCodePoint
+'∮'
 ```
 
 * * *
 
-See also: Character, String, asciiValue
+See also: Character, String, asciiValue, codePoints
 
 Guides: String Functions
 

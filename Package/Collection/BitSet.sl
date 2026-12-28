@@ -132,10 +132,12 @@ BitSet : [Object, Copy, Store, Equal, Do, Collection, Add, Remove] {
 		self.tally = 0L
 	}
 
-	[isEqual, =] { :self :anObject |
-		anObject.isBitSet & {
-			anObject.tally = self.tally & {
-				anObject.bytes = self.bytes
+	[isEqual, =] { :self :operand |
+		self.isIdentical(operand) | {
+			operand.isBitSet & {
+				operand.tally = self.tally & {
+					operand.bytes = self.bytes
+				}
 			}
 		}
 	}

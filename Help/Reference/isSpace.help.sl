@@ -19,4 +19,8 @@ See also: Character, isCarriageReturn, isFormFeed, isLineFeed, isSeparator, isTa
 
 Guides: Predicate Functions, String Functions
 
+References:
+_Python_
+[1](https://docs.python.org/3/builtins/stdtypes.html#str.isspace)
+
 Unicode: U+0020 Space

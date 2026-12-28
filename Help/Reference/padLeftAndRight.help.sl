@@ -24,8 +24,25 @@ For mismatches biases leftwards:
 [0 0 0 1 2 3 4 0 0 0 0]
 ```
 
+At `String`,
+for mismatches biases leftwards:
+
+```
+>>> 'Center'.padLeftAndRight(11, ' ')
+'  Center   '
+
+>>> 'Center'
+>>> .padLeft([8], ' ')
+>>> .padRight([11], ' ')
+'  Center   '
+```
+
 * * *
 
 See also: #, ++, arrayPad, padLeft, padRight, size
 
 Guides: List Functions
+
+References:
+_Python_
+[1](https://docs.python.org/3/builtins/stdtypes.html#str.center)

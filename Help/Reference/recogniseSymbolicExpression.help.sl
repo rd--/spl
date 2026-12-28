@@ -1,13 +1,13 @@
 # recogniseSymbolicExpression
 
-- _recogniseSymbolicExpression(aNumber)_
+- _recogniseSymbolicExpression(x)_
 
-Answer a `SymbolicExpression` for _aNumber_,
+Answer a `SymbolicExpression` for the number _x_,
 if it is recognised,
-else answer _aNumber_.
+else answer _x_.
 
 ```
->>> [1.pi, 2.pi].collect { :each |
+>>> [1.0.pi, 2.0.pi].collect { :each |
 >>> 	each
 >>> 	.recogniseSymbolicExpression
 >>> 	.printString

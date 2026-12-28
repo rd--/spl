@@ -29,6 +29,18 @@ giving the result as a string:
 Base sixteen:
 
 ```
+>>> 255.integerString(16)
+'FF'
+
+>>> 16bFF
+255
+
+>>> -42.integerString(16)
+'-2A'
+
+>>> -16b2A
+-42
+
 >> 50L.!.integerString(16)
 49EEBC961ED279B02B1EF4F28D1
 9A84F5973A1D2C7800000000000
@@ -40,6 +52,16 @@ Maximum base is thirty-six:
 >> 50L.!.integerString(36)
 4Q7EYP9ZIZMTQT0648TXT
 4FM720CC1S00000000000
+```
+
+Octal:
+
+```
+>>> 8.integerString(8)
+'10'
+
+>>> -56.integerString(8)
+'-70'
 ```
 
 Threads over lists:
@@ -100,4 +122,8 @@ Guides: Integer Functions, Printing Functions
 
 References:
 _Mathematica_
-[1](https://reference.wolfram.com/language/ref/IntegerString.html)
+[1](https://reference.wolfram.com/language/ref/IntegerString.html),
+_Python_
+[1](https://docs.python.org/3/builtins/functions.html#bin)
+[2](https://docs.python.org/3/builtins/functions.html#hex)
+[3](https://docs.python.org/3/builtins/functions.html#oct)

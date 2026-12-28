@@ -135,10 +135,12 @@ Circle : [Object, Store, Equal, Geometry] {
 +List {
 
 	Circle { :center :radius |
-		(center.rank > 1).if {
-			center.withCollect(radius.nest, Circle/2)
+		radius.isList.if {
+			center.nest(3).withCollect(radius, Circle/2)
 		} {
-			uncheckedCircle(center, radius)
+			center.atVectorOrElementwise { :each |
+				uncheckedCircle(each, radius)
+			}
 		}
 	}
 

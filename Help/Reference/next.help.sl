@@ -45,5 +45,3 @@ _Python_
 _Smalltalk_
 5.9.2.3
 5.9.2.4
-
-Categories: Accessing, Stream

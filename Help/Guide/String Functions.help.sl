@@ -31,19 +31,21 @@ Utf-8 and Utf-16:
 
 Converting:
 
-- `codePoint`
-- `hexDigitCharacter`
-- `hexString`
-- `toLowerCase`
-- `displayString`
-- `toUpperCase`
 - `capitalize`
 - `characterList`
 - `characters`
 - `codePoint`
 - `codePoints`
 - `decapitalize`
+- `displayString`
+- `fromCharacterCode`
+- `fromCodePoint`
+- `hexDigitCharacter`
+- `hexString`
 - `removeDiacritics`
+- `toCharacterCode`
+- `toLowerCase`
+- `toUpperCase`
 - `utf16List`
 - `utf8ByteArray`
 

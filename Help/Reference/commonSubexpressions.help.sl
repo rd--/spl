@@ -31,3 +31,5 @@ according to `==` and `isEqualSymbolicExpression`:
 * * *
 
 See also: SymbolicExpression, ==, isEqualSymbolicExpression
+
+Guides: Symbolic Functions

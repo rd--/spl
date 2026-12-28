@@ -411,6 +411,8 @@ _Julia_
 _Mathematica_
 [1](https://mathworld.wolfram.com/ComplexNumber.html)
 [2](https://reference.wolfram.com/language/ref/Complex.html),
+_Python_
+[1](https://docs.python.org/3/builtins/functions.html#complex),
 _W_
 [1](https://en.wikipedia.org/wiki/Complex_number)
 

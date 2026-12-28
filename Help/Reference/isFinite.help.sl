@@ -63,6 +63,8 @@ _Mathematica_
 [1](https://mathworld.wolfram.com/Finite.html)
 [2](https://mathworld.wolfram.com/Infinite.html)
 [3](https://mathworld.wolfram.com/ComplexInfinity.html),
+_Python_
+[1](https://docs.python.org/3/library/math.html#math.isfinite),
 _W_
 [1](https://en.wikipedia.org/wiki/Infinity)
 

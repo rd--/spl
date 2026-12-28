@@ -1,11 +1,11 @@
 # fromCharacterCode
 
-- _fromCharacterCode([c₁ c₂ …], encoding)_
+- _fromCharacterCode([c₁ c₂ …], e)_
 
 Answer a `String` consisting of the sequence of characters with codes in _c_,
-using the specified character _encoding_.
+using the specified character encoding _e_.
 
-Space character:
+Ascii space character:
 
 ```
 >>> [32L].fromCharacterCode('Ascii')
@@ -28,7 +28,8 @@ A `List` of `Strings`:
 ['abc' 'def']
 ```
 
-Non-Ascii characters:
+Non-Ascii characters,
+Utf-16:
 
 ```
 >>> [225L 226L 227L]
@@ -37,6 +38,19 @@ Non-Ascii characters:
 
 >>> 227.fromCodePoint
 'ã'
+```
+
+Utf-8:
+
+```
+>>> [97].fromCharacterCode('Utf8')
+'a'
+
+>>> [206 177].fromCharacterCode('Utf8')
+'α'
+
+>>> [226 132 181].fromCharacterCode('Utf8')
+'ℵ'
 ```
 
 The inverse is `toCharacterCode`:

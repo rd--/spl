@@ -23,9 +23,9 @@ Find Ascii or Unicode character codes:
 ```
 >>> 'AaBbCcΑαΒβΓγ'.codePoints
 [
-	65 97
-	66 98
-	67 99
+	 65  97
+	 66  98
+	 67  99
 	913 945
 	914 946
 	915 947
@@ -68,7 +68,7 @@ The inverse is `fromCodePoints`:
 
 * * *
 
-See also: Character, String, characterList, codePoint, toCharacterCode, utf16List, utf8ByteArray
+See also: Character, String, characterList, codePoint, fromCodePoints, toCharacterCode, utf16List, utf8ByteArray
 
 Guides: String Functions
 

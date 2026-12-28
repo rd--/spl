@@ -90,7 +90,9 @@ Plot a string:
 
 * * *
 
-See also: characterRange, characters, fromCharacterCode
+See also: characterRange, characters, codePoint, fromCharacterCode
+
+Guides: String Functions
 
 References:
 _Mathematica_

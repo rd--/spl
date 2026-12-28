@@ -78,13 +78,17 @@ true
 ```
 
 At `Float` and `Decimal`,
-it is an error if the value is not an integer:
+it is an error if the value is not an integer,
+see instead `integerPart`:
 
 ```
 >>> {
 >>> 	Integer(1.0.pi)
 >>> }.hasError
 true
+
+>>> 1.0.pi.integerPart
+3L
 
 >>> let a = 2L ^ 56L;
 >>> let b = Float(a);
@@ -97,6 +101,9 @@ true
 >>> 	Integer(3.142D)
 >>> }.hasError
 true
+
+>>> 3.142D.integerPart
+3L
 ```
 
 At `Decimal` there may be decimal places if they are `zero`:
@@ -109,7 +116,7 @@ At `Decimal` there may be decimal places if they are `zero`:
 To convert a non-integer to an integer use `round` or `ceiling` or `floor` or `truncate`:
 
 ```
->>> let x = 1.pi;
+>>> let x = 1.0.pi;
 >>> (x.round, x.floor, x.ceiling, x.truncate)
 (3, 3, 4, 3)
 ```
@@ -140,9 +147,18 @@ To get the code point of a character use `codePoint`:
 126
 ```
 
-To parse a `String` as an integer use `parseDecimalInteger`:
+To parse a `String` as an integer use `parseInteger` or `parseDecimalInteger`:
 
 ```
+>>> '23'.parseInteger(10)
+23
+
+>>> 'FACE'.parseInteger(16)
+64_206
+
+>>> '01110011'.parseInteger(2)
+115
+
 >>> '23'.parseDecimalInteger
 23
 ```
@@ -355,6 +371,8 @@ Guides: Integer Functions, Number Functions
 References:
 _Mathematica_
 [1](https://mathworld.wolfram.com/Integer.html),
+_Python_
+[1](https://docs.python.org/3/builtins/functions.html#int),
 _Smalltalk_
 5.6.2.16,
 _Tc39_

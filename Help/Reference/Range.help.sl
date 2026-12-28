@@ -23,6 +23,10 @@ The range is closed, it includes both the lower and upper bound.
 `step` may be negative:
 
 ```
+>>> Range(-1, -9, -1)
+>>> .List
+[-1 -2 -3 -4 -5 -6 -7 -8 -9]
+
 >>> Range(9, 1, -2)
 >>> .List
 [9 7 5 3 1]
@@ -418,6 +422,8 @@ _Mathematica_
 [4](https://reference.wolfram.com/language/ref/Span.html),
 _Octave_
 [1](https://docs.octave.org/latest/Ranges.html),
+_Python_
+[1](https://docs.python.org/3/builtins/stdtypes.html#range),
 _Smalltalk_
 5.7.19,
 _Swift_

@@ -121,6 +121,8 @@ Guides: Array Functions, Collection Functions
 References:
 _Mathematica_
 [1](https://reference.wolfram.com/language/ref/ByteArray.html),
+_Python_
+[1](https://docs.python.org/3/builtins/stdtypes.html#bytearray),
 _Smalltalk_
 5.7.1.5
 5.7.15,

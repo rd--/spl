@@ -2031,10 +2031,11 @@
 	}
 
 	padLeftAndRight { :self :anInteger :anObject |
-		(self.size >= anInteger).if {
+		let h = self.size;
+		(h >= anInteger).if {
 			self
 		} {
-			let i = anInteger - self.size;
+			let i = anInteger - h;
 			let j = i // 2;
 			let k = i - j;
 			List(j, anObject) ++ self ++ List(k, anObject)

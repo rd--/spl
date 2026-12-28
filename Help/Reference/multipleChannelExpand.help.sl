@@ -135,7 +135,7 @@ At `Dictionary`:
 
 * * *
 
-See also: atWrap, extendWrap, impliedShape, nest, size, recycle
+See also: atWrap, extendWrap, impliedShape, nest, recycle, size
 
 Guides: Array Functions, List Functions, SuperCollider Functions
 

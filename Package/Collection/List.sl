@@ -662,6 +662,14 @@ List! : [Object, New, Copy, Store, Equal, Compare, Json, Do, At, Indices, Put, C
 		[self]
 	}
 
+	nest { :self :k |
+		(self.depth < k).if {
+			[self].nest(k)
+		} {
+			self
+		}
+	}
+
 	nest { :self |
 		self.isList.if {
 			self

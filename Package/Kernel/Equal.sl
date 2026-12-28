@@ -1,17 +1,17 @@
 @Equal {
 
-	hasEqualSlots { :self :anObject :aFunction/2 |
-		self.typeName = anObject.typeName & {
+	hasEqualSlots { :self :operand :aFunction/2 |
+		self.typeName = operand.typeName & {
 			self.isEqualByAtNamedSlots(
-				anObject,
+				operand,
 				self.slotNameList,
 				aFunction/2
 			)
 		}
 	}
 
-	hasEqualSlots { :self :anObject |
-		self.hasEqualSlots(anObject, isEqual/2)
+	hasEqualSlots { :self :operand |
+		self.hasEqualSlots(operand, isEqual/2)
 	}
 
 	[isEqual, =] { :y |
@@ -20,13 +20,15 @@
 		}
 	}
 
-	[isEqual, =] { :self :anObject |
-		self.isEqualBy(anObject, isEqual/2)
+	[isEqual, =] { :self :operand |
+		self.isIdentical(operand) | {
+			self.isEqualBy(operand, isEqual/2)
+		}
 	}
 
-	isEqualBy { :self :anObject :aFunction/2 |
+	isEqualBy { :self :operand :aFunction/2 |
 		/* self.typeResponsibility('@Equal>>isEqualBy') */
-		self.hasEqualSlots(anObject, aFunction/2)
+		self.hasEqualSlots(operand, aFunction/2)
 	}
 
 	isEqualByAtNamedSlots { :self :operand :slotNameList :aFunction/2 |

@@ -21,7 +21,7 @@ Guides: String Functions
 References:
 _Mathematica_
 [1](https://reference.wolfram.com/language/ref/ToUpperCase.html),
+_Python_
+[1](https://docs.python.org/3/builtins/stdtypes.html#str.upper),
 _Smalltalk_
 5.3.4.4
-
-Categories: Converting

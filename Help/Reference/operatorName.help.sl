@@ -53,6 +53,6 @@ Only the most universal operator forms are given:
 
 * * *
 
-See also: splOperatorNameToken, splOperatorSymbolToken, splOperatorSymbolTable
+See also: splOperatorNameToken, splOperatorSymbolTable, splOperatorSymbolToken
 
 Guides: Reflection Functions

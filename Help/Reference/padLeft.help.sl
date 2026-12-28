@@ -78,11 +78,15 @@ Contract:
 [0]
 ```
 
-At `String`:
+At `String`,
+if _x_ is a space performs right justification:
 
 ```
 >>> 'xyz'.padLeft([9], ' ')
 '      xyz'
+
+>>> 'abcde'.padLeft([9], ' ')
+'    abcde'
 ```
 
 Prepend three rows to a row-vector:
@@ -150,5 +154,7 @@ Guides: Array Functions, Irregular Arrays, List Functions
 References:
 _Mathematica_
 [1](https://reference.wolfram.com/language/ref/PadLeft.html),
+_Python_
+[1](https://docs.python.org/3/builtins/stdtypes.html#str.rjust),
 _OEIS_
 [1](https://oeis.org/A051340)

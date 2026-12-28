@@ -380,6 +380,27 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		)
 	}
 
+	expandTabs { :self :tabSize |
+		let answer = [];
+		let column = 0L;
+		self.do { :c |
+			c.isTab.if {
+				(tabSize > 0).ifTrue {
+					let spaces = tabSize - (column % tabSize);
+					answer.add!(spaces.emptyString);
+					column := column + spaces
+				}
+			} {
+				let isEndOfLine = c.isLineFeed | {
+					c.isCarriageReturn
+				};
+				answer.add!(c);
+				column := isEndOfLine.if { 0 } { column + 1 }
+			}
+		};
+		answer.stringJoin('')
+	}
+
 	findLastOccurrenceOfStringStartingAt { :self :subString :start |
 		let last = self.findStringStartingAt(subString, start);
 		(last = 0L).if {
@@ -618,14 +639,6 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 	[isEqual, =] { :self :anObject |
 		isIdentical(self, anObject)
-	}
-
-	[isIdentical, ==] { :self :operand |
-		<primitive:	/* (String, String) -> Boolean */
-		const p1 = _self;
-		const p2 = _operand;
-		return p1 === p2;
-		>
 	}
 
 	isImmediate { :unused |
@@ -900,6 +913,17 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		const p3 = _aString;
 		return p1.padStart(Number(p2[0.0]), p3);
 		>
+	}
+
+	padLeftAndRight { :self :anInteger :aString |
+		let k = self.size;
+		(k >= anInteger).if {
+			self
+		} {
+			let i = anInteger - k;
+			let j = (i // 2) + k;
+			self.padLeft([j], aString).padRight([anInteger], aString)
+		}
 	}
 
 	padRight { :self :aList :aString |
@@ -1396,13 +1420,13 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 
 +Integer {
 
-	emptyString { :self |
-		String(self, ' ')
-	}
-
-	repeatCharacter { :self :letter |
+	[String, repeatCharacter] { :self :letter String |
 		letter.assertIsCharacter;
 		letter.repeat(self)
+	}
+
+	emptyString { :self |
+		String(self, ' ')
 	}
 
 }

@@ -121,6 +121,8 @@ _Haskell_
 [1](https://hackage.haskell.org/package/base/docs/Prelude.html#t:Bool),
 _Mathematica_
 [1](https://reference.wolfram.com/language/ref/Booleans.html),
+_Python_
+[1](https://docs.python.org/3/builtins/functions.html#bool),
 _Rust_
 [1](https://doc.rust-lang.org/std/primitive.bool.html),
 _Smalltalk_

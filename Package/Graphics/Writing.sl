@@ -21,7 +21,9 @@ Writing : [Object, Geometry] {
 				'Center' -> {
 					c - [self.string.size * 4.0, 5.0]
 				},
-				'LowerLeft' -> { c },
+				'LowerLeft' -> {
+					c
+				},
 				'LowerRight' -> {
 					c - [self.string.size * 8.0, 0.0]
 				}

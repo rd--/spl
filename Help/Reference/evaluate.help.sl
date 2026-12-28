@@ -25,5 +25,7 @@ See also: System, evaluateNotifying
 Guides: Reflection Functions
 
 References:
+_Python_
+[1](https://docs.python.org/3/builtins/functions.html#eval),
 _Tc39_
 [1](https://tc39.es/ecma262/multipage/global-object.html#sec-eval-x)

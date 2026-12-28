@@ -44,6 +44,8 @@ Guides: String Functions
 References:
 _Mathematica_
 [1](https://reference.wolfram.com/language/ref/Capitalize.html),
+_Python_
+[1](https://docs.python.org/3/builtins/stdtypes.html#str.capitalize),
 _W_
 [1](https://en.wikipedia.org/wiki/Capitalization)
 

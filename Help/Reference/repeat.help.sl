@@ -24,7 +24,13 @@ Repeat a single value:
 ```
 
 At `String`,
-answer a string consisting of the string _s_ repeated _n_ times.
+answer a string consisting of the string _s_ repeated _n_ times:
+
+```
+>>> ' '.repeat(9)
+'         '
+```
+
 A `String` of twenty-three copies of the letter _a_:
 
 ```

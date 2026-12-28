@@ -26,4 +26,6 @@ Otherwise recurse over each item in _x_.
 
 * * *
 
-See also: atIntegerOrElementwise, atMatrixOrElementwise
+See also: atIntegerOrElementwise, atMatrixOrElementwise, atNumberOrElementwise
+
+Guides: List Functions
