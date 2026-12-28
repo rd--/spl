@@ -17,6 +17,13 @@ Sometimes the unary form is defined to be `conjugate`:
 1J-1
 ```
 
+Unicode code-point:
+
+```
+>>> '+'.codePoint
+16b2B
+```
+
 The name of this operator is `plusSign`:
 
 ```

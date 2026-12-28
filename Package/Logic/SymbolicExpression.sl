@@ -17,11 +17,11 @@
 @SymbolicObject {
 
 	[isEqual, =] { :self :anObject |
-		'equal'.symbolicPrimitive([self, anObject])
+		'isEqual'.symbolicPrimitive([self, anObject])
 	}
 
 	[isSimilar, ~] { :self :anObject |
-		'similar'.symbolicPrimitive([self, anObject])
+		'isSimilar'.symbolicPrimitive([self, anObject])
 	}
 
 }
@@ -49,19 +49,19 @@
 @SymbolicCompare {
 
 	[isGreater, >] { :self :operand |
-		'greater'.symbolicPrimitive([self, operand])
+		'isGreater'.symbolicPrimitive([self, operand])
 	}
 
 	[isGreaterOrEqual, >=] { :self :operand |
-		'greaterEqual'.symbolicPrimitive([self, operand])
+		'isGreaterOrEqual'.symbolicPrimitive([self, operand])
 	}
 
 	[isLess, <] { :self :operand |
-		'less'.symbolicPrimitive([self, operand])
+		'isLess'.symbolicPrimitive([self, operand])
 	}
 
 	[isLessOrEqual, <=] { :self :operand |
-		'lessEqual'.symbolicPrimitive([self, operand])
+		'isLessOrEqual'.symbolicPrimitive([self, operand])
 	}
 
 	[maximum, max] { :self :operand |
@@ -123,12 +123,12 @@
 		'fractionalPart'.symbolicPrimitive([self])
 	}
 
-	integerPart { :self |
-		'integerPart'.symbolicPrimitive([self])
-	}
-
 	gamma { :self |
 		'gamma'.symbolicPrimitive([self])
+	}
+
+	integerPart { :self |
+		'integerPart'.symbolicPrimitive([self])
 	}
 
 	isIntegerValuedNumber { :unused |
@@ -234,10 +234,7 @@ Symbol : [Object, Store, Number, SymbolicObject, SymbolicBoolean, SymbolicCompar
 	}
 
 	operatorName { :self |
-		let name = self.name;
-		name.splOperatorSymbolToken.ifNil {
-			name
-		}
+		self.name.operatorName
 	}
 
 	printString { :self |

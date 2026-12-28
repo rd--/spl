@@ -24,7 +24,7 @@ This is distinct from the operator symbol:
 >>> 'times'.splOperatorSymbolToken
 '*'
 
->>> 'less'.splOperatorSymbolToken
+>>> 'isLess'.splOperatorSymbolToken
 '<'
 ```
 
@@ -47,3 +47,5 @@ nil
 * * *
 
 See also: isSplOperatorToken, splOperatorTokenName
+
+Guides: Reflection Functions

@@ -106,14 +106,20 @@ function rewriteTypeOrTraitExtensionToCore(
 );`;
 }
 
+function commaListSl(o: ohm.Node[]): string {
+	return utility.commaList(o, (x) => x.asSl);
+}
+
 const asSl: ohm.ActionDict<string> = {
 	ApplySyntax(rcv, arg) {
-		return `${rcv.asSl}(${arg.asSl})`;
+		const rcvSl = rcv.asSl;
+		const argSl = arg.asSl;
+		return `${rcvSl}(${argSl})`;
 	},
-	ApplyWithTrailingClosuresSyntax(name, args, trailing) {
-		return `${name.asSl}(${
-			rewrite.commaListSl(args.children.concat(trailing.children))
-		})`;
+	ApplyWithTrailingClosuresSyntax(name, nonTrailing, trailing) {
+		const nameSl = name.asSl;
+		const args = nonTrailing.children.concat(trailing.children)
+		return `${nameSl}(${commaListSl(args)})`;
 	},
 	ArgumentsWithAnnotations(a, _t, _verticalLine) {
 		const aList = a.children.map((x) => x.asSl);
@@ -191,7 +197,7 @@ const asSl: ohm.ActionDict<string> = {
 	},
 	DotExpressionWithTrailingClosuresSyntax(lhs, _dot, name, args, trailing) {
 		return `${name.asSl}(${
-			rewrite.commaListSl([lhs].concat(args.children, trailing.children))
+			commaListSl([lhs].concat(args.children, trailing.children))
 		})`;
 	},
 	EmptyListSyntax(_leftBracket, _rightBracket) {
@@ -263,10 +269,10 @@ const asSl: ohm.ActionDict<string> = {
 		return `[${lhs.asSl}, ${rhs.asSl}]`;
 	},
 	MatrixSyntax(_l, items, _r) {
-		return `[${rewrite.commaListSl(items.asIteration().children)}]`;
+		return `[${commaListSl(items.asIteration().children)}]`;
 	},
 	MatrixSyntaxItems(items) {
-		return `[${rewrite.commaListSl(items.children)}]`;
+		return `[${commaListSl(items.children)}]`;
 	},
 	MethodNameList(_l, items, _r) {
 		const quotedItems = utility.commaList(
@@ -287,27 +293,27 @@ const asSl: ohm.ActionDict<string> = {
 );`;
 	},
 	NonEmptyListSyntax(_l, items, _r) {
-		return `[${rewrite.commaListSl(items.asIteration().children)}]`;
+		return `[${commaListSl(items.asIteration().children)}]`;
 	},
 	NonEmptyParameterList(_leftParen, sq, _rightParen) {
-		return rewrite.commaListSl(sq.asIteration().children);
+		return commaListSl(sq.asIteration().children);
 	},
 	NonEmptyMapSyntax(_l, d, _r) {
-		return `Map([${rewrite.commaListSl(d.asIteration().children)}])`;
+		return `Map([${commaListSl(d.asIteration().children)}])`;
 	},
 	NonEmptyRecordSyntax(_l, d, _r) {
-		return `Record([${rewrite.commaListSl(d.asIteration().children)}])`;
+		return `Record([${commaListSl(d.asIteration().children)}])`;
 	},
 	NonFinalStatement(e, _semicolon) {
 		return `${e.asSl};`;
 	},
 	NonScalarListSyntax(_l, initial, _c, items, _r) {
 		return `[${initial.asSl}, ${
-			rewrite.commaListSl(items.asIteration().children)
+			commaListSl(items.asIteration().children)
 		}]`;
 	},
 	ParameterList(_l, sq, _r) {
-		return rewrite.commaListSl(sq.asIteration().children);
+		return commaListSl(sq.asIteration().children);
 	},
 	ParenthesisedExpression(_left, e, _right) {
 		return '(' + e.asSl + ')';
@@ -419,7 +425,7 @@ declareMethodList(
 		).join(', ');
 	},
 	TupleSyntax(_l, items, _r) {
-		return `Tuple([${rewrite.commaListSl(items.asIteration().children)}])`;
+		return `Tuple([${commaListSl(items.asIteration().children)}])`;
 	},
 	TypeDefinition(n, h, t, _l, v, u, mn, mb, _r) {
 		const nStr = n.sourceString;
@@ -453,7 +459,7 @@ declareMethodList(
 		return tmp.asIteration().children.map(f).join(' ');
 	},
 	VectorSyntax(_l, i, _r) {
-		return `[${rewrite.commaListSl(i.children)}]`;
+		return `[${commaListSl(i.children)}]`;
 	},
 	VectorSyntaxUnarySend(lhs, _d, rhs) {
 		let rcv = lhs.asSl;
@@ -465,10 +471,10 @@ declareMethodList(
 		return rcv;
 	},
 	VolumeSyntax(_l, items, _r) {
-		return `[${rewrite.commaListSl(items.asIteration().children)}]`;
+		return `[${commaListSl(items.asIteration().children)}]`;
 	},
 	VolumeSyntaxItems(items) {
-		return `[${rewrite.commaListSl(items.asIteration().children)}]`;
+		return `[${commaListSl(items.asIteration().children)}]`;
 	},
 
 	argumentName(_c, name) {

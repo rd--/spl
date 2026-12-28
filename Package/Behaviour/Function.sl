@@ -395,7 +395,7 @@ Function! : [Object, Equal] {
 
 	[isEqual, =] { :self :anObject |
 		anObject.isFunction.ifTrue {
-			self.shouldNotImplement('equal')
+			self.shouldNotImplement('isEqual')
 		};
 		false
 	}

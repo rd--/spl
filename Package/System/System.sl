@@ -459,6 +459,12 @@ System! : [Object, Cache, RandomNumberGenerator] {
 		>
 	}
 
+	operatorName { :self |
+		self.splOperatorSymbolToken.ifNil {
+			self
+		}
+	}
+
 	splCondenseProgramText { :self |
 		let deleteAfter = RegularExpression(
 			'([\\[\\(])\\s+',

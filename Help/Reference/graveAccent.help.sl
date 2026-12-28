@@ -4,6 +4,13 @@
 
 Grave accent is a syntax token, it is not an operator.
 
+Unicode code-point:
+
+```
+>>> '`'.codePoint
+16b60
+```
+
 It is part of `String Syntax`,
 where it is the quotation character for `Symbol` values.
 
@@ -31,5 +38,3 @@ See also: Symbol, apostrophe, quotationMark
 Guides: String Syntax
 
 Unicode: U+0060 ` Grave Accent
-
-Categories: Syntax

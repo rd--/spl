@@ -61,6 +61,17 @@ Written using array notation:
 ]
 ```
 
+Compare to `recycle`:
+
+```
+>>> [1 2; 3 4 5].recycle
+[1 2 1; 3 4 5]
+
+>>> [1 2; 3 4 5; 6]
+>>> .recycle
+[1 2 1; 3 4 5; 6 6 6]
+```
+
 Note that the innermost arrays are not copied:
 
 ```
@@ -124,9 +135,9 @@ At `Dictionary`:
 
 * * *
 
-See also: atWrap, extendWrap, nest, size
+See also: atWrap, extendWrap, impliedShape, nest, size, recycle
 
-Guides: Array Functions, List Functions
+Guides: Array Functions, List Functions, SuperCollider Functions
 
 References:
 _SuperCollider_

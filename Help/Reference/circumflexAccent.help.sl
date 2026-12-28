@@ -18,6 +18,13 @@ The unary form is sometimes defined to be `exp`:
 2.71828
 ```
 
+Unicode code-point:
+
+```
+>>> '^'.codePoint
+16b5E
+```
+
 Where supported `^` is displayed as ˆ.
 
 The name of this operator is `circumflexAccent`:
@@ -55,4 +62,6 @@ _Smalltalk_
 _W_
 [1](https://en.wikipedia.org/wiki/Exponentiation)
 
-Categories: Math, Operator
+Unicode:
+U+005E ^ Circumflex Accent
+U+02C6 ˆ Modifier Letter Circumflex Accent

@@ -8,12 +8,17 @@ The `printString` of a symbolic expression is an _S-expression_.
 `SymbolicExpression` implements `=` and `~` symbolically:
 
 ```
->>> (`x` = `y`).isSymbolicExpression
+>>> (`x` = `y`)
+>>> .isSymbolicExpression
 true
 
->>> (`x` = `y`).isSymbolicExpression
-true
+>> (`x` = `y`)
+(= x y)
+```
 
+The type of a symbolic expression:
+
+```
 >>> (`x` + `y`).typeName
 'SymbolicExpression'
 ```
@@ -22,13 +27,19 @@ true
 The `operator` is retained as the `unqualifiedName` of the `Function`:
 
 ```
->>> (`x` = `y`).operator.isSymbol
+>>> (`x` = `y`)
+>>> .operator
+>>> .isSymbol
 true
 
->>> (`x` = `y`).operator.name
-'equal'
+>>> (`x` = `y`)
+>>> .operator
+>>> .name
+'isEqual'
 
->>> min(`x`, `y`).operator.name
+>>> min(`x`, `y`)
+>>> .operator
+>>> .name
 'min'
 ```
 

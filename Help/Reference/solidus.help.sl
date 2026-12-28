@@ -25,6 +25,13 @@ reciprocal(4)
 
 Where supported `/` is displayed as ÷.
 
+Unicode code-point:
+
+```
+>>> '/'.codePoint
+16b2F
+```
+
 The name of this operator is `solidus`:
 
 ```

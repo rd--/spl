@@ -17,7 +17,9 @@ false
 >>> `*`.isEqualSymbolicExpression(3.141)
 false
 
->>> `x`.isEqualSymbolicExpression(`x` + 1.0)
+>>> let a = `x`;
+>>> let b = `x` + 1.0;
+>>> isEqualSymbolicExpression(a, b)
 false
 ```
 
@@ -31,16 +33,20 @@ false
 At `SymbolicExpression`:
 
 ```
->>> (`x` + 1.0).isEqualSymbolicExpression(`x`)
+>>> (`x` + 1.0)
+>>> .isEqualSymbolicExpression(`x`)
 false
 
->>> (`x` * `x`).isEqualSymbolicExpression(`x` + `x`)
+>>> (`x` * `x`)
+>>> .isEqualSymbolicExpression(`x` + `x`)
 false
 
->>> (`x` * `x`).isEqualSymbolicExpression(`x` * `x`)
+>>> (`x` * `x`)
+>>> .isEqualSymbolicExpression(`x` * `x`)
 true
 
->>> (`x` + 1.0).isEqualSymbolicExpression(`x` + `y`)
+>>> (`x` + 1.0)
+>>> .isEqualSymbolicExpression(`x` + `y`)
 false
 ```
 

@@ -4,6 +4,13 @@
 It is not an operator.
 `{` begins a function that is subsequently ended by `}`.
 
+Unicode code-point:
+
+```
+>>> '{'.codePoint
+16b7B
+```
+
 `Function Syntax`:
 
 ```
@@ -26,3 +33,5 @@ The name of this syntax token is `leftCurlyBracket`.
 See also: leftParenthesis, leftSquareBracket, rightCurlyBracket
 
 Guides: Function Syntax, Syntax Tokens, Trailing Function Syntax
+
+Unicode: U+007B Left Curly Bracket

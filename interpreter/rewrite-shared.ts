@@ -33,19 +33,3 @@ export function rewriteInPlaceName(c0: string, c: string, ip: string): string {
 	}
 	return preInPlace;
 }
-
-interface AsJs {
-	asJs: string;
-}
-
-export function commaListJs<T extends AsJs>(a: T[]): string {
-	return utility.commaList(a, (x) => x.asJs);
-}
-
-interface AsSl {
-	asSl: string;
-}
-
-export function commaListSl<T extends AsSl>(a: T[]): string {
-	return utility.commaList(a, (x) => x.asSl);
-}

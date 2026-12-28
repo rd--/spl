@@ -65,16 +65,19 @@ The `storeString` of a `Symbol` uses the constructor notation:
 ```
 >> `x`.storeString
 Symbol('x')
+
+>> `plus`.storeString
+Symbol('plus')
 ```
 
 The `printString` of a `Symbol` is its name:
 
 ```
->> Symbol('x').printString
-x
+>>> Symbol('x').printString
+'x'
 
->> `x`.printString
-x
+>>> `plus`.printString
+'+'
 ```
 
 * * *

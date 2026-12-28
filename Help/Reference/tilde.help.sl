@@ -11,7 +11,19 @@ isSimilar(1.e, 2.7183)
 
 The name of this operator is `tilde`.
 
-Where supported `~` is displayed as ≈.
+Unicode code-point:
+
+```
+>>> '~'.codePoint
+16b007E
+```
+
+Where supported `~` is displayed as ≈:
+
+```
+>>> '≈'.codePoint
+16b2248
+```
 
 _Rationale_:
 Writing _~_ to indicate _similar to_ is a standard mathematical notation,
@@ -27,4 +39,6 @@ See also: !=, !~, <~, =, >~, isDissimilar, isSimilar
 
 Guides: Comparison Functions
 
-Unicode: U+0007E ~ Tilde, U+2248 ≈ Almost Equal To
+Unicode:
+U+007E ~ Tilde,
+U+2248 ≈ Almost Equal To

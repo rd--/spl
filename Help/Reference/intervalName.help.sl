@@ -19,6 +19,56 @@ Unison and octave:
 'octave'
 ```
 
+Cycle of perfect fifths:
+
+```
+>>> { :x |
+>>> 	x * 3/2
+>>> }.nestList(1/1, 12)
+>>> .octaveReduce
+>>> .intervalName
+[
+	'unison'
+	'perfect fifth'
+	'major whole tone'
+	'Pythagorean major sixth'
+	'Pythagorean major third'
+	'Pythagorean major seventh'
+	'Pythagorean tritone'
+	'apotome'
+	'Pythagorean augmented fifth'
+	'Pythagorean augmented second'
+	'Pythagorean augmented sixth'
+	'Pythagorean augmented third'
+	'Pythagorean comma, ditonic comma'
+]
+```
+
+Cycle of perfect fourths:
+
+```
+>>> { :x |
+>>> 	x * 4/3
+>>> }.nestList(1/1, 12)
+>>> .octaveReduce
+>>> .intervalName
+[
+	'unison'
+	'perfect fourth'
+	'Pythagorean minor seventh'
+	'Pythagorean minor third'
+	'Pythagorean minor sixth'
+	'limma, Pythagorean minor second'
+	'Pythagorean diminished fifth'
+	'Pythagorean diminished octave'
+	'Pythagorean diminished fourth'
+	'Pythagorean diminished seventh'
+	'Pythagorean diminished third'
+	'Pythagorean diminished sixth'
+	'Pythagorean diminished ninth'
+]
+```
+
 The ragisma:
 
 ```

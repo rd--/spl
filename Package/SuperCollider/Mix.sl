@@ -180,17 +180,6 @@
 		}
 	}
 
-	mixDeriveMatrixName { :self |
-		RunArray(
-			self.collect(size/1)
-		).runLengthsAndValuesCollect { :run :value |
-			[
-				run.integerString,
-				value.integerString
-			].stringIntercalate('×')
-		}.stringIntercalate('+')
-	}
-
 	mix { :self :ruleTable |
 		let derivedPrefix = self.mixDeriveMatrixName ++ '→';
 		/* ['mix', ruleTable, derivedPrefix].printLine; */
@@ -239,6 +228,17 @@
 			};
 			self.sum
 		}
+	}
+
+	mixDeriveMatrixName { :self |
+		RunArray(
+			self.collect(size/1)
+		).runLengthsAndValuesCollect { :run :value |
+			[
+				run.integerString,
+				value.integerString
+			].stringIntercalate('×')
+		}.stringIntercalate('+')
 	}
 
 }

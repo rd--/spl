@@ -19,6 +19,10 @@ Delta Functions:
 - `diracDelta`
 - `kroneckerDelta`
 
+Easing Functions:
+
+- `easingFunction`
+
 Filter Functions:
 
 - `Filter Functions`: Guide

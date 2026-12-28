@@ -4,6 +4,13 @@
 
 Quotation mark is a syntax token, it is not an operator.
 
+Unicode code-point:
+
+```
+>>> '"'.codePoint
+16b22
+```
+
 It is part of `String Syntax`.
 
 ```
@@ -42,5 +49,4 @@ U+201D ” Right Double Quotation Mark,
 U+201E „ Double Low-9 Quotation Mark,
 U+201F ‟ Double High-Reversed-9 Quotation Mark,
 U+2039 ‹ Single Left-Pointing Angle Quotation Mark
-U+203A › Single Right-Pointing Angle Quotation Mark 
-
+U+203A › Single Right-Pointing Angle Quotation Mark

@@ -27,7 +27,7 @@ function jsArityQualifiedNameParseArityAsNumber(s: string): number {
 	return Number(m[1]);
 }
 
-function genName(name: string, arity: number): string {
+function genJsName(name: string, arity: number): string {
 	const jsName = `${name}_${arity}`;
 	return jsName;
 }
@@ -64,24 +64,34 @@ function quoteNewLines(input: string): string {
 	return input.replaceAll('\n', '\\n');
 }
 
+function commaListJs(o: ohm.Node[]): string {
+	return utility.commaList(o, (x) => x.asJs);
+}
+
 const asJs: ohm.ActionDict<string> = {
 	ApplySyntax(rcv, arg) {
-		return `${genName(rcv.asJs, arg.arityOf)}(${arg.asJs})`;
+		const rcvJs = rcv.asJs;
+		if (rcvJs === '_if') {
+			const [conditionJs, whenTrueJs, whenFalseJs] = arg.parameterListJs;
+			// console.debug('ApplySyntax: if', [rcvJs, conditionJs, whenTrueJs, whenFalseJs]);
+			return `((${conditionJs}) ? ((${whenTrueJs})()) : ((${whenFalseJs})()))`;
+		}
+		const arity = arg.arityOf;
+		const argJs = arg.asJs;
+		return `${genJsName(rcvJs, arity)}(${argJs})`;
 	},
-	ArgumentsWithoutAnnotations(arg, _vb) {
-		return rewrite.commaListJs(arg.children);
+	ArgumentsWithoutAnnotations(arg, _verticalBar) {
+		return commaListJs(arg.children);
 	},
-	FunctionWithoutAnnotations(_l, arg, prm, stm, _r) {
+	FunctionWithoutAnnotations(_leftBrace, arg, prm, stm, _rightBrace) {
 		const argJs = arg.asJs;
 		const prmJs = prm.asJs;
 		const stmJs = stm.asJs;
 		const arityCheck = genArityChecks(argJs, 'Function definition: ' + argJs);
-		const prmDef = (prmJs.length > 0.0) ? prmJs : '';
-		const stmDef = (stmJs.length > 0.0) ? stmJs : '';
 		return `function(${argJs}) {
 	${arityCheck}
-	${prmDef}
-	${stmDef}
+	${prmJs}
+	${stmJs}
 }`;
 	},
 	FunctionLiteralInitializer(name, _equals, blk) {
@@ -100,16 +110,16 @@ const asJs: ohm.ActionDict<string> = {
 		return `let ${tmp.asJs}`;
 	},
 	NonEmptyListSyntax(_leftBracket, items, _rightBracket) {
-		return `[${rewrite.commaListJs(items.asIteration().children)}]`;
+		return `[${commaListJs(items.asIteration().children)}]`;
 	},
 	NonEmptyParameterList(_l, sq, _r) {
-		return rewrite.commaListJs(sq.asIteration().children);
+		return commaListJs(sq.asIteration().children);
 	},
 	NonFinalStatement(e, _semicolon) {
 		return `${e.asJs};`;
 	},
 	ParameterList(_leftParen, sq, _rightParen) {
-		return rewrite.commaListJs(sq.asIteration().children);
+		return commaListJs(sq.asIteration().children);
 	},
 	ParenthesisedExpression(_leftParen, e, _rightParen) {
 		return `(${e.asJs})`;
@@ -258,6 +268,14 @@ const arityOf: ohm.ActionDict<number> = {
 };
 
 slSemantics.addAttribute('arityOf', arityOf);
+
+const parameterListJs: ohm.ActionDict<string[]> = {
+	ParameterList(_leftParen, sq, _rightParen) {
+		return sq.asIteration().children.map((x) => x.asJs);
+	},
+}
+
+slSemantics.addAttribute('parameterListJs', parameterListJs);
 
 function slFirstLineComment(slText: string): string | null {
 	if (slText.startsWith('/*')) {

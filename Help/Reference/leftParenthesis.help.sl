@@ -4,6 +4,13 @@
 It is not an operator.
 Parentheses are a part of many syntactic forms.
 
+Unicode code-point:
+
+```
+>>> '('.codePoint
+16b28
+```
+
 `Record Syntax`:
 
 ```
@@ -70,3 +77,5 @@ _Mathematica_
 [1](https://mathworld.wolfram.com/Parenthesis.html),
 _W_
 [1](https://en.wikipedia.org/wiki/Bracket_(mathematics))
+
+Unicode: U+0028 Left Parenthesis

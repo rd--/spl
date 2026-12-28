@@ -4,6 +4,13 @@
 It is not an operator.
 Square brackets are a part of many syntactic forms.
 
+Unicode code-point:
+
+```
+>>> '['.codePoint
+16b5B
+```
+
 `List Syntax`:
 
 ```
@@ -50,3 +57,5 @@ The name of this syntax token is `leftSquareBracket`.
 See also: leftCurlyBracket, leftParenthesis, rightSquareBracket
 
 Guides: List Syntax, Matrix Syntax, Vector Syntax, Volume Syntax
+
+Unicode: U+005B Left Square Bracket

@@ -20,6 +20,13 @@ The unary case is sometimes defined to be the operator form of `sign`:
 
 Where supported `*` is displayed as ×.
 
+Unicode code-point:
+
+```
+>>> '*'.codePoint
+16b2A
+```
+
 The name of this operator is `asterisk`:
 
 ```
@@ -37,6 +44,7 @@ See also: *+, +, -, /, ^, asterisk, sign, times
 Guides: Binary Operators
 
 Unicode:
+U+002A * Asterisk,
 U+00D7 × Multiplication Sign,
 U+22C6 ⋆ Star Operator
 
