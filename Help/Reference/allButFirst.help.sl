@@ -16,7 +16,7 @@ At `List`:
 Compare to `drop`:
 
 ```
->>> [1 .. 9].drop(5)
+>>> [1 .. 9].dropFirst(5)
 [6 .. 9]
 ```
 
@@ -71,12 +71,10 @@ At `Range`:
 
 * * *
 
-See also: allButLast, drop
+See also: allButLast, drop, dropFirst
 
 Guides: List Functions
 
 References:
 _Mathematica_
 [1](https://reference.wolfram.com/language/ref/Rest.html)
-
-Categories: Accessing

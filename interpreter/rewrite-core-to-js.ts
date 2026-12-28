@@ -71,11 +71,6 @@ function commaListJs(o: ohm.Node[]): string {
 const asJs: ohm.ActionDict<string> = {
 	ApplySyntax(rcv, arg) {
 		const rcvJs = rcv.asJs;
-		if (rcvJs === '_if') {
-			const [conditionJs, whenTrueJs, whenFalseJs] = arg.parameterListJs;
-			// console.debug('ApplySyntax: if', [rcvJs, conditionJs, whenTrueJs, whenFalseJs]);
-			return `((${conditionJs}) ? ((${whenTrueJs})()) : ((${whenFalseJs})()))`;
-		}
 		const arity = arg.arityOf;
 		const argJs = arg.asJs;
 		return `${genJsName(rcvJs, arity)}(${argJs})`;
@@ -268,14 +263,6 @@ const arityOf: ohm.ActionDict<number> = {
 };
 
 slSemantics.addAttribute('arityOf', arityOf);
-
-const parameterListJs: ohm.ActionDict<string[]> = {
-	ParameterList(_leftParen, sq, _rightParen) {
-		return sq.asIteration().children.map((x) => x.asJs);
-	},
-}
-
-slSemantics.addAttribute('parameterListJs', parameterListJs);
 
 function slFirstLineComment(slText: string): string | null {
 	if (slText.startsWith('/*')) {

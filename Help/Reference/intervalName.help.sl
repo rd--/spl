@@ -28,7 +28,7 @@ Cycle of perfect fifths:
 >>> .octaveReduce
 >>> .intervalName
 [
-	'unison'
+	'unison, perfect prime'
 	'perfect fifth'
 	'major whole tone'
 	'Pythagorean major sixth'
@@ -53,7 +53,7 @@ Cycle of perfect fourths:
 >>> .octaveReduce
 >>> .intervalName
 [
-	'unison'
+	'unison, perfect prime'
 	'perfect fourth'
 	'Pythagorean minor seventh'
 	'Pythagorean minor third'

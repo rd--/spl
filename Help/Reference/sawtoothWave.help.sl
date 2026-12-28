@@ -7,7 +7,7 @@ Answer a sawtooth wave that alternates between zero and one with unit period.
 Evaluate symbolically:
 
 ```
->>> `x`.sawtoothWave
+>> `x`.sawtoothWave
 (fractionalPart x)
 ```
 

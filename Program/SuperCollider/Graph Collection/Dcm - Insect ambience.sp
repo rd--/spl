@@ -22,7 +22,7 @@ let src = {
 } !+ 3;
 xFade2(src.splay, lpf(src, freq), line(0, pos, posLagTime), 1)
 
-/* StaticLoss ; requries=WaveLoss */
+/* StaticLoss ; requires=WaveLoss */
 let amp = 1; let freq = 1200; let rq = 1; let db = -45; let gate = 1; let pan = -0.5;
 let src = waveLoss(pinkNoise() * 0.1, 39, 40, 1);
 pan2(bPeakEq(src, freq, rq, db), pan, amp)

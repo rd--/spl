@@ -33,34 +33,6 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 		self.contractTo(32L).printString
 	}
 
-	allButFirst { :self |
-		self.allButFirst(1L)
-	}
-
-	allButFirst { :self :n |
-		(n >= self.size).if {
-			''
-		} {
-			self.copyFromTo(
-				n + 1L,
-				self.size
-			)
-		}
-	}
-
-	allButLast { :self |
-		self.allButLast(1L)
-	}
-
-	allButLast { :self :n |
-		let end = self.size - n;
-		(end = 0L).if {
-			''
-		} {
-			self.copyFromTo(1L, end)
-		}
-	}
-
 	asBracketedComment { :self :open :close |
 		(self.includesSubstring(open) | {
 			self.includesSubstring(close)
@@ -351,6 +323,34 @@ String! : [Object, Copy, Store, Equal, Compare, Json, Do, At, Indices, Character
 			} {
 				self.copyFromTo(anInteger + 1L, self.size)
 			}
+		}
+	}
+
+	[dropFirst, allButFirst] { :self |
+		self.allButFirst(1L)
+	}
+
+	[dropFirst, allButFirst] { :self :n |
+		(n >= self.size).if {
+			''
+		} {
+			self.copyFromTo(
+				n + 1L,
+				self.size
+			)
+		}
+	}
+
+	[dropLast, allButLast] { :self |
+		self.allButLast(1L)
+	}
+
+	[dropLast, allButLast] { :self :n |
+		let end = self.size - n;
+		(end = 0L).if {
+			''
+		} {
+			self.copyFromTo(1L, end)
 		}
 	}
 

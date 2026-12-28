@@ -81,14 +81,6 @@
 		}
 	}
 
-	allButLast { :self |
-		self.allButLast(1)
-	}
-
-	allButLast { :self :n |
-		self.copyFromTo(1, self.size - n)
-	}
-
 	allButLastDo { :self :aFunction/1 |
 		1.toDo(self.size - 1) { :index |
 			aFunction(self[index])
@@ -847,6 +839,14 @@
 
 	[dropFirst, allButFirst] { :self |
 		self.dropFirst(1L)
+	}
+
+	[dropLast, allButLast] { :self |
+		self.allButLast(1)
+	}
+
+	[dropLast, allButLast] { :self :n |
+		self.copyFromTo(1, self.size - n)
 	}
 
 	[dropLast, allButLast] { :self :count |

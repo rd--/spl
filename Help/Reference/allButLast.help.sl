@@ -3,6 +3,7 @@
 - _allButLast([x₁ x₂ …], n=1)_
 
 Answer a copy of the sequence _x_ containing all but the last _n_ elements.
+Alias for `dropLast`.
 Signal an error if there are not enough elements.
 
 ```

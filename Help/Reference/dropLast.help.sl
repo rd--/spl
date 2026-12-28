@@ -2,6 +2,7 @@
 
 - _dropLast([x₁ x₂ …], n=1)_
 
+Answer a copy of the sequence _x_ without the last _n_ items.
 Alias for `allButFirst`.
 
 At `List`:
@@ -21,9 +22,16 @@ At `Range`:
 1:7
 ```
 
+At `String`:
+
+```
+>>> 'dropLast'.dropLast(4)
+'drop'
+```
+
 * * *
 
-See also: allButFirst, dropFirst
+See also: allButFirst, drop, dropFirst
 
 Guides: List Functions
 

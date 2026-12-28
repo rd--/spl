@@ -345,15 +345,7 @@ UnivariatePolynomial : [Object, Copy, Store, Equal] {
 				(m != 0L).ifTrue {
 					answer := f(
 						answer,
-						(m = 1L).if {
-							t
-						} {
-							(t = 1L).if {
-								m.abs
-							} {
-								m.abs * t
-							}
-						}
+						m.abs * t
 					)
 				}
 			};
