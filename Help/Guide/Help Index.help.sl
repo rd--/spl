@@ -381,7 +381,7 @@ Reference (A-Z):
 - `CrystalStructure`
 - `CrystalStructureBrowser`
 - `CssStyleSheet`
-- `Cuboid`
+- `cuboid`
 - `CylindricalCoordinates`
 - `Date`
 - `DateAndTime`

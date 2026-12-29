@@ -33,6 +33,15 @@ Draw the _xz_ projection of the unit icosahedron:
 
 ![](Help/Image/unitIcosahedron-A.svg)
 
+Perspective drawing of the unit icosahedron:
+
+~~~spl svg=B
+[0 0 0]
+.unitIcosahedron
+~~~
+
+![](Help/Image/unitIcosahedron-B.svg)
+
 * * *
 
 See also: LineDrawing, Polyhedron, unitCube, unitDodecahedron, unitOctahedron, unitSquare, unitTetrahedron

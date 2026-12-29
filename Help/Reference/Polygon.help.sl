@@ -130,10 +130,10 @@ A regular triangle and regular hexagon with integer coordinates in ℝ³:
 		0 0 0; 7 -2 1; 12 3 3;
 		10 10 4; 3 12 3; -2 7 1
 	],
-	Cuboid[
+	[
 		-2 -2 -2;
 		12 12 12
-	],
+	].cuboid,
 	PointSet(
 		[-2 5 12].tuples(3)
 	)

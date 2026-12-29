@@ -79,7 +79,7 @@ Draw a triangle in three dimensional space:
 
 ~~~spl svg=B
 [
-	Cuboid[0 0 0; 1 1 1],
+	[0 0 0; 1 1 1].cuboid,
 	Triangle[0 0 0; 1 0 1; 0 1 1]
 ]
 ~~~

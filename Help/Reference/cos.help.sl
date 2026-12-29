@@ -103,6 +103,26 @@ OEIS [A131503](https://oeis.org/A131503):
 [0 1 5 6 7 11 12 13 14 18 19 20 24 25 26]
 ```
 
+The Dottie number,
+the decimal expansion of the root of _cos(x)=x_,
+OEIS [A003957](https://oeis.org/A003957):
+
+```
+>>> cos/1.iterate(1, 100)
+0.7390851332151606
+
+>>> 0.7390851332151606.cos
+0.7390851332151606
+```
+
+Decimal expansion of the sine-normal-to-cosine function at 2π,
+OEIS [A332506](https://oeis.org/A332506):
+
+```
+>>> 2.pi - cos/1.iterate(1, 100)
+5.544100173964425
+```
+
 Plot over a subset of the reals:
 
 ~~~spl svg=A
@@ -208,6 +228,49 @@ y.discretePlot
 ~~~
 
 ![](Help/Image/cos-J.svg)
+
+Sum of `sin` and `cos`,
+with closed form:
+
+~~~spl svg=K
+let sinPlusCos = { :x |
+	2.sqrt * (x + 1/4.pi).sin
+};
+(0.0 -- 4.0.pi).functionPlot(
+	[
+		sin/1,
+		cos/1,
+		{ :x | x.sin + x.cos },
+		sinPlusCos/1
+	]
+)
+~~~
+
+![](Help/Image/cos-K.svg)
+
+Plot over a subset of the complexes:
+
+~~~spl png=L
+[-4J-2 4J2].complexPlot(cos/1)
+~~~
+
+![](Help/Image/cos-L.png)
+
+Number of positive integers _k_,
+_k<n_,
+where _cos(k)_ is less than _cos(n)_,
+OEIS [A141334](https://oeis.org/A141334):
+
+~~~spl svg=O oeis=A141334
+1:135.collect { :n |
+	let m = n - 1;
+	1:m.collect { :k |
+		k.cos < n.cos
+	}.boole.sum
+}.scatterPlot
+~~~
+
+![](Help/Image/cos-O.svg)
 
 * * *
 

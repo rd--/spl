@@ -32,7 +32,7 @@ Draw the unit octahedron:
 
 * * *
 
-See also: LineDrawing, Polyhedron, unitCube, unitDodecahedron, unitIsocahedron, unitSquare, unitTetrahedron
+See also: LineDrawing, Polyhedron, unitCube, unitDodecahedron, unitIcosahedron, unitSquare, unitTetrahedron
 
 Guides: Geometry Functions
 

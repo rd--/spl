@@ -74,7 +74,7 @@ A parallelepiped can tile space:
 
 * * *
 
-See also: Cuboid, Polyhedron
+See also: Polyhedron, cuboid
 
 Guides: Geometry Functions
 

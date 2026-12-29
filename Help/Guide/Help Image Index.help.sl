@@ -1275,11 +1275,11 @@
   2. ![](Help/Image/cubicSplineInterpolator-B.svg)
   3. ![](Help/Image/cubicSplineInterpolator-C.svg)
   4. ![](Help/Image/cubicSplineInterpolator-D.svg)
-- `Cuboid`
-  1. ![](Help/Image/Cuboid-A.svg)
-  2. ![](Help/Image/Cuboid-B.svg)
-  3. ![](Help/Image/Cuboid-C.svg)
-  4. ![](Help/Image/Cuboid-D.svg)
+- `cuboid`
+  1. ![](Help/Image/cuboid-A.svg)
+  2. ![](Help/Image/cuboid-B.svg)
+  3. ![](Help/Image/cuboid-C.svg)
+  4. ![](Help/Image/cuboid-D.svg)
 - `cumulativeAverages`
   1. ![](Help/Image/cumulativeAverages-A.svg)
 - `curvilinearProjection`

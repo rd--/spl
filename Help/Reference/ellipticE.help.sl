@@ -44,6 +44,14 @@ Threads over lists:
 [1 1/2.pi; 1/2.pi 1]
 ```
 
+Decimal expansion of the arc length of the sine or cosine curve for one full period,
+OEIS [A105419](https://oeis.org/A105419):
+
+```
+>>> 4.0 * 2.0.sqrt * 0.5.ellipticE
+7.640395578055424
+```
+
 Plot over a subset of the reals:
 
 ~~~spl svg=A

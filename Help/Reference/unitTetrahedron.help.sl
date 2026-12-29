@@ -35,6 +35,15 @@ Draw the _xy_ projection of the unit tetrahedron:
 
 ![](Help/Image/unitTetrahedron-A.svg)
 
+Perspective drawing of the unit tetrahedron:
+
+~~~spl svg=B
+[0 0 0]
+.unitTetrahedron
+~~~
+
+![](Help/Image/unitTetrahedron-B.svg)
+
 * * *
 
 See also: LineDrawing, Polyhedron, unitCube, unitDodecahedron, unitIcosahedron, unitOctahedron, unitSquare

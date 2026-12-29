@@ -27,11 +27,11 @@ One degree is divided into sixty _arc minutes_,
 which are in turn divided into sixty _arc seconds_:
 
 ```
->>> 1.degree
-60.arcMinute
+>>> 1.0.degree
+60.0.arcMinute
 
->>> 1.degree
-(60 * 60).arcSecond
+>>> 1.0.degree
+(60.0 * 60.0).arcSecond
 ```
 
 At `UnivariatePolynomial`,
@@ -41,6 +41,17 @@ answer the largest exponent of the polynomial:
 >>> UnivariatePolynomial[1 2 3]
 >>> .degree
 2
+```
+
+Decimal expansion of sine of 54 degrees,
+OEIS [A019863](https://oeis.org/A019863)
+
+```
+>>> 54.0.degree.sin
+0.809016994374947
+
+>>> 1/2.goldenRatio
+0.809016994374947
 ```
 
 Where supported `degree` is displayed as °.

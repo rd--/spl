@@ -7,7 +7,9 @@ Answer a `Polyhedron` of the unit cube at center _x,y,z_.
 The `vertices` of the unit cube at _(0.5,0.5,0.5)_:
 
 ```
->>> [0.5 0.5 0.5].unitCube.vertexCoordinates
+>>> [0.5 0.5 0.5]
+>>> .unitCube
+>>> .vertexCoordinates
 [
 	0 0 0;
 	1 0 0;
@@ -55,7 +57,7 @@ Draw two unit cubes:
 
 * * *
 
-See also: Cuboid, LineDrawing, PerspectiveDrawing, Polyhedron, unitDodecahedron, unitIcosahedron, unitSquare, unitTetrahedron
+See also: LineDrawing, PerspectiveDrawing, Polyhedron, cuboid, unitDodecahedron, unitIcosahedron, unitSquare, unitTetrahedron
 
 Guides: Geometry Functions
 

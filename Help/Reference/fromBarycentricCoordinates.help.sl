@@ -63,7 +63,7 @@ let c = [0, 0.1 .. 1].tuples(2).select { :each |
 	each.sum <= 1
 };
 [
-	Cuboid([0 0 0], [1 1 1]),
+	[0 0 0; 1 1 1].cuboid,
 	t,
 	PointSet(
 		c.collect { :each |

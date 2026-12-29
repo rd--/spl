@@ -74,7 +74,7 @@ Draw a rectanglular parallelogram:
 
 * * *
 
-See also: Cuboid, Parallelogram, Polygon, Rectangle
+See also: Parallelogram, Polygon, Rectangle, cuboid
 
 Guides: Geometry Functions
 

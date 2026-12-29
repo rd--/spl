@@ -55,3 +55,5 @@ Plot sequence:
 * * *
 
 See also: Binary, highBit
+
+Guides: Bitwise Functions

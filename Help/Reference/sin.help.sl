@@ -325,6 +325,22 @@ the limit at _x=0_ is `one`:
 
 ![](Help/Image/sin-P.svg)
 
+Number of positive integers _k_,
+_k<n_,
+where _|sin(k)|_ is less than _|sin(n)|_,
+OEIS [A141332](https://oeis.org/A141332):
+
+~~~spl svg=Q oeis=A141332
+1:115.collect { :n |
+	let m = n - 1;
+	1:m.collect { :k |
+		k.sin.abs < n.sin.abs
+	}.boole.sum
+}.scatterPlot
+~~~
+
+![](Help/Image/sin-Q.svg)
+
 * * *
 
 See also: arcSin, cos, csc, haversine, sinDegrees, sinh, tan
@@ -345,3 +361,4 @@ _Smalltalk_
 5.6.7.13,
 _W_
 [1](https://en.wikipedia.org/wiki/Sine)
+[2](https://en.wikipedia.org/wiki/Sine_and_cosine)

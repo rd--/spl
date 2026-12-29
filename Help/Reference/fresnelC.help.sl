@@ -17,6 +17,14 @@ Evaluate numerically:
 0
 ```
 
+Decimal expansion of the Fresnel cosine integral function at one,
+OEIS [A099290](https://oeis.org/A099290):
+
+```
+>>> 1.0.fresnelC
+0.7798934
+```
+
 Plot over a subset of the reals:
 
 ~~~spl svg=A

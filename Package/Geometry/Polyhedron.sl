@@ -22,7 +22,7 @@ Polyhedron : [Object, Store, Equal, Geometry, PolygonMesh] {
 
 +List {
 
-	Cuboid { :p :q |
+	cuboid { :p :q |
 		let m = q - p;
 		let c = [0.5 0.5 0.5].unitCube;
 		Polyhedron(
@@ -33,10 +33,10 @@ Polyhedron : [Object, Store, Equal, Geometry, PolygonMesh] {
 		)
 	}
 
-	Cuboid { :self |
+	cuboid { :self |
 		self.atMatrixOrElementwise { :each |
 			let [p, q] = each;
-			Cuboid(p, q)
+			cuboid(p, q)
 		}
 	}
 

@@ -30,6 +30,28 @@ Tetrahedron[
 
 ![](Help/Image/Tetrahedron-B.svg)
 
+Two unit regular tetrahedra at lattice coordinates:
+
+~~~spl svg=C
+[
+	Tetrahedron[
+		1 1 1;
+		1 -1 -1;
+		-1 1 -1;
+		-1 -1 1
+	],
+	Tetrahedron[
+		-1 -1 -1;
+		-1 1 1;
+		1 -1 1;
+		1 1 -1
+	]
+]
+~~~
+
+![](Help/Image/Tetrahedron-C.svg)
+
+
 * * *
 
 See also: Polyhedron, Simplex, Triangle, kuhnTriangulation, unitTetrahedron
@@ -43,3 +65,4 @@ _Mathematica_
 [3](https://reference.wolfram.com/language/ref/Tetrahedron.html),
 _W_
 [1](https://en.wikipedia.org/wiki/Tetrahedron)
+[2](https://en.wikipedia.org/wiki/Platonic_solid)

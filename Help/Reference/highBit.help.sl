@@ -41,9 +41,13 @@ High bit is not defined for negative integers:
 true
 ```
 
-At `Integer`:
+At `Integer`,
+_30!_ has _108_ bits:
 
 ```
+>>> 30L.!.highBit
+108L
+
 >>> 52L.factorial.highBit
 226L
 ```

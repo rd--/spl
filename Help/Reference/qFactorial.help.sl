@@ -56,7 +56,7 @@ Value at zero:
 1
 ```
 
-The three `qFactorial` numbers,
+The two `qFactorial` numbers,
 threads over lists:
 
 ```

@@ -1,35 +1,36 @@
-# Cuboid
+# cuboid
 
-- _Cuboid(p⌊, p⌈)_
+- _cuboid(p⌊, p⌈)_
 
 Answer a `Polyhedron` of an axis-aligned cuboid with lower corner _p⌊_ and upper corner _p⌈_.
 
 A unit cuboid:
 
 ~~~spl svg=A
-Cuboid[0 0 0; 1 1 1]
+cuboid([0 0 0], [1 1 1])
 ~~~
 
-![](Help/Image/Cuboid-A.svg)
+![](Help/Image/cuboid-A.svg)
 
 Cuboids with different sizes:
 
 ~~~spl svg=B
-Cuboid[
+[
 	0 0 0; 1 3 1:;
 	2 1 1; 4 2 3
-]
+].cuboid
 ~~~
 
-![](Help/Image/Cuboid-B.svg)
+![](Help/Image/cuboid-B.svg)
 
 The same geometry with indicated projection:
 
 ~~~spl svg=C
-Cuboid[
+[
 	0 0 0; 1 3 1:;
 	2 1 1; 4 2 3
-].PerspectiveDrawing(
+].cuboid
+.PerspectiveDrawing(
 	(
 		projection: AxonometricProjection[
 			1.0 -1/6.pi;
@@ -41,7 +42,7 @@ Cuboid[
 )
 ~~~
 
-![](Help/Image/Cuboid-C.svg)
+![](Help/Image/cuboid-C.svg)
 
 Random cuboid collection,
 binary constructor form:
@@ -50,11 +51,11 @@ binary constructor form:
 let rng = Sfc32(397371);
 {
 	let p = rng.randomReal([0 7], [3]);
-	Cuboid(p, p + 1)
+	cuboid(p, p + 1)
 } ! 13
 ~~~
 
-![](Help/Image/Cuboid-D.svg)
+![](Help/Image/cuboid-D.svg)
 
 * * *
 
