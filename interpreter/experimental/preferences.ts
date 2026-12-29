@@ -43,7 +43,7 @@ export async function readSplPreferencesFile(): Promise<string> {
 		function (err) {
 			console.error('readSplPreferencesFile', err);
 			return '{}';
-		}
+		},
 	);
 }
 

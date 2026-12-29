@@ -10,7 +10,7 @@
 'Program/SuperCollider/Graph Collection'.splFilePath.terseProgramSummary(isOutputSignal/1)
 ~~~
 
-=> 392
+=> 396
 
 ~~~
 'Program/SuperCollider/Unit Generator'.splFilePath.terseProgramSummary(isOutputSignal/1)

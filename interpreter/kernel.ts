@@ -46,9 +46,9 @@ type Base64String = string;
 type SplFunction = (...args: never) => unknown;
 type CoreMethodDefinition = [
 	MethodName[],
-    ParameterName[],
+	ParameterName[],
 	Base64String,
-    Function
+	Function,
 ];
 
 type QualifiedMethodDictionary = Map<QualifiedMethodName, Method>;
@@ -103,7 +103,7 @@ export class MethodDefinition {
 		nameList: MethodName[],
 		parameterNameList: ParameterName[],
 		sourceCode: MethodSourceCode,
-		compiledFunction: Function
+		compiledFunction: Function,
 	) {
 		this.nameList = nameList;
 		this.parameterNameList = parameterNameList;
@@ -111,13 +111,13 @@ export class MethodDefinition {
 		this.compiledFunction = compiledFunction;
 	}
 	static fromCoreMethodDefinition(
-		coreMethodDefinition: CoreMethodDefinition
+		coreMethodDefinition: CoreMethodDefinition,
 	): MethodDefinition {
 		return new MethodDefinition(
 			coreMethodDefinition[0],
 			coreMethodDefinition[1],
 			utility.decodeStringBase64(coreMethodDefinition[2]),
-			coreMethodDefinition[3]
+			coreMethodDefinition[3],
 		);
 	}
 }
@@ -127,7 +127,7 @@ export class Method {
 	information: MethodInformation;
 	constructor(
 		compiledFunction: Function,
-		information: MethodInformation
+		information: MethodInformation,
 	) {
 		this.compiledFunction = compiledFunction;
 		this.information = information;
@@ -268,12 +268,14 @@ export class Package {
 				// console.debug(`kernel.ts>>Package.evaluate: preCompiled: ${this.text}`);
 				return eval?.(`"use strict"; ${this.text}`);
 			} catch (err) {
-				throw new Error(`Error loading package: name=${this.category}-${this.name} error=${err}`);
+				throw new Error(
+					`Error loading package: name=${this.category}-${this.name} error=${err}`,
+				);
 			}
 		}
 		return evaluate.evaluateFor(this.name, this.text);
 	}
-	static evaluateInSequence(pkgArray: Package[]):void {
+	static evaluateInSequence(pkgArray: Package[]): void {
 		// console.debug(`kernel.ts>>Package.evaluateInSequence: '${pkgArray.map((x) => x.name)}'`);
 		for (const pkg of pkgArray) {
 			pkg.evaluate();
@@ -300,9 +302,9 @@ export class System {
 			systemPreinstalledTypes.map(
 				(typeName) => [
 					typeName,
-					new Type(typeName, 'Kernel', [], [], new Map())
-				]
-			)
+					new Type(typeName, 'Kernel', [], [], new Map()),
+				],
+			),
 		);
 		this.window = globalThis; // ech...
 		this.packageDictionary = new Map();
@@ -331,7 +333,7 @@ export function declareTrait(
 export function addMethodToExistingTrait(
 	traitName: TraitName,
 	packageName: PackageName,
-	methodDefinition: MethodDefinition
+	methodDefinition: MethodDefinition,
 ): Method[] {
 	// console.debug(`addMethodToExistingTrait: ${traitName}, ${packageName}`);
 	if (!Trait.exists(traitName)) {
@@ -396,7 +398,7 @@ export function extendTraitWithMethod(
 	const methodList = addMethodToExistingTrait(
 		traitName,
 		packageName,
-		methodDefinition
+		methodDefinition,
 	);
 	Trait.typesImplementingTrait(traitName).forEach(
 		(typeName) =>
@@ -410,7 +412,7 @@ export function extendTraitWithMethod(
 export function extendTypeOrTraitWithMethod(
 	typeOrTraitName: TypeOrTraitName,
 	packageName: PackageName,
-	methodDefinition: MethodDefinition
+	methodDefinition: MethodDefinition,
 ): Method[] {
 	// console.debug('extendTypeOrTraitWithMethod', [typeOrTraitName, packageName]);
 	const builderFunction = utility.isSplTraitName(typeOrTraitName)
@@ -419,7 +421,7 @@ export function extendTypeOrTraitWithMethod(
 	return builderFunction(
 		typeOrTraitName,
 		packageName,
-		methodDefinition
+		methodDefinition,
 	);
 }
 
@@ -564,7 +566,7 @@ export function addMethodFor(
 export function addMethodToExistingType(
 	typeName: TypeName,
 	packageName: PackageName,
-	methodDefinition: MethodDefinition
+	methodDefinition: MethodDefinition,
 ): Method[] {
 	// console.debug(`addMethodToExistingType: ${typeName}, ${packageName}`);
 	if (!Type.exists(typeName)) {
@@ -611,8 +613,7 @@ export function declareType(
 			`kernel.ts>>declareType: type exists and is not pre-installed: ${typeName}`,
 		);
 	}
-	const methodDictionary =
-		Type.exists(typeName)
+	const methodDictionary = Type.exists(typeName)
 		? system.typeDictionary.get(typeName)!.methodDictionary
 		: new Map();
 	system.typeDictionary.set(
@@ -625,24 +626,19 @@ export function declareType(
 			methodDictionary,
 		),
 	);
-	const defNewType =
-		isHostType
-		? ''
-		: code.generateNewMethod(
-			packageName,
-			typeName,
-			slotNameList,
-		);
-	const defInitializeSlots =
-		isHostType
+	const defNewType = isHostType ? '' : code.generateNewMethod(
+		packageName,
+		typeName,
+		slotNameList,
+	);
+	const defInitializeSlots = isHostType
 		? ''
 		: code.generateInitializeSlotsMethod(
 			packageName,
 			typeName,
 			slotNameList,
 		);
-	const defUncheckedConstructor =
-		(uncheckedConstructorTypeOrTraitName === null)
+	const defUncheckedConstructor = (uncheckedConstructorTypeOrTraitName === null)
 		? ''
 		: code.generateUncheckedConstructor(
 			packageName,
@@ -711,7 +707,7 @@ export function declareMethodList(
 					extendTypeOrTraitWithMethod(
 						typeOrTraitName,
 						packageName,
-						MethodDefinition.fromCoreMethodDefinition(coreMethodDefinition)
+						MethodDefinition.fromCoreMethodDefinition(coreMethodDefinition),
 					);
 				},
 			);
@@ -825,8 +821,8 @@ export function addKernelBuiltinMethods(): void {
 			['loadPackageSequence'],
 			['packageNameList'],
 			'<primitive: package loader>',
-			loadPackageSequence
-		)
+			loadPackageSequence,
+		),
 	);
 	addMethodToExistingType(
 		'List',
@@ -835,7 +831,7 @@ export function addKernelBuiltinMethods(): void {
 			['declareMethodList'],
 			['typeOrTraitNameList', 'packageName', 'methodDefinitionList'],
 			'<primitive: declare method list>',
-			declareMethodList
-		)
+			declareMethodList,
+		),
 	);
 }

@@ -55,15 +55,22 @@ function help(): void {
 }
 
 function cacheRewriteFile(
-	slFileName: string
+	slFileName: string,
 ): void {
-	const packageName = utility.pathWithoutAnyExtension(utility.pathBaseName(slFileName));
+	const packageName = utility.pathWithoutAnyExtension(
+		utility.pathBaseName(slFileName),
+	);
 	const jsFileName = '../.cache/' + packageName + '.js';
 	const slMtime = host.modificationTimeSync(slFileName);
 	const jsMtime = host.modificationTimeSync(jsFileName);
 	if (jsMtime < slMtime) {
 		const slText = host.readTextFileSync(slFileName);
-		console.log('cli.ts>>cacheRewriteFile', slFileName, packageName, jsFileName);
+		console.log(
+			'cli.ts>>cacheRewriteFile',
+			slFileName,
+			packageName,
+			jsFileName,
+		);
 		const jsText = rewrite.rewriteSlToJsFor(packageName, slText);
 		host.writeTextFileSync(jsFileName, jsText);
 	}
@@ -80,9 +87,15 @@ function cacheRewriteFileSequence(
 
 async function scSynthFromEnvironmentVariables(): Promise<sc.ScSynth> {
 	const protocol: string = host.environmentVariableGet('ScProtocol') || 'Udp';
-	const hostname: string = host.environmentVariableGet('ScHostname') || '127.0.0.1';
+	const hostname: string = host.environmentVariableGet('ScHostname') ||
+		'127.0.0.1';
 	const port: number = Number(host.environmentVariableGet('ScPort') || '57110');
-	console.debug('cli.ts: scSynthFromEnvironmentVariables (await)', protocol, hostname, port);
+	console.debug(
+		'cli.ts: scSynthFromEnvironmentVariables (await)',
+		protocol,
+		hostname,
+		port,
+	);
 	if (protocol == 'Tcp') {
 		return await scTcp.ScSynthTcp(hostname, port);
 	} else {
@@ -92,7 +105,7 @@ async function scSynthFromEnvironmentVariables(): Promise<sc.ScSynth> {
 
 async function loadSpl(
 	opt: Args,
-	lib: string[]
+	lib: string[],
 ): Promise<void> {
 	const splDirectory = opt.dir || utility.getSplDirectory() || '../';
 	const packageNameList = ['Kernel'].concat(lib);
@@ -113,7 +126,7 @@ async function loadSpl(
 }
 
 async function replPerLine(
-	opt: Args
+	opt: Args,
 ): Promise<void> {
 	await loadSpl(opt, opt.lib);
 	repl.perLine(opt.verbose);
@@ -121,7 +134,7 @@ async function replPerLine(
 
 async function runFile(
 	fileName: string,
-	opt: Args
+	opt: Args,
 ): Promise<void> {
 	await loadSpl(opt, opt.lib);
 	const answer = await fileio.evaluateFile(
@@ -135,7 +148,7 @@ async function runFile(
 }
 
 function evaluateInteractive(
-	text: string
+	text: string,
 ): unknown {
 }
 
@@ -160,7 +173,7 @@ async function scPlayFile(fileName: string): Promise<void> {
 }
 
 function scTcpServer(
-	portNumber: number
+	portNumber: number,
 ): void {
 	// console.debug(`cli.ts>>scTcpServer: ${portNumber}`);
 	const hostname = '0.0.0.0'; /* 127.0.0.1 */
@@ -203,7 +216,7 @@ function scTcpServer(
 
 async function scCmd(
 	cmd: string,
-	opt: Args
+	opt: Args,
 ): Promise<void> {
 	await loadSpl(opt, ['StandardLibrary', 'SuperColliderLibrary']);
 	switch (cmd) {
@@ -226,7 +239,7 @@ async function cli(): Promise<void> {
 			boolean: ['exit', 'verbose'],
 			collect: ['lib'],
 			string: ['dir', 'port'],
-		}
+		},
 	);
 	if (args._.length < 1) {
 		help();

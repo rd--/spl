@@ -16,7 +16,9 @@ Guides: Boolean Functions
 
 References:
 _Mathematica_
-[1](https://mathworld.wolfram.com/False.html)
+[1](https://mathworld.wolfram.com/False.html),
+_Python_
+[1](https://docs.python.org/3/builtins/constants.html#False),
 _SuperCollider_
 [1](https://doc.sccode.org/Classes/False.html)
 

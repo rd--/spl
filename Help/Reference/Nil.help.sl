@@ -31,7 +31,11 @@ Guides: Nil Functions
 
 References:
 _Mathematica_
-[1](https://reference.wolfram.com/language/ref/Null.html),
+[1](https://reference.wolfram.com/language/ref/Null.html)
+[2](https://reference.wolfram.com/language/ref/None.html)
+[3](https://reference.wolfram.com/language/ref/Nothing.html),
+_Python_
+[1](https://docs.python.org/3/library/types.html#types.NoneType),
 _Smalltalk_
 5.3.2
 

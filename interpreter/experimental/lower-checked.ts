@@ -10,5 +10,7 @@ export function primitiveValue(x: unknown): unknown {
 	if ((x as any)._typeName === undefined) {
 		return x;
 	}
-	throw new Error(`primitiveValue: not primitive: ${x}: ${typeof x}, ${(x as any)._typeName}`);
+	throw new Error(
+		`primitiveValue: not primitive: ${x}: ${typeof x}, ${(x as any)._typeName}`,
+	);
 }

@@ -150,5 +150,5 @@ export function generateTraitCopier(
 sl.copyTraitMethodsToType(
 	'${traitName}',
 	'${typeName}'
-);`;
+)`;
 }

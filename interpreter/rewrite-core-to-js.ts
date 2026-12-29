@@ -34,7 +34,7 @@ function genJsName(name: string, arity: number): string {
 
 function genArityChecks(
 	argJs: string,
-	arityCheckContextLabel: string
+	arityCheckContextLabel: string,
 ): string {
 	const argList = argJs.split(', ');
 	const checks = argList.map(
@@ -123,7 +123,7 @@ const asJs: ohm.ActionDict<string> = {
 		const sStr = s.sourceString;
 		return sStr;
 	},
-	Program(tmp, stm, _optionalSemicolon) {
+	Program(tmp, stm) {
 		return tmp.asJs + stm.asJs;
 	},
 	ScalarAssignment(lhs, _ce, rhs) {
@@ -288,7 +288,7 @@ export function rewriteSlToJs(slText: string): string {
 
 export function rewriteSlToJsFor(
 	packageName: string,
-	slText: string
+	slText: string,
 ): string {
 	let jsText: string;
 	rewrite.initializeRewriteContext(packageName);

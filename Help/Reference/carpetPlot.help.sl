@@ -16,7 +16,7 @@ A carpet plot:
 	]
 }.carpetPlot(
 	[
-		 4  5  6  7  8;
+		4  5  6  7  8;
 		10 11 12 13 14 15
 	],
 	[25 30]
@@ -33,7 +33,7 @@ here over the same _a_ and _b_ at the same interpolation points:
 	[a, b]
 }.carpetPlot(
 	[
-		 4  5  6  7  8;
+		4  5  6  7  8;
 		10 11 12 13 14 15
 	],
 	[25 30]

@@ -1,4 +1,4 @@
-	/*
+/*
 	kernel.addMethodToExistingType(
 		'String',
 		'Kernel',

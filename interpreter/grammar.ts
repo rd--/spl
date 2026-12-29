@@ -9,9 +9,10 @@ export const slGrammarDefinition: string = String.raw`
 Sl {
 
 	TopLevel
-		= PackageSyntax+ // S
+		= Package // S
 		| Program
-	PackageSyntax // S
+    Package = PackageEntry+ // S
+	PackageEntry // S
 		= TypeDefinition // S
 		| TraitDefinition // S
 		| MethodDefinitions // S
@@ -34,7 +35,7 @@ Sl {
 	TraitExtension = "+" qualifiedTraitName "{" (MethodNameOrMethodNameList Function)* "}" // S
 	TraitDefinition = qualifiedTraitName "{" (MethodNameOrMethodNameList Function)* "}" // S
 	LibraryItemLiteral = "LibraryItem" NonEmptyRecordSyntax // S
-	Program = VarDeclaration? ListOf<(LetBinding | Expression), ";"> ";"?
+	Program = VarDeclaration? ListOf<(LetBinding | Expression), ";">
 	Initializer =
 		| FunctionLiteralInitializer // S* (Simplifier adds arity qualifier)
 		| ExpressionInitializer

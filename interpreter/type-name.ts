@@ -82,7 +82,7 @@ function objectTypeNameByConstructor(x: object): TypeName {
 	const c = x.constructor;
 	if (c === undefined) {
 		return 'Record';
-	};
+	}
 	const name = c.name;
 	if (name === 'Object') {
 		return 'Record';

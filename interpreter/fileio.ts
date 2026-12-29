@@ -18,7 +18,7 @@ export async function evaluateFile(
 }
 
 export async function rewriteFile(
-	fileName: string
+	fileName: string,
 ): Promise<string> {
 	// console.debug(`fileio.ts>>rewriteFile: ${fileName}`);
 	return host.readTextFileAsync(fileName).then(
@@ -47,12 +47,12 @@ export async function readLocalPackages(
 		(pkg) => {
 			const resolvedFileName = load.resolveFileName(load.packageFileName(pkg));
 			resolvedFileNameArray.push(resolvedFileName);
-		}
+		},
 	);
 	// console.debug('fileio.ts>>readLocalPackages', [resolvedFileNameArray]);
 	const fetchedTextArray = await Promise.all(
 		resolvedFileNameArray.map(
-			(fileName: string) => host.readTextFileAsync(fileName)
+			(fileName: string) => host.readTextFileAsync(fileName),
 		),
 	);
 	// console.debug('fileio.ts>>readLocalPackages', [fetchedTextArray]);
@@ -61,7 +61,7 @@ export async function readLocalPackages(
 			packageArray[index].text = text;
 			// NB. requires will be empty for pre-compiled
 			packageArray[index].requires = kernel.Package.parseRequires(text);
-		}
+		},
 	);
 	return fetchedTextArray;
 }
@@ -75,6 +75,6 @@ export function addLoadFileBuiltinMethods(): void {
 			['qualifiedPackageNameList'],
 			utility.encodeStringBase64('<primitive: package reader>'),
 			readLocalPackages,
-		)
+		),
 	);
 }

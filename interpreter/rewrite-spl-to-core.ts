@@ -103,7 +103,7 @@ function rewriteTypeOrTraitExtensionToCore(
 	['${t.sourceString}'],
 	'${rewrite.rewriteContext.packageName}',
 	${rewriteMethodListToCore(n, b)}
-);`;
+)`;
 }
 
 function commaListSl(o: ohm.Node[]): string {
@@ -118,7 +118,7 @@ const asSl: ohm.ActionDict<string> = {
 	},
 	ApplyWithTrailingClosuresSyntax(name, nonTrailing, trailing) {
 		const nameSl = name.asSl;
-		const args = nonTrailing.children.concat(trailing.children)
+		const args = nonTrailing.children.concat(trailing.children);
 		return `${nameSl}(${commaListSl(args)})`;
 	},
 	ArgumentsWithAnnotations(a, _t, _verticalLine) {
@@ -219,7 +219,7 @@ const asSl: ohm.ActionDict<string> = {
 		return `let ${tmp.asSl}`;
 	},
 	LibraryItemLiteral(_libraryItem, aRecord) {
-		return `addLibraryItem(system, recordToLibraryItem(${aRecord.asSl}));`;
+		return `addLibraryItem(system, recordToLibraryItem(${aRecord.asSl}))`;
 	},
 	ListAssignment(_leftBracket, lhs, _rightBracket, _colonEquals, rhs) {
 		const namesArray = lhs.asIteration().children.map((c) => c.asSl);
@@ -290,7 +290,7 @@ const asSl: ohm.ActionDict<string> = {
 	[${nStr}],
 	'${rewrite.rewriteContext.packageName}',
 	${rewriteMethodListToCore(mn, mb)}
-);`;
+)`;
 	},
 	NonEmptyListSyntax(_l, items, _r) {
 		return `[${commaListSl(items.asIteration().children)}]`;
@@ -308,9 +308,10 @@ const asSl: ohm.ActionDict<string> = {
 		return `${e.asSl};`;
 	},
 	NonScalarListSyntax(_l, initial, _c, items, _r) {
-		return `[${initial.asSl}, ${
-			commaListSl(items.asIteration().children)
-		}]`;
+		return `[${initial.asSl}, ${commaListSl(items.asIteration().children)}]`;
+	},
+	Package(p) {
+		return p.children.map((x) => x.asSl).join('; ');
 	},
 	ParameterList(_l, sq, _r) {
 		return commaListSl(sq.asIteration().children);
@@ -321,7 +322,7 @@ const asSl: ohm.ActionDict<string> = {
 	Primitive(_l, s, _r) {
 		return '<primitive: ' + s.sourceString + '>\n';
 	},
-	Program(tmp, stm, _optionalSemicolon) {
+	Program(tmp, stm) {
 		return tmp.asSl + stm.asSl;
 	},
 	PutSyntax(c, _leftBracket, k, _rightBracket, _colonEquals, v) {
@@ -414,7 +415,7 @@ declareMethodList(
 	['${nStr}'],
 	'${rewrite.rewriteContext.packageName}',
 	${rewriteMethodListToCore(mn, mb)}
-);`;
+)`;
 	},
 	TraitExtension(_p, t, _l, n, b, _r) {
 		return rewriteTypeOrTraitExtensionToCore(t, n, b);
@@ -449,7 +450,7 @@ declareMethodList(
 	['${nStr}'],
 	'${rewrite.rewriteContext.packageName}',
 	${rewriteMethodListToCore(mn, mb)}
-);`;
+)`;
 	},
 	TypeExtension(_p, t, _l, n, b, _r) {
 		return rewriteTypeOrTraitExtensionToCore(t, n, b);

@@ -57,7 +57,9 @@ export class _FloatType {
 	}
 }
 
-export function slFloat(x: number): _FloatType { return new _FloatType(x); }
+export function slFloat(x: number): _FloatType {
+	return new _FloatType(x);
+}
 
 globalThis['_FloatType'] = _FloatType;
 globalThis['_Float'] = slFloat;
@@ -73,7 +75,9 @@ export class _IntegerType {
 	}
 }
 
-export function slInteger(x: bigint): _IntegerType { return new _IntegerType(x); }
+export function slInteger(x: bigint): _IntegerType {
+	return new _IntegerType(x);
+}
 
 globalThis['_IntegerType'] = _IntegerType;
 globalThis['_Integer'] = slInteger;
@@ -109,14 +113,14 @@ export class _ListType<T> {
 		this.typeName = 'List';
 	}
 	_readLocalPackages_1 = slFunction(
-		function(qualifiedPackageNameList) {
+		function (qualifiedPackageNameList) {
 			console.debug('builtin-typed.ts>>readLocalPackages');
 			return slPromise(
 				fileio.readLocalPackages(
-					qualifiedPackageNameList.primitiveValue.map((y) => y.primitiveValue)
-				)
+					qualifiedPackageNameList.primitiveValue.map((y) => y.primitiveValue),
+				),
 			);
-		}
+		},
 	);
 	/*
 	_readLocalBinaryFile_1(fileName) {
@@ -126,38 +130,40 @@ export class _ListType<T> {
 	}
 	*/
 	_loadPackageSequence_1 = slFunction(
-		function(packageNameList) {
+		function (packageNameList) {
 			// console.debug('builtin-typed.ts>>loadPackageSequence');
 			kernel.loadPackageSequence(
-				packageNameList.primitiveValue.map((y) => y.primitiveValue)
+				packageNameList.primitiveValue.map((y) => y.primitiveValue),
 			);
 			return _nil;
-		}
+		},
 	);
 	_declareMethodList_3 = slFunction(
-		function(p1, p2, p3) {
+		function (p1, p2, p3) {
 			const p3Unpacked = p3.primitiveValue.map(
-				function(x) {
+				function (x) {
 					const [q1, q2, q3, q4] = x.primitiveValue;
 					return [
 						q1.primitiveValue.map((x) => x.primitiveValue),
 						q2.primitiveValue.map((x) => x.primitiveValue),
 						q3.primitiveValue,
-						q4.primitiveValue
+						q4.primitiveValue,
 					];
-				}
+				},
 			);
 			// console.debug('builtin-typed.ts>>declareMethodList');
 			kernel.declareMethodList(
 				p1.primitiveValue.map((y) => y.primitiveValue),
 				p2.primitiveValue,
-				p3Unpacked
+				p3Unpacked,
 			);
-		}
+		},
 	);
 }
 
-export function slList(x) { return new _ListType(x); }
+export function slList(x) {
+	return new _ListType(x);
+}
 
 globalThis['_ListType'] = _ListType;
 globalThis['_List'] = slList;
@@ -189,7 +195,9 @@ export class _StringType {
 	}*/
 }
 
-export function slString(x) { return new _StringType(x); }
+export function slString(x) {
+	return new _StringType(x);
+}
 
 globalThis['_StringType'] = _StringType;
 globalThis['_String'] = slString;
@@ -205,7 +213,9 @@ export class _FunctionType {
 	}
 }
 
-export function slFunction(x) { return new _FunctionType(x); }
+export function slFunction(x) {
+	return new _FunctionType(x);
+}
 
 globalThis['_FunctionType'] = _FunctionType;
 globalThis['_Function'] = slFunction;
@@ -220,8 +230,33 @@ function checkUndefined(x, r, s) {
 	return x;
 }
 
-globalThis['_loadPackageSequence_1'] = slFunction((p1) => checkUndefined(p1._loadPackageSequence_1, p1, 'loadPackageSequence').primitiveValue.call(null, p1));
-globalThis['_readLocalPackages_1'] = slFunction((p1) => checkUndefined(p1._readLocalPackages_1, p1, 'readLocalPackages').primitiveValue.call(null, p1));
-globalThis['_declareMethodList_3'] = slFunction((p1, p2, p3) => checkUndefined(p1._declareMethodList_3, p1, 'declareMethodList').primitiveValue.call(null, p1, p2, p3));
-globalThis['_declareType_6'] = slFunction((p1, p2, p3, p4, p5, p6) => checkUndefined(p1._declareType_6, p1, 'declareType').primitiveValue.call(null, p1, p2, p3, p4, p5, p6));
-globalThis['_declareTrait_2'] = slFunction((p1, p2) => checkUndefined(p1._declareTrait_2, p1, 'declareTrait').primitiveValue.call(null, p1, p2));
+globalThis['_loadPackageSequence_1'] = slFunction((p1) =>
+	checkUndefined(p1._loadPackageSequence_1, p1, 'loadPackageSequence')
+		.primitiveValue.call(null, p1)
+);
+globalThis['_readLocalPackages_1'] = slFunction((p1) =>
+	checkUndefined(p1._readLocalPackages_1, p1, 'readLocalPackages')
+		.primitiveValue.call(null, p1)
+);
+globalThis['_declareMethodList_3'] = slFunction((p1, p2, p3) =>
+	checkUndefined(p1._declareMethodList_3, p1, 'declareMethodList')
+		.primitiveValue.call(null, p1, p2, p3)
+);
+globalThis['_declareType_6'] = slFunction((p1, p2, p3, p4, p5, p6) =>
+	checkUndefined(p1._declareType_6, p1, 'declareType').primitiveValue.call(
+		null,
+		p1,
+		p2,
+		p3,
+		p4,
+		p5,
+		p6,
+	)
+);
+globalThis['_declareTrait_2'] = slFunction((p1, p2) =>
+	checkUndefined(p1._declareTrait_2, p1, 'declareTrait').primitiveValue.call(
+		null,
+		p1,
+		p2,
+	)
+);

@@ -56,7 +56,7 @@ const asAst: ohm.ActionDict<SlAst> = {
 	ParenthesisedExpression(_left, e, _right) {
 		return e.asAst;
 	},
-	Program(tmp, stm, _optionalSemicolon) {
+	Program(tmp, stm) {
 		return ['Program', tmp.asAst.flat(1), stm.asAst].flat(1);
 	},
 	ScalarAssignment(lhs, _colonEquals, rhs) {

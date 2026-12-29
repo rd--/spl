@@ -25,12 +25,12 @@ export function generateTypedDispatchFunction(
 	const prefixedName = `_${name}_${arity}`;
 	const receiver = parameterNameList[0];
 	const commaSeparated = parameterNameList.join(', ');
-/*
+	/*
 	return `function ${prefixedName}(${commaSeparated}) {
 	return ${receiver}.${prefixedName}.call(null, ${commaSeparated});
 }
 `;
-*/
+	*/
 	// console.debug('code-generation.ts>>generateTypedDispatchFunction', [name, arity]);
 	return `
 globalThis['${prefixedName}'] = _Function(
@@ -48,4 +48,3 @@ globalThis['${prefixedName}'] = _Function(
 );
 `;
 }
-

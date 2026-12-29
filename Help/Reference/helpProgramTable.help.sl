@@ -46,7 +46,7 @@ and integer sequence programs:
 >>> 		.includesKey(k)
 >>> 	}.round(25)
 >>> }
-[4975 200 575 1825]
+[4975 225 575 1825]
 ```
 
 * * *

@@ -9,7 +9,7 @@ Count entries:
 ```
 >>> system.splOeisReferences
 >>> .size.round(25)
-700
+725
 ```
 
 Count unique OEIS identitfiers:

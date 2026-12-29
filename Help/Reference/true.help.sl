@@ -29,6 +29,8 @@ Guides: Boolean Functions
 References:
 _Mathematica_
 [1](https://mathworld.wolfram.com/True.html)
+_Python_
+[1](https://docs.python.org/3/builtins/constants.html#True),
 _SuperCollider_
 [1](https://doc.sccode.org/Classes/True.html)
 

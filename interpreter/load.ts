@@ -86,7 +86,7 @@ export function addLoadUrlBuiltinMethods(): void {
 			['qualifiedPackageNameList'],
 			utility.encodeStringBase64('<primitive: package reader>'),
 			readLocalPackages,
-		)
+		),
 	);
 }
 
@@ -96,6 +96,6 @@ export async function loadUrl(
 ): Promise<void> {
 	await evaluate.evaluateUrlFor(
 		packageName,
-		resolveFileName(fileName)
+		resolveFileName(fileName),
 	);
 }

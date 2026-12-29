@@ -60,7 +60,7 @@ export function isJsRecord(x: object): x is object {
 }
 
 export function isJsResponse(x: unknown): x is Response {
-	return x instanceof Response
+	return x instanceof Response;
 }
 
 export function isJsSet<T>(x: unknown): x is Set<T> {

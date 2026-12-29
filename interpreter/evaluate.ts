@@ -33,15 +33,14 @@ export function evaluateForSignalling(
 // Traps error conditions and answers error values.
 export function evaluateFor(
 	packageName: string,
-	slText: string
+	slText: string,
 ): unknown {
 	// console.debug(`evaluateFor: ${packageName}, ${slText}`);
 	try {
 		return evaluateForSignalling(packageName, slText);
 	} catch (err: unknown) {
 		const errStr = err.toString();
-		const errMsg =
-			(err instanceof Error)
+		const errMsg = (err instanceof Error)
 			? `${errStr} -> ${err.cause}`
 			: errStr;
 		console.error(

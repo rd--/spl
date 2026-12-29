@@ -1,6 +1,6 @@
 import { typeName as nontracingTypeName } from './type-name.ts';
 
-type TypeNameTrace = Map<string, bigint>
+type TypeNameTrace = Map<string, bigint>;
 
 export const typeNameTrace: TypeNameTrace = new Map();
 

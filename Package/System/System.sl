@@ -301,7 +301,7 @@ System! : [Object, Cache, RandomNumberGenerator] {
 				quotient: '//',
 				remainder: '\\\\',
 				subtract: '-',
-				times: '*'			)
+			times: '*'			)
 		}
 	}
 

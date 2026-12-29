@@ -8,12 +8,10 @@ The definition of the method `square`,
 which is defined at the trait `Number`:
 
 ```
->> system.methodLookupAtSignature(
->> 	'@Number>>square/1'
->> ).sourceCode
-	{ :self |
-		self * self
-	}
+>>> system.methodLookupAtSignature(
+>>> 	'@Number>>square/1'
+>>> ).sourceCode.splCondenseProgramText
+'{ :self | self * self }'
 ```
 
 * * *

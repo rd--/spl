@@ -11,7 +11,7 @@ const stdinStream: ReadableStream = Deno.stdin.readable;
 const lineStream: ReadableStream = stdinStream.pipeThrough(
 	new TextDecoderStream(),
 ).pipeThrough(
-	new TextLineStream()
+	new TextLineStream(),
 );
 
 const lineReader: ReadableStreamDefaultReader = lineStream.getReader();
@@ -35,7 +35,7 @@ export function interact<T>(
 // Read and evaluate input per line.
 // Empty lines are not evaluated.
 export async function perLine(
-	verbose: boolean
+	verbose: boolean,
 ): Promise<void> {
 	await interact(
 		function (line: string) {
@@ -48,6 +48,6 @@ export async function perLine(
 				const answerText = _printString_1(answer);
 				console.log(answerText);
 			}
-		}
+		},
 	);
 }

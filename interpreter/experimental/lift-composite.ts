@@ -1,6 +1,6 @@
 /***** Lift Js to Sl value ; Composite ******/
 
-import './declare-builtin.ts'
+import './declare-builtin.ts';
 
 import * as predicate from './predicates.ts';
 

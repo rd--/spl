@@ -37,11 +37,12 @@ function setTypedDispatchFunction(method: Method): void {
 	if (arity === 0n) {
 		// console.debug('kernel.ts>>generateTypedDispatchFunction: void', [name, arity]);
 		globalThis[`_${name}_${arity}`] = sl.slFunction(method.compiledFuntion);
-	} {
+	}
+	{
 		const dispatchFunction = code.generateTypedDispatchFunction(
 			name,
 			arity,
-			method.information.enumeratedParameterNameList
+			method.information.enumeratedParameterNameList,
 		);
 		// console.debug('kernel.ts>>generateTypedDispatchFunction', [name, arity]);
 		eval?.(`"use strict"; ${dispatchFunction}`);
@@ -50,21 +51,29 @@ function setTypedDispatchFunction(method: Method): void {
 
 export function setMethodAtTypedType(
 	typeName: string,
-	method: Method
+	method: Method,
 ): void {
 	if (method.information.arity === 0n) {
 		return;
 	}
 	const jsTypeName = `_${typeName}Type`;
-	const jsMethodName = `_${method.information.name}_${method.information.arity}`;
+	const jsMethodName =
+		`_${method.information.name}_${method.information.arity}`;
 	const jsType = globalThis[jsTypeName];
 	// console.debug('kernel.ts>>setMethodAtTypedType', [jsTypeName, jsMethodName, jsType]);
 	const jsTypePrototype = jsType.prototype;
 	jsTypePrototype[jsMethodName] = method.compiledFunction;
 }
 
-const preinstalledTypedTypes = ['Boolean', 'Nil', 'Float', 'Integer', 'String', 'Promise', 'List'];
-
+const preinstalledTypedTypes = [
+	'Boolean',
+	'Nil',
+	'Float',
+	'Integer',
+	'String',
+	'Promise',
+	'List',
+];
 
 // Attach parameter names to function.  Is this necessary?
 export function annotateFunction(
@@ -75,7 +84,6 @@ export function annotateFunction(
 	// f.parameterNameList = parameterNameList;
 	return f;
 }
-
 
 /* This runs slower than the kernel form, is .constructor.name slow?
 function objectTypeName(anObject: object | SplObject): TypeName {
