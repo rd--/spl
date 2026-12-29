@@ -357,7 +357,6 @@ Integer! : [Object, Copy, Store, Json, Equal, Compare, Binary, Number, ImplicitF
 		true
 	}
 
-
 	[isEqual, =] { :self :operand |
 		<primitive:	/* (Integer, Integer) -> Boolean */
 		const p1 = _self;

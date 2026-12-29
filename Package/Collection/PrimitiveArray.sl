@@ -45,7 +45,6 @@
 
 }
 
-
 +[ByteArray, Float32Array, Float64Array, List] {
 
 	uncheckedAt { :self :index |

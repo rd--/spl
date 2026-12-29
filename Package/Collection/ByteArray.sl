@@ -119,7 +119,6 @@ ByteArray! : [Object, New, Copy, Store, Equal, Compare, Do, At, Indices, Put, Co
 		crc
 	}
 
-
 	do { :self :aFunction/1 |
 		<primitive:
 		const p1 = _self;
