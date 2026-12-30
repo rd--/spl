@@ -187,6 +187,9 @@ Fibonacci sequence beginning _1,5_,
 OEIS [A022095](https://oeis.org/A022095):
 
 ```
+>>> 13.generalizedFibonacciSequence(1, 5)
+[1 5 6 11 17 28 45 73 118 191 309 500 809]
+
 >>> [1 1].linearRecurrence([1 5], 13)
 [1 5 6 11 17 28 45 73 118 191 309 500 809]
 ```
@@ -195,8 +198,33 @@ Fibonacci sequence beginning _1,6_,
 OEIS [A022096](https://oeis.org/A022096):
 
 ```
+>>> 13.generalizedFibonacciSequence(1, 6)
+[1 6 7 13 20 33 53 86 139 225 364 589 953]
+
 >>> [1 1].linearRecurrence([1 6], 13)
 [1 6 7 13 20 33 53 86 139 225 364 589 953]
+```
+
+Fibonacci sequence beginning _1,7_,
+OEIS [A022097](https://oeis.org/A022097):
+
+```
+>>> 13.generalizedFibonacciSequence(1, 7)
+[1 7 8 15 23 38 61 99 160 259 419 678 1097]
+```
+
+The (3,2) generalized Fibonacci sequence,
+OEIS [A013655](https://oeis.org/A013655):
+
+```
+>>> 17.generalizedFibonacciSequence(3, 2)
+[
+	3 2 5 7 12 19 31 50 81 131
+	212 343 555 898 1453 2351 3804
+]
+
+>>> [1 1].linearRecurrence([3 2], 10)
+[3 2 5 7 12 19 31 50 81 131]
 ```
 
 Fibonacci modulo _n_,
@@ -260,14 +288,15 @@ let e = n.integerExponent(2L);
 
 * * *
 
-See also: binetsFormula, fibonacci, fibonacciNumber, fibonacciWord, goldenRatio, linearRecurrence, pellSequence
+See also: binetsFormula, fibonacci, fibonacciNumber, fibonacciWord, generalizedFibonacciSequence, goldenRatio, linearRecurrence, pellSequence
 
 Guides: Integer Sequence Functions, Mathematical Sequences
 
 References:
 _Mathematica_
 [1](https://mathworld.wolfram.com/FibonacciNumber.html)
-[2](https://mathworld.wolfram.com/FibonacciQ-Matrix.html),
+[2](https://mathworld.wolfram.com/FibonacciQ-Matrix.html)
+[3](https://mathworld.wolfram.com/GeneralizedFibonacciNumber.html),
 _OEIS_
 [1](https://oeis.org/A000045)
 [2](https://oeis.org/A005478)
@@ -275,5 +304,4 @@ _OEIS_
 [4](https://oeis.org/A082115),
 _W_
 [1](https://en.wikipedia.org/wiki/Fibonacci_sequence)
-
-Categories: Math, Sequence
+[2](https://en.wikipedia.org/wiki/Generalizations_of_Fibonacci_numbers)

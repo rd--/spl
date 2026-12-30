@@ -178,7 +178,7 @@ SparseArray : [Object, Store, Equal, Compare, Do, At, Indices, Collection, Seque
 
 +Map {
 
-	SparseArray { :self :shape :unspecifiedValue |
+	[SparseArray, mapToSparseArray] { :self :shape :unspecifiedValue |
 		uncheckedSparseArray(
 			self,
 			shape,
@@ -191,6 +191,24 @@ SparseArray : [Object, Store, Equal, Compare, Do, At, Indices, Collection, Seque
 +List {
 
 	SparseArray { :self :shape :unspecifiedValue |
+		self.isAssociationList.if {
+			associationListToSparseArray(self, shape, unspecifiedValue)
+		} {
+			self.error('SparseArray: not association list', [shape, unspecifiedValue])
+		}
+	}
+
+	SparseArray { :self |
+		self.isAssociationList.if {
+			let shape = self.collect(key/1).max;
+			let unspecifiedValue = 0L;
+			associationListToSparseArray(self, shape, unspecifiedValue)
+		} {
+			self.error('SparseArray: not association list')
+		}
+	}
+
+	associationListToSparseArray { :self :shape :unspecifiedValue |
 		let map = Map();
 		self.do { :each |
 			let index = each.key;
@@ -204,16 +222,16 @@ SparseArray : [Object, Store, Equal, Compare, Do, At, Indices, Collection, Seque
 				each.value
 			)
 		};
-		SparseArray(map, shape, unspecifiedValue)
+		mapToSparseArray(map, shape, unspecifiedValue)
 	}
 
-	SparseArray { :self |
-		let shape = self.collect(key/1).max.L;
-		SparseArray(self, shape, 0L)
+	associationListToSparseArray { :self |
+		let shape = self.collect(key/1).max;
+		associationListToSparseArray(self, shape, 0L)
 	}
 
 	arrayToSparseArray { :self :unspecifiedValue |
-		SparseArray(
+		associationListToSparseArray(
 			self.arrayRules(unspecifiedValue),
 			self.shape,
 			unspecifiedValue
@@ -222,7 +240,7 @@ SparseArray : [Object, Store, Equal, Compare, Do, At, Indices, Collection, Seque
 
 	booleanSparseArray { :indices :shape :zeroOne |
 		let [a, b] = zeroOne;
-		SparseArray(
+		associationListToSparseArray(
 			indices.collect { :i IntegerVector |
 				i -> b
 			},
@@ -238,7 +256,7 @@ SparseArray : [Object, Store, Equal, Compare, Do, At, Indices, Collection, Seque
 	sparseIdentityMatrix { :self |
 		let [m, n] = self;
 		let k = m.min(n);
-		SparseArray(
+		associationListToSparseArray(
 			1L.to(k).collect { :i |
 				[i i] -> 1L
 			},

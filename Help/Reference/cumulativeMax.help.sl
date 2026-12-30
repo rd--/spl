@@ -1,18 +1,21 @@
 # cumulativeMax
 
-- _cumulativeMax([x₁ x₂ …])
+- _cumulativeMax([x₁ x₂ …])_
 
-Cumulative minima, `scan` or `max`.
+Cumulative maxima, `scan` or `max`.
 
-At `List`:
+At `List`,
+equal to `runningMax`:
 
 ```
 >>> [2 -Infinity 5 -1 0].cumulativeMax
 [2 2 5 5 5]
 
->>> [9 10 2 10 7 1 3 6 10 10]
->>> .cumulativeMax
-[9 10 10 10 10 10 10 10 10 10]
+>>> let a = [9 10 2 10 7 1 3 6 10 10];
+>>> let b = a.cumulativeMax;
+>>> let c = a.runningMax;
+>>> (b, b = c)
+([9 10 10 10 10 10 10 10 10 10], true)
 ```
 
 At a matrix answer cumulative column minima:
@@ -33,6 +36,8 @@ At a matrix answer cumulative column minima:
 * * *
 
 See also: accumulate, cumulativeMin, min, prefixSum, scan
+
+Guides: List Functions, Matrix Functions
 
 References:
 _Mathworks_

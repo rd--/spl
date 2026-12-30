@@ -65,4 +65,6 @@ Guides: Error Functions
 
 References:
 _Mathematica_
-[1](https://reference.wolfram.com/language/ref/Missing.html)
+[1](https://reference.wolfram.com/language/ref/Missing.html),
+_Python_
+[1](https://docs.python.org/3/builtins/functions.html#sentinel)

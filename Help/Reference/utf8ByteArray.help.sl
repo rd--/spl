@@ -56,6 +56,8 @@ Guides: String Functions
 References:
 _Mathematica_
 [1](https://reference.wolfram.com/language/ref/ToCharacterCode.html)
-[2](https://reference.wolfram.com/language/ref/StringToByteArray.html)
+[2](https://reference.wolfram.com/language/ref/StringToByteArray.html),
+_Python_
+[1](https://docs.python.org/3/builtins/stdtypes.html#str.encode)
 
 Categories: String, Encoding

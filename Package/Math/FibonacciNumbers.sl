@@ -188,6 +188,10 @@
 		2L + a - b
 	}
 
+	generalizedFibonacciSequence { :n :i :j |
+		[1L, 1L].linearRecurrence([i, j], n)
+	}
+
 	lucasInteger { :self |
 		(self = 1L).if {
 			1L
@@ -402,6 +406,36 @@
 }
 
 +Integer {
+
+	pisanoPeriod { :n :k |
+		(n <= 0).ifTrue {
+			n.error("pisanoPeriod/2: modulus not positive", [k])
+		};
+		(n = 1).if {
+			1
+		} {
+			let a = 0;
+			let b = 1;
+			let r = 0;
+			let u = n * n;
+			{
+				let c = b;
+				b := (k * b + a) % n;
+				a := c;
+				r := r + 1;
+				(r > u).ifTrue {
+					n.error('pisanoPeriod/2', [k])
+				}
+			}.doWhileFalse {
+				(
+					a = 0 & {
+						b = 1
+					}
+				)
+			};
+			r
+		}
+	}
 
 	pisanoPeriod { :n |
 		n.isPrime.if {

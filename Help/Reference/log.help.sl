@@ -85,13 +85,15 @@ The binary form answers the base _b_ logarithm of the number _z_.
 0
 ```
 
-`Complex` arguments:
+`Complex` arguments,
+answers the principal value:
+the imaginary part lies in the interval _(-π,π)_:
 
 ```
 >>> 2.5J1.log
 0.990501J0.380506
 
->>> 0J1.log
+>>> 1I.log
 0J1.5708
 
 >>> 1J0.log
@@ -99,6 +101,18 @@ The binary form answers the base _b_ logarithm of the number _z_.
 
 >>> 1.0.e.square.J(0.0).log / 1.0I * -2.0.pi.J(1.0)
 2.0.J(4.pi)
+
+>>> -3I.log
+3.log - 1/2.pi.I
+
+>>> -3.log
+3.log + 1I.pi
+
+>>> -1I.log
+-1/2.pi.I
+
+>>> -1.log + 1I.log
+3/2.pi.I
 ```
 
 At branch cut:
@@ -417,7 +431,6 @@ _Smalltalk_
 _W_
 [1](https://en.wikipedia.org/wiki/Logarithm)
 [2](https://en.wikipedia.org/wiki/Natural_logarithm)
+[3](https://en.wikipedia.org/wiki/Complex_logarithm)
 
 Unicode: U+235F ⍟ Apl Functional Symbol Circle Star
-
-Categories: Math

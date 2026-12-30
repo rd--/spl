@@ -25,7 +25,6 @@ Unit sine window:
 
 ![](Help/Image/unitFunctionPlot-B.svg)
 
-
 Unit half sine ramp, ascending:
 
 ~~~spl svg=C

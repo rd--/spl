@@ -13,7 +13,6 @@ At `List`:
 true
 ```
 
-
 At `Range`:
 
 ```

@@ -26,6 +26,7 @@ nil
 
 * * *
 
-See also: detect, detectMin, maximalBy
+See also: detect, detectMin, maxDetect, maximalBy
 
-Categories: Enumerating
+Guides: List Functions
+

@@ -10,7 +10,7 @@ A six-vector with three `zero` elements answers a list of three or four places:
 
 ```
 >>> [0 1 0 2 0 3].arrayRules(0)
-[[2L] -> 1.0, [4L] -> 2.0, [6L] -> 3.0]
+[[2] -> 1, [4] -> 2, [6] -> 3]
 
 >>> [1 0 2 0 3 0].arrayRules(0)
 [[1] -> 1, [3] -> 2, [5] -> 3, [6] -> 0]
@@ -28,7 +28,9 @@ A 3×3 matrix with six `zero` elements answers a list of three places:
 ]
 ```
 
-A 3×3 matrix with three `zero` elements answers a list of six places:
+A 3×3 matrix with three `zero` elements,
+here the integer two,
+answers a list of six places:
 
 ```
 >>> [2 0 1; 2 2 0; 1 0 1]
@@ -67,8 +69,8 @@ Positions of `one` in an integer 2×2×2 array with the default taken to be `zer
 
 See also: Association, List, Matrix, SparseMatrix
 
+Guides: Array Functions, Matrix Functions
+
 References:
 _Mathematica_
 [1](https://reference.wolfram.com/language/ref/ArrayRules.html)
-
-Categories: Math, Matrix

@@ -223,13 +223,16 @@ At `Complex`:
 >>> 2.sqrt * -0.25.pi.exp * (a.cos + a.sin.I)
 0.273957J0.583701
 
->>> 0J1 ^ 0J1
+>>> 1I ^ 1I
 -0.5.pi.exp
 
->>> 2 ^ 0J1
+>>> (1I ^ 1I).log + 1/2.pi
+0
+
+>>> 2 ^ 1I
 0.769239J0.638961
 
->>> 0J1 ^ 2
+>>> 1I ^ 2
 -1J0
 
 >>> 2 ^ (0J1 ^ 2)
@@ -259,7 +262,7 @@ Complex number powers of _i_:
 
 ```
 >>> 1I ^ [0 1 2 3 4 5]
-[1J0 0J1 -1J0 0J-1 1J0 0J1]
+[1J0 1I -1J0 0J-1 1J0 0J1]
 ```
 
 De Moivre’s formula:
@@ -277,7 +280,7 @@ Threads elementwise over lists and matrices:
 >>> 7 ^ [2 3 4]
 [49 343 2401]
 
->>> [0 1.5 0J1 1.pi Infinity] ^ 0.5
+>>> [0 1.5 1I 1.pi Infinity] ^ 0.5
 [
 	0,
 	1.22474,

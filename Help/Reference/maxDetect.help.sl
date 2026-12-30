@@ -13,7 +13,7 @@ Local maxima of a list:
 
 * * *
 
-See also: max, minDetect
+See also: detectMax, max, minDetect, peakDetect
 
 Guides: Feature Detection Functions
 

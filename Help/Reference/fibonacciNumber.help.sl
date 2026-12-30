@@ -1,6 +1,6 @@
 # fibonacciNumber
 
-- _fibonacciNumber(n)_
+- _fibonacciNumber(n, i=0, j=1)_
 
 Answer the Fibonacci number _F(n)_.
 

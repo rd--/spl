@@ -50,6 +50,9 @@ OEIS [A000129](https://oeis.org/A000129):
 >>> 	delannoyNumber/2
 >>> ).collect(sum/1)
 [1 2 5 12 29 70 169 408 985]
+
+>>> 10.pellSequence
+[1 2 5 12 29 70 169 408 985]
 ```
 
 Matrix plot of square array of Delannoy numbers modulo three:

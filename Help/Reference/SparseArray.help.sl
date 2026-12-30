@@ -2,7 +2,7 @@
 
 - _SparseArray([[i₁ j₁] -> x₁, …], ⍴, y)_
 
-`normal` answers the `List` array form of the sparse array.
+`normalArray` answers the `List` array form of the sparse array.
 `size` answers the first element of the `shape`.
 
 Construct a sparse matrix with values at only a few specified positions:
@@ -26,7 +26,11 @@ Construct a sparse matrix with values at only a few specified positions:
 >>> )
 (
 	Map[1L 1L; 5L 2L; 9L 3L; 3L 4L],
-	[1L 0L 4L; 0L 2L 0L; 0L 0L 3L],
+	[
+		1L 0L 4L;
+		0L 2L 0L;
+		0L 0L 3L
+	],
 	[3L 3L],
 	2L,
 	3L,

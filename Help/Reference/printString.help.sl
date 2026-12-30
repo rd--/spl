@@ -255,6 +255,8 @@ References:
 _Mathematica_
 [1](https://reference.wolfram.com/language/ref/ToString.html)
 [2](https://reference.wolfram.com/language/ref/BaseForm.html),
+_Python_
+[1](https://docs.python.org/3/builtins/stdtypes.html#str),
 _Smalltalk_
 5.3.1.18,
 _W_

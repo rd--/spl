@@ -58,4 +58,4 @@ Lint reference files:
 $ (cd ~/sw/spl/Help/Reference; make lint)
 ~~~
 
-Linting: 4,193 file(s)
+Linting: 4,214 file(s)

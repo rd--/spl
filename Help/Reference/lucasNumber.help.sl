@@ -62,7 +62,7 @@ OEIS [A001606](https://oeis.org/A001606):
 [2 4 5 7 8 11 13 16 17 19 31 37 41 47]
 ```
 
-First few terms of
+First few terms of the (1,4) generalized Fibonacci sequence,
 OEIS [A000285](https://oeis.org/A000285):
 
 ```
@@ -75,6 +75,9 @@ OEIS [A000285](https://oeis.org/A000285):
 	1 4 5 9 14 23 37 60 97 157
 	254 411 665 1076 1741
 ]
+
+>>> 10.generalizedFibonacciSequence(1, 4)
+[1 4 5 9 14 23 37 60 97 157]
 ```
 
 Find ratios of successive Lucas numbers:

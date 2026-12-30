@@ -51,7 +51,6 @@ Two unit regular tetrahedra at lattice coordinates:
 
 ![](Help/Image/Tetrahedron-C.svg)
 
-
 * * *
 
 See also: Polyhedron, Simplex, Triangle, kuhnTriangulation, unitTetrahedron

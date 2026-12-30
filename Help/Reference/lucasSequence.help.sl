@@ -67,6 +67,9 @@ OEIS [A000129](https://oeis.org/A000129):
 
 >>> 12.lucasSequence('U', 2L, -1L)
 [2 1].linearRecurrence([0L 1L], 12)
+
+>>> 12.pellSequence
+[0 1 2 5 12 29 70 169 408 985 2378 5741]
 ```
 
 The _V(2,-1)_ sequence are the Pell-Lucas numbers,

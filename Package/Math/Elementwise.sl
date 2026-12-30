@@ -731,6 +731,12 @@
 		self.collect(pisanoPeriod/1)
 	}
 
+	pisanoPeriod { :self :operand |
+		self.collect { :each |
+			pisanoPeriod(each, operand)
+		}
+	}
+
 	[plus, +] { :self :operand |
 		self.collect(+.bindRight(operand))
 	}

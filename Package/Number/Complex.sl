@@ -431,32 +431,32 @@ Complex : [Object, Copy, Store, Equal, Compare, Number] {
 		}
 	}
 
-	[subtract, -] { :self :anObject |
-		anObject.isComplex.if {
+	[subtract, -] { :self :operand |
+		operand.isComplex.if {
 			let a = self.real;
 			let b = self.imaginary;
-			let c = anObject.real;
-			let d = anObject.imaginary;
+			let c = operand.real;
+			let d = operand.imaginary;
 			Complex(
 				a - c,
 				b - d
 			)
 		} {
-			anObject.adaptToComplexAndApply(self, subtract/2)
+			operand.adaptToComplexAndApply(self, subtract/2)
 		}
 	}
 
-	[times, *] { :self :anObject |
-		anObject.isComplex.if {
+	[times, *] { :self :operand |
+		operand.isComplex.if {
 			let a = self.real;
 			let b = self.imaginary;
-			let c = anObject.real;
-			let d = anObject.imaginary;
+			let c = operand.real;
+			let d = operand.imaginary;
 			let r = (a * c) - (b * d);
 			let i = (a * d) + (b * c);
 			Complex(r, i)
 		} {
-			anObject.adaptToComplexAndApply(self, times/2)
+			operand.adaptToComplexAndApply(self, times/2)
 		}
 	}
 

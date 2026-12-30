@@ -1,6 +1,6 @@
 # pisanoPeriod
 
-- _pisanoPeriod(n)_
+- _pisanoPeriod(n, k=1)_
 
 Answer the Pisano period of _n_,
 the period of the Fibonacci sequence when considered modulo _n_.
@@ -14,6 +14,12 @@ Specific values:
 >>> 110.pisanoPeriod
 60
 
+>>> 250.pisanoPeriod
+1500
+
+>>> 1250.pisanoPeriod
+7500
+
 >>> 1999.pisanoPeriod
 666
 ```
@@ -24,35 +30,31 @@ first few terms,
 OEIS [A001175](https://oeis.org/A001175):
 
 ```
->>> 1:67.pisanoPeriod
+>>> 1:70.pisanoPeriod
 [
-	 1  3   8  6  20 24 16 12  24  60
-	10 24  28 48  40 24 36 24  18  60
-	16 30  48 24 100 84 72 48  14 120
-	30 48  40 36  80 24 76 18  56  60
-	40 48  88 30 120 48 32 24 112 300
-	72 84 108 72  20 48 72 42  58 120
-	60 30  48 96 140 120 136
+	 1  3   8  6  20  24  16 12  24  60
+	10 24  28 48  40  24  36 24  18  60
+	16 30  48 24 100  84  72 48  14 120
+	30 48  40 36  80  24  76 18  56  60
+	40 48  88 30 120  48  32 24 112 300
+	72 84 108 72  20  48  72 42  58 120
+	60 30  48 96 140 120 136 36  48 240
 ]
 ```
 
-The first 144 Pisano periods:
+More Pisano periods:
 
 ```
->>> 1:144.pisanoPeriod
+>>> 71:144.pisanoPeriod
 [
-	1 3 8 6 20 24 16 12 24 60 10 24
-	28 48 40 24 36 24 18 60 16 30 48 24
-	100 84 72 48 14 120 30 48 40 36 80 24
-	76 18 56 60 40 48 88 30 120 48 32 24
-	112 300 72 84 108 72 20 48 72 42 58 120
-	60 30 48 96 140 120 136 36 48 240 70 24
-	148 228 200 18 80 168 78 120 216 120 168 48
-	180 264 56 60 44 120 112 48 120 96 180 48
-	196 336 120 300 50 72 208 84 80 108 72 72
-	108 60 152 48 76 72 240 42 168 174 144 120
-	110 60 40 30 500 48 256 192 88 420 130 120
-	144 408 360 36 276 48 46 240 32 210 140 24
+	 70  24 148 228 200  18  80 168  78 120
+	216 120 168  48 180 264  56  60  44 120
+	112  48 120  96 180  48 196 336 120 300
+	 50  72 208  84  80 108  72  72 108  60
+	152  48  76  72 240  42 168 174 144 120
+	110  60  40  30 500  48 256 192  88 420
+	130 120 144 408 360  36 276  48  46 240
+	 32 210 140  24
 ]
 ```
 
@@ -346,17 +348,17 @@ OEIS [A060305](https://oeis.org/A060305):
 >>> 1:59.prime
 >>> .pisanoPeriod
 [
-	3 8 20 16 10
-	28 36 18 48 14
-	30 76 40 88 32
-	108 58 60 136 70
-	148 78 168 44 196
-	50 208 72 108 76
-	256 130 276 46 148
-	50 316 328 336 348
-	178 90 190 388 396
-	22 42 448 456 114
-	52 238 240 250 516
+	  3   8  20  16  10
+	 28  36  18  48  14
+	 30  76  40  88  32
+	108  58  60 136  70
+	148  78 168  44 196
+	 50 208  72 108  76
+	256 130 276  46 148
+	 50 316 328 336 348
+	178  90 190 388 396
+	 22  42 448 456 114
+	 52 238 240 250 516
 	176 268 270 556
 ]
 ```
@@ -593,6 +595,34 @@ OEIS [A216067](https://oeis.org/A216067):
 [47 107 113 233 263 307 347 353]
 ```
 
+The two-argument form gives the Pisano period of the _k_-Fibonacci sequence.
+
+The first few terms of first few sequences,
+OEIS [A001175](https://oeis.org/A001175),
+OEIS [A175181](https://oeis.org/A175181),
+OEIS [A175182](https://oeis.org/A175182),
+OEIS [A175183](https://oeis.org/A175183),
+OEIS [A175184](https://oeis.org/A175184) and
+OEIS [A175185](https://oeis.org/A175185):
+
+```
+>>> 1:10.collect { :k |
+>>> 	1:15.pisanoPeriod(k)
+>>> }
+[
+	1 3 8 6 20 24 16 12 24 60 10 24 28 48 40;
+	1 2 8 4 12  8  6  8 24 12 24  8 28  6 24;
+	1 3 2 6 12  6 16 12  6 12  8  6 52 48 12;
+	1 2 8 2 20  8 16  4  8 20 10  8 28 16 40;
+	1 3 8 6  2 24  6 12  8  6 24 24 12  6  8;
+	1 2 2 4 20  2 16  8  6 20 24  4  6 16 20;
+	1 3 8 6 12 24  2 12 24 12 10 24  6  6 24;
+	1 2 8 2 12  8 16  2 24 12  8  8 12 16 24;
+	1 3 2 6 20  6  6 12  2 60 24  6 28  6 20;
+	1 2 8 4  2  8 16  8 24  2 10  8 52 16  8
+]
+```
+
 Pisano periods,
 OEIS [A001175](https://oeis.org/A001175):
 
@@ -728,9 +758,29 @@ OEIS [A222414](https://oeis.org/A222414):
 
 ![](Help/Image/pisanoPeriod-J.svg)
 
+Pisano periods of the 2-Fibonacci sequence,
+OEIS [A175181](https://oeis.org/A175181):
+
+~~~spl svg=K oeis=A175181
+1:165.pisanoPeriod(2)
+.scatterPlot
+~~~
+
+![](Help/Image/pisanoPeriod-K.svg)
+
+Pisano periods of the 3-Fibonacci sequence,
+OEIS [A175182](https://oeis.org/A175182):
+
+~~~spl svg=L oeis=A175182
+1:165.pisanoPeriod(3)
+.scatterPlot
+~~~
+
+![](Help/Image/pisanoPeriod-L.svg)
+
 * * *
 
-See also: fibonacci, fibonacciSequence
+See also: fibonacci, fibonacciSequence, pellSequence
 
 Guides: Integer Functions, Integer Sequence Functions
 
@@ -743,4 +793,4 @@ _OEIS_
 _W_
 [1](https://en.wikipedia.org/wiki/Pisano_period)
 
-Further Reading: Burr 1971, Wall 1960
+Further Reading: Burr 1971, Falcon 2009, Wall 1960

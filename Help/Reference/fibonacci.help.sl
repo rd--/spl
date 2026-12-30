@@ -269,10 +269,14 @@ OEIS [A001177](https://oeis.org/A001177):
 ]
 ```
 
-First few terms of
+First few terms of the _(2,5)_ generalized Fibonacci sequence,
+sometimes called the Evangelist sequence,
 OEIS [A001060](https://oeis.org/A001060):
 
 ```
+>>> 12.generalizedFibonacciSequence(2, 5)
+[2 5 7 12 19 31 50 81 131 212 343 555]
+
 >>> 0:11.collect { :n |
 >>> 	(n + 4).fibonacci
 >>> 	-

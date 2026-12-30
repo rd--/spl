@@ -825,6 +825,35 @@ OEIS [A001591](https://oeis.org/A001591):
 ]
 ```
 
+Hexanacci numbers,
+OEIS [A001592](https://oeis.org/A001592):
+
+```
+>>> [1 1 1 1 1 1].linearRecurrence(
+>>> 	[0 0 0 0 0 1], 21
+>>> )
+[
+	0 0 0 0 0 1 1 2 4 8 16 32 63 125
+	248 492 976 1936 3840 7617 15109
+]
+```
+
+Heptanacci numbers,
+OEIS [A122189](https://oeis.org/A122189),
+or,
+without zeroes,
+OEIS [A066178](https://oeis.org/A066178):
+
+```
+>>> [1 1 1 1 1 1 1].linearRecurrence(
+>>> 	[0 0 0 0 0 0 1], 21
+>>> )
+[
+	0 0 0 0 0 0 1 1 2 4 8 16 32 64
+	127 253 504 1004 2000 3984 7936
+]
+```
+
 The two-Stöhr sequence,
 a zero-additive sequence,
 OEIS [A033627](https://oeis.org/A033627):
@@ -1114,6 +1143,14 @@ OEIS [A285992](https://oeis.org/A285992):
 	370248451 6643838879
 	119218851371
 ]
+```
+
+A generalized Binet continuation of a second-order linear recurrence,
+OEIS [A396201](https://oeis.org/A396201):
+
+```
+>>> [-1 1].linearRecurrence([1 3], 13)
+[1 3 -2 5 -7 12 -19 31 -50 81 -131 212 -343]
 ```
 
 Draw spiral:
