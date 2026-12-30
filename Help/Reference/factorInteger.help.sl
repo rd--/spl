@@ -605,5 +605,3 @@ _Python_
 [1](https://docs.sympy.org/latest/modules/ntheory.html#sympy.ntheory.factor_.factorint),
 _W_
 [1](https://en.wikipedia.org/wiki/Integer_factorization)
-
-Categories: Arithmetic

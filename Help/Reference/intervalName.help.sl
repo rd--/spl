@@ -69,6 +69,33 @@ Cycle of perfect fourths:
 ]
 ```
 
+The difference in size between a perfect fourth,
+4/3,
+and a perfect fifth,
+3/2,
+is the Pythagorean whole tone,
+9/8.
+Two such tones form a major third,
+81/64,
+and the size difference between it and a perfect fourth is the Pythagorean semitone,
+256/243:
+
+```
+>>> let a = 3/2 / 4/3;
+>>> let b = a * a;
+>>> let c = 4/3 / b;
+>>> let d = [a b c];
+>>> (d, d.intervalName)
+(
+	[9/8 81/64 256/243],
+	[
+		'major whole tone'
+		'Pythagorean major third'
+		'limma, Pythagorean minor second'
+	]
+)
+```
+
 The ragisma:
 
 ```

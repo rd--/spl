@@ -221,6 +221,21 @@ OEIS [A052918](https://oeis.org/A052918)
 ]
 ```
 
+With _x=6_,
+continued fraction convergents to √10,
+OEIS [A005668](https://oeis.org/A005668):
+
+```
+>>> (1.0 .. 13.0).collect { :n |
+>>> 	fibonacci(n, 6.0)
+>>> }
+[
+	1 6 37 228 1405
+	8658 53353 328776 2026009 12484830
+	76934989 474094764 2921503573
+]
+```
+
 The Hosoya triangle,
 OEIS [A058071](https://oeis.org/A058071):
 
@@ -354,6 +369,7 @@ OEIS [A104626](https://oeis.org/A104626):
 ```
 
 Convergents to _1+√3_,
+the (2,2)-Fibonacci sequence,
 OEIS [A002605](https://oeis.org/A002605):
 
 ```
@@ -378,6 +394,14 @@ OEIS [A002605](https://oeis.org/A002605):
 >>> 	(a - b) / c
 >>> }
 [0 1 2 6 16 44 120 328 896 2448 6688]
+```
+
+The (3,3)-Fibonacci sequence,
+OEIS [A030195](https://oeis.org/A030195):
+
+```
+>>> [3 3].linearRecurrence([0 1], 11)
+[0 1 3 12 45 171 648 2457 9315 35316 133893]
 ```
 
 _F(n)+n_,
@@ -707,7 +731,7 @@ OEIS [A109754](https://oeis.org/A109754):
 
 * * *
 
-See also: binetsFormula, fibonacciClosedForm, fibonacciEntryPoint, fibonacciNumber, fibonacciPolynomial, fibonacciSequence, goldenRatio, lucasNumber
+See also: binetsFormula, fibonacciClosedForm, fibonacciEntryPoint, fibonacciNumber, fibonacciPolynomial, fibonacciSequence, goldenRatio, lucasNumber, metallicMean
 
 Guides: Integer Functions, Integer Sequence Functions
 

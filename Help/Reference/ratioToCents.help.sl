@@ -175,6 +175,112 @@ The sizes of the other linear-recurrence ratios:
 ]
 ```
 
+Sorted cycle of perfect fifths:
+
+```
+>>> { :x |
+>>> 	x * 3/2
+>>> }.nestList(1/1, 12)
+>>> .octaveReduce
+>>> .collect { :r |
+>>> 	let c = r.ratioToCents.round;
+>>> 	[c, r, r.intervalName]
+>>> }.sort!
+[
+	0 1/1
+	'unison perfect prime'
+	;
+	23 531441/524288
+	'Pythagorean comma ditonic comma'
+	;
+	114 2187/2048
+	'apotome'
+	;
+	204 9/8
+	'major whole tone'
+	;
+	318 19683/16384
+	'Pythagorean augmented second'
+	;
+	408 81/64
+	'Pythagorean major third'
+	;
+	522 177147/131072
+	'Pythagorean augmented third'
+	;
+	612 729/512
+	'Pythagorean tritone'
+	;
+	702 3/2
+	'perfect fifth'
+	;
+	816 6561/4096
+	'Pythagorean augmented fifth'
+	;
+	906 27/16
+	'Pythagorean major sixth'
+	;
+	1020 59049/32768
+	'Pythagorean augmented sixth'
+	;
+	1110 243/128
+	'Pythagorean major seventh'
+]
+```
+
+Sorted cycle of perfect fourths:
+
+```
+>>> { :x |
+>>> 	x * 4/3
+>>> }.nestList(1/1, 12)
+>>> .octaveReduce
+>>> .collect { :r |
+>>> 	let c = r.ratioToCents.round;
+>>> 	[c, r, r.intervalName]
+>>> }.sort!
+[
+	0 1/1
+	'unison perfect prime'
+	;
+	90 256/243
+	'limma Pythagorean minor second'
+	;
+	180 65536/59049
+	'Pythagorean diminished third'
+	;
+	294 32/27
+	'Pythagorean minor third'
+	;
+	384 8192/6561
+	'Pythagorean diminished fourth'
+	;
+	498 4/3
+	'perfect fourth'
+	;
+	588 1024/729
+	'Pythagorean diminished fifth'
+	;
+	678 262144/177147
+	'Pythagorean diminished sixth'
+	;
+	792 128/81
+	'Pythagorean minor sixth'
+	;
+	882 32768/19683
+	'Pythagorean diminished seventh'
+	;
+	996 16/9
+	'Pythagorean minor seventh'
+	;
+	1086 4096/2187
+	'Pythagorean diminished octave'
+	;
+	1177 1048576/531441
+	'Pythagorean diminished ninth'
+]
+```
+
 Plot step sizes of the `prime` harmonic series in cents:
 
 ~~~spl svg=A

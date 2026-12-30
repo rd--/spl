@@ -104,7 +104,7 @@ First differences of first few terms:
 
 * * *
 
-See also: continuedFraction, goldenRatio, silverRatio, supergoldenRatio
+See also: continuedFraction, fibonacci, goldenRatio, silverRatio, supergoldenRatio
 
 Guides: Integer Sequence Functions
 

@@ -72,6 +72,28 @@ OEIS [A319198](https://oeis.org/A319198):
 
 ![](Help/Image/tribonacciWord-C.svg)
 
+Rauzy fractal, projected, from tribonacci word:
+
+~~~spl svg=D
+let m = [
+	-0.10422 -0.32259 0.94593;
+	-0.53029  0.83912 0.25059
+];
+let v = [
+	1 0 0;
+	0 1 0;
+	0 0 1
+];
+let w = 9.tribonacciWord;
+v.atAll(w)
+.prefixSum
+.collect { :x |
+	m.dot(x)
+}.PointSet
+~~~
+
+![](Help/Image/tribonacciWord-D.svg)
+
 * * *
 
 See also: fibonacciWord, tribonacciConstant, tribonacciNumber

@@ -46,6 +46,4 @@ Guides: Mathematical Constants
 
 References:
 _Mathematica_
-[1](https://mathworld.wolfram.com/TetranacciConstant.html),
-_OEIS_
-[1](https://oeis.org/A058265)
+[1](https://mathworld.wolfram.com/TetranacciConstant.html)

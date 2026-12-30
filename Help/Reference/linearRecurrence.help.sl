@@ -267,6 +267,7 @@ OEIS [A103373](https://oeis.org/A103373):
 ```
 
 A kind of Lucas sequence,
+the 4-Fibonacci sequence,
 OEIS [A001076](https://oeis.org/A001076):
 
 ```
@@ -1153,6 +1154,32 @@ OEIS [A396201](https://oeis.org/A396201):
 [1 3 -2 5 -7 12 -19 31 -50 81 -131 212 -343]
 ```
 
+Reflected tribonacci numbers,
+OEIS [A057597](https://oeis.org/A057597):
+
+```
+>>> [-1 -1 1]
+>>> .linearRecurrence([0 0 1], 13)
+[
+	0 0 1 -1 0 2 -3 1 4 -8
+	5 7 -20 18 9 -47 56 0 -103 159
+	-56 -206 421
+]
+```
+
+Reflected tetranacci numbers,
+OEIS [A074058](https://oeis.org/A074058):
+
+```
+>>> [-1 -1 -1 1]
+>>> .linearRecurrence([4 -1 -1 -1], 23)
+[
+	4 -1 -1 -1 7 -6 -1 -1 15 -19
+	4 -1 31 -53 27 -6 63 -137 107 -39
+	132 -337 351
+]
+```
+
 Draw spiral:
 
 ~~~spl svg=A
@@ -1326,6 +1353,17 @@ OEIS [A168050](https://oeis.org/A168050):
 
 ![](Help/Image/linearRecurrence-O.svg)
 
+Reflected tribonacci numbers,
+OEIS [A057597](https://oeis.org/A057597):
+
+~~~spl svg=P oeis=A057597
+[-1 -1 1].linearRecurrence([0 0 1], 83)
+.discretePlot
+.logScale
+~~~
+
+![](Help/Image/linearRecurrence-P.svg)
+
 * * *
 
 See also: shiftRegisterSequence
@@ -1350,5 +1388,3 @@ _W_
 [1](https://en.wikipedia.org/wiki/Recurrence_relation)
 [2](https://en.wikipedia.org/wiki/Linear_recurrence_with_constant_coefficients)
 [3](https://en.wikipedia.org/wiki/Constant-recursive_sequence)
-
-Categories: Math, Sequence

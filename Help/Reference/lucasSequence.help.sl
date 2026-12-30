@@ -105,6 +105,14 @@ OEIS [A001045](https://oeis.org/A001045):
 [1 2].linearRecurrence([0 1], 13)
 ```
 
+The _U(1,-3)_ sequence,
+OEIS [A006130](https://oeis.org/A006130):
+
+```
+>>> 13.lucasSequence('U', 1L, -3L)
+[0 1 1 4 7 19 40 97 217 508 1159 2683 6160]
+```
+
 The _V(1,-2)_ sequence is the Jacobsthal-Lucas sequence,
 OEIS [A014551](https://oeis.org/A014551):
 

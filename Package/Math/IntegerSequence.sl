@@ -1817,6 +1817,14 @@
 		}.dispersionArray(shape)
 	}
 
+	hankelTransform { :self |
+		let k = (self.size / 2).ceiling;
+		let m = self.hankelMatrix;
+		1:k.collect { :n |
+			m.submatrix(1:n, 1:n).determinant
+		}
+	}
+
 	inverseBinomialTransform { :self |
 		self.zeroIndexedListTransform(
 			inverseBinomialTransform/1

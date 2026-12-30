@@ -50,7 +50,7 @@ Plot 9×9 Hankel matrix:
 
 * * *
 
-See also: hilbertMatrix, padRight, table, toeplitzMatrix, vandermondeMatrix
+See also: hankelTransform, hilbertMatrix, padRight, table, toeplitzMatrix, vandermondeMatrix
 
 Guides: Matrix Functions
 
