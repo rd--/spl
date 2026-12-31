@@ -6,40 +6,26 @@ Map! : [Object, New, Copy, Store, Equal, Do, At, Indices, Put, Collection, Add, 
 		self
 	}
 
+	[Record, mapToRecord] { :self |
+		self.keys.allTrue(isString/1).ifFalse {
+			self.error('mapToRecord: non-string keys')
+		};
+		Record(self.keysAndValues)
+	}
+
 	comparator { :self |
 		==
 	}
 
-	integerKeyPut! { :self :key Integer :value |
-		self.uncheckedPut!(key, value)
-	}
-
-	integerKeys { :self |
-		<primitive:	/* (Map) -> Integer[] */
-		const p1 = _self;
-		return Array.from(p1.keys());
-		>
-	}
-
-	integerKeysAndValuesDo { :self :aFunction/2 |
-		<primitive:	/* (Map, Function) -> Nil */
-		const p1 = _self;
-		const p2 = _aFunction_2;
-		const f = (value, key, _unusedMap) => p2(key, value);
-		p1.forEach(f);
-		>
-		nil
-	}
-
 	[keys, indices] { :self |
-		<primitive:
+		<primitive:	/* (Map) => List */
 		const p1 = _self;
 		return Array.from(p1.keys());
 		>
 	}
 
 	keysAndValuesDo { :self :aFunction/2 |
-		<primitive:
+		<primitive:	/* (Map, BinaryFunction) => Nil */
 		const p1 = _self;
 		const p2 = _aFunction_2;
 		const f = (value, key, _unusedMap) => p2(key, value);
@@ -49,7 +35,13 @@ Map! : [Object, New, Copy, Store, Equal, Do, At, Indices, Put, Collection, Add, 
 	}
 
 	put! { :self :key :value |
-		self.uncheckedPut!(key, value)
+		<primitive:	/* (Map, k, v) -> v */
+		const p1 = _self;
+		const p2 = _key;
+		const p3 = _value;
+		p1.set(p2, p3);
+		>
+		value
 	}
 
 	removeAll! { :self |
@@ -94,39 +86,8 @@ Map! : [Object, New, Copy, Store, Equal, Do, At, Indices, Put, Collection, Add, 
 		self.storeStringLiteral('[:]', '[', ']', storeString/1, ': ', storeString/1)
 	}
 
-	stringKeyPut! { :self :key String :value |
-		self.uncheckedPut!(key, value)
-	}
-
-	stringKeys { :self |
-		<primitive:	/* (Map) -> String[] */
-		const p1 = _self;
-		return Array.from(p1.keys());
-		>
-	}
-
-	stringKeysAndValuesDo { :self :aFunction/2 |
-		<primitive:
-		const p1 = _self;
-		const p2 = _aFunction_2;
-		const f = (value, key, _unusedMap) => p2(key, value);
-		p1.forEach(f);
-		>
-		nil
-	}
-
 	uncheckedMapToRecord { :self |
 		Record(self.keysAndValues)
-	}
-
-	uncheckedPut! { :self :key :value |
-		<primitive:
-		const p1 = _self;
-		const p2 = _key;
-		const p3 = _value;
-		p1.set(p2, p3);
-		>
-		value
 	}
 
 	values { :self |
@@ -150,7 +111,7 @@ Map! : [Object, New, Copy, Store, Equal, Do, At, Indices, Put, Collection, Add, 
 				self.isMatrix.if {
 					self.matrixToMap
 				} {
-					self.error('Map: invalid list')
+					self.error('listToMap: invalid list')
 				}
 			}
 		}
@@ -162,7 +123,7 @@ Map! : [Object, New, Copy, Store, Equal, Do, At, Indices, Put, Collection, Add, 
 				keyAndValue/1
 			).matrixToMap
 		} {
-			self.error('List>>associationListToMap')
+			self.error('associationListToMap')
 		}
 	}
 
@@ -174,7 +135,7 @@ Map! : [Object, New, Copy, Store, Equal, Do, At, Indices, Put, Collection, Add, 
 			};
 			self.uncheckedMatrixToMap
 		} {
-			self.error('List>>matrixToMap')
+			self.error('matrixToMap')
 		}
 	}
 
@@ -193,7 +154,7 @@ Map! : [Object, New, Copy, Store, Equal, Do, At, Indices, Put, Collection, Add, 
 
 +Void {
 
-	Map {
+	[Map, emptyMap] {
 		<primitive:	/* () -> Map */
 		return new Map();
 		>

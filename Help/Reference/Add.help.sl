@@ -37,7 +37,6 @@ Types implementing `Add`:
 	'Dictionary'
 	'Heap'
 	'IdentitySet'
-	'IntegerMap'
 	'LinkedList'
 	'List'
 	'Map'
@@ -46,6 +45,7 @@ Types implementing `Add`:
 	'ResidueSet'
 	'SortedList'
 	'SortedSet'
+	'TypedMap'
 	'UnsortedSet'
 ]
 ```

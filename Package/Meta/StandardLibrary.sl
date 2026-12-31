@@ -28,7 +28,6 @@
 	'Histogram'
 	'HuffmanCoding'
 	'IdentitySet'
-	'IntegerMap' /* Map */
 	'Link'
 	'LinkedList'
 	'ListView'
@@ -53,6 +52,7 @@
 	'TimeSeries'
 	'Tuple'
 	'TypedDictionary'
+	'TypedMap' /* Map */
 	'Tree'
 	'UndirectedEdge'
 	'UnsortedSet'

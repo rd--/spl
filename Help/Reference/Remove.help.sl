@@ -33,7 +33,6 @@ Types implementing `Remove`:
 	'Dictionary'
 	'Heap'
 	'IdentitySet'
-	'IntegerMap'
 	'LinkedList'
 	'List'
 	'Map'
@@ -42,6 +41,7 @@ Types implementing `Remove`:
 	'ResidueSet'
 	'SortedList'
 	'SortedSet'
+	'TypedMap'
 	'UnsortedSet'
 ]
 ```

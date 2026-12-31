@@ -444,14 +444,14 @@
 	qBinomialDirect { :n :m |
 		let a = 0L.to(m - 1L).product { :i |
 			Polynomial(
-				Dictionary(
+				Map(
 					[0L -> 1L, (n - i) -> -1L]
 				)
 			)
 		};
 		let b = 0L.to(m - 1L).product { :i |
 			Polynomial(
-				IntegerMap(
+				Map(
 					[0L -> 1L, (i + 1L) -> -1L]
 				)
 			)

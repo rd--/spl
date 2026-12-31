@@ -226,6 +226,14 @@ Tree : [Object, New, Copy, Store, Equal, Do, At, Indices] {
 		}
 	}
 
+	relabelPreOrder { :self |
+		self.copy.also(relabelPreOrder!/1)
+	}
+
+	relabelPreOrder! { :self |
+		self.relabelUsing!(preOrderDo/2)
+	}
+
 	relabelUsing! { :self :aFunction/2 |
 		let n = 1;
 		aFunction(self) { :x |
@@ -234,14 +242,6 @@ Tree : [Object, New, Copy, Store, Equal, Do, At, Indices] {
 				n := n + 1
 			}
 		}
-	}
-
-	relabelPreOrder! { :self |
-		self.relabelUsing!(preOrderDo/2)
-	}
-
-	relabelPreOrder { :self |
-		self.copy.also(relabelPreOrder!/1)
 	}
 
 	reverseDo { :self :aFunction/1 |

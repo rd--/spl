@@ -25,7 +25,7 @@ Five steps of a substitution system that generates the infinite Fibonacci word,
 OEIS [A003849](https://oeis.org/A003849):
 
 ```
->>> IntegerMap[0 -> [0 1], 1 -> 0]
+>>> Map[0 -> [0 1], 1 -> 0]
 >>> .substitutionSystem([0], 5)
 [
 	0;
@@ -49,7 +49,7 @@ OEIS [A106750](https://oeis.org/A106750),
 converges to the Fibonacci word:
 
 ```
->>> IntegerMap[1 -> [1 2], 2 -> 1]
+>>> Map[1 -> [1 2], 2 -> 1]
 >>> .substitutionSystem([2], 6)
 [
 	2;
@@ -66,7 +66,7 @@ Generate five steps in a Thue–Morse substitution system,
 OEIS [A010060](https://oeis.org/A010060):
 
 ```
->>> IntegerMap[0 -> [0 1], 1 -> [1 0]]
+>>> Map[0 -> [0 1], 1 -> [1 0]]
 >>> .substitutionSystem([0], 5)
 [
 	0;
@@ -92,7 +92,7 @@ C.f. `thueMorse`:
 The initial condition can be of any length:
 
 ```
->>> IntegerMap[0 -> [0 1], 1 -> [1 0]]
+>>> Map[0 -> [0 1], 1 -> [1 0]]
 >>> .substitutionSystem([0 1 0], 3)
 [
 	0 1 0;

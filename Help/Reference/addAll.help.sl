@@ -76,9 +76,9 @@ SortedList[1 .. 8]
 
 See also: Add, Do, add!, include!, includeAll!, remove!, removeAll!
 
+Guides: Dictionary Functions, List Functions
+
 References:
 _Smalltalk_
 5.7.2.1
 5.7.5.2
-
-Categories: Adding

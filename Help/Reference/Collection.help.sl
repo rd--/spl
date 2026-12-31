@@ -59,7 +59,6 @@ Types implementing `Collection`:
 	'Float64Array'
 	'FunctionStream'
 	'IdentitySet'
-	'IntegerMap'
 	'Link'
 	'LinkedList'
 	'List'
@@ -77,6 +76,7 @@ Types implementing `Collection`:
 	'Storage'
 	'TimeSeries'
 	'TypedDictionary'
+	'TypedMap'
 	'UnsortedSet'
 ]
 ```

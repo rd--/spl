@@ -31,7 +31,6 @@ Types implementing `Do`:
 	'FunctionStream'
 	'Heap'
 	'IdentitySet'
-	'IntegerMap'
 	'Link'
 	'LinkedList'
 	'List'
@@ -52,6 +51,7 @@ Types implementing `Do`:
 	'TimeSeries'
 	'Tree'
 	'TypedDictionary'
+	'TypedMap'
 	'UnsortedSet'
 	'URLSearchParams'
 ]

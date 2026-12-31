@@ -158,7 +158,7 @@
 	}
 
 	arshonsSequence { :n :i IntegerVector |
-		let oddRules = IntegerMap[
+		let oddRules = Map[
 			[1L, [1L, 2L, 3L]],
 			[2L, [2L, 3L, 1L]],
 			[3L, [3L, 1L, 2L]]

@@ -35,7 +35,6 @@ Types implementing `New`:
 	'Float32Array'
 	'Float64Array'
 	'IdentitySet'
-	'IntegerMap'
 	'LinkedList'
 	'List'
 	'ListView'
@@ -48,6 +47,7 @@ Types implementing `New`:
 	'SortedList'
 	'SortedSet'
 	'Tree'
+	'TypedMap'
 	'UnsortedSet'
 ]
 ```

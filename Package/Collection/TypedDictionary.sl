@@ -1,6 +1,6 @@
 TypedDictionary : [Object, Store, Equal, Do, At, Indices, Put, Collection, Dictionary] {
 
-	| keyType untypedDictionary | <String>
+	| untypedDictionary keyType | <@Dictionary>
 
 	atIfAbsent { :self :key :aFunction/0 |
 		self.untypedDictionary.atIfAbsent(
@@ -71,7 +71,7 @@ TypedDictionary : [Object, Store, Equal, Do, At, Indices, Put, Collection, Dicti
 			{ typeName.isImmediateTypeName } -> { Map() },
 			{ true } -> { Dictionary() }
 		].which;
-		let answer = uncheckedTypedDictionary(typeName, dictionary);
+		let answer = uncheckedTypedDictionary(dictionary, typeName);
 		answer.addAll!(self);
 		answer
 	}
