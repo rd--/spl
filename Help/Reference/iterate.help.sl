@@ -313,6 +313,18 @@ let m = Map[1 -> [2 3], 2 -> [3], 3 -> [1]];
 
 ![](Help/Image/iterate-G.svg)
 
+The number of entries in row _n_ of Pascal’s triangle not divisible by three,
+OEIS [A006047](https://oeis.org/A006047):
+
+~~~spl svg=H oeis=A006047
+{ :x |
+	[x, 2 * x, 3 * x].catenate
+}.iterate([1], 5)
+.scatterPlot
+~~~
+
+![](Help/Image/iterate-H.svg)
+
 _Rationale:_
 This notation can be more compact than a written out loop,
 and can also be written in the middle of a sequence of bindings,

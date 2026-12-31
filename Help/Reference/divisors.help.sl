@@ -631,6 +631,17 @@ a.discretePlot
 
 ![](Help/Image/divisors-U.svg)
 
+Theta series of D4 lattice,
+OEIS [A004011](https://oeis.org/A004011):
+
+~~~spl svg=V oeis=A004011
+1:165.collect { :n |
+	24 * n.divisors.select(isOdd/1).sum
+}.scatterPlot
+~~~
+
+![](Help/Image/divisors-V.svg)
+
 * * *
 
 See also: divisorSigma, divisorSum, gcd, remainder

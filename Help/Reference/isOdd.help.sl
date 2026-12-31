@@ -219,6 +219,51 @@ a[0 .. 200].scatterPlot
 
 ![](Help/Image/isOdd-D.svg)
 
+_a(2n)=a(n)_ and _a(2n+1)=a(n+1)-a(n)_,
+OEIS [A005590](https://oeis.org/A005590)
+(Reznick 1984):
+
+~~~spl svg=E oeis=A005590
+let a = Map { :n |
+	(n < 2).if {
+		n
+	} {
+		n.isOdd.if {
+			let m = (n - 1) // 2;
+			a[m + 1] - a[m]
+		} {
+			a[n // 2]
+		}
+	}
+};
+a[0 .. 200].scatterPlot
+~~~
+
+![](Help/Image/isOdd-E.svg)
+
+Partial sums of
+_a(2n)=a(n)_ and _a(2n+1)=a(n+1)-a(n)_,
+OEIS [A182093](https://oeis.org/A182093)
+(Reznick 1984):
+
+~~~spl svg=F oeis=A182093
+let a = Map { :n |
+	(n < 2).if {
+		n
+	} {
+		n.isOdd.if {
+			let m = (n - 1) // 2;
+			a[m + 1] - a[m]
+		} {
+			a[n // 2]
+		}
+	}
+};
+a[0 .. 200].prefixSum.scatterPlot
+~~~
+
+![](Help/Image/isOdd-F.svg)
+
 * * *
 
 See also: divisible, isEven, isInteger

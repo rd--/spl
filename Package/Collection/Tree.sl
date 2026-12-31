@@ -43,11 +43,10 @@ Tree : [Object, Store, Equal, Do, At, Indices] {
 	}
 
 	addChild { :self :child |
-		child.isTree.if {
-			self.subTrees.add!(child)
-		} {
+		child.isTree.ifFalse {
 			self.error('Tree>>addChild: not tree')
-		}
+		};
+		self.subTrees.add!(child)
 	}
 
 	atIfAbsent { :self :index :ifAbsent/0 |
@@ -128,6 +127,10 @@ Tree : [Object, Store, Equal, Do, At, Indices] {
 				self.subTrees.allSatisfy(isBinaryTree/1)
 			}
 		}
+	}
+
+	isEmpty { :self |
+		self.size = 0
 	}
 
 	isEqualBy { :self :anObject :aFunction/2 |
@@ -325,6 +328,24 @@ Tree : [Object, Store, Equal, Do, At, Indices] {
 }
 
 +Integer {
+
+	allBinaryTrees { :n |
+		(n = 0).if {
+			[Tree(nil, [])]
+		} {
+			let trees = [];
+			0.toDo(n - 1) { :i |
+				i.allBinaryTrees.do { :left |
+					(n - 1 - i).allBinaryTrees.do { :right |
+						trees.add!(
+							Tree(nil, [left, right])
+						)
+					}
+				}
+			};
+			trees
+		}
+	}
 
 	calkinWilfTree { :n :r |
 		n.unfoldTree(r) { :each |

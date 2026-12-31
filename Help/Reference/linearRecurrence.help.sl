@@ -814,7 +814,9 @@ OEIS [A002061](https://oeis.org/A002061):
 ```
 
 Pentanacci numbers,
-OEIS [A001591](https://oeis.org/A001591):
+OEIS [A001591](https://oeis.org/A001591),
+and constant,
+OEIS [A103814](https://oeis.org/A103814):
 
 ```
 >>> [1 1 1 1 1].linearRecurrence(
@@ -824,10 +826,18 @@ OEIS [A001591](https://oeis.org/A001591):
 	0 0 0 0 1 1 2 4 8 16 31 61 120 236
 	464 912 1793 3525 6930 13624 26784
 ]
+
+>>> 26784.0 / 13624.0
+1.9659
+
+>>> 1.pentanacciConstant
+1.9659
 ```
 
 Hexanacci numbers,
-OEIS [A001592](https://oeis.org/A001592):
+OEIS [A001592](https://oeis.org/A001592),
+and constant,
+OEIS [A118427](https://oeis.org/A118427):
 
 ```
 >>> [1 1 1 1 1 1].linearRecurrence(
@@ -837,22 +847,37 @@ OEIS [A001592](https://oeis.org/A001592):
 	0 0 0 0 0 1 1 2 4 8 16 32 63 125
 	248 492 976 1936 3840 7617 15109
 ]
+
+>>> 15109.0 / 7617.0
+1.98358
+
+>>> 1.hexanacciConstant
+1.98358
 ```
 
 Heptanacci numbers,
 OEIS [A122189](https://oeis.org/A122189),
 or,
 without zeroes,
-OEIS [A066178](https://oeis.org/A066178):
+OEIS [A066178](https://oeis.org/A066178),
+and constant,
+OEIS [A118428](https://oeis.org/A118428):
 
 ```
 >>> [1 1 1 1 1 1 1].linearRecurrence(
->>> 	[0 0 0 0 0 0 1], 21
+>>> 	[0 0 0 0 0 0 1], 23
 >>> )
 [
 	0 0 0 0 0 0 1 1 2 4 8 16 32 64
 	127 253 504 1004 2000 3984 7936
+	15808 31489
 ]
+
+>>> 31489.0 / 15808.0
+1.99196
+
+>>> 1.heptanacciConstant
+1.99196
 ```
 
 The two-Stöhr sequence,
@@ -1159,10 +1184,12 @@ OEIS [A057597](https://oeis.org/A057597):
 
 ```
 >>> [-1 -1 1]
->>> .linearRecurrence([0 0 1], 13)
+>>> .linearRecurrence([0 0 1], 23)
 [
-	0 0 1 -1 0 2 -3 1 4 -8
-	5 7 -20 18 9 -47 56 0 -103 159
+	  0    0   1   -1   0
+	  2   -3   1    4  -8
+	  5    7 -20   18   9
+	-47   56   0 -103 159
 	-56 -206 421
 ]
 ```

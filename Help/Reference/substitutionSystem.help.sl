@@ -44,6 +44,24 @@ C.f. `fibonacciWord`:
 [0 1 0 0 1 0 1 0 0 1 0 0 1]
 ```
 
+A Fibonacci morphism,
+OEIS [A106750](https://oeis.org/A106750),
+converges to the Fibonacci word:
+
+```
+>>> IntegerMap[1 -> [1 2], 2 -> 1]
+>>> .substitutionSystem([2], 6)
+[
+	2;
+	1;
+	1 2;
+	1 2 1;
+	1 2 1 1 2;
+	1 2 1 1 2 1 2 1;
+	1 2 1 1 2 1 2 1 1 2 1 1 2
+]
+```
+
 Generate five steps in a Thue–Morse substitution system,
 OEIS [A010060](https://oeis.org/A010060):
 
@@ -526,6 +544,18 @@ OEIS [A159684](https://oeis.org/A159684):
 
 ![](Help/Image/substitutionSystem-M.svg)
 
+Binary expansion of the Thue or Roth constant,
+OEIS [A014578](https://oeis.org/A014578):
+
+~~~spl svg=N oeis=A014578
+[0 -> [1 1 1], 1 -> [1 1 0]]
+.substitutionSystem([1], 4)
+.last
+.discretePlot
+~~~
+
+![](Help/Image/substitutionSystem-N.svg)
+
 * * *
 
 See also: Association, Map, fibonacciWord, locallyCatenativeSequence, rudinShapiro, simpleLindenmayerSystem, thueMorse
@@ -534,7 +564,7 @@ Guides: Integer Sequence Functions
 
 References:
 _Mathematica_
-[1](https://reference.wolfram.com/language/ref/SubstitutionSystem.html)
+[1](https://reference.wolfram.com/language/ref/SubstitutionSystem.html),
 _OEIS_
 [1](https://oeis.org/A003849)
 [2](https://oeis.org/A010060)

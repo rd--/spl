@@ -21,6 +21,16 @@ OEIS [A010060](http://oeis.org/A010060):
 ]
 ```
 
+Self-similarity:
+
+```
+>>> let a = 20.thueMorseSequence;
+>>> let b = a.atAll(1:10);
+>>> let c = a.atAll(1:19:2);
+>>> (b, b = c)
+([0 1 1 0 1 0 0 1 1 0], true)
+```
+
 Prefix sum,
 OEIS [A115384](https://oeis.org/A115384):
 
@@ -137,6 +147,18 @@ OEIS [A026465](https://oeis.org/A026465):
 ~~~
 
 ![](Help/Image/thueMorseSequence-F.svg)
+
+The central binomial coefficients modulo three,
+which give the Thue-Morse sequence if zeroes are deleted,
+OEIS [A006996](https://oeis.org/A006996):
+
+~~~spl svg=G oeis=A006996
+0:115.collect { :n |
+	binomial(2 * n, n) % 3
+}.stepPlot
+~~~
+
+![](Help/Image/thueMorseSequence-G.svg)
 
 * * *
 

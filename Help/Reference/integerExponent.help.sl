@@ -281,6 +281,21 @@ OEIS [A122841](https://oeis.org/A122841):
 [0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0]
 ```
 
+If _k_ appears, _3k_ does not,
+OEIS [A007417](https://oeis.org/A007417):
+
+```
+>>> 1:53.select { :x |
+>>> 	x.integerExponent(3).isEven
+>>> }
+[
+	 1  2  4  5  7  8  9 10 11 13
+	14 16 17 18 19 20 22 23 25 26
+	28 29 31 32 34 35 36 37 38 40
+	41 43 44 45 46 47 49 50 52 53
+]
+```
+
 Powers of two in successive integers,
 the binary carry sequence,
 also called the ruler sequence,
@@ -492,7 +507,8 @@ greatest _k_ such that _3^k_ divides _n_,
 OEIS [A007949](https://oeis.org/A007949):
 
 ~~~spl svg=N oeis=A007949
-1:150.integerExponent(3).discretePlot
+1:150.integerExponent(3)
+.discretePlot
 ~~~
 
 ![](Help/Image/integerExponent-N.svg)

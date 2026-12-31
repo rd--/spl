@@ -1,8 +1,8 @@
 # divisorSum
 
-- _divisorSum(n, f/1)_
+- _divisorSum(n, f/1, c/1)_
 
-The sum of _f_ at all _i_ that divide the integer _n_.
+The sum of _f_ at all _i_ that divide the integer _n_ and satisfy the condition _c_.
 
 Find the sum of the divisors of thirty, c.f. `divisorSigma`:
 
@@ -129,9 +129,41 @@ OEIS [A061704](https://oeis.org/A061704):
 
 ![](Help/Image/divisorSum-H.svg)
 
+Number of divisors of _n_ of the form _4k+1_,
+OEIS [A001826](https://oeis.org/A001826):
+
+~~~spl svg=I oeis=A001826
+1:85.collect { :n |
+	n.divisorSum { :x |
+		1
+	} { :x |
+		x % 4 = 1
+	}
+}.stepPlot
+~~~
+
+![](Help/Image/divisorSum-I.svg)
+
+Number of divisors of _n_ of the form _4k+3_,
+OEIS [A001842](https://oeis.org/A001842):
+
+~~~spl svg=J oeis=A001842
+0:86.collect { :n |
+	n.divisorSum { :x |
+		1
+	} { :x |
+		x % 4 = 3
+	}
+}.stepPlot
+~~~
+
+![](Help/Image/divisorSum-J.svg)
+
 * * *
 
 See also: aliquotSum, divisorSigma, divisors, sum
+
+Guides: Division Functions
 
 References:
 _Mathematica_

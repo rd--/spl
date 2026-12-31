@@ -313,6 +313,33 @@ OEIS [A119812](https://oeis.org/A119812):
 ]
 ```
 
+Number of binary trees of height _n_,
+OEIS [A001699](https://oeis.org/A001699):
+
+```
+>>> let a = Map { :n |
+>>> 	(n = 0).if {
+>>> 		1
+>>> 	} {
+>>> 		let m = n - 2;
+>>> 		2 * a[n - 1]
+>>> 		* 0:m.sum { :k | a[k] }
+>>> 		+ a[n - 1].square
+>>> 	}
+>>> };
+>>> a[0 .. 7]
+[
+	1
+	1
+	3
+	21
+	651
+	457653
+	210065930571
+	44127887745696109598901L
+]
+```
+
 Sum previous terms at offset divisors,
 OEIS [A281488](https://oeis.org/A281488):
 

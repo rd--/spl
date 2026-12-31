@@ -136,7 +136,7 @@ Fibonomial coefficients,
 OEIS [A010048](https://oeis.org/A010048):
 
 ```
->>> 1:7.triangularArray { :n :k |
+>>> 0:7.triangularArray { :n :k |
 >>> 	1:k.collect { :j |
 >>> 		(n + j - k).fibonacci
 >>> 		/
@@ -144,13 +144,13 @@ OEIS [A010048](https://oeis.org/A010048):
 >>> 	}.product
 >>> }
 [
-	 1;
-	 1   1;
-	 2   2   1;
-	 3   6   3   1;
-	 5  15  15   5   1;
-	 8  40  60  40   8   1;
-	13 104 260 260 104  13   1
+	1  1;
+	1  1   1;
+	1  2   2   1;
+	1  3   6   3   1;
+	1  5  15  15   5   1;
+	1  8  40  60  40   8   1;
+	1 13 104 260 260 104  13   1
 ]
 ```
 
@@ -329,7 +329,7 @@ to only the 65th term:
 ```
 
 For positive integer values where _x=1_ `fibonacci` is equivalent to `fibonacciNumber`,
-which consults a cached table, is accurate, and may answer a `Integer`:
+which consults a cached table, is accurate, and answers an `Integer`:
 
 ```
 >>> 175L.fibonacci
@@ -750,3 +750,4 @@ _Python_
 [1](https://docs.sympy.org/latest/modules/functions/combinatorial.html#sympy.functions.combinatorial.numbers.fibonacci),
 _W_
 [1](https://en.wikipedia.org/wiki/Fibonacci_sequence)
+[2](https://en.wikipedia.org/wiki/Hosoya%27s_triangle)

@@ -29,3 +29,4 @@ Guides: Curve Functions
 References:
 _W_
 [1](https://en.wikipedia.org/wiki/Fibonacci_word_fractal)
+[2](https://en.wikipedia.org/wiki/Fibonacci_quasicrystal)

@@ -22,6 +22,10 @@ Polyhedron : [Object, Store, Equal, Geometry, PolygonMesh] {
 
 +List {
 
+	Polyhedron { :vertexCoordinates :faceIndices |
+		uncheckedPolyhedron(vertexCoordinates, faceIndices)
+	}
+
 	cuboid { :p :q |
 		let m = q - p;
 		let c = [0.5 0.5 0.5].unitCube;
@@ -38,10 +42,6 @@ Polyhedron : [Object, Store, Equal, Geometry, PolygonMesh] {
 			let [p, q] = each;
 			cuboid(p, q)
 		}
-	}
-
-	Polyhedron { :vertexCoordinates :faceIndices |
-		uncheckedPolyhedron(vertexCoordinates, faceIndices)
 	}
 
 	unitCube { :center |

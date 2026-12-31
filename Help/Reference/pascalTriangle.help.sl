@@ -319,6 +319,58 @@ OEIS [A095141](https://oeis.org/A095141):
 
 ![](Help/Image/pascalTriangle-K.svg)
 
+The number of ones in row _n_ of Pascal’s triangle modulo three,
+OEIS [A206424](https://oeis.org/A206424):
+
+~~~spl svg=L oeis=A206424
+(115.pascalTriangle % 3)
+.collect { :x |
+	x.occurrencesOf(1)
+}.scatterPlot
+~~~
+
+![](Help/Image/pascalTriangle-L.svg)
+
+The number of entries in row _n_ of Pascal’s triangle divisible by three,
+OEIS [A062296](https://oeis.org/A062296):
+
+~~~spl svg=M oeis=A062296
+160.pascalTriangle
+.collect { :x |
+	x.count { :y |
+		y.divisible(3)
+	}
+}.scatterPlot
+~~~
+
+![](Help/Image/pascalTriangle-M.svg)
+
+The number of twos in row _n_ of Pascal’s triangle modulo three,
+OEIS [A227428](https://oeis.org/A227428):
+
+~~~spl svg=N oeis=A227428
+(115.pascalTriangle % 3)
+.collect { :x |
+	x.occurrencesOf(2)
+}.scatterPlot
+~~~
+
+![](Help/Image/pascalTriangle-N.svg)
+
+The number of entries in row _n_ of Pascal’s triangle not divisible by eight,
+OEIS [A382725](https://oeis.org/A382725):
+
+~~~spl svg=O oeis=A382725
+125.pascalTriangle
+.collect { :x |
+	x.count { :y |
+		y.divisible(8).not
+	}
+}.scatterPlot
+~~~
+
+![](Help/Image/pascalTriangle-O.svg)
+
 * * *
 
 See also: bernoulliTriangle, binomial, gouldsSequence, leibnizHarmonicTriangle, pascalMatrix, stolarskyHarborthConstant, table, triangularNumber

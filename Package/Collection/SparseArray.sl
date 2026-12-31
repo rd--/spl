@@ -208,6 +208,14 @@ SparseArray : [Object, Store, Equal, Compare, Do, At, Indices, Collection, Seque
 		}
 	}
 
+	arrayToSparseArray { :self :unspecifiedValue |
+		associationListToSparseArray(
+			self.arrayRules(unspecifiedValue),
+			self.shape,
+			unspecifiedValue
+		)
+	}
+
 	associationListToSparseArray { :self :shape :unspecifiedValue |
 		let map = Map();
 		self.do { :each |
@@ -228,14 +236,6 @@ SparseArray : [Object, Store, Equal, Compare, Do, At, Indices, Collection, Seque
 	associationListToSparseArray { :self |
 		let shape = self.collect(key/1).max;
 		associationListToSparseArray(self, shape, 0L)
-	}
-
-	arrayToSparseArray { :self :unspecifiedValue |
-		associationListToSparseArray(
-			self.arrayRules(unspecifiedValue),
-			self.shape,
-			unspecifiedValue
-		)
 	}
 
 	booleanSparseArray { :indices :shape :zeroOne |

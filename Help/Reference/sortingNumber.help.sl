@@ -27,7 +27,7 @@ OEIS [A001855](https://oeis.org/A001855):
 
 * * *
 
-See also: log
+See also: ceiling, log, power
 
 Guides: Integer Sequence Functions
 

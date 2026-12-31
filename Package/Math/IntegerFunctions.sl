@@ -355,6 +355,10 @@
 		(self / operand).isPrime
 	}
 
+	divisorSum { :self :aFunction/1 :aPredicate/1 |
+		self.divisors.select(aPredicate/1).sum(aFunction/1)
+	}
+
 	divisorSum { :self :aFunction/1 |
 		self.divisors.sum(aFunction/1)
 	}

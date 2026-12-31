@@ -27,21 +27,23 @@ Convolve with a single element:
 ```
 
 Self-convolution of Fibonacci numbers,
-OEIS [A001629](https://oeis.org/A001629):
+OEIS [A001629](https://oeis.org/A001629),
+OEIS [A001628](https://oeis.org/A001628) &
+OEIS [A001872](https://oeis.org/A001872):
 
 ```
->>> let f = 0:36.fibonacci;
->>> convolve(f, f).first(38)
-[
-	0 0 1 2 5 10 20 38 71 130 235
-	420 744 1308 2285 3970 6865
-	11822 20284 34690 59155 100610
-	170711 289032 488400 823800
-	1387225 2332418 3916061 6566290
-	10996580 18394910 30737759
-	51310978 85573315 142587180
-	237387960 394905492
-]
+>>> let k = 12;
+>>> let a = 0:k.fibonacci;
+>>> let b = convolve(a, a).first(k + 2);
+>>> let c = convolve(b, a).first(k + 2);
+>>> let d = convolve(c, a).first(k + 2);
+>>> (a, b, c, d)
+(
+	[0 1 1 2 3 5 8 13 21 34 55 89 144],
+	[0 0 1 2 5 10 20 38 71 130 235 420 744 1308],
+	[0 0 0 1 3 9 22 51 111 233 474 942 1836 3522],
+	[0 0 0 0 1 4 14 40 105 256 594 1324 2860 6020]
+)
 ```
 
 Self-convolution of Pell numbers,

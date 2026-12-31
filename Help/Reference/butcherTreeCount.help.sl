@@ -56,8 +56,10 @@ OEIS [A087803](https://oeis.org/A087803):
 
 See also: sum
 
-Guides: Integer Sequence Functions
+Guides: Integer Sequence Functions, Tree Functions
 
 References:
 _OEIS_
-[1](https://oeis.org/A000081)
+[1](https://oeis.org/A000081),
+_W_
+[1](https://en.wikipedia.org/wiki/Arborescence_(graph_theory))

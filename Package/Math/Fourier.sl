@@ -17,7 +17,11 @@
 +[List, Range] {
 
 	convolve { :u :v |
-		(u.isEmpty | { v.isEmpty }).if {
+		(
+			u.isEmpty | {
+				v.isEmpty
+			}
+		).if {
 			'convolve: invalid vector'.error
 		} {
 			let m = u.size;
@@ -26,7 +30,11 @@
 			1.toDo(m + n - 1) { :i |
 				1.toDo(m) { :j |
 					let k = i - j + 1;
-					(k >= 1 & { k <= n }).ifTrue {
+					(
+						k >= 1 & {
+							k <= n
+						}
+					).ifTrue {
 						answer[i] := answer[i] + (v[k] * u[j])
 					}
 				}

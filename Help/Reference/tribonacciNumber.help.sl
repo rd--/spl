@@ -37,12 +37,11 @@ OEIS [A000073](https://oeis.org/A000073):
 The same linear recurrence kernel,
 with differing initial values,
 gives the following sequences,
-OEIS
-[A000213](https://oeis.org/A000213),
-[A001590](https://oeis.org/A001590),
-[A081172](https://oeis.org/A081172),
-[A001644](https://oeis.org/A001644) &
-[A100683](https://oeis.org/A100683):
+OEIS [A000213](https://oeis.org/A000213),
+OEIS [A001590](https://oeis.org/A001590),
+OEIS [A081172](https://oeis.org/A081172),
+OEIS [A001644](https://oeis.org/A001644) &
+OEIS [A100683](https://oeis.org/A100683):
 
 ```
 >>> [1 1 1; 0 1 0; 1 1 0; 3 1 3; -1 2 2]

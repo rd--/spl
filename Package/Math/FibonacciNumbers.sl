@@ -188,6 +188,13 @@
 		2L + a - b
 	}
 
+	fibonomial { :n :k |
+		let f = { :i |
+			1:i.product(fibonacci/1)
+		};
+		f(n) // (f(k) * f(n - k))
+	}
+
 	generalizedFibonacciSequence { :n :i :j |
 		[1L, 1L].linearRecurrence([i, j], n)
 	}

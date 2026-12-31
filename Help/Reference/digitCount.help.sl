@@ -74,7 +74,8 @@ OEIS [A000069](https://oeis.org/A000069):
 ```
 
 Numbers with an even number of ones in their binary expansion,
-OEIS [A001969](https://oeis.org/A001969):
+OEIS [A001969](https://oeis.org/A001969),
+zero indices or zeroes in the Thue-Morse sequence:
 
 ```
 >>> 0:49.select { :n |
@@ -85,6 +86,9 @@ OEIS [A001969](https://oeis.org/A001969):
 	20 23 24 27 29 30 33 34 36 39
 	40 43 45 46 48
 ]
+
+>>> 19.thueMorseSequence.indicesOf(0) - 1
+[0  3  5  6  9 10 12 15 17 18]
 ```
 
 Count zeroes in binary expansion,

@@ -465,6 +465,23 @@ OEIS [A249763](https://oeis.org/A249763):
 [1 2 8 18 49 72 98 128 196 200 242 288]
 ```
 
+Theta series of E8 lattice,
+OEIS [A004009](https://oeis.org/A004009):
+
+```
+>>> 0:9.collect { :n |
+>>> 	(n < 1).if {
+>>> 		(n = 0).boole
+>>> 	} {
+>>> 		240 * 3.divisorSigma(n)
+>>> 	}
+>>> }
+[
+	1 240 2160 6720 17520 30240
+	60480 82560 140400 181680
+]
+```
+
 Divisor function _σ₀(n)_ up to _n=100_,
 OEIS [A000005](https://oeis.org/A000005):
 

@@ -7,7 +7,8 @@ Answer a _k_-ary tree with _n_ vertices.
 Generate a binary tree with ten vertices:
 
 ~~~spl svg=A
-karyTree(10, 2).treePlot
+karyTree(10, 2)
+.treePlot
 ~~~
 
 ![](Help/Image/karyTree-A.svg)
@@ -15,7 +16,8 @@ karyTree(10, 2).treePlot
 Generate a ternary tree with fifteen vertices:
 
 ~~~spl svg=B
-karyTree(15, 3).treePlot
+karyTree(15, 3)
+.treePlot
 ~~~
 
 ![](Help/Image/karyTree-B.svg)
@@ -23,7 +25,8 @@ karyTree(15, 3).treePlot
 Generate a quaternary tree with eight vertices:
 
 ~~~spl svg=C
-karyTree(8, 4).treePlot
+karyTree(8, 4)
+.treePlot
 ~~~
 
 ![](Help/Image/karyTree-C.svg)

@@ -20,6 +20,20 @@ OEIS [A000120](https://oeis.org/A000120):
 ]
 ```
 
+Hamming weight or Hamming weight,
+OEIS [A054868](https://oeis.org/A054868):
+
+```
+>>> 0:31.hammingWeight
+>>> .hammingWeight
+[
+	0 1 1 1 1 1 1 2 1 1
+	1 2 1 2 2 1 1 1 1 2
+	1 2 2 1 1 2 2 1 2 1
+	1 2
+]
+```
+
 Taken modulo two it is the Thue-Morse sequence,
 OEIS [A010060](https://oeis.org/A010060):
 

@@ -42,7 +42,7 @@ the _n_-th word is a catenation of the word at _n-1_ with an encoded copy of its
 
 See also: fibonacciWord, substitutionSystem, thueMorseSequence
 
-Guides: Sequence Functions
+Guides: Integer Sequence Functions, Sequence Functions
 
 References:
 _W_

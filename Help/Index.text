@@ -369,6 +369,7 @@ Reference/alert.help.sl
 Reference/AliasMethod.help.sl
 Reference/aliquotSequence.help.sl
 Reference/aliquotSum.help.sl
+Reference/allBinaryTrees.help.sl
 Reference/allButFirstAndLast.help.sl
 Reference/allButFirstDo.help.sl
 Reference/allButFirst.help.sl
@@ -1503,6 +1504,7 @@ Reference/fibonacciSequence.help.sl
 Reference/fibonacciSequenceUpTo.help.sl
 Reference/fibonacciWordFractal.help.sl
 Reference/fibonacciWord.help.sl
+Reference/fibonomial.help.sl
 Reference/figurateNumber.help.sl
 Reference/fileExists.help.sl
 Reference/File.help.sl

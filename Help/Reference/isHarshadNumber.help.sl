@@ -55,6 +55,17 @@ true
 ]
 ```
 
+Runs of four consecutive Harshad numbers,
+OEIS [A141769](https://oeis.org/A141769):
+
+```
+>>> [1 2 3 4 5 6 7 510 1014 2022 3030 10307]
+>>> .collect { :n |
+>>> 	(n + 0:3).allTrue(isHarshadNumber/1)
+>>> }.allTrue
+true
+```
+
 * * *
 
 See also: divisible, integerDigits, mod, sum

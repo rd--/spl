@@ -89,4 +89,6 @@ Guides: Integer Functions
 
 References:
 _Mathematica_
-[1](https://mathworld.wolfram.com/KeithNumber.html)
+[1](https://mathworld.wolfram.com/KeithNumber.html),
+_W_
+[1](https://en.wikipedia.org/wiki/Keith_number)

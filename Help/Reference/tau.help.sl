@@ -78,5 +78,3 @@ _W_
 [1](https://en.wikipedia.org/wiki/Tau_(mathematics))
 
 Unicode: U+03C4 τ Greek Small Letter Tau
-
-Categories: Math, Constant

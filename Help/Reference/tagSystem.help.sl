@@ -25,7 +25,7 @@ First few steps in the evolution of a tag system:
 ]
 ```
 
-Run a tag system to completion:
+Run a tag system to completion (De Mol, 2008):
 
 ```
 >>> 2.tagSystem(
@@ -93,6 +93,8 @@ Matrix plot of first few terms:
 * * *
 
 See also: locallyCatenativeSequence, substitutionSystem
+
+Guides: Integer Sequence Functions
 
 References:
 _Mathematica_
