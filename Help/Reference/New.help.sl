@@ -47,6 +47,7 @@ Types implementing `New`:
 	'ResidueSet'
 	'SortedList'
 	'SortedSet'
+	'Tree'
 	'UnsortedSet'
 ]
 ```

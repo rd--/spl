@@ -18,7 +18,7 @@ Count unique OEIS identitfiers:
 >>> system.splOeisReferences
 >>> .values.catenate.unique(==)
 >>> .size.round(25)
-3150
+3200
 ```
 
 Lookup OEIS references at `zeta`:

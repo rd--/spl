@@ -188,10 +188,10 @@ Sorted cycle of perfect fifths:
 >>> }.sort!
 [
 	0 1/1
-	'unison perfect prime'
+	'unison, perfect prime'
 	;
 	23 531441/524288
-	'Pythagorean comma ditonic comma'
+	'Pythagorean comma, ditonic comma'
 	;
 	114 2187/2048
 	'apotome'
@@ -241,10 +241,10 @@ Sorted cycle of perfect fourths:
 >>> }.sort!
 [
 	0 1/1
-	'unison perfect prime'
+	'unison, perfect prime'
 	;
 	90 256/243
-	'limma Pythagorean minor second'
+	'limma, Pythagorean minor second'
 	;
 	180 65536/59049
 	'Pythagorean diminished third'

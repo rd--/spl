@@ -74,6 +74,8 @@ let a = 0:12.triangularArray(
 (a.catenate - 1).discretePlot
 ~~~
 
+![](Help/Image/fibonomial-A.svg)
+
 * * *
 
 See also: fibonacci
