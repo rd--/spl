@@ -66,5 +66,3 @@ _Mathematica_
 [1](https://reference.wolfram.com/language/ref/EmptyGraphQ.html),
 _Smalltalk_
 5.7.1.17
-
-Categories: Testing

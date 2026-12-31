@@ -289,3 +289,18 @@ DyckWord : [Object, Store] {
 	}
 
 }
+
++String {
+
+	DyckWord { :self |
+		let m = Map['(' -> 1, ')' -> 0];
+		DyckWord(
+			self.characters.collect { :c |
+				m.atIfAbsent(c) {
+					self.error('DyckWord: invalid string')
+				}
+			}
+		)
+	}
+
+}

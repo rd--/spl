@@ -1,4 +1,4 @@
-Tree : [Object, Store, Equal, Do, At, Indices] {
+Tree : [Object, New, Copy, Store, Equal, Do, At, Indices] {
 
 	| value subTrees | <@Object>
 
@@ -96,13 +96,6 @@ Tree : [Object, Store, Equal, Do, At, Indices] {
 		}
 	}
 
-	do { :self :aFunction/1 |
-		aFunction(self);
-		self.subTrees.do { :each |
-			each.do(aFunction/1)
-		}
-	}
-
 	flatten { :self |
 		self.leaves
 	}
@@ -129,8 +122,8 @@ Tree : [Object, Store, Equal, Do, At, Indices] {
 		}
 	}
 
-	isEmpty { :self |
-		self.size = 0
+	[isEmpty, isLeaf] { :self |
+		self.subTrees.isEmpty
 	}
 
 	isEqualBy { :self :anObject :aFunction/2 |
@@ -139,10 +132,6 @@ Tree : [Object, Store, Equal, Do, At, Indices] {
 				isEqualBy(self.subTrees, anObject.subTrees, aFunction/2)
 			}
 		}
-	}
-
-	isLeaf { :self |
-		self.subTrees.isEmpty
 	}
 
 	leafCount { :self |
@@ -228,6 +217,31 @@ Tree : [Object, Store, Equal, Do, At, Indices] {
 			answer.add!(each.value)
 		};
 		answer
+	}
+
+	[preOrderDo, do] { :self :aFunction/1 |
+		aFunction(self);
+		self.subTrees.do { :each |
+			each.do(aFunction/1)
+		}
+	}
+
+	relabelUsing! { :self :aFunction/2 |
+		let n = 1;
+		aFunction(self) { :x |
+			x.isEmpty.ifTrue {
+				x.value := n;
+				n := n + 1
+			}
+		}
+	}
+
+	relabelPreOrder! { :self |
+		self.relabelUsing!(preOrderDo/2)
+	}
+
+	relabelPreOrder { :self |
+		self.copy.also(relabelPreOrder!/1)
 	}
 
 	reverseDo { :self :aFunction/1 |

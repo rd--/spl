@@ -21,14 +21,7 @@ All _n=4_ binary trees:
 ```
 >>> 4.allBinaryTrees
 >>> .collect { :t |
->>> 	let n = 1;
->>> 	t.do { :x |
->>> 		x.isEmpty.ifTrue {
->>> 			x.value := n;
->>> 			n := n + 1
->>> 		}
->>> 	};
->>> 	List(t)
+>>> 	List(t.relabelPreOrder)
 >>> }
 [
 	[1, [2, [3, [4, 5]]]],
@@ -65,7 +58,7 @@ let r = Sfc32(368721);
 
 * * *
 
-See also: Tree, completeKaryTree
+See also: DyckWord, Tree, completeKaryTree, dyckWords
 
 Guides: Tree Functions
 

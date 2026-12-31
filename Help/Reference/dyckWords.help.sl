@@ -5,7 +5,7 @@
 Enumerate all Dyck words of size _2n_.
 A Dyck word is a balanced string of brackets _a_ and _b_.
 The set of Dyck words forms a Dyck language.
-Common brakets are _1,0_ or _1,-1_ or _2,0_ or _(,)_.
+Common brackets are _1,0_ or _1,-1_ or _2,0_ or _(,)_.
 
 Words of length four on _1,0_:
 
@@ -126,7 +126,7 @@ The words of length ten in co-lexicographic order:
 
 * * *
 
-See also: catalanNumber, isDyckWord
+See also: DyckWord, allBinaryTrees, catalanNumber, isDyckWord
 
 Guides: Combinatorial Functions
 
@@ -138,5 +138,3 @@ _W_
 [1](https://en.wikipedia.org/wiki/Dyck_language)
 
 Further Reading: Deutsch 1999, Duchon 2000, Kása 2009, Lapey 2022, Ruskey 2008
-
-Categories: Enumerating

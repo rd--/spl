@@ -37,16 +37,23 @@ On the letters _1,-1_, _n=4_:
 )
 ```
 
-The Dyck word corresponding to _(())(())_:
+At `String`,
+answer the Dyck word corresponding to the parenthesised notation:
 
 ```
->>> let w = DyckWord[1 1 0 0 1 1 0 0];
+>>> let w = DyckWord'(())(())';
 >>> (
+>>> 	w.word,
 >>> 	w.restrictedGrowthString,
 >>> 	w.setPartition,
 >>> 	w.noncrossingSetPartition
 >>> )
-([1 2 1 2], [1 3; 2 4], [2 1; 4 3])
+(
+	[1 1 0 0 1 1 0 0],
+	[1 2 1 2],
+	[1 3; 2 4],
+	[2 1; 4 3]
+)
 ```
 
 Corresponding Łukasiewicz-word:

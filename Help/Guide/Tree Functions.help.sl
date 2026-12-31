@@ -19,6 +19,7 @@ Enumerating:
 Predicates:
 
 - `isBinary`
+- `isEmpty`
 - `isLeaf`
 - `isTree`
 
