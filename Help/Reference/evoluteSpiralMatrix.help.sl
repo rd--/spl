@@ -76,7 +76,8 @@ The 7×7 evolute spiral:
 Plot evolute spiral matrix:
 
 ~~~spl svg=A
-13.evoluteSpiralMatrix.matrixPlot
+13.evoluteSpiralMatrix
+.matrixPlot
 ~~~
 
 ![](Help/Image/evoluteSpiralMatrix-A.svg)

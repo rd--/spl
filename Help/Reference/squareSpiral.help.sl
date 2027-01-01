@@ -300,9 +300,52 @@ One arm of a counterclockwise double square spiral:
 
 ![](Help/Image/squareSpiral-Q.svg)
 
+Clockwise square spiral,
+matrix plot:
+
+~~~spl svg=R
+let n = 11;
+let a = n.square.squareSpiral('Clockwise');
+let b = n // 2 + 1;
+(a + b)
+.withIndexCollect(->)
+.SparseArray
+.matrixPlot
+~~~
+
+![](Help/Image/squareSpiral-R.svg)
+
+One arm of a counterclockwise double square spiral,
+matrix plot:
+
+~~~spl svg=S
+let a = 143.squareSpiral('B');
+let b = a.deepMin.abs + 1;
+(a + b)
+.withIndexCollect(->)
+.SparseArray
+.matrixPlot
+~~~
+
+![](Help/Image/squareSpiral-S.svg)
+
+One arm of a counterclockwise square spiral with four arms,
+matrix plot:
+
+~~~spl svg=T
+let a = 180.squareSpiral('C');
+let b = a.deepMin.abs + 1;
+(a + b)
+.withIndexCollect(->)
+.SparseArray
+.matrixPlot
+~~~
+
+![](Help/Image/squareSpiral-T.svg)
+
 * * *
 
-See also: evoluteSpiralMatrix, spiralMatrix, squareSpiralRank, squareSpiralUnrank
+See also: evoluteSpiralMatrix, spiralMatrix, squareSpiralMatrix, squareSpiralRank, squareSpiralUnrank
 
 Guides: Geometry Functions
 

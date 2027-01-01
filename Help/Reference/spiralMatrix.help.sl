@@ -81,14 +81,15 @@ m.transpose.isPrime.boole.Bitmap
 Plot matrix:
 
 ~~~spl svg=C
-13.spiralMatrix.matrixPlot
+13.spiralMatrix
+.matrixPlot
 ~~~
 
 ![](Help/Image/spiralMatrix-C.svg)
 
 * * *
 
-See also: crossMatrix, evoluteSpiralMatrix, isPrime, spirangle
+See also: crossMatrix, evoluteSpiralMatrix, isPrime, spirangle, squareSpiralMatrix
 
 Guides: Geometry Functions, Matrix Functions
 

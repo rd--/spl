@@ -117,31 +117,31 @@
 					n.squareSpiral
 				},
 				'Counterclockwise' -> {
-					let m = n - 2;
+					let m = n - 2L;
 					let d = 0.toCollect(m) { :i |
-						let r = ((4 * i + 1).sqrt.floor.mod(4).pi / 2);
+						let r = ((4.0 * i + 1.0).sqrt.floorFloat.mod(4.0).pi / 2.0);
 						[r.sin, r.cos.negate].round
 					};
-					([[0, 0]] ++ d).scanLeft(+)
+					([[0L, 0L]] ++ d).scanLeft(+)
 				},
 				'B' -> {
 					{ :z |
 						let [r, i] = z.realImaginary;
 						let w = r.abs.max(i.abs);
 						(i = -w).if {
-							z + 1
+							z + 1.0
 						} {
 							(i = w).if {
-								z - 1
+								z - 1.0
 							} {
 								(r = -w).if {
-									z - 0J1
+									z - 1.0I
 								} {
-									z + 0J1
+									z + 1.0I
 								}
 							}
 						}
-					}.nestList(0, n).realImaginary
+					}.nestList(0, n).realImaginary.L
 				},
 				'C' -> {
 					n.squareSpiralWithFourArms
@@ -176,6 +176,15 @@
 			x := x + i;
 			y := y + j
 		}
+	}
+
+	squareSpiralMatrix { :n :k String |
+		let a = n.square.squareSpiral(k);
+		let b = n // 2 + 1;
+		(a + b)
+		.withIndexCollect(->)
+		.SparseArray
+		.normalArray
 	}
 
 	squareSpiralRank { :x :y :o |
@@ -226,7 +235,7 @@
 				r := r - (2 * s - 1L)
 			};
 			(r - s.I) * (1.I ^ s)
-		}.realImaginary
+		}.realImaginary.L
 	}
 
 	triangularSpiral { :self |
