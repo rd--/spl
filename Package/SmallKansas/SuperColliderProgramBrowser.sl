@@ -9,10 +9,12 @@
 			false,
 			false,
 			[1, 1, 3],
-			nil,
-			nil,
-			{ :browser :path |
-				path.size.caseOf([
+			nil
+		) { :unusedDetail |
+			nil
+		} { :browser :path |
+			path.size.caseOf(
+				[
 					0 -> {
 						index.categories
 					},
@@ -31,9 +33,9 @@
 						]);
 						url.fetchTextWithDefault('*Fetch failed*')
 					}
-				])
-			}
-		).setPath(path)
+				]
+			)
+		}.setPath(path)
 	}
 
 	SuperColliderProgramBrowser { :self :index |

@@ -6,8 +6,8 @@
 		let div = 'div'.createElement;
 		let overviewTable = Table(
 			[
-				['Size', self.size.printString],
-				['Limit', self.primeLimit.printString],
+				['Size', self.size.integerString],
+				['Limit', self.primeLimit.integerString],
 				['Description', self.description],
 				['Octave', self.octave.printString],
 				['Primes', self.tuningLatticePrimes(false).printString]
@@ -36,7 +36,7 @@
 				} {
 					self.tuningLatticeDrawing(
 						primesVector,
-						1.gradyTuningLatticeCoordinates
+						1.0.gradyTuningLatticeCoordinates
 					)
 				},
 				system.window.document.parseHtml(tuningTable.htmlString)
@@ -50,7 +50,7 @@
 			primes,
 			unitVector
 		).asSvgElement(
-			1,
+			1.0,
 			{ :each | each * 80 }
 		)
 	}
@@ -60,10 +60,14 @@
 +SmallKansas {
 
 	ScalaJiTuningBrowser { :self :jiTunings |
-		let sizes = jiTunings.collect(size/1).values.copyWithoutIdenticalElements.sort.collect(printString/1);
+		let sizes = jiTunings.collect(size/1).values.unique(==).collect(integerString/1);
 		let selectedSize = nil;
 		let selectedLimit = nil;
-		self.ColumnBrowser('Scala Ji Tuning Browser', 'text/html', false, true, [1, 1, 4], nil, nil) { :browser :path |
+		self.ColumnBrowser(
+			'Scala Ji Tuning Browser', 'text/html', false, true, [1, 1, 4], nil
+		) { :unusedDetail |
+			nil
+		} { :browser :path |
 			path.size.caseOf(
 				[
 					0L -> {

@@ -5,8 +5,7 @@
 Answer a `TimeStamp` indicating the current time.
 
 ```
->>> let t = system.now;
->>> let a = Date(t);
+>>> let a = Date(system.now);
 >>> let b = '2024-10-02'.parseDate;
 >>> a > b
 true

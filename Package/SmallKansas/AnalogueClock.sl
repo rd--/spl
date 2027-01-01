@@ -13,36 +13,36 @@ AnalogueClock : [Object, View, SmallKansan] {
 		);
 		let group = 'g'.createSvgElement(
 			(
-				transform: 'translate(100, 100) scale(1, -1)'
+				transform: 'translate(100.0, 100.0) scale(1.0, -1.0)'
 			)
 		);
 		self.clockPane := 'div'.createElement;
 		self.hourHand := 'line'.createSvgElement(
 			(
-				x1: '0',
-				y1: '0',
-				x2: '0',
-				y2: '50',
+				x1: '0.0',
+				y1: '0.0',
+				x2: '0.0',
+				y2: '50.0',
 				stroke: 'cornflowerblue',
-				'stroke-width': '2'
+				'stroke-width': '2.0'
 			)
 		);
 		self.minuteHand := 'line'.createSvgElement(
 			(
-				x1: '0',
-				y1: '0',
-				x2: '0',
-				y2: '80',
+				x1: '0.0',
+				y1: '0.0',
+				x2: '0.0',
+				y2: '80.0',
 				stroke: 'coral',
-				'stroke-width': '2'
+				'stroke-width': '2.0'
 			)
 		);
 		self.secondHand := 'line'.createSvgElement(
 			(
-				x1: '0',
-				y1: '0',
-				x2: '0',
-				y2: '80',
+				x1: '0.0',
+				y1: '0.0',
+				x2: '0.0',
+				y2: '80.0',
 				stroke: 'darkseagreen'
 			)
 		);
@@ -50,9 +50,9 @@ AnalogueClock : [Object, View, SmallKansan] {
 			[
 				'circle'.createSvgElement(
 					(
-						cx: '0',
-						cy: '0',
-						r: '90',
+						cx: '0.0',
+						cy: '0.0',
+						r: '90.0',
 						fill: 'aquamarine'
 					)
 				),
@@ -62,9 +62,9 @@ AnalogueClock : [Object, View, SmallKansan] {
 			]
 		);
 		group.appendChildren(
-			[1 .. 12].collect { :each |
-				let theta = each - 3 / 12 * 2.pi;
-				let point = PolarCoordinates([80, theta]);
+			[1L .. 12L].collect { :hour |
+				let theta = hour - 3.0 / 12.0 * 2.0.pi;
+				let point = PolarCoordinates([80.0, theta]);
 				let text = 'text'.createSvgElement(
 					(
 						x: point.x,
@@ -72,10 +72,10 @@ AnalogueClock : [Object, View, SmallKansan] {
 						'font-size': '11pt',
 						'text-anchor': 'middle',
 						'dominant-baseline': 'middle',
-						transform: 'scale(1, -1)'
+						transform: 'scale(1.0, -1.0)'
 					)
 				);
-				text.textContent := each.printString;
+				text.textContent := hour.integerString;
 				text
 			}
 		);
@@ -90,22 +90,22 @@ AnalogueClock : [Object, View, SmallKansan] {
 	}
 
 	moveHourHand { :self :fractionalHour |
-		let theta = fractionalHour - 3 / 12 * 2.pi;
-		self.hourHand.p2 := PolarCoordinates([55, theta.negate])
+		let theta = fractionalHour - 3.0 / 12.0 * 2.0.pi;
+		self.hourHand.p2 := PolarCoordinates([55.0, theta.negate])
 	}
 
 	moveMinuteHand { :self :minute |
-		let theta = minute - 15 / 60 * 2.pi;
-		self.minuteHand.p2 := PolarCoordinates([80, theta.negate])
+		let theta = minute - 15.0 / 60.0 * 2.0.pi;
+		self.minuteHand.p2 := PolarCoordinates([80.0, theta.negate])
 	}
 
 	moveSecondHand { :self :second |
-		let theta = second - 15 / 60 * 2.pi;
-		self.secondHand.p2 := PolarCoordinates([85, theta.negate])
+		let theta = second - 15.0 / 60.0 * 2.0.pi;
+		self.secondHand.p2 := PolarCoordinates([85.0, theta.negate])
 	}
 
 	openIn { :self :smallKansas :event |
-		smallKansas.addFrameWithAnimator(self, event, 1) {
+		smallKansas.addFrameWithAnimator(self, event, 1.0) {
 			self.tick
 		}
 	}
@@ -115,8 +115,8 @@ AnalogueClock : [Object, View, SmallKansan] {
 	}
 
 	tick { :self |
-		let dateAndTime = system.now.DateAndTime;
-		self.moveHourHand(dateAndTime.hour + (dateAndTime.minute / 60));
+		let dateAndTime = DateAndTime(system.now);
+		self.moveHourHand(dateAndTime.hour + (dateAndTime.minute / 60.0));
 		self.moveMinuteHand(dateAndTime.minute);
 		self.moveSecondHand(dateAndTime.wholeSecond)
 	}

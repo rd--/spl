@@ -7,8 +7,10 @@
 		let packageCategories = packages.collect(category/1).copyWithoutIdenticalElements.sort;
 		self.ColumnBrowser(
 			'Package Index Browser',
-			'text/plain', false, true, [1, 3], nil, nil
-		) { :browser :path |
+			'text/plain', false, true, [1, 3], nil
+		) { :unusedDetail |
+			nil
+		} { :browser :path |
 			path.size.caseOf(
 				[
 					0 -> {

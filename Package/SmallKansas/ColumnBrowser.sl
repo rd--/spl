@@ -11,7 +11,7 @@ ColumnBrowser : [Object, View] {
 	columnEdited { :self :index :onChange/2 |
 		let next = self.onChange(self.pathUpTo(index));
 		(index = self.numberOfColumns).if {
-			next.then { :view |
+			next.resolvedPromise.then { :view |
 				self.textEditor.setEditorText(view.displayString)
 			}
 		} {
@@ -93,7 +93,7 @@ ColumnBrowser : [Object, View] {
 		};
 		onAccept/1.isFunction.ifTrue {
 			self.textEditor.addEventListener('accept') { :event |
-				event.detail.onAccept
+				onAccept(event.detail)
 			}
 		};
 		self

@@ -10,7 +10,7 @@ TranscriptViewer : [Object, View, SmallKansan] {
 
 	openIn { :self :smallKansas :event |
 		self.textEditor := smallKansas.TextEditor('', 'text/plain', '');
-		smallKansas.addFrameWithAnimator(self, event, 1) {
+		smallKansas.addFrameWithAnimator(self, event, 1.0) {
 			self.update
 		}
 	}

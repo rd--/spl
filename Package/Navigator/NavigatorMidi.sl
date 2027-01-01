@@ -12,7 +12,9 @@
 	}
 
 	ports { :self |
-		<primitive: return Array.from(_self.values());>
+		<primitive:
+		return Array.from(_self.values());
+		>
 	}
 
 	pseudoSlotNameList { :self |
@@ -20,7 +22,9 @@
 	}
 
 	size { :self |
-		<primitive: return _self.size;>
+		<primitive:
+		return _self.size;
+		>
 	}
 
 }
@@ -28,7 +32,9 @@
 @MidiPort {
 
 	connection { :self |
-		<primitive: return _self.connection;>
+		<primitive:
+		return _self.connection;
+		>
 	}
 
 	encodeRecord { :self |
@@ -44,15 +50,21 @@
 	}
 
 	id { :self |
-		<primitive: return _self.id;>
+		<primitive:
+		return _self.id;
+		>
 	}
 
 	manufacturer { :self |
-		<primitive: return _self.manufacturer;>
+		<primitive:
+		return _self.manufacturer;
+		>
 	}
 
 	name { :self |
-		<primitive: return _self.name;>
+		<primitive:
+		return _self.name;
+		>
 	}
 
 	printString { :self |
@@ -64,15 +76,21 @@
 	}
 
 	state { :self |
-		<primitive: return _self.state;>
+		<primitive:
+		return _self.state;
+		>
 	}
 
 	type { :self |
-		<primitive: return _self.type;>
+		<primitive:
+		return _self.type;
+		>
 	}
 
 	version { :self |
-		<primitive: return _self.version;>
+		<primitive:
+		return _self.version;
+		>
 	}
 
 }
@@ -80,15 +98,21 @@
 MIDIAccess! : [Object, EventTarget] {
 
 	inputs { :self |
-		<primitive: return _self.inputs;>
+		<primitive:
+		return _self.inputs;
+		>
 	}
 
 	onstatechange { :self :aFunction |
-		<primitive: return _self.onstatechange = _aFunction;>
+		<primitive:
+		return _self.onstatechange = _aFunction;
+		>
 	}
 
 	outputs { :self |
-		<primitive: return _self.outputs;>
+		<primitive:
+		return _self.outputs;
+		>
 	}
 
 	portByName { :self :type :manufacturer :name |
@@ -112,7 +136,9 @@ MIDIAccess! : [Object, EventTarget] {
 	}
 
 	sysexEnabled { :self |
-		<primitive: return _self.sysexEnabled;>
+		<primitive:
+		return _self.sysexEnabled;
+		>
 	}
 
 }
@@ -120,7 +146,9 @@ MIDIAccess! : [Object, EventTarget] {
 MIDIConnectionEvent! : [Object, Event] {
 
 	port { :self |
-		<primitive: return _self.port;>
+		<primitive:
+		return _self.port;
+		>
 	}
 
 }
@@ -128,7 +156,9 @@ MIDIConnectionEvent! : [Object, Event] {
 MIDIInput! : [Object, EventTarget, MidiPort] {
 
 	onMidiMessage { :self :aFunction |
-		<primitive: return _self.onmidimessage = _aFunction;>
+		<primitive:
+		return _self.onmidimessage = _aFunction;
+		>
 	}
 
 }
@@ -140,7 +170,9 @@ MIDIInputMap! : [Object, MidiMap] {
 MIDIMessageEvent! : [Object, Event] {
 
 	data { :self |
-		<primitive: return _self.data;>
+		<primitive:
+		return _self.data;
+		>
 	}
 
 }

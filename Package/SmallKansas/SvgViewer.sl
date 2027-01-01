@@ -37,7 +37,9 @@ SvgViewer : [Object, View] {
 	SvgViewer { :self :title :svg :where |
 		self.addFrame(
 			SvgViewer(title, svg),
-			where.ifNil(self.where)
+			where.ifNil {
+				self.where
+			}
 		)
 	}
 

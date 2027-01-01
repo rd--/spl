@@ -9,24 +9,24 @@
 			false,
 			false,
 			[1, 3],
-			nil,
-			nil,
-			{ :browser :path |
-				path.size.caseOf(
-					[
-						0 -> {
-							helpIndex.kind
-						},
-						1 -> {
-							helpIndex.names(path[1])
-						},
-						2 -> {
-							helpIndex.fetch(path)
-						}
-					]
-				)
-			}
-		)
+			nil
+		) { :unusedDetail |
+			nil
+		} { :browser :path |
+			path.size.caseOf(
+				[
+					0 -> {
+						helpIndex.kind
+					},
+					1 -> {
+						helpIndex.names(path[1])
+					},
+					2 -> {
+						helpIndex.fetch(path)
+					}
+				]
+			)
+		}
 	}
 
 }

@@ -62,17 +62,19 @@ TextEditor : [Object, UserEventTarget, View] {
 	}
 
 	setEditorText { :self :aString |
-		self.mimeType.caseOf([
-			'text/html' -> {
-				self.editorText.innerHtml := aString
-			},
-			'text/markdown' -> {
-				self.editorText.innerHtml := aString.markdownToHtml
-			},
-			'text/plain' -> {
-				self.editorText.textContent := aString
-			}
-		]) {
+		self.mimeType.caseOf(
+			[
+				'text/html' -> {
+					self.editorText.innerHtml := aString
+				},
+				'text/markdown' -> {
+					self.editorText.innerHtml := aString.markdownToHtml
+				},
+				'text/plain' -> {
+					self.editorText.textContent := aString
+				}
+			]
+		) {
 			self.warning('setEditorText: unkown mimeType: ' ++ self.mimeType)
 		}
 	}
@@ -91,7 +93,7 @@ TextEditor : [Object, UserEventTarget, View] {
 				self.smallKansas.where := where;
 				event.key.caseOf(
 					bindings,
-					{ :key | nil }
+					{ nil }
 				)
 			}
 		}
@@ -137,10 +139,9 @@ TextEditor : [Object, UserEventTarget, View] {
 				self.evaluate(text, event)
 			},
 			MenuItem('Help For It', 'h') { :event |
-				self.helpFor(
-					system.window.selectedTextOrWordAtCaret.resolveMethodName,
-					event
-				)
+				let text = system.window.selectedTextOrWordAtCaret;
+				let methodName = text.resolveMethodName;
+				self.helpFor(methodName, event)
 			},
 			MenuItem('Implementors Of It', 'm') { :event |
 				self.implementorsOf(
@@ -176,7 +177,7 @@ TextEditor : [Object, UserEventTarget, View] {
 			MenuItem('Require It', nil) { :event |
 				system.package(
 					system.window.selectedTextOrWordAtCaret
-				).require.then { :unused |
+				).require.then { :unusedResponse |
 					subject.insertText('*Package loaded*')
 				}
 			},

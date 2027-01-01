@@ -5,7 +5,9 @@
 	TraitBrowser { :self |
 		let traitNames = system.traitDictionary.indicesSorted;
 		let selectedMethod = nil;
-		self.ColumnBrowser('Trait Browser', 'text/plain', false, true, [1, 3], nil) { :accepted |
+		self.ColumnBrowser(
+			'Trait Browser', 'text/plain', false, true, [1, 3], nil
+		) { :accepted |
 			selectedMethod.definition := accepted
 		} { :browser :path |
 			path.size.caseOf(

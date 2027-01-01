@@ -7,54 +7,58 @@
 		let packageCategories = packages.collect(category/1).copyWithoutIdenticalElements.sort;
 		let methods = nil;
 		let selectedMethod = nil;
-		self.ColumnBrowser('Package Browser', 'text/plain', false, true, [1, 1, 1, 3], nil) { :accepted |
+		self.ColumnBrowser(
+			'Package Browser', 'text/plain', false, true, [1, 1, 1, 3], nil
+		) { :accepted |
 			selectedMethod.definition := accepted
 		} { :browser :path |
-			path.size.caseOf([
-				0 -> {
-					browser.setStatus('');
-					packageCategories
-				},
-				1 -> {
-					browser.setStatus('');
-					packages.selectThenCollect { :each |
-						each.category = path[1]
-					} { :each |
-						each.name
-					}.sort
-				},
-				2 -> {
-					let traits = system.packageTraits(path[2]);
-					let types = system.packageTypes(path[2]);
-					let implements = (traits ++ types).collect(name/1);
-					browser.setStatus(implements.commaSeparated);
-					methods := system.packageMethods(path[2]);
-					methods.collect { :each |
-						each.origin.name
-					}.copyWithoutIdenticalElements.sort
-				},
-				3 -> {
-					system.isTypeName(path[3]).if {
-						browser.setStatus(system.typeTraits(path[3]).commaSeparated)
-					} {
-						browser.setStatus('')
-					};
-					methods.selectThenCollect { :each |
-						each.origin.name = path[3]
-					} { :each |
-						each.qualifiedName
-					}.sort
-				},
-				4 -> {
-					selectedMethod := methods.detect { :each |
-						each.origin.name = path[3] & {
-							each.qualifiedName = path[4]
-						}
-					};
-					browser.setStatus(selectedMethod.provenance);
-					selectedMethod.definition
-				}
-			])
+			path.size.caseOf(
+				[
+					0 -> {
+						browser.setStatus('');
+						packageCategories
+					},
+					1 -> {
+						browser.setStatus('');
+						packages.selectThenCollect { :each |
+							each.category = path[1]
+						} { :each |
+							each.name
+						}.sort
+					},
+					2 -> {
+						let traits = system.packageTraits(path[2]);
+						let types = system.packageTypes(path[2]);
+						let implements = (traits ++ types).collect(name/1);
+						browser.setStatus(implements.commaSeparated);
+						methods := system.packageMethods(path[2]);
+						methods.collect { :each |
+							each.origin.name
+						}.copyWithoutIdenticalElements.sort
+					},
+					3 -> {
+						system.isTypeName(path[3]).if {
+							browser.setStatus(system.typeTraits(path[3]).commaSeparated)
+						} {
+							browser.setStatus('')
+						};
+						methods.selectThenCollect { :each |
+							each.origin.name = path[3]
+						} { :each |
+							each.qualifiedName
+						}.sort
+					},
+					4 -> {
+						selectedMethod := methods.detect { :each |
+							each.origin.name = path[3] & {
+								each.qualifiedName = path[4]
+							}
+						};
+						browser.setStatus(selectedMethod.provenance);
+						selectedMethod.definition
+					}
+				]
+			)
 		}
 	}
 

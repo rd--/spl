@@ -6,7 +6,9 @@
 		let typeNames = system.typeDictionary.indicesSorted;
 		let methodSet = nil;
 		let selectedMethod = nil;
-		self.ColumnBrowser('System Browser', 'text/plain', false, true, [1, 3], nil) { :accepted |
+		self.ColumnBrowser(
+			'System Browser', 'text/plain', false, true, [1, 3], nil
+		) { :accepted |
 			selectedMethod.definition := accepted
 		} { :browser :path |
 			path.size.caseOf(

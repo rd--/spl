@@ -55,7 +55,7 @@ MidiMonitorMenu : [Object, SmallKansan] {
 				midiAccess.midiPortListEntries(onSelect/2)
 			);
 			menu.isTransient := true;
-			smallKansas.addFrameWithAnimator(menu, event, 1) {
+			smallKansas.addFrameWithAnimator(menu, event, 1.0) {
 				menu.setEntries(midiAccess.midiPortListEntries(onSelect/2))
 			}
 		}

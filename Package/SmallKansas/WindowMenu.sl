@@ -11,7 +11,7 @@ WindowMenu : [Object, SmallKansan] {
 			}.sort
 		};
 		let menu = Menu(self.title, currentWindowTitles());
-		smallKansas.addFrameWithAnimator(menu, event, 1) {
+		smallKansas.addFrameWithAnimator(menu, event, 1.0) {
 			menu.setEntries(currentWindowTitles())
 		}
 	}

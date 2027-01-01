@@ -113,7 +113,7 @@ DateAndTime : [Object, Store, Equal, Compare] {
 
 	offsetWholeSeconds { :self |
 		<primitive:
-		return Math.round(_self.hiddenRepresentation.getTimezoneOffset() * 60);
+		return Math.round(_self.hiddenRepresentation.getTimezoneOffset() * 60.0);
 		>
 	}
 

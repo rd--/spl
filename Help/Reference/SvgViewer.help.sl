@@ -1,10 +1,12 @@
 # SvgViewer
 
-- _SvgViewer(aSmallKansas, aString, anSvg, where)_
+- _SvgViewer(k, t, s, e=nil)_
 
 Image viewer.
 
-Add a window displaying an Svg image.
+Add a window displaying the Svg image _s_ to the `SmallKansas` _k_.
+The window title is _t_.
+If provided, the event _e_ tells the location of the window.
 
 The expression below fetches an Svg file from a Url and displays it when it arrives.
 

@@ -1,8 +1,8 @@
 # addFrameWithAnimator
 
-- _addFrameWithAnimator(sk, subject, event, delay, f/0)_
+- _addFrameWithAnimator(k, subject, event, delay, f/0)_
 
-Add a `Frame`, with an animator, to `SmallKansas` _sk_.
+Add a `Frame`, with an animator, to the `SmallKansas` _k_.
 
 * * *
 

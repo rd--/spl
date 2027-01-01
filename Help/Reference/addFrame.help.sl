@@ -1,8 +1,8 @@
 # addFrame
 
-- _addFrame(aSmallKansas, subject, event)_
+- _addFrame(k, subject, event)_
 
-Add a `Frame` to `SmallKansas`.
+Add a `Frame` to `SmallKansas` _k_.
 
 * * *
 

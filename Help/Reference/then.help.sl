@@ -7,17 +7,16 @@ with the value it has resolved to.
 If the `Promise` rejects an `error` is raised.
 The answer is an equivalent `Promise` object to _p_.
 
+`then` is not implemented at `Object`,
+see `resolvedPromise`:
+
 ```
 >>> 'x'.resolvedPromise
 >>> .then { :x |
 >>> 	{ x = 'x' }.assert
 >>> }.isPromise
 true
-```
 
-Not implemented at `Object`:
-
-```
 >>> {
 >>> 	3.141.then(square/1)
 >>> }.hasError

@@ -11,7 +11,7 @@ DigitalClock : [Object, SmallKansan] {
 			'text/plain',
 			getTime()
 		);
-		let frame = smallKansas.addFrameWithAnimator(textEditor, event, 1) {
+		let frame = smallKansas.addFrameWithAnimator(textEditor, event, 1.0) {
 			textEditor.setEditorText(getTime())
 		};
 		textEditor.editable := false;

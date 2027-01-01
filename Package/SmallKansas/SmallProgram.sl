@@ -92,28 +92,30 @@ SmallProgram : [Object, UserEventTarget, View, SmallKansan] {
 				self.smallKansas.where := where;
 				event.key.caseOf(
 					bindings,
-					{ :key | nil }
+					{ nil }
 				)
 			};
 			event.shiftKey.ifTrue {
 				let where = system.window.caretBoundingBox;
-				event.key.caseOf([
-					'Enter' -> {
-						let result = self.smallKansas.evaluate(self.program.value, where);
-						event.preventDefault;
-						self.addToAnswer(self.program.value, result);
-						self.onEvaluate;
-						self.historyCursor := nil
-					},
-					'ArrowUp' -> {
-						event.preventDefault;
-						self.readHistory(-1)
-					},
-					'ArrowDown' -> {
-						event.preventDefault;
-						self.readHistory(1)
-					}
-				]) { :unused |
+				event.key.caseOf(
+					[
+						'Enter' -> {
+							let result = self.smallKansas.evaluate(self.program.value, where);
+							event.preventDefault;
+							self.addToAnswer(self.program.value, result);
+							self.onEvaluate;
+							self.historyCursor := nil
+						},
+						'ArrowUp' -> {
+							event.preventDefault;
+							self.readHistory(-1)
+						},
+						'ArrowDown' -> {
+							event.preventDefault;
+							self.readHistory(1)
+						}
+					]
+				) {
 					nil
 				}
 			}

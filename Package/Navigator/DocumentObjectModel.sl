@@ -510,7 +510,9 @@
 
 	item { :self :anInteger |
 		<primitive:
-		return _self.item(_anInteger);
+		const p1 = _self;
+		const p2 = Number(_anInteger);
+		return p1.item(p2);
 		>
 	}
 
@@ -633,7 +635,9 @@
 
 	tabIndexMutate! { :self :anInteger |
 		<primitive:
-		return _self.tabIndex = _anInteger;
+		const p1 = _self;
+		const p2 = Number(_anInteger);
+		return p1.tabIndex = p2;
 		>
 	}
 
@@ -1666,7 +1670,9 @@ HTMLSelectElement! : [Object, EventTarget, Node, Element, HtmlElement] {
 
 	item { :self :anInteger |
 		<primitive:
-		return _self.item(_anInteger);
+		const p1 = _self;
+		const p2 = Number(_anInteger);
+		return p1.item(p2);
 		>
 	}
 
@@ -1684,7 +1690,9 @@ HTMLSelectElement! : [Object, EventTarget, Node, Element, HtmlElement] {
 
 	lengthMutate! { :self :anInteger |
 		<primitive:
-		return _self.length = _anInteger;
+		const p1 = _self;
+		const p2 = Number(_anInteger);
+		return p1.length = p2;
 		>
 	}
 
@@ -1696,7 +1704,9 @@ HTMLSelectElement! : [Object, EventTarget, Node, Element, HtmlElement] {
 
 	remove { :self :anInteger |
 		<primitive:
-		return _self.remove(_anInteger);
+		const p1 = _self;
+		const p2 = Number(_anInteger);
+		return p1.remove(p2);
 		>
 	}
 
@@ -1716,7 +1726,9 @@ HTMLSelectElement! : [Object, EventTarget, Node, Element, HtmlElement] {
 
 	selectedIndexMutate! { :self :anInteger |
 		<primitive:
-		return _self.selectedIndex = _anInteger;
+		const p1 = _self;
+		const p2 = Number(_anInteger);
+		return p1.selectedIndex = p2;
 		>
 	}
 
@@ -1728,7 +1740,9 @@ HTMLSelectElement! : [Object, EventTarget, Node, Element, HtmlElement] {
 
 	sizeMutate! { :self :anInteger |
 		<primitive:
-		return _self.size = _anInteger;
+		const p1 = _self;
+		const p2 = Number(_anInteger);
+		return p1.size = p2;
 		>
 	}
 
@@ -1834,7 +1848,9 @@ HTMLTextAreaElement! : [Object, EventTarget, Node, Element, HtmlElement] {
 
 	colsMutate! { :self :anInteger |
 		<primitive:
-		return _self.cols = _anInteger;
+		const p1 = _self;
+		const p2 = Number(_anInteger);
+		return p1.cols = p2;
 		>
 	}
 
@@ -1858,7 +1874,9 @@ HTMLTextAreaElement! : [Object, EventTarget, Node, Element, HtmlElement] {
 
 	rowsMutate! { :self :anInteger |
 		<primitive:
-		return _self.rows = _anInteger;
+		const p1 = _self;
+		const p2 = Number(_anInteger);
+		return p1.rows = p2;
 		>
 	}
 
@@ -2010,7 +2028,9 @@ NamedNodeMap! : [Object] {
 
 	item { :self :anInteger |
 		<primitive:
-		return _self.item(_anInteger);
+		const p1 = _self;
+		const p2 = Number(_anInteger);
+		return p1.item(p2);
 		>
 	}
 
@@ -2031,7 +2051,9 @@ NodeList! : [Object] {
 
 	item { :self :anInteger |
 		<primitive:
-		return _self.item(_anInteger);
+		const p1 = _self;
+		const p2 = Number(_anInteger);
+		return p1.item(p2);
 		>
 	}
 
@@ -2207,7 +2229,9 @@ Selection! : [Object] {
 	getRangeAt { :self :anInteger |
 		/* One-indexed */
 		<primitive:
-		return _self.getRangeAt(_anInteger - 1);
+		const p1 = _self;
+		const p2 = Number(_anInteger);
+		return p1.getRangeAt(p2 - 1.0);
 		>
 	}
 

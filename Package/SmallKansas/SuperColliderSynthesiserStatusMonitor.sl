@@ -6,7 +6,7 @@ SuperColliderSynthesiserStatusMonitor : [Object, SmallKansan] {
 			'text/html',
 			'---'
 		);
-		let frame = smallKansas.addFrameWithAnimator(textEditor, event, 1) {
+		let frame = smallKansas.addFrameWithAnimator(textEditor, event, 1.0) {
 			textEditor.setEditorText(
 				system.scSynth.isConnected.if {
 					Table(

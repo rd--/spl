@@ -29,11 +29,15 @@
 @SVGElement {
 
 	transform { :self |
-		<primitive: return _self.transform;>
+		<primitive:
+		return _self.transform;
+		>
 	}
 
 	transformMutate! { :self :transformList |
-		<primitive: return _self.transform = _transformList;>
+		<primitive:
+		return _self.transform = _transformList;
+		>
 	}
 
 }
@@ -78,19 +82,27 @@ SVGPathElement! : [Object, EventTarget, Node, Element, SVGElement, SVGGraphicsEl
 SVGPointList! : [Object] {
 
 	clear { :self |
-		<primitive: return _self.clear();>
+		<primitive:
+		return _self.clear();
+		>
 	}
 
 	getItem { :self :index |
-		<primitive: return _self.getItem(_index);>
+		<primitive:
+		return _self.getItem(_index);
+		>
 	}
 
 	length { :self |
-		<primitive: return _self.length;>
+		<primitive:
+		return _self.length;
+		>
 	}
 
 	numberOfItems { :self |
-		<primitive: return _self.numberOfItems;>
+		<primitive:
+		return _self.numberOfItems;
+		>
 	}
 
 }
@@ -98,7 +110,9 @@ SVGPointList! : [Object] {
 SVGPolygonElement! : [Object, EventTarget, Node, Element, SVGElement, SVGGraphicsElement, SVGGeometryElement] {
 
 	points { :self |
-		<primitive: return _self.points;>
+		<primitive:
+		return _self.points;
+		>
 	}
 
 }
@@ -114,19 +128,27 @@ SVGRectElement! : [Object, EventTarget, Node, Element, SVGElement, SVGGraphicsEl
 SVGSVGElement! : [Object, EventTarget, Node, Element, SVGElement, SVGGraphicsElement] {
 
 	createSVGMatrix { :self |
-		<primitive: return _self.createSVGMatrix();>
+		<primitive:
+		return _self.createSVGMatrix();
+		>
 	}
 
 	createSVGRect { :self |
-		<primitive: return _self.createSVGRect();>
+		<primitive:
+		return _self.createSVGRect();
+		>
 	}
 
 	createSVGTransform { :self |
-		<primitive: return _self.createSVGTransform();>
+		<primitive:
+		return _self.createSVGTransform();
+		>
 	}
 
 	createSVGTransformFromMatrix { :self :aMatrix |
-		<primitive: return _self.createSVGTransformFromMatrix(_aMatrix);>
+		<primitive:
+		return _self.createSVGTransformFromMatrix(_aMatrix);
+		>
 	}
 
 }
@@ -146,19 +168,27 @@ SVGTitleElement! : [Object, EventTarget, Node, Element, SVGElement] {
 SVGTransform! : [Object] {
 
 	setMatrix { :self :aMatric |
-		<primitive: _self.setMatrix(_aMatrix);>
+		<primitive:
+		_self.setMatrix(_aMatrix);
+		>
 	}
 
 	setRotate { :self :angle :x :y |
-		<primitive: _self.setMatrix(_angle, _x, _y);>
+		<primitive:
+		_self.setMatrix(_angle, _x, _y);
+		>
 	}
 
 	setScale { :self :x :y |
-		<primitive: _self.setScale(_x, _y);>
+		<primitive:
+		_self.setScale(_x, _y);
+		>
 	}
 
 	setTranslate { :self :x :y |
-		<primitive: _self.setTranslate(_x, _y);>
+		<primitive:
+		_self.setTranslate(_x, _y);
+		>
 	}
 
 }
@@ -166,11 +196,15 @@ SVGTransform! : [Object] {
 SVGTransformList! : [Object] {
 
 	appendItem { :self :aTransform |
-		<primitive: return _self.appendItem(_aTransform);>
+		<primitive:
+		return _self.appendItem(_aTransform);
+		>
 	}
 
 	getItem { :self :index |
-		<primitive: return _self.getItem(_index);>
+		<primitive:
+		return _self.getItem(_index);
+		>
 	}
 
 }
@@ -187,7 +221,7 @@ SVGTransformList! : [Object] {
 				(
 					cx: x,
 					cy: y,
-					r: lineWidth * 2,
+					r: lineWidth * 2.0,
 					fill: 'black'
 				)
 			)
@@ -213,8 +247,8 @@ SVGTransformList! : [Object] {
 				height: bbox.height,
 				viewBox: bbox.svgViewBox(
 					(
-						margin: 5,
-						precision: 1
+						margin: 5.0,
+						precision: 1L
 					)
 				),
 				preserveAspectRatio: 'xMidYMid meet' /* Default value */
@@ -225,7 +259,7 @@ SVGTransformList! : [Object] {
 				transform: [
 					'translate(0, %)'.format(
 						[
-							bbox.height + (2 * bbox.lowerLeft[2])
+							bbox.height + (2.0 * bbox.lowerLeft[2])
 						]
 					),
 					'scale(1, -1)'

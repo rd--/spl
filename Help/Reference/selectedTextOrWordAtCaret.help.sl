@@ -1,10 +1,15 @@
 # selectedTextOrWordAtCaret
 
-- _selectedTextOrWordAtCaret(aDocument | aWindow)_
+- _selectedTextOrWordAtCaret(w)_
 
-Answer `selectedText` if there is a non-empty selection,
+Answer the `selectedText`,
+if there is a non-empty selection,
+at _w_,
+which should be either a `Document` or a `Window`,
 else answer `wordAtCaret`.
 
 * * *
 
 See also: Window, selectedText, wordAtCaret
+
+Guides: Small Kansas

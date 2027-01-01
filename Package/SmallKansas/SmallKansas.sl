@@ -24,7 +24,7 @@ SmallKansas : [Object, Cache] {
 		frame
 	}
 
-	addFrameWithAnimator { :self :subject :event :delay :aFunction/0 |
+	addFrameWithAnimator { :self :subject :event :delay Float :aFunction/0 |
 		let timerId = aFunction/0.scheduleEvery(delay);
 		let frame = self.addFrame(subject, event);
 		frame.addEventListener('close') { :unusedEvent |
@@ -202,4 +202,3 @@ SmallKansas : [Object, Cache] {
 	}
 
 }
-

@@ -23,7 +23,6 @@
 
 	/* SmallKansans */
 	'AnalogueClock'
-	'CategoryBrowser'
 	'ColourChooser'
 	'CrystalStructureBrowser'
 	'CrystalStructureOracle'
@@ -56,6 +55,6 @@
 	'WindowMenu'
 	'Workspace'
 	'WorldMenu'
-].loadPackageSequence.then { :unused |
-	system.smallKansas
-}
+].loadPackageSequence;
+system.smallKansas
+
