@@ -5,6 +5,11 @@ import qualified Data.List.Split {- base -}
 
 import qualified Music.Theory.Markdown as Markdown {- hmt-base -}
 
+{- | Rewrite terse reference _x = y_ form to doctest form.
+
+>>> rewriteTest "x = y"
+">>> x\ny\n"
+-}
 rewriteTest :: String -> String
 rewriteTest string =
   let trim =

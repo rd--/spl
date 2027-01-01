@@ -1,65 +1,28 @@
 #!/usr/bin/env python3
-"""Sort method blocks by name.
-
-Check that each file follows the format:
-
-1. Optional "Requires header", begins "/* Requires:", ends " */", followed by blank line.
-2. One or more "Definition blocks", separated by blank lines.
-3. Optional trailing text that begins "LibraryItem("
-
-A "Definition block" is:
-
-1. "Definition header", begins [A-Z@+], ends " {", followed by blank line.
-2. Optional "Slot list", begins "\t| ", ends " |" or ">", followed by blank line.
-3. Zero or more "Method blocks", separated by blank lines.
-
-A "Method block" is:
-
-1. "Method header", begins "\t\t", then "Method name", then " {", optional text ending " |".
-2. Zero or more "Method body" lines, begin "\t\t\t".
-3. "End method", begins "\t\t}"
-
-A "Method name" is:
-
-1. Taken from the beginning of its header line, up to " {".
-2. If that segment is a list in square brackets, the first name is used as the sort key.
-
-Sort the "Method blocks" by "Method name".
-Do not change any other aspect of the structure.
-Only rewrite file if it was out of order.
-Ignore files that begin "/* Meta:"
-"""
 
 import re
 import sys
 from typing import List
 
-
 class FormatError(Exception):
     """File does not match the expected structure."""
-
 
 def is_meta(line: str) -> bool:
     return line.strip().startswith("/* Meta:")
 
-
 def is_blank(line: str) -> bool:
     return line.strip() == ""
-
 
 def is_requires_header(line: str) -> bool:
     s = line.strip()
     return s.startswith("/* Requires:") and s.endswith("*/")
 
-
 def is_library_item_start(line: str) -> bool:
     return line.lstrip().startswith("LibraryItem(")
-
 
 def is_slot_line(line: str) -> bool:
     stripped = line.rstrip("\n")
     return stripped.startswith("\t| ") and (stripped.endswith(" |") or stripped.endswith(">"))
-
 
 def get_method_sort_key_from_header(header_line: str) -> str:
     """Extract sort key from a method header line.
@@ -83,7 +46,6 @@ def get_method_sort_key_from_header(header_line: str) -> str:
     else:
         key = name_seg
     return key # To sort case-sensitively add .lower()
-
 
 def parse_method_blocks(method_region: List[str]) -> List[List[str]]:
     """Split the method_region lines into individual method blocks.
@@ -124,7 +86,6 @@ def parse_method_blocks(method_region: List[str]) -> List[List[str]]:
             pos += 1
         blocks.append(method_region[start:end + 1])
     return blocks
-
 
 def sort_methods_in_def(def_lines: List[str]) -> List[str]:
     """Validate and sort method blocks within a definition block.
@@ -211,7 +172,6 @@ def sort_methods_in_def(def_lines: List[str]) -> List[str]:
     new_def.append(def_lines[-1])  # closing '}'
     return new_def
 
-
 def find_def_end(lines: List[str], start: int) -> int:
     """Locate the closing '}' line for a definition starting at index start.
 
@@ -225,7 +185,6 @@ def find_def_end(lines: List[str], start: int) -> int:
     raise FormatError(
         f"Could not find closing '}}' for definition starting at line {start + 1}"
     )
-
 
 def process_file(path: str) -> None:
     """Process a single file: validate and sort its method blocks in place."""
@@ -303,7 +262,6 @@ def process_file(path: str) -> None:
         except OSError as e:
             raise FormatError(f"Could not write file: {e}")
 
-
 def main(argv: List[str] | None = None) -> None:
     if argv is None:
         argv = sys.argv[1:]
@@ -318,7 +276,6 @@ def main(argv: List[str] | None = None) -> None:
         except FormatError as e:
             print(f"{path}: format error: {e}", file=sys.stderr)
             sys.exit(1)
-
 
 if __name__ == "__main__":
     main()
