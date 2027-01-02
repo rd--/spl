@@ -550,7 +550,7 @@ OEIS [A162642](https://oeis.org/A162642):
 
 * * *
 
-See also: factorInteger
+See also: factorInteger, primeExponents, primeFactors
 
 Guides: Prime Number Functions
 

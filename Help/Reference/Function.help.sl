@@ -67,6 +67,15 @@ Functions can be tested for identity but not equality:
 (false, true)
 ```
 
+A function that returns a function that multiplies its argument by _n_:
+
+```
+>>> let f = { :n | { :x | x * n } };
+>>> let g/1 = f(2);
+>>> g(5)
+10
+```
+
 _Rationale_:
 The name _function_ is used in Sᴘʟ in preference to _procedure_ or _block_.
 The name _block_ is from Smalltalk,
@@ -84,8 +93,12 @@ See also: apply, argumentCount, isFunction, withReturn
 Guides: Apply Syntax, Function Functions, Function Semantics, Function Syntax, Method Syntax
 
 References:
+_Mathematica_
+[1](https://reference.wolfram.com/language/ref/Function.html),
 _Smalltalk_
-5.4.3
+5.4.3,
+_W_
+[1](https://en.wikipedia.org/wiki/Function_(computer_programming))
 
 Unicode: U+03BB λ Greek Small Letter Lamda
 

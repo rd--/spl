@@ -1207,6 +1207,18 @@ OEIS [A074058](https://oeis.org/A074058):
 ]
 ```
 
+Characteristic function of odd and even numbers,
+OEIS [A000035](https://oeis.org/A000035) and
+OEIS [A059841](https://oeis.org/A059841):
+
+```
+>>> [0 1].linearRecurrence([0 1], 13)
+[0 1 0 1 0 1 0 1 0 1 0 1 0]
+
+>>> [0 1].linearRecurrence([1 0], 13)
+[1 0 1 0 1 0 1 0 1 0 1 0 1]
+```
+
 Draw spiral:
 
 ~~~spl svg=A

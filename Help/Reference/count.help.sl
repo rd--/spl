@@ -60,6 +60,19 @@ OEIS [A066272](https://oeis.org/A066272):
 
 ![](Help/Image/count-A.svg)
 
+Number of non-unitary prime divisors of _n_,
+OEIS [A056170](https://oeis.org/A056170):
+
+~~~spl svg=B oeis=A056170
+1:85.collect { :n |
+	n.primeSignature.count { :x |
+		x > 1
+	}
+}.stepPlot
+~~~
+
+![](Help/Image/count-B.svg)
+
 * * *
 
 See also: counts, occurrencesOf, select

@@ -1,8 +1,10 @@
 # digest
 
-- _digest(d, a='SHA-256')_
+- _digest(x, a='SHA-256')_
 
-Answer a digest of the data _d_ using the algorithm _a_.
+Answer a digest of _x_,
+either a `ByteArray` or a `String`,
+using the algorithm _a_.
 
 At `ByteArray` promises a `ByteArray`:
 

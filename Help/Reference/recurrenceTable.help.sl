@@ -98,6 +98,23 @@ OEIS [A000304](https://oeis.org/A000304):
 [2 3 6 18 108 1944 209952 408146688]
 ```
 
+_k_ appears _k_ times,
+OEIS [A002024](https://oeis.org/A002024),
+and the variant adding two in place of one,
+OEIS [A070864](https://oeis.org/A070864):
+
+```
+>>> { :a :n |
+>>> 	1 + a[n - a[n - 1]]
+>>> }.recurrenceTable([1], 20)
+[1 2 2 3 3 3 4 4 4 4 5 5 5 5 5 6 6 6 6 6]
+
+>>> { :a :n |
+>>> 	2 + a[n - a[n - 1]]
+>>> }.recurrenceTable([1 1], 20)
+[1 1 3 3 3 5 3 5 5 5 7 5 7 5 7 7 7 9 7 9]
+```
+
 Study the evolution of a nonlinear map of the plane:
 
 ~~~spl svg=A
@@ -245,6 +262,17 @@ OEIS [A003044](https://oeis.org/A003044):
 ~~~
 
 ![](Help/Image/recurrenceTable-K.svg)
+
+_a(a(n-1))+a(n+1-2*a(n-1))_,
+OEIS [A070868](https://oeis.org/A070868):
+
+~~~spl svg=L oeis=A070868
+{ :a :n |
+ 	a[a[n - 1]] + a[n - (2 * a[n - 1]) + 1]
+}.recurrenceTable([1 1], 105).linePlot
+~~~
+
+![](Help/Image/recurrenceTable-L.svg)
 
 * * *
 

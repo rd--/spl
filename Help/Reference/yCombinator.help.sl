@@ -7,7 +7,7 @@ Implements Haskell Curry’s _Y_ combinator.
 An implementation of the recursive `fibonacci` function:
 
 ```
->>> let fib/1 = { :f/1 |
+>>> let yFibonacci/1 = { :f/1 |
 >>> 	{ :i |
 >>> 		(i <= 1).if {
 >>> 			i
@@ -16,7 +16,7 @@ An implementation of the recursive `fibonacci` function:
 >>> 		}
 >>> 	}
 >>> }.yCombinator;
->>> fib(10)
+>>> yFibonacci(10)
 55
 
 >>> 10.fibonacci
@@ -26,7 +26,7 @@ An implementation of the recursive `fibonacci` function:
 An implementation of the recursive `factorial` function:
 
 ```
->>> let fac/1 = { :f/1 |
+>>> let yFactorial/1 = { :f/1 |
 >>> 	{ :i |
 >>> 		(i = 0).if {
 >>> 			1
@@ -35,7 +35,7 @@ An implementation of the recursive `factorial` function:
 >>> 		}
 >>> 	}
 >>> }.yCombinator;
->>> fac(10)
+>>> yFactorial(10)
 3628800
 
 >>> 10.factorial
@@ -46,6 +46,10 @@ An implementation of the recursive `factorial` function:
 
 See also: Function
 
+Guides: Function Functions
+
 References:
+_Mathematica_
+[1](https://mathworld.wolfram.com/Combinator.html),
 _W_
 [1](https://en.wikipedia.org/wiki/Y_combinator_(mathematics))

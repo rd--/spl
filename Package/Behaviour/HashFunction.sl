@@ -1,38 +1,3 @@
-+Float {
-
-	murmurRotateLeft { :n :r |
-		let a = n.bitShiftLeft(r);
-		let b = n.bitShiftRightUnsigned(32.0 - r);
-		a.bitOr(b)
-	}
-
-	murmurMix { :h :k |
-		let c1 = 3432918353.0; /* 0xcc9e2d51 */
-		let c2 = 461845907.0; /* 0x1b873593 */
-		let r1 = 15.0; /* 32 - 15 === 17 */
-		let r2 = 13.0; /* 32 - 13 === 19 */
-		k := i32Times(k, c1);
-		k := murmurRotateLeft(k, r1);
-		k := i32Times(k, c2);
-		let m = 5.0;
-		let n = 3864292196.0; /* 0xe6546b64 */
-		h := h.bitXor(k);
-		h := murmurRotateLeft(h, r2);
-		h := i32Times(h, m) + n;
-		h.bitOr(0.0)
-	}
-
-	murmurFmix { :h |
-		h := h.bitXor(16.0);
-		h := i32Times(h, 2246822507.0); /* 0x85ebca6b */
-		h := h.bitXor(13.0);
-		h := i32Times(h, 3266489909.0); /* 0xc2b2ae35 */
-		h := h.bitXor(16.0);
-		h.bitShiftRightUnsigned(0.0)
-	}
-
-}
-
 +ByteArray {
 
 	digest { :self :algorithm String |
@@ -49,10 +14,22 @@
 		)
 	}
 
+	murmurHash { :self :seed |
+		Integer(self.uncheckedMurmurHash(Float(seed)))
+	}
+
+	uncheckedDigest { :self :algorithm |
+		<primitive:	/* (ByteArray, String) -> Promise  */
+		const p1 = _self;
+		const p2 = _algorithm;
+		return crypto.subtle.digest(p2, p1);
+		>
+	}
+
 	uncheckedMurmurHash { :self :seed |
-		<primitive:
+		<primitive:	/* (ByteArray, Float) -> Float  */
 		const data = _self;
-		const seed = Number(_seed);
+		const seed = _seed;
 		const len = data.length;
 		const nblocks = len >> 2;
 		let h1 = seed >>> 0;
@@ -99,18 +76,6 @@
 		h1 = Math.imul(h1, 0xc2b2ae35);
 		h1 ^= h1 >>> 16;
 		return h1 >>> 0;
-		>
-	}
-
-	murmurHash { :self :seed |
-		Integer(self.uncheckedMurmurHash(Float(seed)))
-	}
-
-	uncheckedDigest { :self :algorithm |
-		<primitive:	/* (ByteArray, String) -> Promise  */
-		const p1 = _self;
-		const p2 = _algorithm;
-		return crypto.subtle.digest(p2, p1);
 		>
 	}
 
