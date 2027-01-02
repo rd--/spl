@@ -40,7 +40,7 @@ true
 
 * * *
 
-See also: base16Encode, hash
+See also: base16Encode, fnv1aHash, murmurHash
 
 Guides: String Functions
 

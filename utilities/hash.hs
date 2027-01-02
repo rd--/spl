@@ -25,6 +25,12 @@ seed = 2166136261
 
 >>> dishMurmur3 2166136261 stringInput
 1240342483
+
+>>> dishMurmur3 0 (fromString "hello")
+613153351
+
+>>> dishMurmur3 42 (fromString "hello")
+3806057185
 -}
 dishMurmur3 :: Data.Dish.Murmur3.Murmur3Hashable a => Int -> a -> Int
 dishMurmur3 k x =
